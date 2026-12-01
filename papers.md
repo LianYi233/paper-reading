@@ -1,0 +1,486 @@
+# 文献索引 / Literature index
+
+主题式公开文献检索；优先2024–2026期刊、会议与arXiv，保留少量奠基工作。摘要、出版页和作者项目资料用于核对标题、贡献与状态；未完成全文系统综述。连线为编者的主题关联，不代表引用或因果。边界除明确标记作者报告外均为阅读提示。
+
+Curated public literature search, prioritizing 2024–2026 journals, conferences and arXiv with selected foundations. Metadata and contributions checked against abstracts, publisher or author project pages; not a systematic full-text review. Edges denote editorial topical links, not citations or causality. Boundaries are reading questions unless explicitly marked author-reported.
+
+## 遥感基础与多尺度表征 / Remote sensing & scale-aware representation
+
+- **[GeoMEx-VLM: A Geo-Memory Guided Sparse Expert Vision–Language Model for Multigranularity Asset Grounding in Remote Sensing](https://doi.org/10.1109/TGRS.2026.3742567)** (2026, IEEE TGRS · Oct) — GeoMEx-VLM：地理记忆引导稀疏专家多粒度资产定位
+  - 将多粒度地物定位与稀疏专家、地理记忆结合。
+  - Combines multigranular asset grounding with sparse experts and geographic memory.
+  - 阅读边界 / Reading boundary: 对象定位与动态交互状态估计仍应分开测量。 / Measure localization separately from dynamic interaction state.
+- **[ReMLVG: A RemoteCLIP-based framework for remote sensing visual grounding](https://doi.org/10.1016/j.patrec.2026.08.020)** (2026, Pattern Recognition Letters · Nov) — ReMLVG：基于 RemoteCLIP 的遥感视觉指代定位
+  - 双分支适配器与多层 ViT 特征改善尺度变化下的目标定位。
+  - Dual adapters and multilevel ViT features address scale-varying grounding.
+  - 阅读边界 / Reading boundary: 二维定位不直接保证三维可达。 / 2D grounding does not establish 3D reachability.
+- **[GeoMatch: Natural language-guided cross-view object geo-localization and matching](https://doi.org/10.1016/j.isprsjprs.2026.05.004)** (2026, ISPRS JPRS · Jul) — GeoMatch：自然语言引导跨视角对象地理定位
+  - 从场景匹配推进到语言属性约束的具体对象定位。
+  - Extends cross-view scene retrieval to language-guided object localization.
+  - 阅读边界 / Reading boundary: 相似目标的跨视角判别应与操作部位定位分别验证。 / Separate cross-view instance discrimination from part grounding.
+- **[Grounding Across Views: Cross-View Referring Reasoning for Visual Grounding](https://arxiv.org/abs/2611.01074)** (2026, arXiv · Oct/Nov) — GAV：面向视觉定位的跨视角指代推理
+  - 选择跨视角仍有效的语言与实例证据，提出 CVOGL-Text。
+  - Transfers view-compatible referring evidence and introduces CVOGL-Text.
+  - 阅读边界 / Reading boundary: 近景操作部位及本体物理约束需要新的测试。 / Interaction parts and physical embodiment constraints need separate tests.
+- **[SenseGeo: A Cross-View Geo-Localization Method With Perspective-Aware Encoding and Cross-Regional Generalization](https://doi.org/10.1111/phor.70064)** (2026, Photogrammetric Record · Aug) — SenseGeo：视角感知编码与跨区域泛化定位
+  - 面向未见区域的跨视角泛化与视角感知编码。
+  - Perspective-aware encoding targets cross-region generalization.
+  - 阅读边界 / Reading boundary: 跨区域检索与跨尺度操作泛化需分别定义。 / Define regional retrieval and scale-conditioned manipulation separately.
+- **[AnySat: One Earth Observation Model for Many Resolutions, Scales, and Modalities](https://openaccess.thecvf.com/content/CVPR2025/html/Astruc_AnySat_One_Earth_Observation_Model_for_Many_Resolutions_Scales_and_CVPR_2025_paper.html)** (2025, CVPR) — AnySat：多分辨率、多尺度、多模态地球观测模型
+  - 尺度自适应空间编码器和 JEPA 统一异构地球观测数据。
+  - Scale-adaptive spatial encoders and JEPA unify heterogeneous EO observations.
+  - 阅读边界 / Reading boundary: 地表解译而非物理操作；检验真实距离变化的迁移。 / EO interpretation, not physical manipulation; test transfer under changing physical range.
+- **[TerraMind: Large-Scale Generative Multimodality for Earth Observation](https://openaccess.thecvf.com/content/ICCV2025/html/Jakubik_TerraMind_Large-Scale_Generative_Multimodality_for_Earth_Observation_ICCV_2025_paper.html)** (2025, ICCV) — TerraMind：大规模生成式多模态地球观测
+  - 双尺度 token/像素表征联合多种地理模态，支持模态间生成。
+  - Dual-scale token/pixel features support cross-modal generative EO learning.
+  - 阅读边界 / Reading boundary: 生成的模态不是实测证据；需验证可靠性。 / Generated modalities are not measured evidence; reliability needs testing.
+- **[EarthDial: Turning Multi-sensory Earth Observations to Interactive Dialogues](https://openaccess.thecvf.com/content/CVPR2025/html/Soni_EarthDial_Turning_Multi-sensory_Earth_Observations_to_Interactive_Dialogues_CVPR_2025_paper.html)** (2025, CVPR) — EarthDial：多源地球观测交互式对话
+  - 支持多光谱、多时相、多分辨率地球观测指令学习。
+  - Instruction learning across spectral, temporal and resolution diversity.
+  - 阅读边界 / Reading boundary: 时相变化不等同于机器人改变视点的反馈。 / Temporal change is distinct from action-conditioned viewpoint feedback.
+- **[SkyEyeGPT: Unifying remote sensing vision-language tasks via instruction tuning with large language model](https://doi.org/10.1016/j.isprsjprs.2025.01.020)** (2025, ISPRS JPRS) — SkyEyeGPT：指令微调统一遥感视觉语言任务
+  - 统一多粒度遥感视觉语言任务及训练数据。
+  - Unifies multigranular RS vision-language tasks and supervision.
+  - 阅读边界 / Reading boundary: 需要另测操作部位与空间动作约束。 / Interaction parts and action constraints require separate evaluation.
+- **[LHRS-Bot-Nova: Improved multimodal large language model for remote sensing vision-language interpretation](https://doi.org/10.1016/j.isprsjprs.2025.06.003)** (2025, ISPRS JPRS) — LHRS-Bot-Nova：改进的遥感视觉语言解译大模型
+  - 专门面向遥感图像指令理解的多模态模型。
+  - An instruction-aligned MLLM specialized in remote-sensing interpretation.
+  - 阅读边界 / Reading boundary: 静态解译能力的提升未必转化为连续动作收益。 / Better interpretation need not imply better continuous control.
+- **[GeoLLaVA-8K: Scaling Remote-Sensing Multimodal Large Language Models to 8K Resolution](https://arxiv.org/abs/2505.21375)** (2025, arXiv) — GeoLLaVA-8K：将遥感多模态模型扩展至8K分辨率
+  - 用背景 token 裁剪和锚定 token 选择处理超高分辨率图像。
+  - Background token pruning and anchored selection manage ultra-high-resolution imagery.
+  - 阅读边界 / Reading boundary: 物理视点移动能带来数字裁剪无法恢复的证据。 / Physical viewpoint changes may reveal evidence unavailable to digital cropping.
+- **[A Review of Visual Grounding on Remote Sensing Images](https://doi.org/10.3390/electronics14142815)** (2025, Electronics) — 遥感图像视觉指代定位综述
+  - 总结遥感指代定位的数据、指标、尺度和语义挑战。
+  - Reviews RS grounding datasets, metrics and scale/semantic challenges.
+  - 阅读边界 / Reading boundary: 综述可用于术语与基线检索，不能视作实证算法。 / Survey for terminology and baselines, not an empirical algorithm.
+- **[Advancements in Vision–Language Models for Remote Sensing: Datasets, Capabilities, and Enhancement Techniques](https://doi.org/10.3390/rs17010162)** (2025, Remote Sensing) — 遥感视觉语言模型进展：数据集、能力与增强技术
+  - 整理对比式与生成式遥感视觉语言模型和任务。
+  - Reviews contrastive and generative RS vision-language models and tasks.
+  - 阅读边界 / Reading boundary: 用于横向比较；不能直接推断具身控制效果。 / Useful taxonomy; not evidence of embodied control.
+- **[Cross-view geolocation via segmentation and common region feature matching](https://doi.org/10.1016/j.isprsjprs.2025.06.020)** (2025, ISPRS JPRS) — 基于分割与公共区域特征匹配的跨视角地理定位
+  - 利用共有区域匹配减少跨视角几何差异。
+  - Matches common segmented regions to mitigate view discrepancy.
+  - 阅读边界 / Reading boundary: 共视区域不足时需历史观测或主动补证。 / Limited overlap motivates testing memory or active sensing.
+- **[Neural Plasticity-Inspired Multimodal Foundation Model for Earth Observation](https://arxiv.org/abs/2403.15356)** (2024, arXiv) — DOFA：神经可塑性启发的地球观测多模态基础模型
+  - 随波长改变的动态超网络适配不同传感器。
+  - Wavelength-conditioned hypernetwork adapts to diverse sensors.
+  - 阅读边界 / Reading boundary: 谱模态适配与具身动作条件化是不同问题。 / Spectral adaptation is distinct from action conditioning.
+- **[RemoteCLIP: A Vision Language Foundation Model for Remote Sensing](https://doi.org/10.1109/TGRS.2024.3390838)** (2024, IEEE TGRS) — RemoteCLIP：遥感视觉语言基础模型
+  - 遥感域图文对比学习支持检索和识别。
+  - Remote-sensing image-text contrastive learning supports retrieval and recognition.
+  - 阅读边界 / Reading boundary: 全局检索指标不能替代实例定位与操作可行性。 / Global retrieval does not establish instance or action feasibility.
+- **[GeoChat: Grounded Large Vision-Language Model for Remote Sensing](https://mbzuai-oryx.github.io/GeoChat/)** (2024, CVPR) — GeoChat：具备空间指代能力的遥感视觉语言大模型
+  - 高分辨率航空影像的区域推理、指代检测和对话。
+  - Regional reasoning, referring detection and dialogue for high-resolution aerial imagery.
+  - 阅读边界 / Reading boundary: 没有飞行—操作闭环验证。 / Not a flight–manipulation closed-loop evaluation.
+
+## 跨视角定位与语义对应 / Cross-view localization & grounding
+
+- **[GeoMEx-VLM: A Geo-Memory Guided Sparse Expert Vision–Language Model for Multigranularity Asset Grounding in Remote Sensing](https://doi.org/10.1109/TGRS.2026.3742567)** (2026, IEEE TGRS · Oct) — GeoMEx-VLM：地理记忆引导稀疏专家多粒度资产定位
+  - 将多粒度地物定位与稀疏专家、地理记忆结合。
+  - Combines multigranular asset grounding with sparse experts and geographic memory.
+  - 阅读边界 / Reading boundary: 对象定位与动态交互状态估计仍应分开测量。 / Measure localization separately from dynamic interaction state.
+- **[ReMLVG: A RemoteCLIP-based framework for remote sensing visual grounding](https://doi.org/10.1016/j.patrec.2026.08.020)** (2026, Pattern Recognition Letters · Nov) — ReMLVG：基于 RemoteCLIP 的遥感视觉指代定位
+  - 双分支适配器与多层 ViT 特征改善尺度变化下的目标定位。
+  - Dual adapters and multilevel ViT features address scale-varying grounding.
+  - 阅读边界 / Reading boundary: 二维定位不直接保证三维可达。 / 2D grounding does not establish 3D reachability.
+- **[GeoMatch: Natural language-guided cross-view object geo-localization and matching](https://doi.org/10.1016/j.isprsjprs.2026.05.004)** (2026, ISPRS JPRS · Jul) — GeoMatch：自然语言引导跨视角对象地理定位
+  - 从场景匹配推进到语言属性约束的具体对象定位。
+  - Extends cross-view scene retrieval to language-guided object localization.
+  - 阅读边界 / Reading boundary: 相似目标的跨视角判别应与操作部位定位分别验证。 / Separate cross-view instance discrimination from part grounding.
+- **[Grounding Across Views: Cross-View Referring Reasoning for Visual Grounding](https://arxiv.org/abs/2611.01074)** (2026, arXiv · Oct/Nov) — GAV：面向视觉定位的跨视角指代推理
+  - 选择跨视角仍有效的语言与实例证据，提出 CVOGL-Text。
+  - Transfers view-compatible referring evidence and introduces CVOGL-Text.
+  - 阅读边界 / Reading boundary: 近景操作部位及本体物理约束需要新的测试。 / Interaction parts and physical embodiment constraints need separate tests.
+- **[FALL: Fine-Grained Alignment and Local Information Aggregation Learning for Drone-Satellite Cross-View Geo-Localization](https://doi.org/10.1109/LGRS.2026.3691132)** (2026, IEEE GRSL · May) — FALL：无人机—卫星跨视角细粒度对齐与局部信息聚合
+  - 对齐全局与局部特征并聚合局部关系。
+  - Aligns global/local features and aggregates local relations.
+  - 阅读边界 / Reading boundary: 场景检索精度不是物理操作性能。 / Scene retrieval is not manipulation performance.
+- **[From scene to object: Cross-view object geo-localization via cross-task knowledge transfer learning](https://doi.org/10.1016/j.knosys.2026.116682)** (2026, Knowledge-Based Systems · Oct) — STONet：从场景到对象的跨任务知识迁移定位
+  - 联合场景与对象监督并利用逆极坐标特征变换。
+  - Joint scene/object supervision and inverse-polar feature transform.
+  - 阅读边界 / Reading boundary: 需要验证语义知识向部件和动作空间的进一步迁移。 / Further transfer to parts and actions remains an evaluation question.
+- **[SenseGeo: A Cross-View Geo-Localization Method With Perspective-Aware Encoding and Cross-Regional Generalization](https://doi.org/10.1111/phor.70064)** (2026, Photogrammetric Record · Aug) — SenseGeo：视角感知编码与跨区域泛化定位
+  - 面向未见区域的跨视角泛化与视角感知编码。
+  - Perspective-aware encoding targets cross-region generalization.
+  - 阅读边界 / Reading boundary: 跨区域检索与跨尺度操作泛化需分别定义。 / Define regional retrieval and scale-conditioned manipulation separately.
+- **[Direction-Robust UAV–Satellite Cross-View Geo-Localization via Spatial Adaptive Alignment and Circular Adjacent-Direction Gated Interaction](https://doi.org/10.3390/drones10110846)** (2026, Drones · Nov) — 方向鲁棒的无人机—卫星跨视角定位
+  - 空间对齐与环形方向特征交互缓解朝向变化。
+  - Spatial alignment and circular directional interaction handle orientation changes.
+  - 阅读边界 / Reading boundary: 控制中的参考系转换还需姿态及几何信息。 / Control-frame transformations also require pose and geometry.
+- **[Consistent Cross-View Association of Aerial–Ground Remote Sensing Imagery via Graph-Constrained Framework](https://doi.org/10.3390/rs18050688)** (2026, Remote Sensing) — 图约束航空—地面影像跨视角一致关联
+  - AGMV 合成数据与图约束跨视角身份关联。
+  - AGMV synthetic data and graph-constrained identity association.
+  - 阅读边界 / Reading boundary: 跨视角关联对象为人群，不能直接外推至果实或零件。 / Crowd association does not automatically transfer to fruit or parts.
+- **[A robust visual localization framework for UAVs using a zero-shot aerial-satellite image matcher and a particle filter](https://doi.org/10.1186/s43020-026-00232-w)** (2026, Satellite Navigation · Nov) — 零样本航空—卫星匹配与粒子滤波的无人机视觉定位
+  - 结合跨视角匹配和序列位置概率更新。
+  - Combines aerial-satellite matching with sequential probabilistic localization.
+  - 阅读边界 / Reading boundary: 自身定位与语言目标定位不是同一任务。 / Ego-localization differs from language target localization.
+- **[AerialVLA: A Vision-Language-Action Model for Aerial Navigation with Online Dialogue](https://doi.org/10.1609/aaai.v40i22.38878)** (2026, AAAI) — AerialVLA：在线对话驱动航空导航
+  - 导航进度驱动主动提问，融合历史空间时序记忆。
+  - Progress-guided questions and spatial-temporal navigation memory.
+  - 阅读边界 / Reading boundary: 对话澄清与物理可行性判别不可混为一谈。 / Dialogue clarification differs from physical feasibility.
+- **[ActiveScale: Scaling Active Perception for Robots across Model, Data, and Hardware](https://arxiv.org/abs/2609.18514)** (2026, arXiv · Sep) — ActiveScale：模型、数据、硬件协同扩展主动感知
+  - 历史视频、相机位姿监督和主动移动操作平台。
+  - Video history, camera-pose supervision and mobile manipulation platform.
+  - 阅读边界 / Reading boundary: 需要区分相机位姿与全身受力控制。 / Distinguish camera pose from whole-body force control.
+- **[Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](https://arxiv.org/abs/2602.08251)** (2026, ICRA (author publication list)) — 接触感知机载估计与混合控制的空中操作
+  - 接触一致性因子增强 VIO，视觉伺服与力—运动控制结合。
+  - Contact consistency augments VIO; visual servoing and hybrid force-motion control.
+  - 阅读边界 / Reading boundary: 直接近邻：接触反馈修正状态估计已有实现。 / Direct neighbor: contact feedback for state estimation already exists.
+- **[A Review of Visual Grounding on Remote Sensing Images](https://doi.org/10.3390/electronics14142815)** (2025, Electronics) — 遥感图像视觉指代定位综述
+  - 总结遥感指代定位的数据、指标、尺度和语义挑战。
+  - Reviews RS grounding datasets, metrics and scale/semantic challenges.
+  - 阅读边界 / Reading boundary: 综述可用于术语与基线检索，不能视作实证算法。 / Survey for terminology and baselines, not an empirical algorithm.
+- **[Cross-view geolocation via segmentation and common region feature matching](https://doi.org/10.1016/j.isprsjprs.2025.06.020)** (2025, ISPRS JPRS) — 基于分割与公共区域特征匹配的跨视角地理定位
+  - 利用共有区域匹配减少跨视角几何差异。
+  - Matches common segmented regions to mitigate view discrepancy.
+  - 阅读边界 / Reading boundary: 共视区域不足时需历史观测或主动补证。 / Limited overlap motivates testing memory or active sensing.
+- **[OpenFly: A Versatile Toolchain and Large-scale Benchmark for Aerial Vision-Language Navigation](https://arxiv.org/abs/2502.18041)** (2025, arXiv) — OpenFly：航空视觉语言导航工具链与大规模基准
+  - 自动化轨迹和语言生成，支持多种渲染源及历史关键帧模型。
+  - Automates trajectory/instruction generation and keyframe-aware navigation across renderers.
+  - 阅读边界 / Reading boundary: 需区分渲染真实感与动力学真实感。 / Distinguish rendering fidelity from dynamics fidelity.
+- **[CityNav: A Large-Scale Dataset for Real-World Aerial Navigation](https://openaccess.thecvf.com/content/ICCV2025/html/Lee_CityNav_A_Large-Scale_Dataset_for_Real-World_Aerial_Navigation_ICCV_2025_paper.html)** (2025, ICCV) — CityNav：真实城市航空导航数据集
+  - 真实城市地标关系与地理语义地图辅助目标导航。
+  - Real-city landmark relations and geographic semantic maps aid navigation.
+  - 阅读边界 / Reading boundary: 未定义末端接触动作。 / No end-effector contact action is defined.
+- **[AeroDuo: Aerial Duo for UAV-based Vision and Language Navigation](https://arxiv.org/abs/2508.15232)** (2025, ACM MM) — AeroDuo：双高度协作无人机视觉语言导航
+  - 高空环境推理与低空精细导航分工，提供双机示范。
+  - Splits broad reasoning and precise navigation across two altitudes.
+  - 阅读边界 / Reading boundary: 已有高低尺度协作，区别于单机连续操作能力变化。 / High/low collaboration already exists; single-body manipulation constraints differ.
+- **[Aerial Vision-Language Navigation with a Unified Framework for Spatial, Temporal and Embodied Reasoning](https://arxiv.org/abs/2512.08639v3)** (2025, arXiv v3 · 2026) — 统一空间、时间与具身推理的航空导航
+  - 单目 RGB 的多任务学习、关键帧和动作监督。
+  - Monocular RGB multi-task training, keyframes and action supervision.
+  - 阅读边界 / Reading boundary: 轻量传感器输入不等于完整模型推理压缩。 / Fewer sensors do not establish model compression.
+- **[GeoChat: Grounded Large Vision-Language Model for Remote Sensing](https://mbzuai-oryx.github.io/GeoChat/)** (2024, CVPR) — GeoChat：具备空间指代能力的遥感视觉语言大模型
+  - 高分辨率航空影像的区域推理、指代检测和对话。
+  - Regional reasoning, referring detection and dialogue for high-resolution aerial imagery.
+  - 阅读边界 / Reading boundary: 没有飞行—操作闭环验证。 / Not a flight–manipulation closed-loop evaluation.
+
+## 航空具身感知与导航 / Aerial embodied perception & navigation
+
+- **[AerialVLA: A Vision-Language-Action Model for Aerial Navigation with Online Dialogue](https://doi.org/10.1609/aaai.v40i22.38878)** (2026, AAAI) — AerialVLA：在线对话驱动航空导航
+  - 导航进度驱动主动提问，融合历史空间时序记忆。
+  - Progress-guided questions and spatial-temporal navigation memory.
+  - 阅读边界 / Reading boundary: 对话澄清与物理可行性判别不可混为一谈。 / Dialogue clarification differs from physical feasibility.
+- **[AerialVLA: A Vision-Language-Action Model for UAV Navigation via Minimalist End-to-End Control](https://arxiv.org/abs/2603.14363)** (2026, arXiv) — AerialVLA：极简端到端无人机导航控制
+  - 双视角、连续运动指令及内置着陆信号；不同于 Chen 等的同名工作。
+  - Dual-view continuous kinematics and landing signal; distinct from Chen et al.
+  - 阅读边界 / Reading boundary: 运动学着陆信号不等于接触式操作。 / A kinematic landing signal is not contact manipulation.
+- **[HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](https://arxiv.org/abs/2603.19822v4)** (2026, arXiv v4) — HUGE-Bench：高层无人机视觉语言动作基准
+  - 3DGS 与 Mesh 对齐，评估高层指令的过程、终点和碰撞。
+  - Aligned 3DGS/mesh evaluates process, terminal accuracy and collision.
+  - 阅读边界 / Reading boundary: 过程轨迹指标不能替代力接触与底层动态控制测试。 / Process trajectory metrics do not substitute for force/dynamics tests.
+- **[ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](https://arxiv.org/abs/2607.10180)** (2026, arXiv · Jul) — ActiveFly-Bench：具身问答与航空 VLA 对齐
+  - 对齐航空问答、观察行为规划和细粒度机体/云台控制。
+  - Aligns aerial QA, observation planning and fine-grained body/gimbal control.
+  - 阅读边界 / Reading boundary: 作者报告行为规划与视角调整仍具挑战；不是操作接触基准。 / Authors report planning/view adjustment challenges; not a contact benchmark.
+- **[Vision-Language Navigation for Aerial Robots: Towards the Era of Large Language Models](https://arxiv.org/abs/2604.07705)** (2026, arXiv · Apr) — 面向大模型时代的航空机器人视觉语言导航综述
+  - 分类单指令、对话和层级方法，梳理视角鲁棒性及评测缺口。
+  - Taxonomizes instruction, dialogue and hierarchy; reviews viewpoint and evaluation challenges.
+  - 阅读边界 / Reading boundary: 综述提出的问题需用后续论文重新核对。 / Recheck survey gaps against newer work.
+- **[Aerial embodied intelligence: from commands to measurements to actions](https://doi.org/10.1093/nsr/nwag404)** (2026, National Science Review · Jul) — 空中具身智能：从指令到测量再到行动
+  - 将命令转为可验证测量需求，同时考虑观测有效性与控制裕度。
+  - Frames commands as verifiable measurements tied to control margin and evidence validity.
+  - 阅读边界 / Reading boundary: 观点文章，不是操作可行域学习的实验结果。 / Perspective, not experimental evidence for learned manipulation feasibility.
+- **[π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](https://arxiv.org/abs/2603.25038)** (2026, arXiv · Mar) — 让π飞起来：物理引导的VLA空中迁移
+  - 作者发现视觉表征可迁移但控制动力学不同；载荷约束引导流匹配采样。
+  - Authors report transferable vision but a dynamics gap; payload-guided flow sampling.
+  - 阅读边界 / Reading boundary: 需与物理引导迁移比较，而不是简单将地面 VLA 改为空中 VLA。 / Compare physics-guided transfer, not just ground-to-air fine-tuning.
+- **[OpenFly: A Versatile Toolchain and Large-scale Benchmark for Aerial Vision-Language Navigation](https://arxiv.org/abs/2502.18041)** (2025, arXiv) — OpenFly：航空视觉语言导航工具链与大规模基准
+  - 自动化轨迹和语言生成，支持多种渲染源及历史关键帧模型。
+  - Automates trajectory/instruction generation and keyframe-aware navigation across renderers.
+  - 阅读边界 / Reading boundary: 需区分渲染真实感与动力学真实感。 / Distinguish rendering fidelity from dynamics fidelity.
+- **[CityNav: A Large-Scale Dataset for Real-World Aerial Navigation](https://openaccess.thecvf.com/content/ICCV2025/html/Lee_CityNav_A_Large-Scale_Dataset_for_Real-World_Aerial_Navigation_ICCV_2025_paper.html)** (2025, ICCV) — CityNav：真实城市航空导航数据集
+  - 真实城市地标关系与地理语义地图辅助目标导航。
+  - Real-city landmark relations and geographic semantic maps aid navigation.
+  - 阅读边界 / Reading boundary: 未定义末端接触动作。 / No end-effector contact action is defined.
+- **[AeroDuo: Aerial Duo for UAV-based Vision and Language Navigation](https://arxiv.org/abs/2508.15232)** (2025, ACM MM) — AeroDuo：双高度协作无人机视觉语言导航
+  - 高空环境推理与低空精细导航分工，提供双机示范。
+  - Splits broad reasoning and precise navigation across two altitudes.
+  - 阅读边界 / Reading boundary: 已有高低尺度协作，区别于单机连续操作能力变化。 / High/low collaboration already exists; single-body manipulation constraints differ.
+- **[Aerial Vision-Language Navigation with a Unified Framework for Spatial, Temporal and Embodied Reasoning](https://arxiv.org/abs/2512.08639v3)** (2025, arXiv v3 · 2026) — 统一空间、时间与具身推理的航空导航
+  - 单目 RGB 的多任务学习、关键帧和动作监督。
+  - Monocular RGB multi-task training, keyframes and action supervision.
+  - 阅读边界 / Reading boundary: 轻量传感器输入不等于完整模型推理压缩。 / Fewer sensors do not establish model compression.
+- **[AerialVLN: Vision-and-Language Navigation for UAVs](https://openaccess.thecvf.com/content/ICCV2023/html/Liu_AerialVLN_Vision-and-Language_Navigation_for_UAVs_ICCV_2023_paper.html)** (2023, ICCV) — AerialVLN：无人机视觉语言导航
+  - 建立航空三维连续导航任务，显式包含空间语言和高度。
+  - Benchmarks continuous 3D UAV navigation with spatial language.
+  - 阅读边界 / Reading boundary: 导航终点并不证明接触操作可行。 / Navigation goals do not demonstrate contact feasibility.
+
+## 精细操作与可供性 / Fine manipulation & affordances
+
+- **[ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_ActiveVLA_Injecting_Active_Perception_into_Vision-Language-Action_Models_for_Precise_3D_CVPR_2026_paper.html)** (2026, CVPR) — ActiveVLA：面向精细三维操作的主动感知 VLA
+  - 关键三维区域定位、视点选择、局部三维放大。
+  - Critical 3D region localization, view selection and local 3D zoom.
+  - 阅读边界 / Reading boundary: 直接近邻：粗到细与主动视点不能单独作为创新。 / Direct neighbor: coarse-to-fine and active views alone are not novel.
+- **[ActiveScale: Scaling Active Perception for Robots across Model, Data, and Hardware](https://arxiv.org/abs/2609.18514)** (2026, arXiv · Sep) — ActiveScale：模型、数据、硬件协同扩展主动感知
+  - 历史视频、相机位姿监督和主动移动操作平台。
+  - Video history, camera-pose supervision and mobile manipulation platform.
+  - 阅读边界 / Reading boundary: 需要区分相机位姿与全身受力控制。 / Distinguish camera pose from whole-body force control.
+- **[A General One-Shot Multimodal Active Perception Framework for Robotic Manipulation: Learning to Predict Optimal Viewpoint](https://arxiv.org/abs/2601.13639)** (2026, arXiv · Jan) — 一次预测最优视点的多模态主动操作感知
+  - 直接预测相机调整，解耦视点评价和模型结构。
+  - Predicts camera adjustments directly with task-dependent view scoring.
+  - 阅读边界 / Reading boundary: 检查视点评价是否同时纳入操作可行域。 / Check whether view scoring includes manipulation feasibility.
+- **[AffordanceVLA: A Vision-Language-Action Model Empowering Action Generation through Affordance-Aware Understanding](https://arxiv.org/abs/2606.06155)** (2026, arXiv · Jun) — AffordanceVLA：可供性感知驱动动作生成
+  - Which2Act、Where2Act、How2Act 递进组织对象、部位与三维几何。
+  - Structures object, interaction location and 3D geometry as action-coupled representations.
+  - 阅读边界 / Reading boundary: 直接近邻：需要超越通用可供性中间表示，检验空中约束。 / Direct neighbor: go beyond generic affordance representations to aerial constraints.
+- **[VLAff: Vision-Language-Affordance Model for Unified Actionable Affordances](https://arxiv.org/abs/2608.05215)** (2026, IROS (project page)) — VLAff：统一可执行可供性视觉语言模型
+  - 从第一视角人类视频学习视觉、抓取与轨迹可供性。
+  - Learns visual, grasp and trajectory affordances from human video.
+  - 阅读边界 / Reading boundary: 本体无关表示仍需验证特定平台可执行性。 / Embodiment-agnostic representations still need execution feasibility checks.
+- **[Part Grounding, Not Action Knowledge: Locating the Bottleneck in VLM Affordance Prediction](https://arxiv.org/abs/2609.13225)** (2026, arXiv · Sep) — 部件定位而非动作知识：VLM可供性预测瓶颈
+  - 通过给定部位名称干预区分部位定位与动作知识。
+  - Intervenes on part names to separate part grounding from action knowledge.
+  - 阅读边界 / Reading boundary: 证据来自有限对象和问答设置；需闭环复现。 / Evidence comes from limited objects and QA; verify closed-loop relevance.
+- **[Affordance-based robot manipulation with flow matching](https://doi.org/10.3389/frobt.2026.1906861)** (2026, Frontiers in Robotics and AI · Sep) — 基于可供性与流匹配的机器人操作
+  - 视觉可供性适配与流匹配动作学习结合。
+  - Couples scene affordance adaptation with flow-matching action learning.
+  - 阅读边界 / Reading boundary: 比较既有可供性引导策略，不能只以 flow matching 为差异。 / Compare prior affordance-guided policies; flow matching alone is not a distinction.
+- **[Perception-driven relative pose selection for space robots approaching and capturing non-cooperative targets](https://doi.org/10.1016/j.ast.2026.113516)** (2026, Aerospace Science and Technology · Dec) — 感知驱动的空间机器人接近与捕获相对位姿选择
+  - 以抓取可观测性和 IK 可达性引导自由飞行空间机器人基座位姿选择。
+  - Uses grasp observability and IK reachability for relative base-pose selection in space robotics.
+  - 阅读边界 / Reading boundary: 重要交叉近邻，非大气飞行机械臂；需研究有何新的航空动态约束。 / Important cross-domain neighbor, not atmospheric flight; identify genuinely aerial dynamic constraints.
+- **[Machine vision for fruit detection and localization in intelligent harvesting robots: A comprehensive review](https://doi.org/10.1016/j.atech.2026.102673)** (2026, Smart Agricultural Technology · Dec) — 智能采摘机器人果实检测与定位综述
+  - 总结果实检测、分割、三维定位和采摘点与末端协调。
+  - Reviews detection, segmentation, 3D localization and picking-point coordination.
+  - 阅读边界 / Reading boundary: 农业场景中遮挡、光照、植物运动与狭窄工作空间需要实际评价。 / Evaluate occlusion, light, plant motion and constrained workspace in practice.
+- **[Robotic Fruit Harvesting Systems: Integration of Perception, Manipulation, and Detachment for Autonomous Harvesting](https://doi.org/10.3390/agronomy16121127)** (2026, Agronomy · Jun) — 自主采摘系统的感知、操作和脱离集成综述
+  - 从系统集成角度综述感知、操作及果实脱离。
+  - Reviews system-level integration of sensing, manipulation and fruit detachment.
+  - 阅读边界 / Reading boundary: 地面采摘与飞行采摘的动态约束不同。 / Ground and aerial harvesting differ in dynamics constraints.
+- **[Observe Then Act: Asynchronous Active Vision-Action Model for Robotic Manipulation](https://doi.org/10.1109/LRA.2025.3541334)** (2025, IEEE RA-L) — 先观察后行动：异步主动视觉—动作模型
+  - 相机下一最佳视点与夹爪下一最佳位姿的异步策略。
+  - Serial next-best-view and next-best-pose policies coordinate sensing and manipulation.
+  - 阅读边界 / Reading boundary: 已连接感知和动作策略；空中耦合需额外验证。 / Sensor–action coordination exists; test aerial coupling separately.
+- **[GraspView: Active Perception Scoring and Best-View Optimization for Robotic Grasping in Cluttered Environments](https://arxiv.org/abs/2511.04199)** (2025, arXiv · Nov) — GraspView：杂乱场景抓取的主动感知评分与最佳视点优化
+  - RGB 重建、渲染评分与机器人运动学尺度对齐。
+  - RGB reconstruction, render-and-score views and kinematic metric alignment.
+  - 阅读边界 / Reading boundary: 重建尺度与飞行姿态可达性均应控制。 / Control reconstruction scale and base-pose reachability separately.
+- **[Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](https://doi.org/10.1002/adrr.202500003)** (2025, Advanced Robotics Research (online 2025; issue 2026)) — 视觉辅助空中双臂牛油果采摘
+  - 双臂分别固定果梗和采摘果实，视觉估计目标位姿。
+  - Separate stabilizing and harvesting arms use vision-based target pose estimates.
+  - 阅读边界 / Reading boundary: 作者在受控及半受控环境展示可行性；需验证广域连续任务。 / Controlled/semi-controlled feasibility; broad continuous tasks need testing.
+- **[Development of an Aerial Manipulation System Using Onboard Cameras and a Multi-Fingered Robotic Hand with Proximity Sensors](https://doi.org/10.3390/s25020470)** (2025, Sensors) — 机载相机与接近觉多指手的空中操作系统
+  - 跟踪/深度相机和接近觉支持目标接近、抓取。
+  - Tracking/depth cameras and proximity sensing support approach and grasp.
+  - 阅读边界 / Reading boundary: 接近觉与定量接触力反馈不同。 / Proximity sensing is distinct from quantitative contact force feedback.
+- **[Active Perception for Grasp Detection via Neural Graspness Field](https://proceedings.neurips.cc/paper_files/paper/2024/hash/4364fef031fdf7bfd9d1c9c56b287084-Abstract-Conference.html)** (2024, NeurIPS) — 基于神经抓取场的主动抓取感知
+  - 利用抓取预测的不确定性进行观察选择。
+  - Uses grasp prediction uncertainty to guide viewpoint choice.
+  - 阅读边界 / Reading boundary: 需比较观察收益与基座运动后可达性变化。 / Compare observation utility with reachability changes under base motion.
+- **[Act3D: 3D Feature Field Transformers for Multi-Task Robotic Manipulation](https://proceedings.mlr.press/v229/gervet23a.html)** (2023, CoRL) — Act3D：多任务操作三维特征场 Transformer
+  - 自适应分辨率三维特征场支持由粗到细的末端动作预测。
+  - Adaptive-resolution 3D feature fields support coarse-to-fine end-effector prediction.
+  - 阅读边界 / Reading boundary: 静态三维操作几何与浮动基座耦合需区分。 / Static 3D manipulation geometry differs from floating-base coupling.
+- **[VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models](https://proceedings.mlr.press/v229/huang23b.html)** (2023, CoRL) — VoxPoser：语言模型驱动可组合三维价值图
+  - 将语言任务与空间约束转为三维价值图，指导轨迹。
+  - Maps language goals and spatial constraints to composable 3D value fields.
+  - 阅读边界 / Reading boundary: 应对照既有空间约束表示而非重新声称语义到动作首创。 / Compare existing constraint representations rather than claim novelty for grounding alone.
+- **[Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](https://say-can.github.io/)** (2022, CoRL (2022)) — SayCan：将语言计划落地到机器人技能可供性
+  - 将语言模型技能选择和技能可行性评分结合。
+  - Combines language-model skill selection with feasibility scores.
+  - 阅读边界 / Reading boundary: 物理条件驱动子任务选择已有经典先例。 / Feasibility-driven subgoal selection has a clear precedent.
+
+## 层级 VLA 与交互反馈 / Hierarchical VLA & interaction feedback
+
+- **[AerialVLA: A Vision-Language-Action Model for Aerial Navigation with Online Dialogue](https://doi.org/10.1609/aaai.v40i22.38878)** (2026, AAAI) — AerialVLA：在线对话驱动航空导航
+  - 导航进度驱动主动提问，融合历史空间时序记忆。
+  - Progress-guided questions and spatial-temporal navigation memory.
+  - 阅读边界 / Reading boundary: 对话澄清与物理可行性判别不可混为一谈。 / Dialogue clarification differs from physical feasibility.
+- **[AerialVLA: A Vision-Language-Action Model for UAV Navigation via Minimalist End-to-End Control](https://arxiv.org/abs/2603.14363)** (2026, arXiv) — AerialVLA：极简端到端无人机导航控制
+  - 双视角、连续运动指令及内置着陆信号；不同于 Chen 等的同名工作。
+  - Dual-view continuous kinematics and landing signal; distinct from Chen et al.
+  - 阅读边界 / Reading boundary: 运动学着陆信号不等于接触式操作。 / A kinematic landing signal is not contact manipulation.
+- **[ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_ActiveVLA_Injecting_Active_Perception_into_Vision-Language-Action_Models_for_Precise_3D_CVPR_2026_paper.html)** (2026, CVPR) — ActiveVLA：面向精细三维操作的主动感知 VLA
+  - 关键三维区域定位、视点选择、局部三维放大。
+  - Critical 3D region localization, view selection and local 3D zoom.
+  - 阅读边界 / Reading boundary: 直接近邻：粗到细与主动视点不能单独作为创新。 / Direct neighbor: coarse-to-fine and active views alone are not novel.
+- **[ActiveScale: Scaling Active Perception for Robots across Model, Data, and Hardware](https://arxiv.org/abs/2609.18514)** (2026, arXiv · Sep) — ActiveScale：模型、数据、硬件协同扩展主动感知
+  - 历史视频、相机位姿监督和主动移动操作平台。
+  - Video history, camera-pose supervision and mobile manipulation platform.
+  - 阅读边界 / Reading boundary: 需要区分相机位姿与全身受力控制。 / Distinguish camera pose from whole-body force control.
+- **[AffordanceVLA: A Vision-Language-Action Model Empowering Action Generation through Affordance-Aware Understanding](https://arxiv.org/abs/2606.06155)** (2026, arXiv · Jun) — AffordanceVLA：可供性感知驱动动作生成
+  - Which2Act、Where2Act、How2Act 递进组织对象、部位与三维几何。
+  - Structures object, interaction location and 3D geometry as action-coupled representations.
+  - 阅读边界 / Reading boundary: 直接近邻：需要超越通用可供性中间表示，检验空中约束。 / Direct neighbor: go beyond generic affordance representations to aerial constraints.
+- **[Affordance-based robot manipulation with flow matching](https://doi.org/10.3389/frobt.2026.1906861)** (2026, Frontiers in Robotics and AI · Sep) — 基于可供性与流匹配的机器人操作
+  - 视觉可供性适配与流匹配动作学习结合。
+  - Couples scene affordance adaptation with flow-matching action learning.
+  - 阅读边界 / Reading boundary: 比较既有可供性引导策略，不能只以 flow matching 为差异。 / Compare prior affordance-guided policies; flow matching alone is not a distinction.
+- **[What Matters in Orchestrating Robot Policies: A Systematic Study of Hierarchical VLA Agents](https://arxiv.org/abs/2606.10267)** (2026, arXiv · Jun) — 层级VLA智能体的策略编排系统研究
+  - 以 options 视角比较高层规划、低层控制、切换与记忆。
+  - Options-style comparison of planners, controllers, switching and memory.
+  - 阅读边界 / Reading boundary: 不能仅提出高低层架构；需要受控接口对照。 / Hierarchy alone is insufficient; control the interfaces.
+- **[AT-VLA: Adaptive Tactile Injection for Enhanced Feedback Reaction in Vision-Language-Action Models](https://arxiv.org/abs/2605.07308)** (2026, arXiv · May) — AT-VLA：自适应触觉注入与快速反馈
+  - 条件化触觉注入及慢视觉语言、快触觉控制双流。
+  - Adaptive tactile injection and slow semantic/fast tactile streams.
+  - 阅读边界 / Reading boundary: 直接近邻：多频率触觉闭环已有方法。 / Direct neighbor: multi-rate tactile feedback already exists.
+- **[TaF-VLA: Tactile-Force Alignment in Vision-Language-Action Models for Force-aware Manipulation](https://arxiv.org/abs/2601.20321)** (2026, arXiv · Jan) — TaF-VLA：触觉—力对齐的力感知操作
+  - 同步触觉和六轴力矩数据，学习物理力相关触觉特征。
+  - Synchronizes tactile and wrench data to learn force-aligned features.
+  - 阅读边界 / Reading boundary: 外力、夹持力和飞行基座扰动需要独立辨识。 / Separate external force, grip force and base disturbances.
+- **[AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](https://proceedings.mlr.press/v306/sun26an.html)** (2026, ICML) — AIR-VLA：面向空中操作的视觉语言动作系统
+  - 物理仿真与3000条遥操作示范，涵盖空间、语义与长程规划。
+  - Physics simulation and 3,000 teleoperated demos spanning spatial, semantic and long-horizon tasks.
+  - 阅读边界 / Reading boundary: 与 Tucker 等 AirVLA 是两篇不同论文；复现核对动作接口。 / Distinct from Tucker et al.'s AirVLA; verify action interfaces for replication.
+- **[π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](https://arxiv.org/abs/2603.25038)** (2026, arXiv · Mar) — 让π飞起来：物理引导的VLA空中迁移
+  - 作者发现视觉表征可迁移但控制动力学不同；载荷约束引导流匹配采样。
+  - Authors report transferable vision but a dynamics gap; payload-guided flow sampling.
+  - 阅读边界 / Reading boundary: 需与物理引导迁移比较，而不是简单将地面 VLA 改为空中 VLA。 / Compare physics-guided transfer, not just ground-to-air fine-tuning.
+- **[Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models](https://proceedings.mlr.press/v267/shi25d.html)** (2025, ICML) — Hi Robot：开放指令的层级视觉语言动作模型
+  - 高层理解复杂指令与反馈，低层执行语言子目标。
+  - High-level reasoning over commands and feedback; low-level subgoal execution.
+  - 阅读边界 / Reading boundary: 动态语言提示已有先例；应研究物理状态切换证据。 / Dynamic language prompts have precedent; focus on physical switching evidence.
+- **[Tactile-VLA: Unlocking Vision-Language-Action Model's Physical Knowledge for Tactile Generalization](https://arxiv.org/abs/2507.09160)** (2025, arXiv · Jul) — Tactile-VLA：释放VLA物理知识实现触觉泛化
+  - 融合触觉推理与位置—力混合控制。
+  - Connects tactile reasoning with hybrid position-force control.
+  - 阅读边界 / Reading boundary: 接触泛化需在浮动基座与动态载荷下重新验证。 / Retest contact generalization under floating bases and dynamic loads.
+- **[VLA-Touch: Enhancing Vision-Language-Action Models with Dual-Level Tactile Feedback](https://arxiv.org/abs/2507.17294)** (2025, arXiv · Jul) — VLA-Touch：双层触觉反馈增强VLA
+  - 不微调基础 VLA 的双层触觉增强。
+  - Adds dual-level tactile feedback without base VLA fine-tuning.
+  - 阅读边界 / Reading boundary: 需区分触觉反馈、力传感与控制接口。 / Separate tactile feedback, force sensing and control interfaces.
+- **[Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](https://arxiv.org/abs/2504.10334)** (2025, RSS) — Flying Hand：末端中心的飞行机械臂遥操作及策略学习
+  - 末端中心接口与全身 MPC 分离任务策略和本体控制。
+  - End-effector interface and whole-body MPC separate policy and embodiment control.
+  - 阅读边界 / Reading boundary: 已有本体无关动作接口；需要针对跨尺度观测条件评估。 / Embodiment-independent interface exists; evaluate scale-conditioned observations.
+- **[VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models](https://proceedings.mlr.press/v229/huang23b.html)** (2023, CoRL) — VoxPoser：语言模型驱动可组合三维价值图
+  - 将语言任务与空间约束转为三维价值图，指导轨迹。
+  - Maps language goals and spatial constraints to composable 3D value fields.
+  - 阅读边界 / Reading boundary: 应对照既有空间约束表示而非重新声称语义到动作首创。 / Compare existing constraint representations rather than claim novelty for grounding alone.
+- **[Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](https://say-can.github.io/)** (2022, CoRL (2022)) — SayCan：将语言计划落地到机器人技能可供性
+  - 将语言模型技能选择和技能可行性评分结合。
+  - Combines language-model skill selection with feasibility scores.
+  - 阅读边界 / Reading boundary: 物理条件驱动子任务选择已有经典先例。 / Feasibility-driven subgoal selection has a clear precedent.
+
+## 飞行机械臂与物理控制 / Aerial manipulation & physical control
+
+- **[Aerial embodied intelligence: from commands to measurements to actions](https://doi.org/10.1093/nsr/nwag404)** (2026, National Science Review · Jul) — 空中具身智能：从指令到测量再到行动
+  - 将命令转为可验证测量需求，同时考虑观测有效性与控制裕度。
+  - Frames commands as verifiable measurements tied to control margin and evidence validity.
+  - 阅读边界 / Reading boundary: 观点文章，不是操作可行域学习的实验结果。 / Perspective, not experimental evidence for learned manipulation feasibility.
+- **[Perception-driven relative pose selection for space robots approaching and capturing non-cooperative targets](https://doi.org/10.1016/j.ast.2026.113516)** (2026, Aerospace Science and Technology · Dec) — 感知驱动的空间机器人接近与捕获相对位姿选择
+  - 以抓取可观测性和 IK 可达性引导自由飞行空间机器人基座位姿选择。
+  - Uses grasp observability and IK reachability for relative base-pose selection in space robotics.
+  - 阅读边界 / Reading boundary: 重要交叉近邻，非大气飞行机械臂；需研究有何新的航空动态约束。 / Important cross-domain neighbor, not atmospheric flight; identify genuinely aerial dynamic constraints.
+- **[TaF-VLA: Tactile-Force Alignment in Vision-Language-Action Models for Force-aware Manipulation](https://arxiv.org/abs/2601.20321)** (2026, arXiv · Jan) — TaF-VLA：触觉—力对齐的力感知操作
+  - 同步触觉和六轴力矩数据，学习物理力相关触觉特征。
+  - Synchronizes tactile and wrench data to learn force-aligned features.
+  - 阅读边界 / Reading boundary: 外力、夹持力和飞行基座扰动需要独立辨识。 / Separate external force, grip force and base disturbances.
+- **[Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning](https://doi.org/10.1177/02783649251378195)** (2026, IJRR (online Dec 2025)) — SE(3)任意姿态下鲁棒控制和全身规划的自主空中操作
+  - 全向平台扩大操作工作空间，联合优化基座与关节。
+  - Omnidirectional flight expands workspace; joint base/arm planning.
+  - 阅读边界 / Reading boundary: 已明确基座姿态与工作空间的耦合，不宜仅重复此关系。 / Base pose/workspace coupling is established; avoid restating it as novelty.
+- **[FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](https://flyaware.github.io/)** (2026, IEEE RA-L) — FlyAware：视觉惯性估计与抓取后自适应空中操作
+  - 抓取前视觉惯性估计与抓取后自适应控制。
+  - Vision-based pre-grasp inertia estimation and post-grasp adaptation.
+  - 阅读边界 / Reading boundary: 视觉物性预测需与实际动力学测量分开。 / Separate inferred properties from measured dynamics.
+- **[Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](https://arxiv.org/abs/2602.08251)** (2026, ICRA (author publication list)) — 接触感知机载估计与混合控制的空中操作
+  - 接触一致性因子增强 VIO，视觉伺服与力—运动控制结合。
+  - Contact consistency augments VIO; visual servoing and hybrid force-motion control.
+  - 阅读边界 / Reading boundary: 直接近邻：接触反馈修正状态估计已有实现。 / Direct neighbor: contact feedback for state estimation already exists.
+- **[Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](https://doi.org/10.1109/LRA.2026.3748692)** (2026, IEEE RA-L · Dec issue) — 欠驱动飞行机械臂的接触感知增量MPC
+  - NMPC 与全身增量非线性动态逆支持位置—法向力跟踪。
+  - NMPC plus whole-body incremental nonlinear inversion tracks pose and normal force.
+  - 阅读边界 / Reading boundary: 接触控制基线；未从摘要确认语言层级机制。 / Contact-control baseline; language hierarchy not established by abstract.
+- **[AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](https://proceedings.mlr.press/v306/sun26an.html)** (2026, ICML) — AIR-VLA：面向空中操作的视觉语言动作系统
+  - 物理仿真与3000条遥操作示范，涵盖空间、语义与长程规划。
+  - Physics simulation and 3,000 teleoperated demos spanning spatial, semantic and long-horizon tasks.
+  - 阅读边界 / Reading boundary: 与 Tucker 等 AirVLA 是两篇不同论文；复现核对动作接口。 / Distinct from Tucker et al.'s AirVLA; verify action interfaces for replication.
+- **[π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](https://arxiv.org/abs/2603.25038)** (2026, arXiv · Mar) — 让π飞起来：物理引导的VLA空中迁移
+  - 作者发现视觉表征可迁移但控制动力学不同；载荷约束引导流匹配采样。
+  - Authors report transferable vision but a dynamics gap; payload-guided flow sampling.
+  - 阅读边界 / Reading boundary: 需与物理引导迁移比较，而不是简单将地面 VLA 改为空中 VLA。 / Compare physics-guided transfer, not just ground-to-air fine-tuning.
+- **[AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](https://arxiv.org/abs/2609.00641)** (2026, CoRL (project page)) — AM-Bench：模块化空中操作策略学习仿真基准
+  - 12类任务与独立可配的本体、控制、策略、扰动；用于系统级诊断。
+  - Twelve tasks with configurable embodiment, controller, policy and disturbances.
+  - 阅读边界 / Reading boundary: 作者明确：单机刚性臂、简化气动与执行器模型，全面 sim-to-real 待扩展。 / Authors explicitly limit scope to single rigid-arm platforms and reduced-order dynamics; broader sim-to-real remains.
+- **[Machine vision for fruit detection and localization in intelligent harvesting robots: A comprehensive review](https://doi.org/10.1016/j.atech.2026.102673)** (2026, Smart Agricultural Technology · Dec) — 智能采摘机器人果实检测与定位综述
+  - 总结果实检测、分割、三维定位和采摘点与末端协调。
+  - Reviews detection, segmentation, 3D localization and picking-point coordination.
+  - 阅读边界 / Reading boundary: 农业场景中遮挡、光照、植物运动与狭窄工作空间需要实际评价。 / Evaluate occlusion, light, plant motion and constrained workspace in practice.
+- **[Robotic Fruit Harvesting Systems: Integration of Perception, Manipulation, and Detachment for Autonomous Harvesting](https://doi.org/10.3390/agronomy16121127)** (2026, Agronomy · Jun) — 自主采摘系统的感知、操作和脱离集成综述
+  - 从系统集成角度综述感知、操作及果实脱离。
+  - Reviews system-level integration of sensing, manipulation and fruit detachment.
+  - 阅读边界 / Reading boundary: 地面采摘与飞行采摘的动态约束不同。 / Ground and aerial harvesting differ in dynamics constraints.
+- **[Tactile-VLA: Unlocking Vision-Language-Action Model's Physical Knowledge for Tactile Generalization](https://arxiv.org/abs/2507.09160)** (2025, arXiv · Jul) — Tactile-VLA：释放VLA物理知识实现触觉泛化
+  - 融合触觉推理与位置—力混合控制。
+  - Connects tactile reasoning with hybrid position-force control.
+  - 阅读边界 / Reading boundary: 接触泛化需在浮动基座与动态载荷下重新验证。 / Retest contact generalization under floating bases and dynamic loads.
+- **[Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](https://doi.org/10.1002/adrr.202500003)** (2025, Advanced Robotics Research (online 2025; issue 2026)) — 视觉辅助空中双臂牛油果采摘
+  - 双臂分别固定果梗和采摘果实，视觉估计目标位姿。
+  - Separate stabilizing and harvesting arms use vision-based target pose estimates.
+  - 阅读边界 / Reading boundary: 作者在受控及半受控环境展示可行性；需验证广域连续任务。 / Controlled/semi-controlled feasibility; broad continuous tasks need testing.
+- **[An Open-Source Soft Robotic Platform for Autonomous Aerial Manipulation in the Wild](https://proceedings.mlr.press/v270/bauer25a.html)** (2025, PMLR / CoRL proceedings) — 面向野外自主空中操作的开源柔性机器人平台
+  - 完全机载感知支持室内外自主抓取。
+  - Onboard-only sensing supports indoor/outdoor grasping.
+  - 阅读边界 / Reading boundary: 硬件可行性不是通用 VLA 语言泛化证据。 / Hardware feasibility is not general VLA language generalization.
+- **[Development of an Aerial Manipulation System Using Onboard Cameras and a Multi-Fingered Robotic Hand with Proximity Sensors](https://doi.org/10.3390/s25020470)** (2025, Sensors) — 机载相机与接近觉多指手的空中操作系统
+  - 跟踪/深度相机和接近觉支持目标接近、抓取。
+  - Tracking/depth cameras and proximity sensing support approach and grasp.
+  - 阅读边界 / Reading boundary: 接近觉与定量接触力反馈不同。 / Proximity sensing is distinct from quantitative contact force feedback.
+- **[Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](https://arxiv.org/abs/2504.10334)** (2025, RSS) — Flying Hand：末端中心的飞行机械臂遥操作及策略学习
+  - 末端中心接口与全身 MPC 分离任务策略和本体控制。
+  - End-effector interface and whole-body MPC separate policy and embodiment control.
+  - 阅读边界 / Reading boundary: 已有本体无关动作接口；需要针对跨尺度观测条件评估。 / Embodiment-independent interface exists; evaluate scale-conditioned observations.
+- **[High-speed aerial grasping using a soft drone with onboard perception](https://doi.org/10.1038/s44182-024-00012-1)** (2024, npj Robotics) — 机载感知柔性无人机高速抓取
+  - 机载关键点、目标位姿估计及柔顺抓手缓解定位和反力误差。
+  - Onboard keypoints, pose estimation and compliant gripper address localization and reaction forces.
+  - 阅读边界 / Reading boundary: 作者管线需要目标几何与视觉特征先验。 / Authors' pipeline requires target geometry and visual-feature priors.
+- **[Past, Present, and Future of Aerial Robotic Manipulators](https://doi.org/10.1109/TRO.2021.3084395)** (2022, IEEE Transactions on Robotics) — 飞行机械臂的过去、现在与未来
+  - 综述飞行操作本体、感知、规划和控制演进。
+  - Reviews aerial embodiments, perception, planning and control.
+  - 阅读边界 / Reading boundary: 用于定义领域；2022年的不足不等于2026年空白。 / Defines the field; historical limitations are not necessarily current gaps.
+
+## 数据、评测与迁移 / Data, evaluation & transfer
+
+- **[HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](https://arxiv.org/abs/2603.19822v4)** (2026, arXiv v4) — HUGE-Bench：高层无人机视觉语言动作基准
+  - 3DGS 与 Mesh 对齐，评估高层指令的过程、终点和碰撞。
+  - Aligned 3DGS/mesh evaluates process, terminal accuracy and collision.
+  - 阅读边界 / Reading boundary: 过程轨迹指标不能替代力接触与底层动态控制测试。 / Process trajectory metrics do not substitute for force/dynamics tests.
+- **[ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](https://arxiv.org/abs/2607.10180)** (2026, arXiv · Jul) — ActiveFly-Bench：具身问答与航空 VLA 对齐
+  - 对齐航空问答、观察行为规划和细粒度机体/云台控制。
+  - Aligns aerial QA, observation planning and fine-grained body/gimbal control.
+  - 阅读边界 / Reading boundary: 作者报告行为规划与视角调整仍具挑战；不是操作接触基准。 / Authors report planning/view adjustment challenges; not a contact benchmark.
+- **[Vision-Language Navigation for Aerial Robots: Towards the Era of Large Language Models](https://arxiv.org/abs/2604.07705)** (2026, arXiv · Apr) — 面向大模型时代的航空机器人视觉语言导航综述
+  - 分类单指令、对话和层级方法，梳理视角鲁棒性及评测缺口。
+  - Taxonomizes instruction, dialogue and hierarchy; reviews viewpoint and evaluation challenges.
+  - 阅读边界 / Reading boundary: 综述提出的问题需用后续论文重新核对。 / Recheck survey gaps against newer work.
+- **[VLAff: Vision-Language-Affordance Model for Unified Actionable Affordances](https://arxiv.org/abs/2608.05215)** (2026, IROS (project page)) — VLAff：统一可执行可供性视觉语言模型
+  - 从第一视角人类视频学习视觉、抓取与轨迹可供性。
+  - Learns visual, grasp and trajectory affordances from human video.
+  - 阅读边界 / Reading boundary: 本体无关表示仍需验证特定平台可执行性。 / Embodiment-agnostic representations still need execution feasibility checks.
+- **[AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](https://proceedings.mlr.press/v306/sun26an.html)** (2026, ICML) — AIR-VLA：面向空中操作的视觉语言动作系统
+  - 物理仿真与3000条遥操作示范，涵盖空间、语义与长程规划。
+  - Physics simulation and 3,000 teleoperated demos spanning spatial, semantic and long-horizon tasks.
+  - 阅读边界 / Reading boundary: 与 Tucker 等 AirVLA 是两篇不同论文；复现核对动作接口。 / Distinct from Tucker et al.'s AirVLA; verify action interfaces for replication.
+- **[π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](https://arxiv.org/abs/2603.25038)** (2026, arXiv · Mar) — 让π飞起来：物理引导的VLA空中迁移
+  - 作者发现视觉表征可迁移但控制动力学不同；载荷约束引导流匹配采样。
+  - Authors report transferable vision but a dynamics gap; payload-guided flow sampling.
+  - 阅读边界 / Reading boundary: 需与物理引导迁移比较，而不是简单将地面 VLA 改为空中 VLA。 / Compare physics-guided transfer, not just ground-to-air fine-tuning.
+- **[AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](https://arxiv.org/abs/2609.00641)** (2026, CoRL (project page)) — AM-Bench：模块化空中操作策略学习仿真基准
+  - 12类任务与独立可配的本体、控制、策略、扰动；用于系统级诊断。
+  - Twelve tasks with configurable embodiment, controller, policy and disturbances.
+  - 阅读边界 / Reading boundary: 作者明确：单机刚性臂、简化气动与执行器模型，全面 sim-to-real 待扩展。 / Authors explicitly limit scope to single rigid-arm platforms and reduced-order dynamics; broader sim-to-real remains.
+- **[OpenFly: A Versatile Toolchain and Large-scale Benchmark for Aerial Vision-Language Navigation](https://arxiv.org/abs/2502.18041)** (2025, arXiv) — OpenFly：航空视觉语言导航工具链与大规模基准
+  - 自动化轨迹和语言生成，支持多种渲染源及历史关键帧模型。
+  - Automates trajectory/instruction generation and keyframe-aware navigation across renderers.
+  - 阅读边界 / Reading boundary: 需区分渲染真实感与动力学真实感。 / Distinguish rendering fidelity from dynamics fidelity.
+- **[CityNav: A Large-Scale Dataset for Real-World Aerial Navigation](https://openaccess.thecvf.com/content/ICCV2025/html/Lee_CityNav_A_Large-Scale_Dataset_for_Real-World_Aerial_Navigation_ICCV_2025_paper.html)** (2025, ICCV) — CityNav：真实城市航空导航数据集
+  - 真实城市地标关系与地理语义地图辅助目标导航。
+  - Real-city landmark relations and geographic semantic maps aid navigation.
+  - 阅读边界 / Reading boundary: 未定义末端接触动作。 / No end-effector contact action is defined.
+- **[An Open-Source Soft Robotic Platform for Autonomous Aerial Manipulation in the Wild](https://proceedings.mlr.press/v270/bauer25a.html)** (2025, PMLR / CoRL proceedings) — 面向野外自主空中操作的开源柔性机器人平台
+  - 完全机载感知支持室内外自主抓取。
+  - Onboard-only sensing supports indoor/outdoor grasping.
+  - 阅读边界 / Reading boundary: 硬件可行性不是通用 VLA 语言泛化证据。 / Hardware feasibility is not general VLA language generalization.
+- **[Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](https://arxiv.org/abs/2504.10334)** (2025, RSS) — Flying Hand：末端中心的飞行机械臂遥操作及策略学习
+  - 末端中心接口与全身 MPC 分离任务策略和本体控制。
+  - End-effector interface and whole-body MPC separate policy and embodiment control.
+  - 阅读边界 / Reading boundary: 已有本体无关动作接口；需要针对跨尺度观测条件评估。 / Embodiment-independent interface exists; evaluate scale-conditioned observations.
+- **[AerialVLN: Vision-and-Language Navigation for UAVs](https://openaccess.thecvf.com/content/ICCV2023/html/Liu_AerialVLN_Vision-and-Language_Navigation_for_UAVs_ICCV_2023_paper.html)** (2023, ICCV) — AerialVLN：无人机视觉语言导航
+  - 建立航空三维连续导航任务，显式包含空间语言和高度。
+  - Benchmarks continuous 3D UAV navigation with spatial language.
+  - 阅读边界 / Reading boundary: 导航终点并不证明接触操作可行。 / Navigation goals do not demonstrate contact feasibility.

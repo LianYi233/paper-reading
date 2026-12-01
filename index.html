@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A bilingual, evidence-linked research atlas of cross-scale perception, embodied remote sensing, aerial manipulation, VLA and force control.">
+<title>具身遥感研究图谱 | Embodied Remote Sensing Atlas</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand"><div class="brand-icon" aria-hidden="true">ER<span>S</span></div><div><p class="eyebrow">RESEARCH ATLAS / 研究图谱</p><h1 id="title">具身遥感与飞行机械臂</h1><p id="subtitle">Embodied Remote Sensing &amp; Aerial Manipulation</p></div></div>
+  <div class="header-actions"><a class="quiet" href="papers.md" id="readlink">文献索引 / Index</a><a class="quiet" href="evidence.csv" download id="csvlink">CSV ↓</a><button id="language" class="outline" type="button">English</button></div>
+</header>
+<section class="intro"><div><p class="eyebrow" id="intro-kicker">OBSERVATION → ACTION → INTERACTION</p><h2 id="intro-title">从广域遥感到末端物理交互</h2><p id="intro-desc">用主题关系、论文证据和待验证问题，梳理跨尺度感知如何获得行动意义。</p></div><div class="metrics" id="metrics" aria-live="polite"></div></section>
+<nav class="tabs" aria-label="Atlas views"><button data-tab="graph" class="tab active" id="tab-graph" type="button">研究图谱</button><button data-tab="papers" class="tab" id="tab-papers" type="button">文献库</button><button data-tab="questions" class="tab" id="tab-questions" type="button">科学问题</button><span class="date" id="updated"></span></nav>
+<div id="error" hidden role="alert"></div>
+<main class="workspace">
+ <aside class="filters">
+   <h2 id="filter-title">探索图谱</h2><label for="search" id="search-label">关键词</label><input id="search" type="search" placeholder="论文、概念、作者…" autocomplete="off">
+   <div class="field-grid"><div><label for="year" id="year-label">年份</label><select id="year"><option value="all">全部</option></select></div><div><label for="type" id="type-label">类型</label><select id="type"><option value="all">全部</option></select></div></div>
+   <div class="filter-heading"><h3 id="route-label">研究路线</h3><button id="clear" class="text-button" type="button">清除</button></div>
+   <div id="routes"></div>
+   <div class="legend"><h3 id="legend-title">图例</h3><div><i class="legend-line"></i><span id="legend-1">主题关联（非引用关系）</span></div><div><i class="legend-line dashed"></i><span id="legend-2">待验证研究问题</span></div><div><i class="legend-dot"></i><span id="legend-3">相关文献数量</span></div></div>
+   <p class="fine" id="method"></p>
+ </aside>
+ <section class="main-panel" aria-label="Atlas">
+   <div id="graph-panel">
+     <div class="panel-head"><div><h2 id="graph-title">研究关系网络</h2><p id="graph-help">点击节点查看证据 · 拖动节点 · 滚轮缩放 · 拖动画布平移</p></div><div class="toolbar"><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="fit" title="Fit view">适应</button><button id="reset" title="Reset layout">重置</button><button id="expand" title="Expand graph">⛶</button></div></div>
+     <div class="graph-viewport" id="viewport"><svg id="graph" role="img" aria-label="Interactive topic relationship graph" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#95a4b5"/></marker></defs><g id="world"><g id="clusters"></g><g id="links"></g><g id="nodes"></g></g></svg><div class="graph-note" id="graph-note"></div></div>
+     <div class="panel-foot"><span id="match-count" role="status"></span><span id="graph-scale"></span></div>
+   </div>
+   <div id="papers-panel" hidden><div class="panel-head"><div><h2 id="papers-title">双语文献库</h2><p id="papers-help">按主题、年份和来源筛选。点击论文查看详细证据。</p></div><select id="sort" aria-label="Sort papers"><option value="new">最新优先</option><option value="old">最早优先</option><option value="title">标题</option></select></div><div id="paper-results" class="result-grid"></div></div>
+   <div id="questions-panel" hidden><div class="panel-head"><div><h2 id="questions-title">交叉科学问题</h2><p id="questions-help">待验证假设，不代表已证实的文献空白。每项附相关研究与诊断实验。</p></div></div><div id="question-results" class="result-grid"></div></div>
+ </section>
+ <aside class="details" id="details" aria-live="polite"><div id="detail-content"></div></aside>
+</main>
+<footer><span id="footer-text">基于公开研究资料的主题式索引；不包含未公开项目数据。</span><a href="README.md">README</a><a href="https://github.com/LianYi233/paper-reading">GitHub</a></footer>
+<noscript>Enable JavaScript to explore the atlas. <a href="papers.md">Read the literature index</a>.</noscript>
+<script src="app.js" defer></script>
+</body></html>

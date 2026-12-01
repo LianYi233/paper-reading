@@ -1,0 +1,2262 @@
+{
+  "titleZh": "具身遥感与飞行机械臂研究图谱",
+  "titleEn": "Embodied Remote Sensing & Aerial Manipulation Research Atlas",
+  "updated": "2026-12-01",
+  "groups": [
+    {
+      "id": "rs",
+      "zh": "遥感基础与多尺度表征",
+      "en": "Remote sensing & scale-aware representation",
+      "color": "#397ca8"
+    },
+    {
+      "id": "geo",
+      "zh": "跨视角定位与语义对应",
+      "en": "Cross-view localization & grounding",
+      "color": "#5d73b6"
+    },
+    {
+      "id": "nav",
+      "zh": "航空具身感知与导航",
+      "en": "Aerial embodied perception & navigation",
+      "color": "#299282"
+    },
+    {
+      "id": "man",
+      "zh": "精细操作与可供性",
+      "en": "Fine manipulation & affordances",
+      "color": "#ac7835"
+    },
+    {
+      "id": "vla",
+      "zh": "层级 VLA 与交互反馈",
+      "en": "Hierarchical VLA & interaction feedback",
+      "color": "#9066b0"
+    },
+    {
+      "id": "air",
+      "zh": "飞行机械臂与物理控制",
+      "en": "Aerial manipulation & physical control",
+      "color": "#b76055"
+    },
+    {
+      "id": "eval",
+      "zh": "数据、评测与迁移",
+      "en": "Data, evaluation & transfer",
+      "color": "#64788c"
+    }
+  ],
+  "topics": [
+    {
+      "id": "rs-scale",
+      "group": "rs",
+      "zh": "分辨率与尺度适配",
+      "en": "Resolution & scale adaptation",
+      "descZh": "不同 GSD、感受野和采样条件下学习可比较的空间表征。区分真实观测距离和图像重采样。",
+      "descEn": "Learn comparable spatial representations across GSD, receptive fields and sampling; separate physical distance from resampling.",
+      "metricZh": "跨 GSD 泛化、尺度一致性",
+      "metricEn": "Cross-GSD generalization, scale consistency"
+    },
+    {
+      "id": "rs-modal",
+      "group": "rs",
+      "zh": "谱空异构模态融合",
+      "en": "Spectral-spatial multimodality",
+      "descZh": "将光学、SAR、多光谱和高光谱等异构观测映射到可复用语义空间；物性不可由模态名称直接推断。",
+      "descEn": "Map optical, SAR and spectral observations into reusable representations; sensor modality alone does not establish a physical property.",
+      "metricZh": "缺失模态鲁棒性、跨传感器迁移",
+      "metricEn": "Missing-modality robustness, sensor transfer"
+    },
+    {
+      "id": "rs-vlm",
+      "group": "rs",
+      "zh": "多粒度遥感视觉语言模型",
+      "en": "Multigranular remote-sensing VLMs",
+      "descZh": "支持场景、区域、实例的语义问答与定位。",
+      "descEn": "Ground scene-, region- and instance-level language queries in Earth observations.",
+      "metricZh": "定位 IoU、区域问答准确率",
+      "metricEn": "Grounding IoU, region QA accuracy"
+    },
+    {
+      "id": "rs-token",
+      "group": "rs",
+      "zh": "高分辨率信息选择",
+      "en": "High-resolution information selection",
+      "descZh": "在高分辨率输入中抑制冗余、保留小目标和任务证据。",
+      "descEn": "Preserve small targets and task evidence while reducing redundant high-resolution tokens.",
+      "metricZh": "精度—token—延迟曲线",
+      "metricEn": "Accuracy–token–latency trade-off"
+    },
+    {
+      "id": "geo-match",
+      "group": "geo",
+      "zh": "跨视角地理配准",
+      "en": "Cross-view geolocalization",
+      "descZh": "从航空、卫星和地面观测匹配地理位置，处理姿态及方向变化。",
+      "descEn": "Match aerial, satellite and ground views under orientation and appearance changes.",
+      "metricZh": "Recall@K、定位误差",
+      "metricEn": "Recall@K, localization error"
+    },
+    {
+      "id": "geo-instance",
+      "group": "geo",
+      "zh": "实例级跨视角指代",
+      "en": "Cross-view instance grounding",
+      "descZh": "区分场景检索与同一具体目标的对应；处理相似实例与视角相关语言。",
+      "descEn": "Distinguish scene retrieval from identifying the same physical instance; address look-alikes and view-dependent language.",
+      "metricZh": "实例匹配、指代准确率",
+      "metricEn": "Instance association, referring accuracy"
+    },
+    {
+      "id": "geo-memory",
+      "group": "geo",
+      "zh": "位姿感知与历史证据",
+      "en": "Pose-aware temporal evidence",
+      "descZh": "通过参考系变换、历史地图或视觉记忆关联过去和当前观测。",
+      "descEn": "Associate current and past observations with pose, maps or visual memory.",
+      "metricZh": "跨视角 ID 保持、漂移",
+      "metricEn": "Identity preservation, drift"
+    },
+    {
+      "id": "nav-vln",
+      "group": "nav",
+      "zh": "三维航空语言导航",
+      "en": "3D aerial VLN",
+      "descZh": "将自然语言的路线、目标和空间关系转为航空轨迹。",
+      "descEn": "Convert linguistic routes, goals and relations into aerial trajectories.",
+      "metricZh": "SR、SPL、路径长度",
+      "metricEn": "Success, SPL, path length"
+    },
+    {
+      "id": "nav-scale",
+      "group": "nav",
+      "zh": "高低空协同与观测尺度",
+      "en": "Altitude-dependent observation",
+      "descZh": "不同高度、距离和朝向提供不同场景证据；不预设越近越好。",
+      "descEn": "Different altitudes, ranges and orientations provide different evidence; closer is not always better.",
+      "metricZh": "分高度识别率、信息获取成本",
+      "metricEn": "Altitude-conditioned accuracy, observation cost"
+    },
+    {
+      "id": "nav-active",
+      "group": "nav",
+      "zh": "任务驱动主动观测",
+      "en": "Task-driven active observation",
+      "descZh": "根据未确认的任务命题选择移动、视角或云台动作，而非被动融合。",
+      "descEn": "Choose motion, view or gimbal actions to verify unresolved task propositions.",
+      "metricZh": "证据增益、飞行成本、错误确认",
+      "metricEn": "Evidence gain, flight cost, false confirmation"
+    },
+    {
+      "id": "nav-plan",
+      "group": "nav",
+      "zh": "高层指令与过程约束",
+      "en": "High-level commands & process constraints",
+      "descZh": "把简洁指令展开为多阶段飞行与操作前置条件；终点正确不等于过程正确。",
+      "descEn": "Expand high-level instructions into stages and prerequisites; terminal accuracy is not process correctness.",
+      "metricZh": "阶段完成、碰撞、过程偏差",
+      "metricEn": "Stage completion, collision, process deviation"
+    },
+    {
+      "id": "man-part",
+      "group": "man",
+      "zh": "对象与操作部位定位",
+      "en": "Object and interaction-part grounding",
+      "descZh": "从目标实例进一步定位抓取点、按钮、果梗等操作部位。",
+      "descEn": "Identify interaction sites, such as grasp points or handles, beyond object identity.",
+      "metricZh": "部位定位误差、错部位率",
+      "metricEn": "Part error, wrong-part rate"
+    },
+    {
+      "id": "man-3d",
+      "group": "man",
+      "zh": "粗到细三维几何",
+      "en": "Coarse-to-fine 3D geometry",
+      "descZh": "利用局部几何、三维特征和自适应分辨率生成末端位姿。",
+      "descEn": "Use local geometry, 3D features and adaptive resolution to generate end-effector poses.",
+      "metricZh": "SE(3) 误差、遮挡鲁棒性",
+      "metricEn": "SE(3) error, occlusion robustness"
+    },
+    {
+      "id": "man-aff",
+      "group": "man",
+      "zh": "任务条件化操作可供性",
+      "en": "Task-conditioned affordances",
+      "descZh": "将对象、部位、动作类型与完成任务的约束联系起来。",
+      "descEn": "Connect objects, parts and action types to the constraints of task completion.",
+      "metricZh": "可供性校准、执行成功率",
+      "metricEn": "Affordance calibration, execution success"
+    },
+    {
+      "id": "man-active",
+      "group": "man",
+      "zh": "操作驱动主动选视点",
+      "en": "Manipulation-driven view selection",
+      "descZh": "根据抓取或伺服信息需求选择观察位置，同时考虑时间和运动成本。",
+      "descEn": "Select informative views for grasping or servoing under motion and time budgets.",
+      "metricZh": "等预算成功率、视点收益",
+      "metricEn": "Budget-matched success, viewpoint utility"
+    },
+    {
+      "id": "vla-hier",
+      "group": "vla",
+      "zh": "层级推理与动态子任务",
+      "en": "Hierarchical reasoning & subgoals",
+      "descZh": "高层语言计划与低层连续策略之间的接口、终止判据和反馈。",
+      "descEn": "Study interfaces, termination and feedback between language planners and continuous policies.",
+      "metricZh": "切换准确率、恢复率",
+      "metricEn": "Switch accuracy, recovery"
+    },
+    {
+      "id": "vla-adapt",
+      "group": "vla",
+      "zh": "语义到动作的适配",
+      "en": "Semantic-to-action adaptation",
+      "descZh": "以统一动作接口或有限适配资源迁移预训练语义，检验表征是否真正影响动作。",
+      "descEn": "Transfer pretrained semantics through action interfaces or limited adaptation; test behavioral use.",
+      "metricZh": "预算匹配、闭环语义响应",
+      "metricEn": "Matched budgets, closed-loop semantic response"
+    },
+    {
+      "id": "vla-touch",
+      "group": "vla",
+      "zh": "视觉语言触觉融合",
+      "en": "Vision-language-tactile fusion",
+      "descZh": "接触信息补充视觉不可观测状态；触觉识别不等同于闭环力控。",
+      "descEn": "Use contact observations to complement vision; tactile recognition is not force control.",
+      "metricZh": "接触状态准确率、扰动响应",
+      "metricEn": "Contact-state accuracy, disturbance response"
+    },
+    {
+      "id": "vla-rate",
+      "group": "vla",
+      "zh": "多频率反馈与动作更新",
+      "en": "Multi-rate feedback & action updates",
+      "descZh": "在慢语义推理与快物理反馈之间分配更新频率与计算。",
+      "descEn": "Allocate updates and compute across slow semantic reasoning and fast physical feedback.",
+      "metricZh": "闭环延迟、力超调",
+      "metricEn": "Loop latency, force overshoot"
+    },
+    {
+      "id": "air-body",
+      "group": "air",
+      "zh": "异构本体与浮动基座",
+      "en": "Heterogeneous floating-base embodiment",
+      "descZh": "飞行平台驱动自由度、机械臂构型、载荷和反作用力共同限定操作能力。",
+      "descEn": "Actuation, arm configuration, payload and reaction forces jointly constrain manipulation.",
+      "metricZh": "姿态扰动、推力裕度",
+      "metricEn": "Attitude error, thrust margin"
+    },
+    {
+      "id": "air-reach",
+      "group": "air",
+      "zh": "基座位姿与操作可达性",
+      "en": "Base pose & manipulation reachability",
+      "descZh": "分析基座位姿、机械臂 IK、碰撞与操作姿态的联合可行域。",
+      "descEn": "Analyze the joint feasibility of base pose, arm IK, collisions and task pose.",
+      "metricZh": "可达率、操纵度、碰撞裕度",
+      "metricEn": "Reachability, manipulability, clearance"
+    },
+    {
+      "id": "air-whole",
+      "group": "air",
+      "zh": "飞行—操作全身协调",
+      "en": "Flight–arm whole-body coordination",
+      "descZh": "以末端任务为约束分配机体和关节动作，补偿动力学耦合。",
+      "descEn": "Allocate base and joint motion under end-effector constraints and compensate coupling.",
+      "metricZh": "末端跟踪、基座稳定性",
+      "metricEn": "Tracking error, base stability"
+    },
+    {
+      "id": "air-contact",
+      "group": "air",
+      "zh": "接触感知与柔顺力控",
+      "en": "Contact-aware compliant control",
+      "descZh": "利用接触估计与运动—力反馈完成稳定交互，区分夹持、环境反力和载荷。",
+      "descEn": "Combine contact estimation and motion–force feedback; separate gripping, reaction forces and payload.",
+      "metricZh": "力跟踪误差、峰值、接触稳定性",
+      "metricEn": "Force error, peak, contact stability"
+    },
+    {
+      "id": "air-field",
+      "group": "air",
+      "zh": "空中抓放与果实采摘",
+      "en": "Aerial grasping & harvesting",
+      "descZh": "真实环境中的目标姿态估计、遮挡、果实脱离、负载转移与平台约束。",
+      "descEn": "Field tasks couple pose estimation, occlusion, detachment, payload and platform constraints.",
+      "metricZh": "分阶段成功率、损伤、恢复率",
+      "metricEn": "Stage success, damage, recovery"
+    },
+    {
+      "id": "eval-nav",
+      "group": "eval",
+      "zh": "航空仿真与导航数据",
+      "en": "Aerial simulators & navigation data",
+      "descZh": "数字孪生、3DGS、地理地图和语言轨迹；图像闭环不等于动力学闭环。",
+      "descEn": "Digital twins, 3DGS, geographic maps and language trajectories; visual rollout is not dynamics simulation.",
+      "metricZh": "过程指标、seen/unseen",
+      "metricEn": "Process metrics, seen/unseen splits"
+    },
+    {
+      "id": "eval-am",
+      "group": "eval",
+      "zh": "空中物理操作基准",
+      "en": "Physical aerial manipulation benchmarks",
+      "descZh": "在模拟器中区分策略、控制、本体、扰动及接触条件。",
+      "descEn": "Separate policy, controller, embodiment, disturbances and contact in simulation.",
+      "metricZh": "任务完成、子任务完成、控制误差",
+      "metricEn": "Task/subtask completion, control error"
+    },
+    {
+      "id": "eval-transfer",
+      "group": "eval",
+      "zh": "跨本体与仿真到真机",
+      "en": "Cross-embodiment & sim-to-real",
+      "descZh": "分开验证视觉语义迁移和动力学迁移，控制动作接口差异。",
+      "descEn": "Evaluate semantic and dynamics transfer separately; control for action interfaces.",
+      "metricZh": "迁移成功、分布外鲁棒性",
+      "metricEn": "Transfer success, OOD robustness"
+    }
+  ],
+  "edges": [
+    {
+      "a": "rs-scale",
+      "b": "rs-token",
+      "zh": "分辨率成本",
+      "en": "resolution cost",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "rs-modal",
+      "b": "rs-vlm",
+      "zh": "异构语义",
+      "en": "multimodal semantics",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "rs-scale",
+      "b": "geo-match",
+      "zh": "尺度差异",
+      "en": "scale shift",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "rs-vlm",
+      "b": "geo-instance",
+      "zh": "区域指代",
+      "en": "referring evidence",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "rs-token",
+      "b": "nav-scale",
+      "zh": "信息预算",
+      "en": "information budget",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "geo-match",
+      "b": "geo-instance",
+      "zh": "场景到实例",
+      "en": "scene to instance",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "geo-match",
+      "b": "geo-memory",
+      "zh": "时序定位",
+      "en": "temporal localization",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "geo-instance",
+      "b": "geo-memory",
+      "zh": "身份保持",
+      "en": "identity",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "geo-instance",
+      "b": "nav-vln",
+      "zh": "目标定位",
+      "en": "goal grounding",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "geo-memory",
+      "b": "nav-active",
+      "zh": "历史证据",
+      "en": "history",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "geo-memory",
+      "b": "man-part",
+      "zh": "跨视角部位",
+      "en": "cross-view parts",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "nav-vln",
+      "b": "nav-plan",
+      "zh": "任务过程",
+      "en": "process",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "nav-scale",
+      "b": "nav-active",
+      "zh": "视点选择",
+      "en": "view selection",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "nav-scale",
+      "b": "man-part",
+      "zh": "远近尺度",
+      "en": "far to near",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "nav-active",
+      "b": "man-active",
+      "zh": "任务观测",
+      "en": "task-driven sensing",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "nav-active",
+      "b": "nav-plan",
+      "zh": "证据驱动",
+      "en": "evidence-driven",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "nav-plan",
+      "b": "vla-hier",
+      "zh": "语言子目标",
+      "en": "language subgoals",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "man-part",
+      "b": "man-3d",
+      "zh": "部位到位姿",
+      "en": "part to pose",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "man-part",
+      "b": "man-aff",
+      "zh": "目标到操作",
+      "en": "target to interaction",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "man-3d",
+      "b": "man-aff",
+      "zh": "几何约束",
+      "en": "geometric constraints",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "man-active",
+      "b": "man-3d",
+      "zh": "补充几何",
+      "en": "geometry acquisition",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "man-active",
+      "b": "air-reach",
+      "zh": "视点与工作空间",
+      "en": "view and workspace",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "man-aff",
+      "b": "vla-hier",
+      "zh": "技能可行性",
+      "en": "skill feasibility",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "man-aff",
+      "b": "vla-adapt",
+      "zh": "语义动作接口",
+      "en": "semantic-action interface",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "vla-hier",
+      "b": "vla-adapt",
+      "zh": "子任务条件",
+      "en": "subgoal conditioning",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "vla-hier",
+      "b": "vla-rate",
+      "zh": "切换与更新",
+      "en": "termination and updates",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "vla-touch",
+      "b": "vla-rate",
+      "zh": "快慢反馈",
+      "en": "slow-fast feedback",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "vla-touch",
+      "b": "air-contact",
+      "zh": "接触证据",
+      "en": "contact evidence",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "vla-adapt",
+      "b": "air-whole",
+      "zh": "动作接口",
+      "en": "action interface",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "air-body",
+      "b": "air-reach",
+      "zh": "本体可达域",
+      "en": "embodiment workspace",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "air-body",
+      "b": "air-whole",
+      "zh": "动力学耦合",
+      "en": "dynamics coupling",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "air-reach",
+      "b": "air-whole",
+      "zh": "全身可行域",
+      "en": "whole-body feasibility",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "air-reach",
+      "b": "air-contact",
+      "zh": "姿态与接触",
+      "en": "pose and contact",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "air-contact",
+      "b": "air-whole",
+      "zh": "反力补偿",
+      "en": "wrench compensation",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "air-contact",
+      "b": "air-field",
+      "zh": "柔顺交互",
+      "en": "compliance",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "air-field",
+      "b": "man-part",
+      "zh": "操作部位",
+      "en": "interaction parts",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "nav-vln",
+      "b": "eval-nav",
+      "zh": "导航数据",
+      "en": "navigation data",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "nav-plan",
+      "b": "eval-nav",
+      "zh": "过程评测",
+      "en": "process evaluation",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "air-whole",
+      "b": "eval-am",
+      "zh": "控制接口",
+      "en": "control interface",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "air-contact",
+      "b": "eval-am",
+      "zh": "接触评测",
+      "en": "contact evaluation",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "air-field",
+      "b": "eval-am",
+      "zh": "任务基准",
+      "en": "task benchmark",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "eval-nav",
+      "b": "eval-transfer",
+      "zh": "域差异",
+      "en": "domain shift",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "eval-am",
+      "b": "eval-transfer",
+      "zh": "物理迁移",
+      "en": "physical transfer",
+      "kind": "editorial thematic link"
+    },
+    {
+      "a": "vla-adapt",
+      "b": "eval-transfer",
+      "zh": "适配验证",
+      "en": "adaptation evaluation",
+      "kind": "editorial thematic link"
+    }
+  ],
+  "papers": [
+    {
+      "id": "anysat",
+      "topics": [
+        "rs-scale",
+        "rs-modal"
+      ],
+      "year": 2025,
+      "venue": "CVPR",
+      "type": "conference",
+      "title": "AnySat: One Earth Observation Model for Many Resolutions, Scales, and Modalities",
+      "zh": "AnySat：多分辨率、多尺度、多模态地球观测模型",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Astruc_AnySat_One_Earth_Observation_Model_for_Many_Resolutions_Scales_and_CVPR_2025_paper.html",
+      "authors": "Astruc et al.",
+      "summaryZh": "尺度自适应空间编码器和 JEPA 统一异构地球观测数据。",
+      "summaryEn": "Scale-adaptive spatial encoders and JEPA unify heterogeneous EO observations.",
+      "boundaryZh": "地表解译而非物理操作；检验真实距离变化的迁移。",
+      "boundaryEn": "EO interpretation, not physical manipulation; test transfer under changing physical range.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "terramind",
+      "topics": [
+        "rs-scale",
+        "rs-modal"
+      ],
+      "year": 2025,
+      "venue": "ICCV",
+      "type": "conference",
+      "title": "TerraMind: Large-Scale Generative Multimodality for Earth Observation",
+      "zh": "TerraMind：大规模生成式多模态地球观测",
+      "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Jakubik_TerraMind_Large-Scale_Generative_Multimodality_for_Earth_Observation_ICCV_2025_paper.html",
+      "authors": "Jakubik et al.",
+      "summaryZh": "双尺度 token/像素表征联合多种地理模态，支持模态间生成。",
+      "summaryEn": "Dual-scale token/pixel features support cross-modal generative EO learning.",
+      "boundaryZh": "生成的模态不是实测证据；需验证可靠性。",
+      "boundaryEn": "Generated modalities are not measured evidence; reliability needs testing.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "dofa",
+      "topics": [
+        "rs-modal",
+        "rs-scale"
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "type": "preprint",
+      "title": "Neural Plasticity-Inspired Multimodal Foundation Model for Earth Observation",
+      "zh": "DOFA：神经可塑性启发的地球观测多模态基础模型",
+      "url": "https://arxiv.org/abs/2403.15356",
+      "authors": "Xiong et al.",
+      "summaryZh": "随波长改变的动态超网络适配不同传感器。",
+      "summaryEn": "Wavelength-conditioned hypernetwork adapts to diverse sensors.",
+      "boundaryZh": "谱模态适配与具身动作条件化是不同问题。",
+      "boundaryEn": "Spectral adaptation is distinct from action conditioning.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "remoteclip",
+      "topics": [
+        "rs-vlm",
+        "rs-modal"
+      ],
+      "year": 2024,
+      "venue": "IEEE TGRS",
+      "type": "journal",
+      "title": "RemoteCLIP: A Vision Language Foundation Model for Remote Sensing",
+      "zh": "RemoteCLIP：遥感视觉语言基础模型",
+      "url": "https://doi.org/10.1109/TGRS.2024.3390838",
+      "authors": "Liu et al.",
+      "summaryZh": "遥感域图文对比学习支持检索和识别。",
+      "summaryEn": "Remote-sensing image-text contrastive learning supports retrieval and recognition.",
+      "boundaryZh": "全局检索指标不能替代实例定位与操作可行性。",
+      "boundaryEn": "Global retrieval does not establish instance or action feasibility.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "geochat",
+      "topics": [
+        "rs-vlm",
+        "geo-instance"
+      ],
+      "year": 2024,
+      "venue": "CVPR",
+      "type": "conference",
+      "title": "GeoChat: Grounded Large Vision-Language Model for Remote Sensing",
+      "zh": "GeoChat：具备空间指代能力的遥感视觉语言大模型",
+      "url": "https://mbzuai-oryx.github.io/GeoChat/",
+      "authors": "Kuckreja et al.",
+      "summaryZh": "高分辨率航空影像的区域推理、指代检测和对话。",
+      "summaryEn": "Regional reasoning, referring detection and dialogue for high-resolution aerial imagery.",
+      "boundaryZh": "没有飞行—操作闭环验证。",
+      "boundaryEn": "Not a flight–manipulation closed-loop evaluation.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "earthdial",
+      "topics": [
+        "rs-modal",
+        "rs-vlm",
+        "rs-scale"
+      ],
+      "year": 2025,
+      "venue": "CVPR",
+      "type": "conference",
+      "title": "EarthDial: Turning Multi-sensory Earth Observations to Interactive Dialogues",
+      "zh": "EarthDial：多源地球观测交互式对话",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/html/Soni_EarthDial_Turning_Multi-sensory_Earth_Observations_to_Interactive_Dialogues_CVPR_2025_paper.html",
+      "authors": "Soni et al.",
+      "summaryZh": "支持多光谱、多时相、多分辨率地球观测指令学习。",
+      "summaryEn": "Instruction learning across spectral, temporal and resolution diversity.",
+      "boundaryZh": "时相变化不等同于机器人改变视点的反馈。",
+      "boundaryEn": "Temporal change is distinct from action-conditioned viewpoint feedback.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "skyeye",
+      "topics": [
+        "rs-vlm"
+      ],
+      "year": 2025,
+      "venue": "ISPRS JPRS",
+      "type": "journal",
+      "title": "SkyEyeGPT: Unifying remote sensing vision-language tasks via instruction tuning with large language model",
+      "zh": "SkyEyeGPT：指令微调统一遥感视觉语言任务",
+      "url": "https://doi.org/10.1016/j.isprsjprs.2025.01.020",
+      "authors": "SkyEyeGPT authors",
+      "summaryZh": "统一多粒度遥感视觉语言任务及训练数据。",
+      "summaryEn": "Unifies multigranular RS vision-language tasks and supervision.",
+      "boundaryZh": "需要另测操作部位与空间动作约束。",
+      "boundaryEn": "Interaction parts and action constraints require separate evaluation.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "lhrs",
+      "topics": [
+        "rs-vlm",
+        "rs-token"
+      ],
+      "year": 2025,
+      "venue": "ISPRS JPRS",
+      "type": "journal",
+      "title": "LHRS-Bot-Nova: Improved multimodal large language model for remote sensing vision-language interpretation",
+      "zh": "LHRS-Bot-Nova：改进的遥感视觉语言解译大模型",
+      "url": "https://doi.org/10.1016/j.isprsjprs.2025.06.003",
+      "authors": "LHRS-Bot-Nova authors",
+      "summaryZh": "专门面向遥感图像指令理解的多模态模型。",
+      "summaryEn": "An instruction-aligned MLLM specialized in remote-sensing interpretation.",
+      "boundaryZh": "静态解译能力的提升未必转化为连续动作收益。",
+      "boundaryEn": "Better interpretation need not imply better continuous control.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "geo8k",
+      "topics": [
+        "rs-token",
+        "rs-vlm"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "type": "preprint",
+      "title": "GeoLLaVA-8K: Scaling Remote-Sensing Multimodal Large Language Models to 8K Resolution",
+      "zh": "GeoLLaVA-8K：将遥感多模态模型扩展至8K分辨率",
+      "url": "https://arxiv.org/abs/2505.21375",
+      "authors": "Wang et al.",
+      "summaryZh": "用背景 token 裁剪和锚定 token 选择处理超高分辨率图像。",
+      "summaryEn": "Background token pruning and anchored selection manage ultra-high-resolution imagery.",
+      "boundaryZh": "物理视点移动能带来数字裁剪无法恢复的证据。",
+      "boundaryEn": "Physical viewpoint changes may reveal evidence unavailable to digital cropping.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "geomex",
+      "topics": [
+        "rs-vlm",
+        "rs-token",
+        "geo-instance"
+      ],
+      "year": 2026,
+      "venue": "IEEE TGRS · Oct",
+      "type": "journal",
+      "title": "GeoMEx-VLM: A Geo-Memory Guided Sparse Expert Vision–Language Model for Multigranularity Asset Grounding in Remote Sensing",
+      "zh": "GeoMEx-VLM：地理记忆引导稀疏专家多粒度资产定位",
+      "url": "https://doi.org/10.1109/TGRS.2026.3742567",
+      "authors": "GeoMEx-VLM authors",
+      "summaryZh": "将多粒度地物定位与稀疏专家、地理记忆结合。",
+      "summaryEn": "Combines multigranular asset grounding with sparse experts and geographic memory.",
+      "boundaryZh": "对象定位与动态交互状态估计仍应分开测量。",
+      "boundaryEn": "Measure localization separately from dynamic interaction state.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "remlvg",
+      "topics": [
+        "rs-vlm",
+        "rs-scale",
+        "geo-instance"
+      ],
+      "year": 2026,
+      "venue": "Pattern Recognition Letters · Nov",
+      "type": "journal",
+      "title": "ReMLVG: A RemoteCLIP-based framework for remote sensing visual grounding",
+      "zh": "ReMLVG：基于 RemoteCLIP 的遥感视觉指代定位",
+      "url": "https://doi.org/10.1016/j.patrec.2026.08.020",
+      "authors": "Hu et al.",
+      "summaryZh": "双分支适配器与多层 ViT 特征改善尺度变化下的目标定位。",
+      "summaryEn": "Dual adapters and multilevel ViT features address scale-varying grounding.",
+      "boundaryZh": "二维定位不直接保证三维可达。",
+      "boundaryEn": "2D grounding does not establish 3D reachability.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "rsvg-survey",
+      "topics": [
+        "rs-vlm",
+        "geo-instance"
+      ],
+      "year": 2025,
+      "venue": "Electronics",
+      "type": "journal",
+      "title": "A Review of Visual Grounding on Remote Sensing Images",
+      "zh": "遥感图像视觉指代定位综述",
+      "url": "https://doi.org/10.3390/electronics14142815",
+      "authors": "Wang et al.",
+      "summaryZh": "总结遥感指代定位的数据、指标、尺度和语义挑战。",
+      "summaryEn": "Reviews RS grounding datasets, metrics and scale/semantic challenges.",
+      "boundaryZh": "综述可用于术语与基线检索，不能视作实证算法。",
+      "boundaryEn": "Survey for terminology and baselines, not an empirical algorithm.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "rs-vlm-survey",
+      "topics": [
+        "rs-vlm",
+        "rs-modal"
+      ],
+      "year": 2025,
+      "venue": "Remote Sensing",
+      "type": "journal",
+      "title": "Advancements in Vision–Language Models for Remote Sensing: Datasets, Capabilities, and Enhancement Techniques",
+      "zh": "遥感视觉语言模型进展：数据集、能力与增强技术",
+      "url": "https://doi.org/10.3390/rs17010162",
+      "authors": "Survey authors",
+      "summaryZh": "整理对比式与生成式遥感视觉语言模型和任务。",
+      "summaryEn": "Reviews contrastive and generative RS vision-language models and tasks.",
+      "boundaryZh": "用于横向比较；不能直接推断具身控制效果。",
+      "boundaryEn": "Useful taxonomy; not evidence of embodied control.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "geomatch",
+      "topics": [
+        "geo-instance",
+        "geo-match",
+        "rs-vlm"
+      ],
+      "year": 2026,
+      "venue": "ISPRS JPRS · Jul",
+      "type": "journal",
+      "title": "GeoMatch: Natural language-guided cross-view object geo-localization and matching",
+      "zh": "GeoMatch：自然语言引导跨视角对象地理定位",
+      "url": "https://doi.org/10.1016/j.isprsjprs.2026.05.004",
+      "authors": "GeoMatch authors",
+      "summaryZh": "从场景匹配推进到语言属性约束的具体对象定位。",
+      "summaryEn": "Extends cross-view scene retrieval to language-guided object localization.",
+      "boundaryZh": "相似目标的跨视角判别应与操作部位定位分别验证。",
+      "boundaryEn": "Separate cross-view instance discrimination from part grounding.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "gav",
+      "topics": [
+        "geo-instance",
+        "geo-memory",
+        "rs-vlm"
+      ],
+      "year": 2026,
+      "venue": "arXiv · Oct/Nov",
+      "type": "preprint",
+      "title": "Grounding Across Views: Cross-View Referring Reasoning for Visual Grounding",
+      "zh": "GAV：面向视觉定位的跨视角指代推理",
+      "url": "https://arxiv.org/abs/2611.01074",
+      "authors": "Gan et al.",
+      "summaryZh": "选择跨视角仍有效的语言与实例证据，提出 CVOGL-Text。",
+      "summaryEn": "Transfers view-compatible referring evidence and introduces CVOGL-Text.",
+      "boundaryZh": "近景操作部位及本体物理约束需要新的测试。",
+      "boundaryEn": "Interaction parts and physical embodiment constraints need separate tests.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "fall",
+      "topics": [
+        "geo-match",
+        "geo-instance"
+      ],
+      "year": 2026,
+      "venue": "IEEE GRSL · May",
+      "type": "journal",
+      "title": "FALL: Fine-Grained Alignment and Local Information Aggregation Learning for Drone-Satellite Cross-View Geo-Localization",
+      "zh": "FALL：无人机—卫星跨视角细粒度对齐与局部信息聚合",
+      "url": "https://doi.org/10.1109/LGRS.2026.3691132",
+      "authors": "FALL authors",
+      "summaryZh": "对齐全局与局部特征并聚合局部关系。",
+      "summaryEn": "Aligns global/local features and aggregates local relations.",
+      "boundaryZh": "场景检索精度不是物理操作性能。",
+      "boundaryEn": "Scene retrieval is not manipulation performance.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "stonet",
+      "topics": [
+        "geo-instance",
+        "geo-match"
+      ],
+      "year": 2026,
+      "venue": "Knowledge-Based Systems · Oct",
+      "type": "journal",
+      "title": "From scene to object: Cross-view object geo-localization via cross-task knowledge transfer learning",
+      "zh": "STONet：从场景到对象的跨任务知识迁移定位",
+      "url": "https://doi.org/10.1016/j.knosys.2026.116682",
+      "authors": "Li et al.",
+      "summaryZh": "联合场景与对象监督并利用逆极坐标特征变换。",
+      "summaryEn": "Joint scene/object supervision and inverse-polar feature transform.",
+      "boundaryZh": "需要验证语义知识向部件和动作空间的进一步迁移。",
+      "boundaryEn": "Further transfer to parts and actions remains an evaluation question.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "common-region",
+      "topics": [
+        "geo-match",
+        "rs-scale"
+      ],
+      "year": 2025,
+      "venue": "ISPRS JPRS",
+      "type": "journal",
+      "title": "Cross-view geolocation via segmentation and common region feature matching",
+      "zh": "基于分割与公共区域特征匹配的跨视角地理定位",
+      "url": "https://doi.org/10.1016/j.isprsjprs.2025.06.020",
+      "authors": "Zeng et al.",
+      "summaryZh": "利用共有区域匹配减少跨视角几何差异。",
+      "summaryEn": "Matches common segmented regions to mitigate view discrepancy.",
+      "boundaryZh": "共视区域不足时需历史观测或主动补证。",
+      "boundaryEn": "Limited overlap motivates testing memory or active sensing.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "sensegeo",
+      "topics": [
+        "geo-match",
+        "rs-scale"
+      ],
+      "year": 2026,
+      "venue": "Photogrammetric Record · Aug",
+      "type": "journal",
+      "title": "SenseGeo: A Cross-View Geo-Localization Method With Perspective-Aware Encoding and Cross-Regional Generalization",
+      "zh": "SenseGeo：视角感知编码与跨区域泛化定位",
+      "url": "https://doi.org/10.1111/phor.70064",
+      "authors": "Zhang et al.",
+      "summaryZh": "面向未见区域的跨视角泛化与视角感知编码。",
+      "summaryEn": "Perspective-aware encoding targets cross-region generalization.",
+      "boundaryZh": "跨区域检索与跨尺度操作泛化需分别定义。",
+      "boundaryEn": "Define regional retrieval and scale-conditioned manipulation separately.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "dirrobust",
+      "topics": [
+        "geo-match",
+        "geo-memory"
+      ],
+      "year": 2026,
+      "venue": "Drones · Nov",
+      "type": "journal",
+      "title": "Direction-Robust UAV–Satellite Cross-View Geo-Localization via Spatial Adaptive Alignment and Circular Adjacent-Direction Gated Interaction",
+      "zh": "方向鲁棒的无人机—卫星跨视角定位",
+      "url": "https://doi.org/10.3390/drones10110846",
+      "authors": "Yang et al.",
+      "summaryZh": "空间对齐与环形方向特征交互缓解朝向变化。",
+      "summaryEn": "Spatial alignment and circular directional interaction handle orientation changes.",
+      "boundaryZh": "控制中的参考系转换还需姿态及几何信息。",
+      "boundaryEn": "Control-frame transformations also require pose and geometry.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "agmv",
+      "topics": [
+        "geo-instance",
+        "geo-memory"
+      ],
+      "year": 2026,
+      "venue": "Remote Sensing",
+      "type": "journal",
+      "title": "Consistent Cross-View Association of Aerial–Ground Remote Sensing Imagery via Graph-Constrained Framework",
+      "zh": "图约束航空—地面影像跨视角一致关联",
+      "url": "https://doi.org/10.3390/rs18050688",
+      "authors": "Zhang et al.",
+      "summaryZh": "AGMV 合成数据与图约束跨视角身份关联。",
+      "summaryEn": "AGMV synthetic data and graph-constrained identity association.",
+      "boundaryZh": "跨视角关联对象为人群，不能直接外推至果实或零件。",
+      "boundaryEn": "Crowd association does not automatically transfer to fruit or parts.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "particlegeo",
+      "topics": [
+        "geo-match",
+        "geo-memory"
+      ],
+      "year": 2026,
+      "venue": "Satellite Navigation · Nov",
+      "type": "journal",
+      "title": "A robust visual localization framework for UAVs using a zero-shot aerial-satellite image matcher and a particle filter",
+      "zh": "零样本航空—卫星匹配与粒子滤波的无人机视觉定位",
+      "url": "https://doi.org/10.1186/s43020-026-00232-w",
+      "authors": "Li et al.",
+      "summaryZh": "结合跨视角匹配和序列位置概率更新。",
+      "summaryEn": "Combines aerial-satellite matching with sequential probabilistic localization.",
+      "boundaryZh": "自身定位与语言目标定位不是同一任务。",
+      "boundaryEn": "Ego-localization differs from language target localization.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "aerialvln",
+      "topics": [
+        "nav-vln",
+        "nav-scale",
+        "eval-nav"
+      ],
+      "year": 2023,
+      "venue": "ICCV",
+      "type": "conference",
+      "title": "AerialVLN: Vision-and-Language Navigation for UAVs",
+      "zh": "AerialVLN：无人机视觉语言导航",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/html/Liu_AerialVLN_Vision-and-Language_Navigation_for_UAVs_ICCV_2023_paper.html",
+      "authors": "AerialVLN authors",
+      "summaryZh": "建立航空三维连续导航任务，显式包含空间语言和高度。",
+      "summaryEn": "Benchmarks continuous 3D UAV navigation with spatial language.",
+      "boundaryZh": "导航终点并不证明接触操作可行。",
+      "boundaryEn": "Navigation goals do not demonstrate contact feasibility.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "openfly",
+      "topics": [
+        "eval-nav",
+        "nav-vln",
+        "geo-memory"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "type": "preprint",
+      "title": "OpenFly: A Versatile Toolchain and Large-scale Benchmark for Aerial Vision-Language Navigation",
+      "zh": "OpenFly：航空视觉语言导航工具链与大规模基准",
+      "url": "https://arxiv.org/abs/2502.18041",
+      "authors": "Gao et al.",
+      "summaryZh": "自动化轨迹和语言生成，支持多种渲染源及历史关键帧模型。",
+      "summaryEn": "Automates trajectory/instruction generation and keyframe-aware navigation across renderers.",
+      "boundaryZh": "需区分渲染真实感与动力学真实感。",
+      "boundaryEn": "Distinguish rendering fidelity from dynamics fidelity.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "citynav",
+      "topics": [
+        "nav-vln",
+        "geo-instance",
+        "eval-nav"
+      ],
+      "year": 2025,
+      "venue": "ICCV",
+      "type": "conference",
+      "title": "CityNav: A Large-Scale Dataset for Real-World Aerial Navigation",
+      "zh": "CityNav：真实城市航空导航数据集",
+      "url": "https://openaccess.thecvf.com/content/ICCV2025/html/Lee_CityNav_A_Large-Scale_Dataset_for_Real-World_Aerial_Navigation_ICCV_2025_paper.html",
+      "authors": "Lee et al.",
+      "summaryZh": "真实城市地标关系与地理语义地图辅助目标导航。",
+      "summaryEn": "Real-city landmark relations and geographic semantic maps aid navigation.",
+      "boundaryZh": "未定义末端接触动作。",
+      "boundaryEn": "No end-effector contact action is defined.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "aeroduo",
+      "topics": [
+        "nav-scale",
+        "nav-vln",
+        "geo-instance"
+      ],
+      "year": 2025,
+      "venue": "ACM MM",
+      "type": "conference",
+      "title": "AeroDuo: Aerial Duo for UAV-based Vision and Language Navigation",
+      "zh": "AeroDuo：双高度协作无人机视觉语言导航",
+      "url": "https://arxiv.org/abs/2508.15232",
+      "authors": "Wu et al.",
+      "summaryZh": "高空环境推理与低空精细导航分工，提供双机示范。",
+      "summaryEn": "Splits broad reasoning and precise navigation across two altitudes.",
+      "boundaryZh": "已有高低尺度协作，区别于单机连续操作能力变化。",
+      "boundaryEn": "High/low collaboration already exists; single-body manipulation constraints differ.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "aerialdialog",
+      "topics": [
+        "nav-vln",
+        "geo-memory",
+        "vla-hier"
+      ],
+      "year": 2026,
+      "venue": "AAAI",
+      "type": "conference",
+      "title": "AerialVLA: A Vision-Language-Action Model for Aerial Navigation with Online Dialogue",
+      "zh": "AerialVLA：在线对话驱动航空导航",
+      "url": "https://doi.org/10.1609/aaai.v40i22.38878",
+      "authors": "Chen et al.",
+      "summaryZh": "导航进度驱动主动提问，融合历史空间时序记忆。",
+      "summaryEn": "Progress-guided questions and spatial-temporal navigation memory.",
+      "boundaryZh": "对话澄清与物理可行性判别不可混为一谈。",
+      "boundaryEn": "Dialogue clarification differs from physical feasibility.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "aerovla",
+      "topics": [
+        "nav-vln",
+        "nav-plan",
+        "vla-adapt"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "type": "preprint",
+      "title": "AerialVLA: A Vision-Language-Action Model for UAV Navigation via Minimalist End-to-End Control",
+      "zh": "AerialVLA：极简端到端无人机导航控制",
+      "url": "https://arxiv.org/abs/2603.14363",
+      "authors": "Xu et al.",
+      "summaryZh": "双视角、连续运动指令及内置着陆信号；不同于 Chen 等的同名工作。",
+      "summaryEn": "Dual-view continuous kinematics and landing signal; distinct from Chen et al.",
+      "boundaryZh": "运动学着陆信号不等于接触式操作。",
+      "boundaryEn": "A kinematic landing signal is not contact manipulation.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "huge",
+      "topics": [
+        "nav-plan",
+        "eval-nav",
+        "nav-vln"
+      ],
+      "year": 2026,
+      "venue": "arXiv v4",
+      "type": "preprint",
+      "title": "HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks",
+      "zh": "HUGE-Bench：高层无人机视觉语言动作基准",
+      "url": "https://arxiv.org/abs/2603.19822v4",
+      "authors": "Guo et al.",
+      "summaryZh": "3DGS 与 Mesh 对齐，评估高层指令的过程、终点和碰撞。",
+      "summaryEn": "Aligned 3DGS/mesh evaluates process, terminal accuracy and collision.",
+      "boundaryZh": "过程轨迹指标不能替代力接触与底层动态控制测试。",
+      "boundaryEn": "Process trajectory metrics do not substitute for force/dynamics tests.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "activefly",
+      "topics": [
+        "nav-active",
+        "nav-plan",
+        "nav-scale",
+        "eval-nav"
+      ],
+      "year": 2026,
+      "venue": "arXiv · Jul",
+      "type": "preprint",
+      "title": "ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception",
+      "zh": "ActiveFly-Bench：具身问答与航空 VLA 对齐",
+      "url": "https://arxiv.org/abs/2607.10180",
+      "authors": "Zhang et al.",
+      "summaryZh": "对齐航空问答、观察行为规划和细粒度机体/云台控制。",
+      "summaryEn": "Aligns aerial QA, observation planning and fine-grained body/gimbal control.",
+      "boundaryZh": "作者报告行为规划与视角调整仍具挑战；不是操作接触基准。",
+      "boundaryEn": "Authors report planning/view adjustment challenges; not a contact benchmark.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "navmono",
+      "topics": [
+        "nav-vln",
+        "geo-memory",
+        "nav-plan"
+      ],
+      "year": 2025,
+      "venue": "arXiv v3 · 2026",
+      "type": "preprint",
+      "title": "Aerial Vision-Language Navigation with a Unified Framework for Spatial, Temporal and Embodied Reasoning",
+      "zh": "统一空间、时间与具身推理的航空导航",
+      "url": "https://arxiv.org/abs/2512.08639v3",
+      "authors": "Xu et al.",
+      "summaryZh": "单目 RGB 的多任务学习、关键帧和动作监督。",
+      "summaryEn": "Monocular RGB multi-task training, keyframes and action supervision.",
+      "boundaryZh": "轻量传感器输入不等于完整模型推理压缩。",
+      "boundaryEn": "Fewer sensors do not establish model compression.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "navsurvey",
+      "topics": [
+        "nav-vln",
+        "eval-nav"
+      ],
+      "year": 2026,
+      "venue": "arXiv · Apr",
+      "type": "preprint",
+      "title": "Vision-Language Navigation for Aerial Robots: Towards the Era of Large Language Models",
+      "zh": "面向大模型时代的航空机器人视觉语言导航综述",
+      "url": "https://arxiv.org/abs/2604.07705",
+      "authors": "Xia et al.",
+      "summaryZh": "分类单指令、对话和层级方法，梳理视角鲁棒性及评测缺口。",
+      "summaryEn": "Taxonomizes instruction, dialogue and hierarchy; reviews viewpoint and evaluation challenges.",
+      "boundaryZh": "综述提出的问题需用后续论文重新核对。",
+      "boundaryEn": "Recheck survey gaps against newer work.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "nsr",
+      "topics": [
+        "nav-active",
+        "nav-plan",
+        "air-reach"
+      ],
+      "year": 2026,
+      "venue": "National Science Review · Jul",
+      "type": "perspective",
+      "title": "Aerial embodied intelligence: from commands to measurements to actions",
+      "zh": "空中具身智能：从指令到测量再到行动",
+      "url": "https://doi.org/10.1093/nsr/nwag404",
+      "authors": "Zhou et al.",
+      "summaryZh": "将命令转为可验证测量需求，同时考虑观测有效性与控制裕度。",
+      "summaryEn": "Frames commands as verifiable measurements tied to control margin and evidence validity.",
+      "boundaryZh": "观点文章，不是操作可行域学习的实验结果。",
+      "boundaryEn": "Perspective, not experimental evidence for learned manipulation feasibility.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "act3d",
+      "topics": [
+        "man-3d",
+        "man-part"
+      ],
+      "year": 2023,
+      "venue": "CoRL",
+      "type": "conference",
+      "title": "Act3D: 3D Feature Field Transformers for Multi-Task Robotic Manipulation",
+      "zh": "Act3D：多任务操作三维特征场 Transformer",
+      "url": "https://proceedings.mlr.press/v229/gervet23a.html",
+      "authors": "Gervet et al.",
+      "summaryZh": "自适应分辨率三维特征场支持由粗到细的末端动作预测。",
+      "summaryEn": "Adaptive-resolution 3D feature fields support coarse-to-fine end-effector prediction.",
+      "boundaryZh": "静态三维操作几何与浮动基座耦合需区分。",
+      "boundaryEn": "Static 3D manipulation geometry differs from floating-base coupling.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "voxposer",
+      "topics": [
+        "man-aff",
+        "man-3d",
+        "vla-hier"
+      ],
+      "year": 2023,
+      "venue": "CoRL",
+      "type": "conference",
+      "title": "VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models",
+      "zh": "VoxPoser：语言模型驱动可组合三维价值图",
+      "url": "https://proceedings.mlr.press/v229/huang23b.html",
+      "authors": "Huang et al.",
+      "summaryZh": "将语言任务与空间约束转为三维价值图，指导轨迹。",
+      "summaryEn": "Maps language goals and spatial constraints to composable 3D value fields.",
+      "boundaryZh": "应对照既有空间约束表示而非重新声称语义到动作首创。",
+      "boundaryEn": "Compare existing constraint representations rather than claim novelty for grounding alone.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "saycan",
+      "topics": [
+        "man-aff",
+        "vla-hier"
+      ],
+      "year": 2022,
+      "venue": "CoRL (2022)",
+      "type": "conference",
+      "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+      "zh": "SayCan：将语言计划落地到机器人技能可供性",
+      "url": "https://say-can.github.io/",
+      "authors": "Ahn et al.",
+      "summaryZh": "将语言模型技能选择和技能可行性评分结合。",
+      "summaryEn": "Combines language-model skill selection with feasibility scores.",
+      "boundaryZh": "物理条件驱动子任务选择已有经典先例。",
+      "boundaryEn": "Feasibility-driven subgoal selection has a clear precedent.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "graspness",
+      "topics": [
+        "man-active",
+        "man-aff"
+      ],
+      "year": 2024,
+      "venue": "NeurIPS",
+      "type": "conference",
+      "title": "Active Perception for Grasp Detection via Neural Graspness Field",
+      "zh": "基于神经抓取场的主动抓取感知",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4364fef031fdf7bfd9d1c9c56b287084-Abstract-Conference.html",
+      "authors": "Neural Graspness Field authors",
+      "summaryZh": "利用抓取预测的不确定性进行观察选择。",
+      "summaryEn": "Uses grasp prediction uncertainty to guide viewpoint choice.",
+      "boundaryZh": "需比较观察收益与基座运动后可达性变化。",
+      "boundaryEn": "Compare observation utility with reachability changes under base motion.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "ota",
+      "topics": [
+        "man-active",
+        "man-3d"
+      ],
+      "year": 2025,
+      "venue": "IEEE RA-L",
+      "type": "journal",
+      "title": "Observe Then Act: Asynchronous Active Vision-Action Model for Robotic Manipulation",
+      "zh": "先观察后行动：异步主动视觉—动作模型",
+      "url": "https://doi.org/10.1109/LRA.2025.3541334",
+      "authors": "Wang et al.",
+      "summaryZh": "相机下一最佳视点与夹爪下一最佳位姿的异步策略。",
+      "summaryEn": "Serial next-best-view and next-best-pose policies coordinate sensing and manipulation.",
+      "boundaryZh": "已连接感知和动作策略；空中耦合需额外验证。",
+      "boundaryEn": "Sensor–action coordination exists; test aerial coupling separately.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "graspview",
+      "topics": [
+        "man-active",
+        "man-3d"
+      ],
+      "year": 2025,
+      "venue": "arXiv · Nov",
+      "type": "preprint",
+      "title": "GraspView: Active Perception Scoring and Best-View Optimization for Robotic Grasping in Cluttered Environments",
+      "zh": "GraspView：杂乱场景抓取的主动感知评分与最佳视点优化",
+      "url": "https://arxiv.org/abs/2511.04199",
+      "authors": "Wang et al.",
+      "summaryZh": "RGB 重建、渲染评分与机器人运动学尺度对齐。",
+      "summaryEn": "RGB reconstruction, render-and-score views and kinematic metric alignment.",
+      "boundaryZh": "重建尺度与飞行姿态可达性均应控制。",
+      "boundaryEn": "Control reconstruction scale and base-pose reachability separately.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "activevla",
+      "topics": [
+        "man-active",
+        "man-3d",
+        "man-part",
+        "vla-adapt"
+      ],
+      "year": 2026,
+      "venue": "CVPR",
+      "type": "conference",
+      "title": "ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation",
+      "zh": "ActiveVLA：面向精细三维操作的主动感知 VLA",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Liu_ActiveVLA_Injecting_Active_Perception_into_Vision-Language-Action_Models_for_Precise_3D_CVPR_2026_paper.html",
+      "authors": "Liu et al.",
+      "summaryZh": "关键三维区域定位、视点选择、局部三维放大。",
+      "summaryEn": "Critical 3D region localization, view selection and local 3D zoom.",
+      "boundaryZh": "直接近邻：粗到细与主动视点不能单独作为创新。",
+      "boundaryEn": "Direct neighbor: coarse-to-fine and active views alone are not novel.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "activescale",
+      "topics": [
+        "man-active",
+        "geo-memory",
+        "vla-adapt"
+      ],
+      "year": 2026,
+      "venue": "arXiv · Sep",
+      "type": "preprint",
+      "title": "ActiveScale: Scaling Active Perception for Robots across Model, Data, and Hardware",
+      "zh": "ActiveScale：模型、数据、硬件协同扩展主动感知",
+      "url": "https://arxiv.org/abs/2609.18514",
+      "authors": "Zhou et al.",
+      "summaryZh": "历史视频、相机位姿监督和主动移动操作平台。",
+      "summaryEn": "Video history, camera-pose supervision and mobile manipulation platform.",
+      "boundaryZh": "需要区分相机位姿与全身受力控制。",
+      "boundaryEn": "Distinguish camera pose from whole-body force control.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "oneshot",
+      "topics": [
+        "man-active",
+        "man-aff"
+      ],
+      "year": 2026,
+      "venue": "arXiv · Jan",
+      "type": "preprint",
+      "title": "A General One-Shot Multimodal Active Perception Framework for Robotic Manipulation: Learning to Predict Optimal Viewpoint",
+      "zh": "一次预测最优视点的多模态主动操作感知",
+      "url": "https://arxiv.org/abs/2601.13639",
+      "authors": "Qin et al.",
+      "summaryZh": "直接预测相机调整，解耦视点评价和模型结构。",
+      "summaryEn": "Predicts camera adjustments directly with task-dependent view scoring.",
+      "boundaryZh": "检查视点评价是否同时纳入操作可行域。",
+      "boundaryEn": "Check whether view scoring includes manipulation feasibility.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "affvla",
+      "topics": [
+        "man-aff",
+        "man-part",
+        "man-3d",
+        "vla-adapt"
+      ],
+      "year": 2026,
+      "venue": "arXiv · Jun",
+      "type": "preprint",
+      "title": "AffordanceVLA: A Vision-Language-Action Model Empowering Action Generation through Affordance-Aware Understanding",
+      "zh": "AffordanceVLA：可供性感知驱动动作生成",
+      "url": "https://arxiv.org/abs/2606.06155",
+      "authors": "Yu et al.",
+      "summaryZh": "Which2Act、Where2Act、How2Act 递进组织对象、部位与三维几何。",
+      "summaryEn": "Structures object, interaction location and 3D geometry as action-coupled representations.",
+      "boundaryZh": "直接近邻：需要超越通用可供性中间表示，检验空中约束。",
+      "boundaryEn": "Direct neighbor: go beyond generic affordance representations to aerial constraints.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "vlaff",
+      "topics": [
+        "man-aff",
+        "man-3d",
+        "eval-transfer"
+      ],
+      "year": 2026,
+      "venue": "IROS (project page)",
+      "type": "conference",
+      "title": "VLAff: Vision-Language-Affordance Model for Unified Actionable Affordances",
+      "zh": "VLAff：统一可执行可供性视觉语言模型",
+      "url": "https://arxiv.org/abs/2608.05215",
+      "authors": "Oh et al.",
+      "summaryZh": "从第一视角人类视频学习视觉、抓取与轨迹可供性。",
+      "summaryEn": "Learns visual, grasp and trajectory affordances from human video.",
+      "boundaryZh": "本体无关表示仍需验证特定平台可执行性。",
+      "boundaryEn": "Embodiment-agnostic representations still need execution feasibility checks.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "partbottleneck",
+      "topics": [
+        "man-part",
+        "man-aff"
+      ],
+      "year": 2026,
+      "venue": "arXiv · Sep",
+      "type": "preprint",
+      "title": "Part Grounding, Not Action Knowledge: Locating the Bottleneck in VLM Affordance Prediction",
+      "zh": "部件定位而非动作知识：VLM可供性预测瓶颈",
+      "url": "https://arxiv.org/abs/2609.13225",
+      "authors": "Sattigeri",
+      "summaryZh": "通过给定部位名称干预区分部位定位与动作知识。",
+      "summaryEn": "Intervenes on part names to separate part grounding from action knowledge.",
+      "boundaryZh": "证据来自有限对象和问答设置；需闭环复现。",
+      "boundaryEn": "Evidence comes from limited objects and QA; verify closed-loop relevance.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "affflow",
+      "topics": [
+        "man-aff",
+        "vla-adapt"
+      ],
+      "year": 2026,
+      "venue": "Frontiers in Robotics and AI · Sep",
+      "type": "journal",
+      "title": "Affordance-based robot manipulation with flow matching",
+      "zh": "基于可供性与流匹配的机器人操作",
+      "url": "https://doi.org/10.3389/frobt.2026.1906861",
+      "authors": "Zhang & Gienger",
+      "summaryZh": "视觉可供性适配与流匹配动作学习结合。",
+      "summaryEn": "Couples scene affordance adaptation with flow-matching action learning.",
+      "boundaryZh": "比较既有可供性引导策略，不能只以 flow matching 为差异。",
+      "boundaryEn": "Compare prior affordance-guided policies; flow matching alone is not a distinction.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "spacepose",
+      "topics": [
+        "air-reach",
+        "man-active",
+        "man-aff"
+      ],
+      "year": 2026,
+      "venue": "Aerospace Science and Technology · Dec",
+      "type": "journal",
+      "title": "Perception-driven relative pose selection for space robots approaching and capturing non-cooperative targets",
+      "zh": "感知驱动的空间机器人接近与捕获相对位姿选择",
+      "url": "https://doi.org/10.1016/j.ast.2026.113516",
+      "authors": "Dong et al.",
+      "summaryZh": "以抓取可观测性和 IK 可达性引导自由飞行空间机器人基座位姿选择。",
+      "summaryEn": "Uses grasp observability and IK reachability for relative base-pose selection in space robotics.",
+      "boundaryZh": "重要交叉近邻，非大气飞行机械臂；需研究有何新的航空动态约束。",
+      "boundaryEn": "Important cross-domain neighbor, not atmospheric flight; identify genuinely aerial dynamic constraints.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "hirobot",
+      "topics": [
+        "vla-hier",
+        "vla-adapt"
+      ],
+      "year": 2025,
+      "venue": "ICML",
+      "type": "conference",
+      "title": "Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models",
+      "zh": "Hi Robot：开放指令的层级视觉语言动作模型",
+      "url": "https://proceedings.mlr.press/v267/shi25d.html",
+      "authors": "Shi et al.",
+      "summaryZh": "高层理解复杂指令与反馈，低层执行语言子目标。",
+      "summaryEn": "High-level reasoning over commands and feedback; low-level subgoal execution.",
+      "boundaryZh": "动态语言提示已有先例；应研究物理状态切换证据。",
+      "boundaryEn": "Dynamic language prompts have precedent; focus on physical switching evidence.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "hivla-study",
+      "topics": [
+        "vla-hier",
+        "vla-rate"
+      ],
+      "year": 2026,
+      "venue": "arXiv · Jun",
+      "type": "preprint",
+      "title": "What Matters in Orchestrating Robot Policies: A Systematic Study of Hierarchical VLA Agents",
+      "zh": "层级VLA智能体的策略编排系统研究",
+      "url": "https://arxiv.org/abs/2606.10267",
+      "authors": "Hu et al.",
+      "summaryZh": "以 options 视角比较高层规划、低层控制、切换与记忆。",
+      "summaryEn": "Options-style comparison of planners, controllers, switching and memory.",
+      "boundaryZh": "不能仅提出高低层架构；需要受控接口对照。",
+      "boundaryEn": "Hierarchy alone is insufficient; control the interfaces.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "tactilevla",
+      "topics": [
+        "vla-touch",
+        "vla-rate",
+        "air-contact"
+      ],
+      "year": 2025,
+      "venue": "arXiv · Jul",
+      "type": "preprint",
+      "title": "Tactile-VLA: Unlocking Vision-Language-Action Model's Physical Knowledge for Tactile Generalization",
+      "zh": "Tactile-VLA：释放VLA物理知识实现触觉泛化",
+      "url": "https://arxiv.org/abs/2507.09160",
+      "authors": "Huang et al.",
+      "summaryZh": "融合触觉推理与位置—力混合控制。",
+      "summaryEn": "Connects tactile reasoning with hybrid position-force control.",
+      "boundaryZh": "接触泛化需在浮动基座与动态载荷下重新验证。",
+      "boundaryEn": "Retest contact generalization under floating bases and dynamic loads.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "vlatouch",
+      "topics": [
+        "vla-touch",
+        "vla-rate"
+      ],
+      "year": 2025,
+      "venue": "arXiv · Jul",
+      "type": "preprint",
+      "title": "VLA-Touch: Enhancing Vision-Language-Action Models with Dual-Level Tactile Feedback",
+      "zh": "VLA-Touch：双层触觉反馈增强VLA",
+      "url": "https://arxiv.org/abs/2507.17294",
+      "authors": "Bi et al.",
+      "summaryZh": "不微调基础 VLA 的双层触觉增强。",
+      "summaryEn": "Adds dual-level tactile feedback without base VLA fine-tuning.",
+      "boundaryZh": "需区分触觉反馈、力传感与控制接口。",
+      "boundaryEn": "Separate tactile feedback, force sensing and control interfaces.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "atvla",
+      "topics": [
+        "vla-touch",
+        "vla-rate",
+        "vla-adapt"
+      ],
+      "year": 2026,
+      "venue": "arXiv · May",
+      "type": "preprint",
+      "title": "AT-VLA: Adaptive Tactile Injection for Enhanced Feedback Reaction in Vision-Language-Action Models",
+      "zh": "AT-VLA：自适应触觉注入与快速反馈",
+      "url": "https://arxiv.org/abs/2605.07308",
+      "authors": "Li et al.",
+      "summaryZh": "条件化触觉注入及慢视觉语言、快触觉控制双流。",
+      "summaryEn": "Adaptive tactile injection and slow semantic/fast tactile streams.",
+      "boundaryZh": "直接近邻：多频率触觉闭环已有方法。",
+      "boundaryEn": "Direct neighbor: multi-rate tactile feedback already exists.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "tafvla",
+      "topics": [
+        "vla-touch",
+        "air-contact"
+      ],
+      "year": 2026,
+      "venue": "arXiv · Jan",
+      "type": "preprint",
+      "title": "TaF-VLA: Tactile-Force Alignment in Vision-Language-Action Models for Force-aware Manipulation",
+      "zh": "TaF-VLA：触觉—力对齐的力感知操作",
+      "url": "https://arxiv.org/abs/2601.20321",
+      "authors": "Huang et al.",
+      "summaryZh": "同步触觉和六轴力矩数据，学习物理力相关触觉特征。",
+      "summaryEn": "Synchronizes tactile and wrench data to learn force-aligned features.",
+      "boundaryZh": "外力、夹持力和飞行基座扰动需要独立辨识。",
+      "boundaryEn": "Separate external force, grip force and base disturbances.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "am-survey",
+      "topics": [
+        "air-body",
+        "air-whole",
+        "air-contact"
+      ],
+      "year": 2022,
+      "venue": "IEEE Transactions on Robotics",
+      "type": "journal",
+      "title": "Past, Present, and Future of Aerial Robotic Manipulators",
+      "zh": "飞行机械臂的过去、现在与未来",
+      "url": "https://doi.org/10.1109/TRO.2021.3084395",
+      "authors": "Ollero et al.",
+      "summaryZh": "综述飞行操作本体、感知、规划和控制演进。",
+      "summaryEn": "Reviews aerial embodiments, perception, planning and control.",
+      "boundaryZh": "用于定义领域；2022年的不足不等于2026年空白。",
+      "boundaryEn": "Defines the field; historical limitations are not necessarily current gaps.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "softdrone",
+      "topics": [
+        "air-field",
+        "air-contact",
+        "air-body"
+      ],
+      "year": 2024,
+      "venue": "npj Robotics",
+      "type": "journal",
+      "title": "High-speed aerial grasping using a soft drone with onboard perception",
+      "zh": "机载感知柔性无人机高速抓取",
+      "url": "https://doi.org/10.1038/s44182-024-00012-1",
+      "authors": "Ubellacker et al.",
+      "summaryZh": "机载关键点、目标位姿估计及柔顺抓手缓解定位和反力误差。",
+      "summaryEn": "Onboard keypoints, pose estimation and compliant gripper address localization and reaction forces.",
+      "boundaryZh": "作者管线需要目标几何与视觉特征先验。",
+      "boundaryEn": "Authors' pipeline requires target geometry and visual-feature priors.",
+      "boundaryKind": "author-reported",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "avocado",
+      "topics": [
+        "air-field",
+        "man-part",
+        "air-contact"
+      ],
+      "year": 2025,
+      "venue": "Advanced Robotics Research (online 2025; issue 2026)",
+      "type": "journal",
+      "title": "Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation",
+      "zh": "视觉辅助空中双臂牛油果采摘",
+      "url": "https://doi.org/10.1002/adrr.202500003",
+      "authors": "Liu et al.",
+      "summaryZh": "双臂分别固定果梗和采摘果实，视觉估计目标位姿。",
+      "summaryEn": "Separate stabilizing and harvesting arms use vision-based target pose estimates.",
+      "boundaryZh": "作者在受控及半受控环境展示可行性；需验证广域连续任务。",
+      "boundaryEn": "Controlled/semi-controlled feasibility; broad continuous tasks need testing.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "softplatform",
+      "topics": [
+        "air-field",
+        "air-body",
+        "eval-transfer"
+      ],
+      "year": 2025,
+      "venue": "PMLR / CoRL proceedings",
+      "type": "conference",
+      "title": "An Open-Source Soft Robotic Platform for Autonomous Aerial Manipulation in the Wild",
+      "zh": "面向野外自主空中操作的开源柔性机器人平台",
+      "url": "https://proceedings.mlr.press/v270/bauer25a.html",
+      "authors": "Bauer et al.",
+      "summaryZh": "完全机载感知支持室内外自主抓取。",
+      "summaryEn": "Onboard-only sensing supports indoor/outdoor grasping.",
+      "boundaryZh": "硬件可行性不是通用 VLA 语言泛化证据。",
+      "boundaryEn": "Hardware feasibility is not general VLA language generalization.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "proximity",
+      "topics": [
+        "air-field",
+        "air-contact",
+        "man-active"
+      ],
+      "year": 2025,
+      "venue": "Sensors",
+      "type": "journal",
+      "title": "Development of an Aerial Manipulation System Using Onboard Cameras and a Multi-Fingered Robotic Hand with Proximity Sensors",
+      "zh": "机载相机与接近觉多指手的空中操作系统",
+      "url": "https://doi.org/10.3390/s25020470",
+      "authors": "Sato et al.",
+      "summaryZh": "跟踪/深度相机和接近觉支持目标接近、抓取。",
+      "summaryEn": "Tracking/depth cameras and proximity sensing support approach and grasp.",
+      "boundaryZh": "接近觉与定量接触力反馈不同。",
+      "boundaryEn": "Proximity sensing is distinct from quantitative contact force feedback.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "flyinghand",
+      "topics": [
+        "air-whole",
+        "air-reach",
+        "vla-adapt",
+        "eval-transfer"
+      ],
+      "year": 2025,
+      "venue": "RSS",
+      "type": "conference",
+      "title": "Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning",
+      "zh": "Flying Hand：末端中心的飞行机械臂遥操作及策略学习",
+      "url": "https://arxiv.org/abs/2504.10334",
+      "authors": "He et al.",
+      "summaryZh": "末端中心接口与全身 MPC 分离任务策略和本体控制。",
+      "summaryEn": "End-effector interface and whole-body MPC separate policy and embodiment control.",
+      "boundaryZh": "已有本体无关动作接口；需要针对跨尺度观测条件评估。",
+      "boundaryEn": "Embodiment-independent interface exists; evaluate scale-conditioned observations.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "se3",
+      "topics": [
+        "air-body",
+        "air-whole",
+        "air-reach"
+      ],
+      "year": 2026,
+      "venue": "IJRR (online Dec 2025)",
+      "type": "journal",
+      "title": "Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning",
+      "zh": "SE(3)任意姿态下鲁棒控制和全身规划的自主空中操作",
+      "url": "https://doi.org/10.1177/02783649251378195",
+      "authors": "Lee et al.",
+      "summaryZh": "全向平台扩大操作工作空间，联合优化基座与关节。",
+      "summaryEn": "Omnidirectional flight expands workspace; joint base/arm planning.",
+      "boundaryZh": "已明确基座姿态与工作空间的耦合，不宜仅重复此关系。",
+      "boundaryEn": "Base pose/workspace coupling is established; avoid restating it as novelty.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "flyaware",
+      "topics": [
+        "air-body",
+        "air-whole",
+        "air-field"
+      ],
+      "year": 2026,
+      "venue": "IEEE RA-L",
+      "type": "journal",
+      "title": "FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation",
+      "zh": "FlyAware：视觉惯性估计与抓取后自适应空中操作",
+      "url": "https://flyaware.github.io/",
+      "authors": "Ye et al.",
+      "summaryZh": "抓取前视觉惯性估计与抓取后自适应控制。",
+      "summaryEn": "Vision-based pre-grasp inertia estimation and post-grasp adaptation.",
+      "boundaryZh": "视觉物性预测需与实际动力学测量分开。",
+      "boundaryEn": "Separate inferred properties from measured dynamics.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "contactvio",
+      "topics": [
+        "air-contact",
+        "geo-memory",
+        "air-whole"
+      ],
+      "year": 2026,
+      "venue": "ICRA (author publication list)",
+      "type": "conference",
+      "title": "Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control",
+      "zh": "接触感知机载估计与混合控制的空中操作",
+      "url": "https://arxiv.org/abs/2602.08251",
+      "authors": "Zhan et al.",
+      "summaryZh": "接触一致性因子增强 VIO，视觉伺服与力—运动控制结合。",
+      "summaryEn": "Contact consistency augments VIO; visual servoing and hybrid force-motion control.",
+      "boundaryZh": "直接近邻：接触反馈修正状态估计已有实现。",
+      "boundaryEn": "Direct neighbor: contact feedback for state estimation already exists.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "incmpc",
+      "topics": [
+        "air-contact",
+        "air-whole",
+        "air-body"
+      ],
+      "year": 2026,
+      "venue": "IEEE RA-L · Dec issue",
+      "type": "journal",
+      "title": "Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator",
+      "zh": "欠驱动飞行机械臂的接触感知增量MPC",
+      "url": "https://doi.org/10.1109/LRA.2026.3748692",
+      "authors": "Liu et al.",
+      "summaryZh": "NMPC 与全身增量非线性动态逆支持位置—法向力跟踪。",
+      "summaryEn": "NMPC plus whole-body incremental nonlinear inversion tracks pose and normal force.",
+      "boundaryZh": "接触控制基线；未从摘要确认语言层级机制。",
+      "boundaryEn": "Contact-control baseline; language hierarchy not established by abstract.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "airvla",
+      "topics": [
+        "eval-am",
+        "vla-adapt",
+        "air-body",
+        "vla-hier"
+      ],
+      "year": 2026,
+      "venue": "ICML",
+      "type": "conference",
+      "title": "AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation",
+      "zh": "AIR-VLA：面向空中操作的视觉语言动作系统",
+      "url": "https://proceedings.mlr.press/v306/sun26an.html",
+      "authors": "Sun et al.",
+      "summaryZh": "物理仿真与3000条遥操作示范，涵盖空间、语义与长程规划。",
+      "summaryEn": "Physics simulation and 3,000 teleoperated demos spanning spatial, semantic and long-horizon tasks.",
+      "boundaryZh": "与 Tucker 等 AirVLA 是两篇不同论文；复现核对动作接口。",
+      "boundaryEn": "Distinct from Tucker et al.'s AirVLA; verify action interfaces for replication.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "pifly",
+      "topics": [
+        "eval-transfer",
+        "vla-adapt",
+        "air-body",
+        "nav-plan"
+      ],
+      "year": 2026,
+      "venue": "arXiv · Mar",
+      "type": "preprint",
+      "title": "π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation",
+      "zh": "让π飞起来：物理引导的VLA空中迁移",
+      "url": "https://arxiv.org/abs/2603.25038",
+      "authors": "Tucker et al.",
+      "summaryZh": "作者发现视觉表征可迁移但控制动力学不同；载荷约束引导流匹配采样。",
+      "summaryEn": "Authors report transferable vision but a dynamics gap; payload-guided flow sampling.",
+      "boundaryZh": "需与物理引导迁移比较，而不是简单将地面 VLA 改为空中 VLA。",
+      "boundaryEn": "Compare physics-guided transfer, not just ground-to-air fine-tuning.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "ambench",
+      "topics": [
+        "eval-am",
+        "air-whole",
+        "air-contact",
+        "eval-transfer",
+        "air-field"
+      ],
+      "year": 2026,
+      "venue": "CoRL (project page)",
+      "type": "conference",
+      "title": "AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning",
+      "zh": "AM-Bench：模块化空中操作策略学习仿真基准",
+      "url": "https://arxiv.org/abs/2609.00641",
+      "authors": "Wang et al.",
+      "summaryZh": "12类任务与独立可配的本体、控制、策略、扰动；用于系统级诊断。",
+      "summaryEn": "Twelve tasks with configurable embodiment, controller, policy and disturbances.",
+      "boundaryZh": "作者明确：单机刚性臂、简化气动与执行器模型，全面 sim-to-real 待扩展。",
+      "boundaryEn": "Authors explicitly limit scope to single rigid-arm platforms and reduced-order dynamics; broader sim-to-real remains.",
+      "boundaryKind": "author-reported",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "fruit-review",
+      "topics": [
+        "air-field",
+        "man-part",
+        "man-3d"
+      ],
+      "year": 2026,
+      "venue": "Smart Agricultural Technology · Dec",
+      "type": "journal",
+      "title": "Machine vision for fruit detection and localization in intelligent harvesting robots: A comprehensive review",
+      "zh": "智能采摘机器人果实检测与定位综述",
+      "url": "https://doi.org/10.1016/j.atech.2026.102673",
+      "authors": "Yu et al.",
+      "summaryZh": "总结果实检测、分割、三维定位和采摘点与末端协调。",
+      "summaryEn": "Reviews detection, segmentation, 3D localization and picking-point coordination.",
+      "boundaryZh": "农业场景中遮挡、光照、植物运动与狭窄工作空间需要实际评价。",
+      "boundaryEn": "Evaluate occlusion, light, plant motion and constrained workspace in practice.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    },
+    {
+      "id": "harvest-review",
+      "topics": [
+        "air-field",
+        "air-contact",
+        "man-aff"
+      ],
+      "year": 2026,
+      "venue": "Agronomy · Jun",
+      "type": "journal",
+      "title": "Robotic Fruit Harvesting Systems: Integration of Perception, Manipulation, and Detachment for Autonomous Harvesting",
+      "zh": "自主采摘系统的感知、操作和脱离集成综述",
+      "url": "https://doi.org/10.3390/agronomy16121127",
+      "authors": "Ghonimy & Abdel-Baky",
+      "summaryZh": "从系统集成角度综述感知、操作及果实脱离。",
+      "summaryEn": "Reviews system-level integration of sensing, manipulation and fruit detachment.",
+      "boundaryZh": "地面采摘与飞行采摘的动态约束不同。",
+      "boundaryEn": "Ground and aerial harvesting differ in dynamics constraints.",
+      "boundaryKind": "editorial scope / reading question",
+      "checked": "2026-12-01"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "topics": [
+        "geo-instance",
+        "geo-memory",
+        "man-part"
+      ],
+      "zh": "跨尺度目标身份和部位如何一致？",
+      "en": "How is target/part identity preserved across scales?",
+      "papers": [
+        "gav",
+        "geomatch",
+        "partbottleneck",
+        "activescale"
+      ],
+      "descZh": "从航空实例到末端操作部位，区分语义错误与几何对应误差。",
+      "descEn": "Separate semantic error from geometric correspondence when transitioning from aerial instance to interaction part.",
+      "testZh": "匹配远近视点和同目标干扰物，分别测 ID 保持、部位定位和末端误差。",
+      "testEn": "Matched far/near views and distractors; measure identity, part grounding and pose error.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "q2",
+      "topics": [
+        "nav-active",
+        "man-active",
+        "air-reach"
+      ],
+      "zh": "可观测性与可操作性何时冲突？",
+      "en": "When do observability and manipulation feasibility conflict?",
+      "papers": [
+        "activevla",
+        "ota",
+        "spacepose",
+        "se3",
+        "nsr"
+      ],
+      "descZh": "已有空间机器人将可观测性与 IK 联合考虑，因此不能仅以二者结合为创新；关注空气动力学、姿态裕度和跨尺度证据之间的可检验关系。",
+      "descEn": "Space robotics already combines observability and IK; test what changes with aerial dynamics, control margin and scale-dependent evidence.",
+      "testZh": "在匹配目标和起点下因子化改变视点、基座姿态及臂构型；测视觉证据、可达性、控制裕度和成功率。",
+      "testEn": "Factorially vary views, base pose and arm configuration; measure evidence, reachability, margin and success.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "q3",
+      "topics": [
+        "rs-token",
+        "nav-scale",
+        "man-active"
+      ],
+      "zh": "何时真实移动优于数字放大？",
+      "en": "When is physical motion better than digital zoom?",
+      "papers": [
+        "geo8k",
+        "anysat",
+        "activevla",
+        "graspview",
+        "activefly"
+      ],
+      "descZh": "真实移动改变遮挡及可见表面，重采样只能处理已获取证据。",
+      "descEn": "Physical motion changes occlusion and visible surfaces; resampling only operates on acquired evidence.",
+      "testZh": "比较固定图像裁剪、变焦、机体移动与云台转动；匹配计算、时间或飞行距离。",
+      "testEn": "Compare crop, optical zoom, body motion and gimbal; match computation, time or flight distance.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "q4",
+      "topics": [
+        "man-aff",
+        "man-part",
+        "vla-hier"
+      ],
+      "zh": "何时应切换语言子任务？",
+      "en": "When should language subgoals switch?",
+      "papers": [
+        "saycan",
+        "hirobot",
+        "hivla-study",
+        "affvla",
+        "activefly"
+      ],
+      "descZh": "子任务切换由目标已确认、可达或接触完成等可验证条件触发，而不只由时间决定；已有技能可行性规划，需明确增量。",
+      "descEn": "Switch on verified identity, reachability or contact events rather than elapsed time; feasibility-based planning already exists.",
+      "testZh": "固定时序、oracle 状态、学习状态三种提示策略，在失败恢复与条件变化中比较。",
+      "testEn": "Compare fixed, oracle-state and learned-state prompts under perturbations and recovery.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "q5",
+      "topics": [
+        "vla-touch",
+        "vla-rate",
+        "air-contact"
+      ],
+      "zh": "何时接触反馈具有额外决策价值？",
+      "en": "When does contact feedback add decision value?",
+      "papers": [
+        "atvla",
+        "tafvla",
+        "tactilevla",
+        "contactvio",
+        "incmpc"
+      ],
+      "descZh": "触觉注入与快慢反馈已有工作；聚焦基座运动和接触导致的观测歧义。",
+      "descEn": "Tactile injection and multi-rate feedback exist; focus on ambiguity from base motion and contact.",
+      "testZh": "视觉、视觉+本体、视觉+力、状态条件融合；同样控制器下测接触状态与力超调。",
+      "testEn": "Compare vision, proprioception, force and conditional fusion with matched controllers; measure state and overshoot.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "q6",
+      "topics": [
+        "air-body",
+        "air-whole",
+        "eval-transfer"
+      ],
+      "zh": "地面语义迁移与空中动力学适配如何分离？",
+      "en": "How can semantic transfer be separated from aerial dynamics adaptation?",
+      "papers": [
+        "pifly",
+        "flyinghand",
+        "airvla",
+        "ambench",
+        "flyaware"
+      ],
+      "descZh": "视觉表征可迁移不表示地面控制动力学可迁移。",
+      "descEn": "Transferable visual features do not imply transferable dynamics.",
+      "testZh": "匹配初始化、控制器和训练预算，分别干预载荷、基座扰动、语言目标。",
+      "testEn": "Match initialization, controller and training budget; intervene on payload, base disturbance and target language.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "q7",
+      "topics": [
+        "air-whole",
+        "air-reach",
+        "air-contact"
+      ],
+      "zh": "飞行—机械臂动作分配如何维持交互裕度？",
+      "en": "How should base–arm motion allocation preserve interaction margin?",
+      "papers": [
+        "flyinghand",
+        "se3",
+        "incmpc",
+        "flyaware",
+        "contactvio"
+      ],
+      "descZh": "已有全身 MPC 和鲁棒控制；考察任务语义、视点与可行域同时变化的边界。",
+      "descEn": "Whole-body MPC and robust control exist; examine changing task evidence, view and feasibility jointly.",
+      "testZh": "同一末端参考下比较基座固定、独立控制与全身分配；测跟踪、推力裕度及力误差。",
+      "testEn": "Compare fixed base, separate controllers and whole-body allocation under identical end-effector references.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "q8",
+      "topics": [
+        "eval-nav",
+        "eval-am",
+        "air-field"
+      ],
+      "zh": "怎样验证从远距离理解到接触的连续链条？",
+      "en": "How to evaluate the continuous far-to-contact chain?",
+      "papers": [
+        "huge",
+        "citynav",
+        "ambench",
+        "avocado",
+        "fruit-review"
+      ],
+      "descZh": "独立导航与操作成功不能自动证明端到端跨尺度理解。",
+      "descEn": "Separate navigation and manipulation success does not establish a continuous cross-scale chain.",
+      "testZh": "连续任务统一目标实例与语言，记录搜索、接近、对准、接触、脱离及恢复指标。",
+      "testEn": "Preserve target identity/instruction in one task and score search, approach, alignment, contact, detachment and recovery.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "q9",
+      "topics": [
+        "rs-modal",
+        "man-aff",
+        "air-contact"
+      ],
+      "zh": "遥感模态的物性证据何时影响动作？",
+      "en": "When does remote-sensing physical evidence affect action?",
+      "papers": [
+        "dofa",
+        "earthdial",
+        "terramind",
+        "tafvla"
+      ],
+      "descZh": "光谱或多源信息需要与可测物性和实际操作差异对应，不能直接等同于力或摩擦。",
+      "descEn": "Spectral evidence must map to measured properties and action differences; it is not directly force or friction.",
+      "testZh": "控制 RGB 外观，测量材料或状态，检验额外模态是否改变可验证操作选择。",
+      "testEn": "Match RGB appearance, measure material/state and test whether extra modalities change valid actions.",
+      "status": "hypothesis"
+    },
+    {
+      "id": "q10",
+      "topics": [
+        "rs-token",
+        "vla-adapt",
+        "vla-rate"
+      ],
+      "zh": "有限机载资源怎样保留关键任务证据？",
+      "en": "How to preserve critical evidence under onboard resource limits?",
+      "papers": [
+        "geo8k",
+        "geomex",
+        "navmono",
+        "atvla",
+        "pifly"
+      ],
+      "descZh": "参数高效适配不等于推理轻量化；观测选择、推理频率及完整模型成本需分开测量。",
+      "descEn": "Parameter-efficient adaptation is not inference compression; measure sensing, update frequency and full model cost separately.",
+      "testZh": "同一任务预算下测 token、显存、端到端延迟、功耗与成功率，比较固定与动态调度。",
+      "testEn": "Measure tokens, memory, latency, power and success under matched task budgets; compare fixed vs dynamic schedules.",
+      "status": "hypothesis"
+    }
+  ],
+  "methodology": {
+    "zh": "主题式公开文献检索；优先2024–2026期刊、会议与arXiv，保留少量奠基工作。摘要、出版页和作者项目资料用于核对标题、贡献与状态；未完成全文系统综述。连线为编者的主题关联，不代表引用或因果。边界除明确标记作者报告外均为阅读提示。",
+    "en": "Curated public literature search, prioritizing 2024–2026 journals, conferences and arXiv with selected foundations. Metadata and contributions checked against abstracts, publisher or author project pages; not a systematic full-text review. Edges denote editorial topical links, not citations or causality. Boundaries are reading questions unless explicitly marked author-reported."
+  }
+}
