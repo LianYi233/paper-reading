@@ -1,52 +1,28 @@
-# 检索、证据与维护 / Search, evidence and maintenance
+# 飞行机械臂 VLA 图谱维护 / UAM VLA atlas curation
 
-**Snapshot / 快照：2026-12-01**
+**Updated / 更新：2026-12-02**
 
-## 1. Scope / 范围
+聚焦无人机搭载机械臂的空中精细操作，保留直接空中操作文献及与候选机制紧密相关的迁移对照，排除独立遥感表征、地理定位、纯导航与泛化机器人综述。五个问题为独立备选，不应合并成一个项目。文献沿用上一轮索引，部分重点论文于12月2日复核，并补入 H-VLA。主题边非引用/因果；阅读边界默认是编者提示。
 
-本图谱为主题式公开文献检索，优先 2024–2026 年的期刊、会议及 arXiv 预印本，保留少量必要的奠基工作。依据论文摘要、出版页和作者项目页归纳；未执行系统综述或逐篇全文复核。检索日期与出版年份并非同一概念，online-first 与卷期日期不同的条目尽量注明。
+Focused on fine manipulation by UAV-mounted arms. Retains direct aerial work and tightly related transfer comparators, excluding standalone remote sensing, geolocalization, pure navigation and broad robotics reviews. Five questions are alternative project scopes, not one combined project. Retains the prior curated sources, rechecks selected key papers on Dec 2, and adds H-VLA. Edges are thematic, not citations or causality; boundaries are editorial unless marked otherwise.
 
-A curated thematic search prioritizing 2024–2026 publications and preprints, with selected foundational work. Sources include abstracts, publisher pages and author project pages; this is not a systematic or full-text review. Search date is distinct from publication date.
+## Selection / 筛选规则
 
-检索来源包括 arXiv、CVF、PMLR、AAAI、IEEE Xplore、ISPRS JPRS、IJRR、National Science Review、Knowledge-Based Systems、Photogrammetric Record、Advanced Robotics Research、npj Robotics 等。
+- 直接研究：飞行机械臂、空中抓取/采摘、物理接触、空中VLA及物理仿真基准。 / Direct work: aerial manipulators, grasping/harvesting, contact, aerial VLA and physics-based benchmarks.
+- 迁移对照：只纳入与机载—末端视觉、操作部位、语言子任务、动作块、力反馈有关的具身操作方法。 / Transfer comparators: grounded manipulation methods directly relevant to base/wrist views, parts, subgoals, chunks or force feedback.
+- 邻域对照：只保留直接关系到候选问题的视点—可达性联合优化近邻，明确非空中VLA。 / Adjacent comparator: one view–reachability optimization reference, explicitly not aerial VLA.
+- 不纳入独立遥感编码器、卫星地理定位、常规导航基准、广义农业综述。 / Exclude standalone EO encoders, satellite localization, navigation-only benchmarks and broad agricultural reviews.
 
-## 2. Example search terms / 检索词
+## Scope / 科学问题边界
 
-| Route / 研究路线 | Search terms |
-|---|---|
-| 遥感尺度 / RS scale | Earth observation foundation model scale adaptive GSD multimodal; remote sensing VLM high resolution grounding |
-| 跨视角 / Cross-view | drone satellite cross-view object geolocalization; cross-view referring expression grounding |
-| 航空具身感知 / Aerial perception | aerial vision language navigation altitude; active observation behavior planning UAV VLA |
-| 操作可供性 / Affordance | coarse-to-fine 3D robotic manipulation; next best view grasping; affordance grounding VLA |
-| 层级反馈 / Hierarchical feedback | hierarchical VLA subgoal termination; tactile force alignment; multi-rate control |
-| 飞行机械臂 / Aerial manipulation | aerial manipulator whole-body MPC; contact-aware visual servoing; floating base workspace reachability |
-| 评测迁移 / Evaluation | aerial manipulation policy learning benchmark; ground-to-air VLA transfer; sim-to-real |
+五个候选各自为一个独立机制问题，而非待合并的五项内容。固定任务、平台与已有底层控制器，优先比较可辨识的输入和行为变量。只报告真实证据；未验证的现象均标为假设。 / Each alternative targets a standalone mechanism, not a work package. Fix task, platform and available low-level controller when possible. Use measured evidence and explicitly label hypotheses.
 
-## 3. Inclusion / 纳入标准
+## Evidence / 证据
 
-- 论文具有可追溯来源，与至少一个技术主题直接相关。 / Traceable source and direct relevance to a topic.
-- 区分期刊、会议、预印本及观点文章；部分会议信息来自作者项目页，正式引用应重新核实。 / Distinguish journal, conference, preprint and perspective; verify project-reported venues before citing.
-- 不以论文数量或出版场所推断科学质量或新颖性。 / Counts and venues do not establish quality or novelty.
-- 不将遥感静态识别、导航成功和物理操作成功视为等价。 / Static recognition, navigation and physical manipulation success are not equivalent.
+上一版公开文献的选择性重编；2026-12-02复核 AM-Bench、AIR-VLA、AirVLA、Flying Hand、ActiveVLA、Hi Robot、AT-VLA、FlyAware、接触控制、全身规划和视点—可达性近邻等，新增 H-VLA。未重新逐篇全文审查。题名、来源、状态以原文最新版本为准。 / Selectively recurate the previous index; recheck key aerial/VLA studies and add H-VLA. No exhaustive full-text re-review. Verify latest sources before formal citation.
 
-## 4. Schema / 数据字典
+数据 `scope` 为 aerial / transfer / adjacent；`boundaryKind` 标记作者报告或编辑阅读边界；`checked` 是该条目最后核对日期。连线是主题关联而非引用或因果关系。 / Scope identifies direct aerial, transfer or adjacent work; boundaries distinguish author-reported vs editorial prompts; checked is the last verification date. Edges are thematic.
 
-- `groups`: 双语研究路线及配色 / bilingual routes and colors.
-- `topics`: 主题 ID、路线、双语定义与评价指标 / topic IDs, groups, bilingual definitions and metrics.
-- `edges`: 编者归纳的双语技术关联，非引用边或因果边 / editorial thematic associations, not citation or causal edges.
-- `papers`: 双语题名与贡献、年份、类型、来源、阅读边界及核对日期 / paper records, provenance, summaries and reading boundaries.
-- `questions`: 待验证假设、相关主题与文献、建议诊断实验 / hypotheses, linked evidence and diagnostic tests.
+`questions` 含候选题目 titleZh/En、假设 descZh/En、诊断 testZh/En、范围 scopeZh/En 和文献 ID。 / Questions include titles, hypotheses, tests, scope and related paper IDs.
 
-## 5. Interpretation / 证据解释
-
-主要贡献是对来源的简要概述，并非原文引用。阅读边界除明确标记 author-reported 外，为编者提出的对照或验证问题，并非论文自述缺陷。候选科学问题不代表确认的文献空白；近邻工作可能已经部分或完全解决。
-
-Contributions are concise paraphrases rather than quotations. Boundaries are editorial reading prompts unless explicitly marked author-reported. Hypotheses are not confirmed literature gaps; prior work may partly or fully address them.
-
-关键区分 / Key distinctions: physical sensing scale vs digital resampling; object identity vs part grounding vs reachability vs physical feasibility; kinematic vs dynamics-aware rollout; parameter-efficient adaptation vs inference cost; tactile sensing vs force estimation vs closed-loop force control.
-
-## 6. Maintenance / 更新
-
-修改 data.json 后运行 `python3 validate.py --export`，校验 ID 与内部引用并重新生成证据 CSV 和 Markdown。新增路线、主题或问题时检查默认布局容量，必要时调整 app.js。正式引用前核对原始论文及最新状态，不发布未公开实验、基金申请书或个人信息。
-
-Update data.json, run validation/export, check graph layout when adding groups or topics, and verify each source before formal citation. Keep unpublished results and private plans out of this public repository.
+修改主数据后运行 `python3 validate.py --export`。保留双语字段、正确主题引用和恰好五个候选问题；不要在公开仓库中加入未发表实验数据或完整基金方案。 / Validate and export after changes; retain bilingual fields, valid references and exactly five alternatives. Keep unpublished results and private proposals out of the public repository.

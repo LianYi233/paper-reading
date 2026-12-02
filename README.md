@@ -1,10 +1,15 @@
-# 具身遥感与飞行机械臂研究图谱
-# Embodied Remote Sensing & Aerial Manipulation Research Atlas
+# 飞行机械臂 VLA 研究图谱
+# Unmanned Aerial Manipulator · VLA Research Atlas
 
-**研究范围 / Scope:** 跨尺度遥感感知、跨视角语义定位、无人机主动观测、精细操作可供性、层级 VLA、飞行机械臂与接触控制。  
-Cross-scale remote sensing, cross-view grounding, aerial active perception, actionable affordances, hierarchical VLA, aerial manipulation and contact control.
+**研究对象 / Scope:** 无人机搭载机械臂的空中精细操作。只保留跨尺度操作视觉、语言子任务、接触反馈与飞行—机械臂局部协同；删除独立遥感表征、跨视角地理定位与纯导航路线。
+Fine aerial manipulation with UAV-mounted arms: cross-scale operation vision, language subgoals, contact feedback and local flight–arm coordination. Standalone remote sensing, geolocalization and pure navigation are excluded.
 
-**文献更新 / Literature snapshot:** 2026-12-01
+**更新 / Updated:** 2026-12-02
+
+本版 29 篇文献（13 篇直接空中操作研究），12 个技术主题，5 个独立候选问题。候选问题五选一，不是一个项目的五项研究内容。
+29 papers, 13 directly aerial, 12 technical topics and five standalone research alternatives. Choose one, not all five.
+
+[五个候选科学问题 / Five research alternatives](questions.md)
 
 ## 交互式图谱 / Interactive atlas
 
@@ -41,6 +46,7 @@ Open http://localhost:8000/. No packages, backend, CDN or build required; use HT
 | `app.js` | 交互式 SVG 图谱、筛选与证据详情 / Graph, filters and details |
 | `data.json` | 主题、文献、关系及科学问题的主数据 / Canonical data |
 | `evidence.csv` | 文献证据导出 / Evidence export |
+| `questions.md` | 五个独立候选问题、研究边界、诊断实验 / Five alternatives and scope boundaries |
 | `papers.md` | GitHub 可直接阅读的双语文献索引 / Markdown fallback |
 | `methodology.md` | 检索、分类与证据维护标准 / Curation standards |
 | `validate.py` | 数据引用、重复 ID 与导出一致性校验 / Data validation |
