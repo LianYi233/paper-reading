@@ -8,6 +8,16 @@ Here, an aerial manipulator is a multirotor with an articulated arm and a grippe
 
 **47 篇文献**，23 篇期刊论文、16 篇会议论文、8 篇预印本，目录年份为 2026 的有 25 篇。相较 12 月 7 日的 43 篇版本，本版新增 4 篇。 / **47 papers** comprise 23 journal articles, 16 conference papers and 8 preprints. The index dates 25 to 2026. This revision adds four studies to the 43-paper edition of 7 December. [上一版 / Previous edition](https://github.com/LianYi233/paper-reading/tree/b1331f46b397d6a45b7de7e003d7e7e0bbf9a3af)
 
+## 申请书定位 · Proposal focus
+
+**建议题目为《视觉引导的低空作业机器人机臂协同抓取研究》。** 同一处夹爪偏差，有时能靠手臂微调消除，有时必须先移动机身。拟检验两项可测量的信息——抓取部位在特定方向上的定位不确定性，以及当前机臂构型沿该方向还能调整的距离——能否预测哪种分工更有利于完成抓取。两者都要随观察和动作更新。果实是一个验证对象，近景分辨夹持部位，冠层遥感提供远景候选区域。
+
+**Proposed focus: visually guided base–arm coordination for aerial grasping.** The same gripper error can be corrected by moving the arm in one posture and require base motion in another. Test whether directional uncertainty in grasp-site location and the remaining adjustment range of the base–arm configuration predict which response will complete the grasp. Update both as the robot sees and moves. Fruit grasping provides a concrete test, with crown-scale imagery supplying a candidate region and close views resolving the grasp site.
+
+**VLA 在哪一层参与协同？** 任务策略读取指令、图像和机臂状态，选择重观测、动臂、移机或联动，并给出短时位姿目标。飞控和关节控制器跟踪这些目标。可在同等示范预算、初始状态和扰动下比较经典视觉伺服与全身控制、仅输出末端目标的策略、直接预测机体和关节目标的策略、显式考虑定位误差与调整余量的策略。若画面相同而指令要求抓取不同目标，另行比较有无语言输入时的目标选对率。[Flying Hand](https://lecar-lab.github.io/flying_hand/) · [AIR-VLA+](https://arxiv.org/abs/2606.12859) · [全身 VLA 真机系统 / Whole-body VLA on hardware](https://arxiv.org/abs/2609.39670) · [AM-Bench](https://ambench.github.io/)
+
+**Where does the VLA contribute?** The task policy reads instructions, images and robot state, chooses a new view, an arm adjustment, a base move or coordinated motion, and specifies short-horizon pose targets. Flight and joint controllers track these targets. Match demonstration budgets across learned policies and match initial states and disturbances across all methods. Compare visual servoing with whole-body control, an end-effector-only policy, direct base-and-joint prediction, and a policy conditioned on uncertainty and adjustment range. When identical images admit different instructed targets, separately test target choice with and without language.
+
 ## 三个科学问题 · Three research questions
 
 | 科学问题 · Question | 输出与检验 · Output and test |
