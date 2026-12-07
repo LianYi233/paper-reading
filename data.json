@@ -1,304 +1,907 @@
 {
-  "titleZh": "飞行机械臂 VLA 研究图谱",
-  "titleEn": "Unmanned Aerial Manipulator · VLA Research Atlas",
-  "updated": "2026-12-02",
+  "titleZh": "飞行机械臂研究图谱",
+  "titleEn": "Aerial Manipulator Research Atlas",
+  "updated": "2026-12-07",
   "groups": [
     {
-      "id": "per",
-      "zh": "跨尺度操作感知",
-      "en": "Cross-scale manipulation perception",
-      "color": "#397ca8"
+      "id": "approach",
+      "zh": "飞行接近与目标状态",
+      "en": "Approach and target state",
+      "color": "#337993"
     },
     {
-      "id": "pol",
-      "zh": "语言引导动作生成",
-      "en": "Language-guided action generation",
-      "color": "#8967ab"
+      "id": "reach",
+      "zh": "定向接触与整机可达性",
+      "en": "Directional contact and reachability",
+      "color": "#3b7960"
     },
     {
-      "id": "ct",
-      "zh": "空中接触交互",
-      "en": "Aerial contact interaction",
-      "color": "#b47745"
-    },
-    {
-      "id": "air",
-      "zh": "飞行—操作协同",
-      "en": "Flight–arm coordination",
-      "color": "#299282"
+      "id": "interaction",
+      "zh": "接触、载荷与机臂协同",
+      "en": "Contact, payload and coordination",
+      "color": "#9b6038"
     }
   ],
   "topics": [
     {
-      "id": "per-scale",
-      "group": "per",
-      "zh": "机载—末端视觉切换",
-      "en": "Base-to-wrist visual transition",
-      "descZh": "从机载较广视野向末端近景过渡；研究接近与对准阶段，两路图像对目标相对位姿的贡献如何随距离、遮挡与本体运动改变。不研究卫星地理定位或通用遥感编码器。",
-      "descEn": "Study the transition from base-mounted wide views to wrist close-ups during approach and alignment; isolate the contribution of each view to relative target pose under range, occlusion and body motion. Excludes satellite localization and generic RS encoders.",
-      "metricZh": "分距离定位误差、对准率、视角依赖",
-      "metricEn": "Pose error by range, alignment rate, view reliance"
+      "id": "anchor",
+      "group": "approach",
+      "zh": "冠层线索与操作部位",
+      "en": "Canopy cues and target parts",
+      "descZh": "俯视影像可先指向树冠或候选枝簇。接近时用枝条连接关系、局部外观和机体位姿确认具体操作部位，保留易混淆的候选。",
+      "descEn": "Use overhead imagery to select a crown or branch cluster. During approach, use branch structure, local appearance and vehicle pose to resolve the intended contact part.",
+      "metricZh": "候选区域召回率、目标部位匹配率、首次可辨距离",
+      "metricEn": "Region recall, part matching accuracy, distance at first identification"
     },
     {
-      "id": "per-part",
-      "group": "per",
-      "zh": "操作部位与可供性",
-      "en": "Interaction parts & affordances",
-      "descZh": "由任务目标定位操作部位、相对几何与可执行动作；仅保留与抓取、采摘或精细接触直接相关的视觉证据。",
-      "descEn": "Ground task-specific interaction parts, relative geometry and executable actions for grasping, harvesting and contact.",
-      "metricZh": "部位误差、抓取位姿、条件成功率",
-      "metricEn": "Part error, grasp pose, conditional success"
+      "id": "motion",
+      "group": "approach",
+      "zh": "视差、遮挡与目标真运动",
+      "en": "Ego-motion and target motion",
+      "descZh": "机体倾转引起的视差、叶片遮挡和目标在世界坐标中的位移，会产生相似的画面变化。配准相机与机体后，用独立真值区分这些来源。",
+      "descEn": "Camera parallax, a moving occluder and physical displacement of the target can produce similar image motion. Register camera and base poses and use independent target ground truth.",
+      "metricZh": "世界系位置误差、误关联率、遮挡后恢复时间",
+      "metricEn": "World-frame error, identity switches, reacquisition time"
     },
     {
-      "id": "per-active",
-      "group": "per",
-      "zh": "操作约束下的主动观察",
-      "en": "Manipulation-constrained active views",
-      "descZh": "飞行基座或机械臂运动会改变可见性，也会改变操作工作空间。关注接触前局部视点选择，而非长距离航线规划。",
-      "descEn": "Base or arm motion changes both visibility and manipulation workspace. Focus on local pre-contact view selection, not long-range route planning.",
-      "metricZh": "遮挡率、可达率、额外位移",
-      "metricEn": "Occlusion, reachability, additional displacement"
+      "id": "forecast",
+      "group": "approach",
+      "zh": "接触时刻的状态预测",
+      "en": "State at contact time",
+      "descZh": "同一段观测配以不同接近方向或速度，考察预计接触时刻目标位置的变化，给出预测区间。刚性目标也进入对照。",
+      "descEn": "Condition the target position estimate at the expected contact time on the proposed approach direction and speed. Include rigid targets as a control.",
+      "metricZh": "接触时刻误差、预测区间覆盖率及宽度",
+      "metricEn": "Error at contact, prediction interval coverage and width"
     },
     {
-      "id": "pol-prompt",
-      "group": "pol",
-      "zh": "交互事件与语言子任务",
-      "en": "Interaction events & language subgoals",
-      "descZh": "在固定有限子任务集合内，根据对准、接触、脱离等已验证事件决定何时更新语言条件。高层 Agent 不必承担开放世界规划。",
-      "descEn": "Within a fixed subgoal vocabulary, update language on verified alignment, contact or detachment events; no open-world agent planning required.",
-      "metricZh": "切换误差、过早切换率、阶段成功率",
-      "metricEn": "Switch error, premature switching, stage success"
+      "id": "direction",
+      "group": "reach",
+      "zh": "接触点与允许入射方向",
+      "en": "Contact point and approach direction",
+      "descZh": "根据夹取或取样任务，给出末端接触点、夹具朝向与允许偏差。缩小可接受方向时，重新判断基座位姿与关节是否有解。",
+      "descEn": "Specify a contact point, tool orientation and tolerance for the task. Test base and joint configurations as the admissible approach cone narrows.",
+      "metricZh": "接触位置及角误差、方向约束满足率",
+      "metricEn": "Contact position and angle error, approach-cone satisfaction"
     },
     {
-      "id": "pol-adapt",
-      "group": "pol",
-      "zh": "状态条件化参数适配",
-      "en": "State-conditioned policy adaptation",
-      "descZh": "在同一 VLA 骨干与适配容量下，研究交互状态或载荷条件改变时哪些动作适配有益；PEFT 不等于推理压缩。",
-      "descEn": "Under a fixed VLA backbone and adaptation budget, study adaptation to interaction-state or payload changes; PEFT is not inference compression.",
-      "metricZh": "等参数预算成功率、跨状态误差",
-      "metricEn": "Matched-budget success, cross-state error"
+      "id": "clearance",
+      "group": "reach",
+      "zh": "整机扫掠与障碍净空",
+      "en": "Whole-body path clearance",
+      "descZh": "从预接触位姿到接触点检查整条路径，区分旋翼盘、机体、连杆和末端的占用空间。",
+      "descEn": "Check swept volumes of rotor disks, base, links and tool along the entire path from pre-contact to contact.",
+      "metricZh": "分部件最小净空、整机无碰撞接触率",
+      "metricEn": "Minimum clearance by component, collision-free contact rate"
     },
     {
-      "id": "pol-chunk",
-      "group": "pol",
-      "zh": "末端动作接口与动作块",
-      "en": "End-effector interface & action chunks",
-      "descZh": "以末端位姿、夹爪或已有控制器接受的目标为动作接口，研究连续动作块的生成、执行和修正。",
-      "descEn": "Use end-effector targets, gripper commands or supported controller targets to study chunk generation, execution and revision.",
-      "metricZh": "末端轨迹误差、动作块执行误差",
-      "metricEn": "End-effector and chunk execution errors"
+      "id": "margin",
+      "group": "reach",
+      "zh": "伸臂条件与控制余量",
+      "en": "Arm extension and control margin",
+      "descZh": "基座的位置和倾角共同改变可用臂展与推力余量。把目标位置的不确定性带入伸臂判断，记录拒绝、绕至另一侧或再观测的条件。",
+      "descEn": "Base pose affects both arm reach and available thrust. Propagate target uncertainty into the decision to extend, reposition or observe again.",
+      "metricZh": "可行性误判率、最小推力余量、有效伸臂窗口",
+      "metricEn": "False-feasible rate, minimum thrust margin, feasible extension window"
     },
     {
-      "id": "ct-state",
-      "group": "ct",
-      "zh": "浮动基座下的接触辨识",
-      "en": "Contact state under base motion",
-      "descZh": "区分基座扰动、视觉遮挡和真实接触事件。以可获得的本体状态和接触传感为依据，不使用部署时不可用的真值。",
-      "descEn": "Disambiguate base disturbance, occlusion and actual contact using available proprioceptive and contact observations; reserve privileged state for labels.",
-      "metricZh": "事件 F1、检测延迟、误报率",
-      "metricEn": "Event F1, detection latency, false alarms"
+      "id": "event",
+      "group": "interaction",
+      "zh": "接触、承载与脱离事件",
+      "en": "Contact, load transfer and release",
+      "descZh": "区分首次接触、夹持、物体脱离原支撑以及最终放下的时刻。接触力变化与载荷转移可以发生在不同时刻。",
+      "descEn": "Distinguish first touch, grasp closure, detachment from support and later release. Contact-force changes and load transfer can occur at different times.",
+      "metricZh": "相位切换延迟、峰值接触力、误触发率",
+      "metricEn": "Event latency, peak contact force, false triggers"
     },
     {
-      "id": "ct-force",
-      "group": "ct",
-      "zh": "力反馈与柔顺动作修正",
-      "en": "Force feedback & compliant correction",
-      "descZh": "在既有低层控制器和可用力信号下，用反馈修正局部动作目标，区分力传感、力估计与真正闭环力控。",
-      "descEn": "Revise local action targets using available force signals and a fixed low-level controller; distinguish sensing, estimation and actual force feedback control.",
-      "metricZh": "峰值力、超调、脱离/抓取成功率",
-      "metricEn": "Peak force, overshoot, detachment/grasp success"
+      "id": "inertia",
+      "group": "interaction",
+      "zh": "载荷质量与重心偏置",
+      "en": "Payload mass and centre of mass",
+      "descZh": "总质量改变悬停推力。相同质量的物体因抓点或臂姿不同，也可产生不同的偏心力矩。检验用何种观测可以分辨这些影响。",
+      "descEn": "Mass changes the required hover thrust. At equal mass, grasp location and arm pose alter the moment about the base. Test what the sensors can distinguish.",
+      "metricZh": "质量与重心估计误差、姿态峰值、推力饱和时长",
+      "metricEn": "Mass and CoM error, peak attitude excursion, saturation duration"
     },
     {
-      "id": "ct-rate",
-      "group": "ct",
-      "zh": "接触触发的动作更新",
-      "en": "Contact-triggered action updates",
-      "descZh": "研究低频 VLA 动作块与高频接触事件之间的时序不匹配；比较固定、缩短和事件触发执行长度。",
-      "descEn": "Study the mismatch between slow VLA chunks and fast contact events; compare fixed, shortened and event-triggered execution horizons.",
-      "metricZh": "响应延迟、推理次数、接触成功率",
-      "metricEn": "Response latency, inference count, contact success"
-    },
-    {
-      "id": "air-body",
-      "group": "air",
-      "zh": "浮动基座与载荷变化",
-      "en": "Floating base & payload shifts",
-      "descZh": "无人机和机械臂动力学耦合，抓取载荷改变基座与末端的跟踪难度。区分学习策略误差与底层控制误差。",
-      "descEn": "Coupled base/arm dynamics and payload changes affect tracking; distinguish learned-policy error from low-level tracking error.",
-      "metricZh": "机体姿态、末端跟踪、负载条件成功率",
-      "metricEn": "Attitude, tracking, payload-conditioned success"
-    },
-    {
-      "id": "air-whole",
-      "group": "air",
-      "zh": "局部可达域与动作分配",
-      "en": "Local reachability & motion allocation",
-      "descZh": "在给定末端任务和现有底层控制下选择基座微调或臂运动，考虑逆运动学、碰撞、可见性和控制裕度。",
-      "descEn": "Allocate local base corrections and arm motion with fixed low-level control under IK, collision, visibility and control-margin constraints.",
-      "metricZh": "可达率、基座移动量、末端跟踪误差",
-      "metricEn": "Reachability, base motion, tracking error"
-    },
-    {
-      "id": "air-bench",
-      "group": "air",
-      "zh": "空中操作数据与评测",
-      "en": "Aerial manipulation datasets & evaluation",
-      "descZh": "以 AM-Bench、AIR-VLA 等物理仿真基准和真实空中操作工作为实验参照；区分同一任务的各阶段、策略与控制器。",
-      "descEn": "Use physical aerial-manipulation benchmarks and real aerial studies as references; distinguish stages, policies and controllers.",
-      "metricZh": "分阶段成功率、扰动鲁棒性、控制误差",
-      "metricEn": "Stage success, disturbance robustness, control error"
+      "id": "recovery",
+      "group": "interaction",
+      "zh": "机臂动作分配与抓后恢复",
+      "en": "Base–arm allocation and recovery",
+      "descZh": "保持相同的末端任务，比较由机体补偿、机械臂回收或两者共同调整时，接触和飞行恢复各自付出的代价。",
+      "descEn": "Hold the tool task fixed and compare base compensation, arm retraction and coordinated motion during contact and recovery.",
+      "metricZh": "接触力误差、末端漂移、抓后高度损失、恢复时间",
+      "metricEn": "Force error, tool drift, post-grasp height loss, settling time"
     }
   ],
   "edges": [
     {
-      "a": "per-scale",
-      "b": "per-part",
-      "zh": "远近视觉证据递进",
-      "en": "Far-to-near evidence",
+      "a": "anchor",
+      "b": "motion",
+      "zh": "部位关联约束运动估计",
+      "en": "Part association constrains motion estimation",
       "kind": "editorial thematic link"
     },
     {
-      "a": "per-scale",
-      "b": "per-active",
-      "zh": "观测条件变化",
-      "en": "Changing observation conditions",
+      "a": "motion",
+      "b": "forecast",
+      "zh": "世界系运动用于短时预测",
+      "en": "World-frame motion supports prediction",
       "kind": "editorial thematic link"
     },
     {
-      "a": "per-part",
-      "b": "pol-prompt",
-      "zh": "操作目标条件",
-      "en": "Grounded subgoals",
+      "a": "forecast",
+      "b": "margin",
+      "zh": "不确定性改变伸臂窗口",
+      "en": "Uncertainty changes the extension window",
       "kind": "editorial thematic link"
     },
     {
-      "a": "per-part",
-      "b": "pol-chunk",
-      "zh": "几何到动作",
-      "en": "Geometry to action",
+      "a": "direction",
+      "b": "clearance",
+      "zh": "允许方向限定接近通道",
+      "en": "Tool direction constrains the approach corridor",
       "kind": "editorial thematic link"
     },
     {
-      "a": "per-active",
-      "b": "air-whole",
-      "zh": "视点与可达域",
-      "en": "View and workspace",
+      "a": "clearance",
+      "b": "margin",
+      "zh": "整机净空限制基座与臂展",
+      "en": "Clearance constrains base pose and reach",
       "kind": "editorial thematic link"
     },
     {
-      "a": "per-scale",
-      "b": "ct-state",
-      "zh": "近景遮挡与接触歧义",
-      "en": "Near-view occlusion and contact ambiguity",
+      "a": "margin",
+      "b": "event",
+      "zh": "伸臂条件确定接触初态",
+      "en": "Extension conditions set the initial contact state",
       "kind": "editorial thematic link"
     },
     {
-      "a": "pol-prompt",
-      "b": "ct-state",
-      "zh": "物理事件验证",
-      "en": "Physical event verification",
+      "a": "event",
+      "b": "inertia",
+      "zh": "脱离支撑后载荷转移",
+      "en": "Support detachment transfers the load",
       "kind": "editorial thematic link"
     },
     {
-      "a": "pol-prompt",
-      "b": "pol-adapt",
-      "zh": "语言与状态条件",
-      "en": "Language and state conditioning",
+      "a": "inertia",
+      "b": "recovery",
+      "zh": "偏心力矩影响恢复",
+      "en": "Eccentric loading affects recovery",
       "kind": "editorial thematic link"
+    }
+  ],
+  "handoffs": [
+    {
+      "a": "q1",
+      "b": "q2",
+      "zh": "目标状态预测及其不确定性",
+      "en": "Predicted target state and its uncertainty"
     },
     {
-      "a": "pol-adapt",
-      "b": "pol-chunk",
-      "zh": "动作适配接口",
-      "en": "Action adaptation interface",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "pol-chunk",
-      "b": "ct-rate",
-      "zh": "执行时域",
-      "en": "Execution horizon",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "ct-state",
-      "b": "ct-force",
-      "zh": "接触状态与反馈",
-      "en": "Contact state and feedback",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "ct-state",
-      "b": "ct-rate",
-      "zh": "事件触发",
-      "en": "Event trigger",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "ct-force",
-      "b": "ct-rate",
-      "zh": "快反馈修正",
-      "en": "Fast feedback correction",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "ct-force",
-      "b": "air-body",
-      "zh": "接触反力与扰动",
-      "en": "Reaction forces and disturbance",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "air-body",
-      "b": "pol-adapt",
-      "zh": "载荷与动态适配",
-      "en": "Payload and dynamics adaptation",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "air-body",
-      "b": "air-whole",
-      "zh": "异构本体耦合",
-      "en": "Embodiment coupling",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "air-whole",
-      "b": "pol-chunk",
-      "zh": "末端目标执行",
-      "en": "End-effector target execution",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "air-whole",
-      "b": "air-bench",
-      "zh": "控制评测",
-      "en": "Control evaluation",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "ct-force",
-      "b": "air-bench",
-      "zh": "接触任务评测",
-      "en": "Contact-task evaluation",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "pol-chunk",
-      "b": "air-bench",
-      "zh": "策略评测",
-      "en": "Policy evaluation",
-      "kind": "editorial thematic link"
+      "a": "q2",
+      "b": "q3",
+      "zh": "可行的接近位姿与伸臂条件",
+      "en": "Feasible approach poses and conditions for arm extension"
     }
   ],
   "papers": [
     {
+      "id": "gravel2026",
+      "year": 2026,
+      "venue": "Canadian Journal of Remote Sensing",
+      "type": "journal",
+      "scope": "adjacent",
+      "title": "Mapping canopy foliar functional traits in a mixed temperate forest using imaging spectroscopy",
+      "zh": "航空成像光谱与无人机树冠采样的叶片性状制图",
+      "url": "https://doi.org/10.1080/07038992.2025.2608440",
+      "authors": "Alice Gravel et al.",
+      "summaryZh": "把无人机采集的冠顶向阳叶片与树冠尺度航空光谱配对，估计叶片性状及其不确定性。为“先选对树冠，再测到指定样本”提供真实的遥感任务。",
+      "summaryEn": "Pairs sunlit, UAV-collected crown-top leaves with crown-level airborne spectra to map foliar traits and uncertainty. This is a real use for linking a crown to physical samples.",
+      "boundaryZh": "文中估计的是性状图的不确定性。预测接触点的位置需要另一种真值，以及对近距相机和机体运动的观测。",
+      "boundaryEn": "Uncertainty here describes trait mapping. Contact-point prediction needs different ground truth and observations of local camera and base motion.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "topics": [
+        "anchor"
+      ]
+    },
+    {
+      "id": "deleaves",
+      "year": 2020,
+      "venue": "Journal of Unmanned Vehicle Systems",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "The DeLeaves: a UAV device for efficient tree canopy sampling",
+      "zh": "DeLeaves 无人机冠层枝叶取样器",
+      "url": "https://doi.org/10.1139/juvs-2020-0005",
+      "authors": "Guillaume Charron et al.",
+      "summaryZh": "报告野外冠层取样。向下伸出的取样杆使飞行器能悬停在冠层上方；作者记录杆长与桨流引起的枝条运动、摆动频率及可及深度的关系。",
+      "summaryEn": "Reports field canopy sampling with a downward-reaching tool. The authors relate rod length to prop-wash-induced branch motion, pendulum oscillation and reach below the aircraft.",
+      "boundaryZh": "使用悬挂取样器和操作者。其气流与距离观察提供设计依据，不能直接转用为多关节臂对任意枝果的位移模型。",
+      "boundaryEn": "The operator-guided suspended sampler supports a design trade-off. Its stand-off observations require validation on an articulated arm and a different branch or fruit.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "evidenceUrl": "https://r-libre.teluq.ca/2194/1/Charron%20et%20al%202020.pdf",
+      "topics": [
+        "anchor",
+        "motion",
+        "clearance"
+      ]
+    },
+    {
+      "id": "thomas2014ibvs",
+      "year": 2014,
+      "venue": "IEEE ICRA",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "Toward Image Based Visual Servoing for Aerial Grasping and Perching",
+      "zh": "面向空中抓取与栖停的图像视觉伺服",
+      "url": "https://doi.org/10.1109/ICRA.2014.6907149",
+      "authors": "Justin Thomas, Giuseppe Loianno, Koushil Sreenath, Vijay Kumar",
+      "summaryZh": "利用机载单目相机观测圆柱特征，在图像空间建立含飞行二阶动力学的控制律，研究接近过程中可执行的视觉轨迹。",
+      "summaryEn": "A monocular camera observes cylindrical features. A second-order image-space model relates feature trajectories to quadrotor motion during approach.",
+      "boundaryZh": "研究限定在矢状平面和具有已知几何特征的目标，可作为闭环视觉基线。",
+      "boundaryEn": "The sagittal-plane model and known cylindrical geometry define the scope of this visual-servo baseline.",
+      "boundaryKind": "author-reported",
+      "evidenceUrl": "https://hybrid-robotics.berkeley.edu/publications/ICRA2014.pdf",
+      "checked": "2026-12-07",
+      "topics": [
+        "motion",
+        "direction"
+      ]
+    },
+    {
+      "id": "zhang2023chatpm",
+      "year": 2023,
+      "venue": "IEEE Robotics and Automation Letters 8(12), 8114–8121",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "Grasping Lightweight Objects With Chat-PM: A Rotorwash-Aware Motion Planning Method",
+      "zh": "考虑旋翼气流的轻物体抓取运动规划",
+      "url": "https://doi.org/10.1109/LRA.2023.3325759",
+      "authors": "Lixian Zhang, Chengzhe Han, Yimin Zhu, Yifei Dong, Xiaoyu Ji, Zhenting Zhao, Jianan Yang",
+      "summaryZh": "在配备机械臂的空地混合平台上，用计算流体力学估计旋翼流场，以非线性模型预测控制调节推力和姿态，规划使气流减弱或避开轻质目标的接近路径。",
+      "summaryEn": "On a hybrid aerial–terrestrial manipulator, CFD models rotorwash in flight and surface modes. The planner and nonlinear MPC adjust thrust, pose and the approach path to reduce or redirect flow at lightweight targets.",
+      "boundaryZh": "实验支持通过接近动作减轻气流干扰。视觉估计中如何分辨相机运动、目标运动及其成因，属于另一个可检验的问题。",
+      "boundaryEn": "The experiments support reducing wake interference by changing the approach. Attribution of observed image motion to camera motion or target displacement requires a separate evaluation.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "topics": [
+        "motion",
+        "forecast"
+      ]
+    },
+    {
+      "id": "softdrone",
+      "year": 2024,
+      "venue": "npj Robotics 2, 5",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "High-speed aerial grasping using a soft drone with onboard perception",
+      "zh": "基于机载感知的软体无人机高速抓取",
+      "url": "https://doi.org/10.1038/s44182-024-00012-1",
+      "authors": "Samuel Ubellacker, Aaron Ray, James M. Bern, Jared Strader, Luca Carlone",
+      "summaryZh": "将机体视觉惯性里程计、目标语义关键点及位姿估计变换到世界坐标系，以固定时间窗平滑器和近似恒速模型估算目标速度。目标短时出视场时，仍能使用先前估计规划抓取。",
+      "summaryEn": "The system combines visual–inertial odometry and semantic keypoint-based object poses in the world frame. A fixed-lag smoother with a near-constant-velocity model supplies target state estimates for grasp planning across short losses of visibility.",
+      "boundaryZh": "静止物体的高速抓取使用纯机载感知。移动平台上的目标使用了动捕。依赖已知目标的几何和视觉特征，不能把两组结果合并成纯视觉动态抓取结果。",
+      "boundaryEn": "Onboard-only high-speed grasps used stationary targets. Moving-platform experiments used motion capture. The visual estimator requires prior object geometry and visual features.",
+      "boundaryKind": "author-reported",
+      "evidenceUrl": "https://www.nature.com/articles/s44182-024-00012-1",
+      "checked": "2026-12-07",
+      "topics": [
+        "motion",
+        "forecast"
+      ]
+    },
+    {
+      "id": "softplatform",
+      "year": 2025,
+      "venue": "8th Conference on Robot Learning (CoRL 2024), PMLR 270 (2025), 3094–3106",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "An Open-Source Soft Robotic Platform for Autonomous Aerial Manipulation in the Wild",
+      "zh": "面向野外自主空中操作的开源软体机器人平台",
+      "url": "https://proceedings.mlr.press/v270/bauer25a.html",
+      "authors": "Erik Bauer, Marc Blöchlinger, Pascal Strauch, Arman Raayatsanati, Cavelti Curdin, Robert K. Katzschmann",
+      "summaryZh": "平台在搜索区内飞行，操作者在机载视频中点选对象后，系统用 SAM 2 和深度图跟踪目标并更新抓取点，接近时进一步细化位姿。",
+      "summaryEn": "The platform searches a region, receives an operator click on the target, and uses SAM 2 and depth to track the target and refine its pose during approach.",
+      "boundaryZh": "第4.4节明确指出下洗可能使已出视场的目标移位。多数试验通过增加表面摩擦或固定支撑减轻该问题。论文没有给出柔性果实在不同航迹下的位移真值。",
+      "boundaryEn": "Section 4.4 states that rotorwash can displace an object after it leaves the camera view. Most test objects were placed on higher-friction surfaces or fixed supports. The reported tests do not quantify fruit motion across flight paths.",
+      "boundaryKind": "author-reported",
+      "evidenceUrl": "https://arxiv.org/html/2409.07662v2",
+      "checked": "2026-12-07",
+      "topics": [
+        "anchor",
+        "motion",
+        "forecast"
+      ]
+    },
+    {
+      "id": "avocado",
+      "year": 2026,
+      "venue": "Advanced Robotics Research 2(1), e202500003 (online 2025, issue 2026)",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation",
+      "zh": "视觉辅助的空中双臂牛油果采摘",
+      "url": "https://doi.org/10.1002/adrr.202500003",
+      "authors": "Zhichao Liu, Jingzong Zhou, Caio Mucchiani, Konstantinos Karydis",
+      "summaryZh": "由视觉估计牛油果位姿，以固定偏移推算果梗抓取点，一臂固定果梗、另一臂抓住并旋转果实。作者分别测试子系统和整机。",
+      "summaryEn": "Vision estimates fruit pose and derives a peduncle grasp point from an offset. One arm fixes the peduncle and the other twists the fruit. Component and integrated trials used different setups.",
+      "boundaryZh": "第4.3节指出检测完成后未持续更新果实位姿，环境风以及可能的机体气流会使估计失效。第4.4节整机试验由人操控无人机接近人工果实，当次未观察到下洗或地效。",
+      "boundaryEn": "Section 4.3 reports no pose update after detection and identifies ambient wind and possible UAV airflow as error sources. Section 4.4 reports a manually piloted integrated approach to an artificial avocado, with no observed downwash or ground effect in that trial.",
+      "boundaryKind": "author-reported",
+      "evidenceUrl": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adrr.202500003",
+      "checked": "2026-12-07",
+      "topics": [
+        "anchor",
+        "forecast",
+        "direction",
+        "event"
+      ]
+    },
+    {
+      "id": "carvajal2026hybrid",
+      "year": 2026,
+      "venue": "Control Engineering Practice 172, 106967",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "A hybrid bio-inspired visual servoing strategy for aerial grasping of static and moving targets",
+      "zh": "面向静止与运动目标空中抓取的混合仿生视觉伺服",
+      "url": "https://doi.org/10.1016/j.conengprac.2026.106967",
+      "authors": "Christian P. Carvajal, Víctor H. Andaluz, Flavio Roberti, José Varela-Aldás, Ricardo Carelli",
+      "summaryZh": "机载相机提供图像特征与空间位姿反馈，协调飞行和末端执行器运动，兼顾目标可见性和末端定位。实机完成对运动地面目标的抓取。",
+      "summaryEn": "A body-mounted camera feeds image- and position-based visual servoing. Flight and arm motions jointly maintain visibility and position the gripper. The authors report grasping moving ground targets with the physical system.",
+      "boundaryZh": "这里的实验直接支持闭环跟随运动目标。针对操纵对象受飞行动作诱发的位移，还需单独干预旋翼或航迹，并验证预测的接触时刻状态。",
+      "boundaryEn": "The experiments establish closed-loop interception of moving ground targets. Establishing action-induced target displacement would require a controlled intervention on the approach or wake and a contact-time prediction test.",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://www.sciencedirect.com/science/article/pii/S096706612600211X",
+      "checked": "2026-12-07",
+      "topics": [
+        "motion",
+        "forecast"
+      ]
+    },
+    {
+      "id": "singh2026aerograb",
+      "year": 2026,
+      "venue": "IEEE/RSJ IROS 2026 (author project)",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments",
+      "zh": "面向杂乱环境空中抓取的统一框架",
+      "url": "https://aerograb.github.io/",
+      "authors": "Shivansh Pratap Singh, Naveen Sudheer Nair, Samaksh Ujjawal, Sarthak Mishra, Soham Patil, Rishabh Dev Yadav, Spandan Roy",
+      "summaryZh": "将语言指令拆为场景上下文和目标。系统在目标被遮挡或抓取不可行时继续环绕，利用 RGB-D 多视角观测、逆运动学和全机碰撞检查选择可执行抓取。",
+      "summaryEn": "A language command specifies context and object. The platform searches and orbits, updates RGB-D evidence, and filters grasp candidates using inverse kinematics and whole-body collision tests.",
+      "boundaryZh": "实验场景为杂乱桌面、窗口和货架，直接评估了视角变化下的目标关联与抓取。果园俯视区域到具体果实的身份保持，以及飞行动作引发的目标状态变化，可另设实验验证。",
+      "boundaryEn": "Experiments cover tabletop clutter, window access and shelves, including association across viewpoint changes. Orchard-overview-to-fruit identity transfer and action-induced target motion require distinct controlled tests.",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://arxiv.org/html/2603.15097v1",
+      "checked": "2026-12-07",
+      "topics": [
+        "anchor",
+        "direction",
+        "clearance"
+      ]
+    },
+    {
+      "id": "zou2026adapt",
+      "year": 2026,
+      "venue": "ISPRS Journal of Photogrammetry and Remote Sensing 240, 302–319",
+      "type": "journal",
+      "scope": "transfer",
+      "title": "ADAPT-Tracker: Adaptive dynamic perception and trajectory-consistent network for aerial multi-object tracking",
+      "zh": "面向航拍多目标跟踪的自适应动态感知与轨迹一致性网络",
+      "url": "https://doi.org/10.1016/j.isprsjprs.2026.07.010",
+      "authors": "Jian Zou, Ke Liu, Wei Zhang, Qiang Li, Qi Wang",
+      "summaryZh": "针对无人机自运动、目标机动和间歇漏检对航拍轨迹的干扰，结合感知尺度变化的表征与高阶几何轨迹修正。可为远景阶段的实例身份维持提供跟踪基线。",
+      "summaryEn": "The aerial tracker combines scale-aware visual features with higher-order geometric trajectory refinement under UAV ego-motion, target maneuvers and intermittent detections. It provides a candidate baseline for identity tracking in wide views.",
+      "boundaryZh": "论文评估航拍多目标跟踪。由二维轨迹一致性推断抓取时刻的三维操作部位状态，或归因旋翼扰动，均需额外状态测量和干预对照。",
+      "boundaryEn": "The evaluation concerns aerial multi-object tracks. Contact-time 3D part states and rotor-induced motion attribution require additional state measurements and interventions.",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://www.sciencedirect.com/science/article/pii/S0924271626003576",
+      "checked": "2026-12-07",
+      "topics": [
+        "motion"
+      ]
+    },
+    {
+      "id": "yang2026cotton",
+      "year": 2026,
+      "venue": "Agriculture 16(22), 2513",
+      "type": "journal",
+      "scope": "adjacent",
+      "title": "Wind-Induced Response Characteristics of Cotton Seedlings Under Multi-Rotor Plant-Protection UAV Downwash Airflow",
+      "zh": "多旋翼植保无人机下洗气流作用下棉苗的风致运动响应",
+      "url": "https://doi.org/10.3390/agriculture16222513",
+      "authors": "Fengbo Yang, Mingwei Di, Zhiwei Li, Guangyao Zhang, Hongping Zhou",
+      "summaryZh": "使用双目高速摄影，测量三株51日龄棉苗分别处于单旋翼下方、相邻旋翼中点和机身中心下方时，不同冠层的姿态、加速度与运动轨迹。",
+      "summaryEn": "Stereo high-speed imaging quantified layer-specific orientation, acceleration and trajectories of three 51-day-old cotton seedlings at three positions beneath a quadrotor.",
+      "boundaryZh": "实测支持特定试验条件下旋翼下洗与柔性叶片运动的关系。试验对象及结构与柠檬枝条不同，迁移时应独立测量果实或果梗位移以及遮挡变化。",
+      "boundaryEn": "The measurements concern cotton foliage in the tested setup. Transfer to citrus requires separate fruit or peduncle trajectories and occlusion measurements under the intended approach conditions.",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://www.mdpi.com/2077-0472/16/22/2513",
+      "checked": "2026-12-07",
+      "topics": [
+        "motion",
+        "forecast"
+      ]
+    },
+    {
+      "id": "amiri2026",
+      "year": 2026,
+      "venue": "IEEE/ASME Transactions on Mechatronics",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "Strain-Parameterized Coupled Dynamics and Dual-Camera Visual Servoing for Aerial Continuum Manipulators",
+      "zh": "空中连续体机械臂的耦合动力学与双相机视觉伺服",
+      "url": "https://doi.org/10.1109/TMECH.2026.3739180",
+      "authors": "Niloufar Amiri and Farrokh Janabi-Sharifi",
+      "summaryZh": "用全局与局部相机引导视觉伺服，并对基座和连续体臂的动力学耦合建模。实验 A、B 保持基座固定，C 使机体与臂同时运动。",
+      "summaryEn": "Combines supervisory and local visual servoing with coupled base–continuum-arm dynamics. Tests A and B fix the base, while C moves the vehicle and arm together.",
+      "boundaryZh": "特征对准与相机视野管理提供自运动补偿对照；柔性目标在接触前的世界系运动须另行观测。",
+      "boundaryEn": "Feature alignment and field-of-view management provide an ego-motion comparator. Pre-contact world-frame motion of a flexible target requires separate measurements.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "evidenceUrl": "https://arxiv.org/html/2603.23333v1",
+      "topics": [
+        "motion",
+        "margin"
+      ]
+    },
+    {
+      "id": "shaking",
+      "year": 2025,
+      "venue": "IEEE/ASME Transactions on Mechatronics (online 2024, issue 2025)",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "Controlled Shaking of Trees With an Aerial Manipulator",
+      "zh": "飞行机械臂对树体的受控振动激励",
+      "url": "https://doi.org/10.1109/TMECH.2024.3410167",
+      "authors": "Antonio González-Morgado et al.",
+      "summaryZh": "抓住树体后施加自激振动，研究抓点和控制增益怎样改变振幅和频率，并与单自由度近似模型比较。",
+      "summaryEn": "After grasping the tree, an oscillatory controller excites it. Experiments examine how grasp point and controller gain affect amplitude and frequency against a one-degree-of-freedom model.",
+      "boundaryZh": "属于工具已经施力的阶段。用于检验枝体力学先验；它没有测量自由飞行接近时单由气流引起的目标位置变化。",
+      "boundaryEn": "The tool is in contact. Results inform a compliant-branch model but do not measure target displacement induced by airflow alone during free flight.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "evidenceUrl": "https://ieeexplore.ieee.org/abstract/document/10558713",
+      "topics": [
+        "event"
+      ]
+    },
+    {
+      "id": "zhanwild",
+      "year": 2026,
+      "venue": "arXiv:2609.30521",
+      "type": "preprint",
+      "scope": "aerial",
+      "title": "Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control",
+      "zh": "机载感知、策略学习与全身控制的户外空中操作",
+      "url": "https://arxiv.org/abs/2609.30521",
+      "authors": "Yuanzhu Zhan et al.",
+      "summaryZh": "用室内示范学习末端轨迹，结合全身预测控制；部署到户外时用机载激光惯导，作者报告室内五次、户外三次插入试验均完成。",
+      "summaryEn": "A policy trained on indoor demonstrations supplies end-effector references to whole-body MPC. With onboard lidar–inertial odometry outdoors, the authors report five successful indoor and three successful outdoor insertions.",
+      "boundaryZh": "实机展示集中于插入任务；作者在结论中提出扩展至更多操作和更具挑战的户外条件。",
+      "boundaryEn": "Hardware evaluation focuses on insertion. The authors propose testing more tasks and more challenging outdoor conditions.",
+      "boundaryKind": "author-reported",
+      "checked": "2026-12-07",
+      "topics": [
+        "direction",
+        "recovery"
+      ]
+    },
+    {
+      "id": "flybycode",
+      "year": 2026,
+      "venue": "arXiv:2610.12549",
+      "type": "preprint",
+      "scope": "aerial",
+      "title": "Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback",
+      "zh": "Fly-by-Code 空中操作的主动查看与物理探测",
+      "url": "https://arxiv.org/abs/2610.12549",
+      "authors": "Jaewoo Lee et al.",
+      "summaryZh": "在仿真中生成额外的观察或物理探测程序，检查执行结果和失败原因。将改进后的任务程序部署到真机，演示多阶段操作。",
+      "summaryEn": "Generates additional viewpoints or physical probes in simulation to diagnose execution. The refined task programs are deployed on hardware for multistage manipulation.",
+      "boundaryZh": "主要证据是任务执行后的诊断与程序修订。用它比较“是否需要新观测”时，要与接触前实时状态预测、接触力闭环分别计量。",
+      "boundaryEn": "The diagnostic program is run after an attempt. Evaluate its observation choices separately from real-time pre-contact forecasts and feedback force control.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "evidenceUrl": "https://fly-by-code.github.io/",
+      "topics": [
+        "anchor",
+        "event"
+      ]
+    },
+    {
+      "id": "tognon2018control",
+      "year": 2018,
+      "venue": "IEEE Robotics and Automation Letters",
+      "type": "journal",
+      "title": "Control-Aware Motion Planning for Task-Constrained Aerial Manipulation",
+      "zh": "面向任务约束空中操作的控制感知运动规划",
+      "url": "https://doi.org/10.1109/LRA.2018.2803206",
+      "authors": "Marco Tognon, Elisabetta Cataldi, Hermes Amadeus Tello Chavez, Gianluca Antonelli, Juan Cortés, Antonio Franchi",
+      "summaryZh": "在管道外表面检测仿真中，探头沿管壁移动并保持垂直。规划器在低维任务空间采样，以二阶逆运动学和动力学跟踪器预测各段全身运动，筛除会碰撞或产生过大跟踪误差的路径。",
+      "summaryEn": "In a simulated pipe inspection, the probe moves along the pipe while remaining perpendicular to its surface. Sampling in task space and rolling out the tracking controller lets the planner reject whole-body paths with collisions or excessive tracking error.",
+      "boundaryZh": "作者以多向推力六旋翼和两关节臂进行仿真，实机验证列为后续工作。",
+      "boundaryEn": "The authors tested a multidirectional-thrust hexarotor and two-joint arm in simulation and identify hardware experiments as future work.",
+      "boundaryKind": "author-reported",
+      "scope": "aerial",
+      "checked": "2026-12-07",
+      "topics": [
+        "direction",
+        "clearance",
+        "margin"
+      ]
+    },
+    {
+      "id": "bodie2019inspection",
+      "year": 2019,
+      "venue": "Robotics: Science and Systems (RSS)",
+      "type": "conference",
+      "title": "An Omnidirectional Aerial Manipulation Platform for Contact-Based Inspection",
+      "zh": "面向接触式检测的全向空中操作平台",
+      "url": "https://doi.org/10.15607/RSS.2019.XV.019",
+      "authors": "Karen Bodie, Maximilian Brunner, Michael Pantic, Stefan Walser, Patrick Pfändler, Ueli Angst, Roland Siegwart, Juan Nieto",
+      "summaryZh": "机载深度相机在候选接触点附近拟合平面，据此使刚性工具轴与表面法线对齐并沿切线移动。全向倾转旋翼平台完成了推滑与混凝土接触式检测实验。",
+      "summaryEn": "The onboard depth camera fits a plane near a candidate contact point, aligning the rigid tool with the local normal and setting a tangential direction for sliding. The tilt-rotor platform demonstrated push-and-slide contact and concrete inspection.",
+      "boundaryZh": "作者报告，基于动量的估计器会把壁面和地面气动效应计入接触力，并将整座结构的建图和覆盖规划列为后续工作。",
+      "boundaryEn": "The authors report that the wrench estimator includes wall and ground aerodynamic effects in its contact-force estimate. Mapping and coverage planning for complete structures are future work.",
+      "boundaryKind": "author-reported",
+      "scope": "aerial",
+      "checked": "2026-12-07",
+      "topics": [
+        "direction",
+        "event"
+      ]
+    },
+    {
+      "id": "welde2021dynamically",
+      "year": 2021,
+      "venue": "IEEE Robotics and Automation Letters",
+      "type": "journal",
+      "title": "Dynamically Feasible Task Space Planning for Underactuated Aerial Manipulators",
+      "zh": "欠驱动空中机械臂的动力学可行任务空间规划",
+      "url": "https://doi.org/10.1109/LRA.2021.3051572",
+      "authors": "Jake Welde, James Paulos, Vijay Kumar",
+      "summaryZh": "对四旋翼与多关节臂联合建模，从给定的末端任务轨迹求相应的微分平坦输出轨迹族。一个四旋翼携两关节臂的仿真展示了在满足欠驱动约束时跟踪六自由度任务。",
+      "summaryEn": "For a quadrotor carrying an articulated arm, the authors derive a family of flat-output trajectories for a prescribed end-effector task. One simulation shows how a two-joint arm and quadrotor jointly follow a six-DoF task under the underactuation constraints.",
+      "boundaryZh": "论文在仿真中验证方法，将环境接触模式和不可忽略的外部力与力矩列为后续研究。",
+      "boundaryEn": "Validation is in simulation. The authors identify environmental contact modes and substantial external wrenches as future extensions.",
+      "boundaryKind": "author-reported",
+      "scope": "aerial",
+      "checked": "2026-12-07",
+      "topics": [
+        "direction",
+        "margin"
+      ]
+    },
+    {
+      "id": "hui2023equilibrium",
+      "year": 2023,
+      "venue": "IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM)",
+      "type": "conference",
+      "title": "Static-Equilibrium Oriented Interaction Force Modeling and Control of Aerial Manipulation with Uni-Directional Thrust Multirotors",
+      "zh": "单向推力多旋翼空中操作的静力平衡交互力建模与控制",
+      "url": "https://doi.org/10.1109/AIM46323.2023.10196117",
+      "authors": "Tong Hui, Matteo Fumagalli",
+      "summaryZh": "对于四旋翼与单关节臂在倾斜平面上的单点接触，作者从力与力矩平衡推导出机身姿态、臂构型和表面倾角如何限制指定方向上的作用力，并分析奇异工作点。",
+      "summaryEn": "A static force and moment balance for a quadrotor and one-joint arm relates feasible force in a specified direction to vehicle attitude, arm configuration and work-surface slope. The analysis identifies singular operating conditions.",
+      "boundaryZh": "结论来自简化静力模型和仿真。自由飞行到接触面的进近轨迹、三维力模型和实机验证均列为后续工作。",
+      "boundaryEn": "The evidence is a simplified static model and simulations. The authors leave free-flight approach planning, general three-dimensional force modeling and physical tests to future work.",
+      "boundaryKind": "author-reported",
+      "scope": "aerial",
+      "checked": "2026-12-07",
+      "topics": [
+        "direction",
+        "margin"
+      ]
+    },
+    {
+      "id": "peng2025continuum",
+      "year": 2025,
+      "venue": "Nature Communications",
+      "type": "journal",
+      "title": "A dexterous and compliant aerial continuum manipulator for cluttered and constrained environments",
+      "zh": "面向杂乱与受限环境的灵巧柔顺空中连续体机械臂",
+      "url": "https://doi.org/10.1038/s41467-024-55157-2",
+      "authors": "Rui Peng, Yu Wang, Minghao Lu, Peng Lu",
+      "summaryZh": "作者按末端在同一位置可取的方向计算连续体臂的灵巧度，三个示例位置分别为 37.8%、64.3% 和 85.4%。给定航点后，真机通过全身规划引导机械臂穿过直径 0.24 m 的环。",
+      "summaryEn": "The authors map arm dexterity from the range of tip orientations at each location, reporting 37.8%, 64.3% and 85.4% at three example points. On hardware, whole-body planning guided the arm through a 0.24 m ring using predefined waypoints.",
+      "boundaryZh": "上述比例采用论文定义的方向扇区面积计算。自主穿环使用预设航点，作者将自主环境建图和避障能力列为后续工作。",
+      "boundaryEn": "The percentages use the paper’s angular-sector area metric. Autonomous traversal used predefined waypoints. The authors identify environment mapping and autonomous obstacle avoidance as future work.",
+      "boundaryKind": "author-reported",
+      "scope": "aerial",
+      "checked": "2026-12-07",
+      "topics": [
+        "direction",
+        "clearance"
+      ]
+    },
+    {
+      "id": "zhang2025endeffector",
+      "year": 2025,
+      "venue": "IEEE/ASME Transactions on Mechatronics",
+      "type": "journal",
+      "title": "An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments",
+      "zh": "受限环境下面向空中机械臂末端的耦合运动规划",
+      "url": "https://doi.org/10.1109/TMECH.2025.3550562",
+      "authors": "Zhaopeng Zhang, Hai Yu, Yi Chai, Zhichao Yang, Xiao Liang, Yongchun Fang, Jianda Han",
+      "summaryZh": "用随构型变化的凸多面体包络整机，并约束末端位置和工具轴方向。真机对照中，第一次指定的方向使末端撞到待抓物，调整允许方向范围后顺利抓取。",
+      "summaryEn": "A configuration-dependent convex polyhedron bounds the robot while the optimizer constrains tip position and tool-axis direction. In paired hardware trials, the first direction led to a collision with the target. Changing the allowable direction range enabled a clean grasp.",
+      "boundaryZh": "作者观察到实际偏航角速度略超规划上限。论文在轻量、关节速度受限的机械臂假设下简化臂和机身之间的动力学耦合。",
+      "boundaryEn": "Measured yaw rate slightly exceeded its planned bound. The model simplifies arm–base dynamic coupling for a lightweight arm with limited joint speeds.",
+      "boundaryKind": "author-reported",
+      "scope": "aerial",
+      "checked": "2026-12-07",
+      "topics": [
+        "direction",
+        "clearance"
+      ]
+    },
+    {
+      "id": "deng2025integrated",
+      "year": 2025,
+      "venue": "IEEE Transactions on Robotics",
+      "type": "journal",
+      "title": "Whole-Body Integrated Motion Planning for Aerial Manipulators",
+      "zh": "空中机械臂的全身一体化运动规划",
+      "url": "https://doi.org/10.1109/TRO.2025.3626619",
+      "authors": "Weiliang Deng, Hongming Chen, Biyu Ye, Haoran Chen, Ziliang Li, Ximin Lyu",
+      "summaryZh": "规划器可在航点指定机身或末端的位置以及附加的速度、姿态条件，同时检查随构型变化的碰撞约束与运动可行性。九类实机演示包括按压、抓取和拉动。",
+      "summaryEn": "Waypoint constraints specify vehicle or tip positions and additional velocity or attitude conditions. The planner checks configuration-dependent collisions together with kinematic and dynamic feasibility. Nine hardware demonstrations include pressing, grasping and pulling.",
+      "boundaryZh": "作者在预印本中报告，抓取实验的推力偏差暴露出准静态力模型的局限，强交互力任务需要更精细的规划模型。",
+      "boundaryEn": "In their preprint the authors report thrust discrepancies during grasping and identify their quasi-static force model as a limitation for planning tasks involving strong interaction forces.",
+      "boundaryKind": "author-reported",
+      "scope": "aerial",
+      "checked": "2026-12-07",
+      "topics": [
+        "direction",
+        "clearance",
+        "margin"
+      ]
+    },
+    {
+      "id": "yang2025safety",
+      "year": 2026,
+      "venue": "23rd IFAC World Congress (2026)",
+      "type": "conference",
+      "title": "Whole-body motion planning and safety-critical control for aerial manipulation",
+      "zh": "空中操作的全身运动规划与安全约束控制",
+      "url": "https://arxiv.org/abs/2511.02342v3",
+      "authors": "Lin Yang, Jinwoo Lee, Domenico Campolo, H. Jin Kim, Jeonghyun Byun",
+      "summaryZh": "基于超二次曲面和代理几何体规划具有较大净空的路径，控制器同时约束整机避碰和各桨推力。真机末端穿入目标环后将其提起，实验记录了全程碰撞约束值和各桨推力。",
+      "summaryEn": "A planner using superquadric and proxy geometry seeks high-clearance paths. The controller enforces obstacle clearance and individual propeller thrust bounds. In a hardware pickup experiment, the tool passed through the target ring and lifted it, with the safety constraint and rotor thrusts recorded throughout.",
+      "boundaryZh": "实验通过光学动捕获取障碍物和目标位姿。作者将规划与控制向三维环境的扩展及在目标附近狭缝的验证列为后续工作。",
+      "boundaryEn": "Obstacle and target poses were measured with motion capture. The authors leave extension of the planning and control methods to 3D environments and validation with narrow gaps near the target to future work.",
+      "boundaryKind": "author-reported",
+      "scope": "aerial",
+      "evidenceUrl": "https://skoge.folk.ntnu.no/prost/proceedings/ifac2026_IFACWC26_preprints/IFAC26_ContentListMedia_5.html",
+      "checked": "2026-12-07",
+      "topics": [
+        "clearance",
+        "margin"
+      ]
+    },
+    {
+      "id": "se3",
+      "year": 2026,
+      "venue": "The International Journal of Robotics Research",
+      "type": "journal",
+      "title": "Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning",
+      "zh": "基于鲁棒控制和全身规划的任意 SE(3) 位姿自主空中操作",
+      "url": "https://doi.org/10.1177/02783649251378195",
+      "authors": "Dongjae Lee, Byeongjun Kim, Hyoun Jin Kim",
+      "summaryZh": "全向多旋翼与机械臂的两阶段规划联合选择基座位姿和关节角，并用椭球包络约束碰撞。真机在接近 90° 和 180° 俯仰角时从地面和桌面抓拉目标。2025 年在线，2026 年编入第 45 卷。",
+      "summaryEn": "Two-stage planning jointly selects the omnidirectional base pose and arm configuration, using ellipsoids for collision checks. Hardware grasp-and-pull trials on the ground and on a table included base pitch angles near 90° and 180°. Published online in 2025 and in volume 45 in 2026.",
+      "boundaryZh": "作者报告，以单位权重分配推力时，90° 悬停会使第 2 和第 5 个旋翼接近饱和。未知或移动障碍以及重载下的可行力与力矩空间列为后续研究。",
+      "boundaryEn": "With identity allocation weights, rotors 2 and 5 approached saturation at 90° hover. The authors identify unknown or moving obstacles and feasible wrenches under heavy loads as future work.",
+      "boundaryKind": "author-reported",
+      "scope": "aerial",
+      "checked": "2026-12-07",
+      "topics": [
+        "direction",
+        "margin"
+      ]
+    },
+    {
+      "id": "q3-lee-2015",
+      "year": 2015,
+      "venue": "IEEE CASE",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "Control of an aerial manipulator using on-line parameter estimator for an unknown payload",
+      "zh": "未知载荷下空中机械臂的在线参数估计与控制",
+      "url": "https://doi.org/10.1109/CoASE.2015.7294098",
+      "authors": "Hyeonbeom Lee, Suseong Kim, H. Jin Kim",
+      "summaryZh": "六旋翼配两关节臂，将末端附加载荷近似为质点。实飞时两关节保持近侧伸姿态，估得末节连同载荷的质量约 0.238 kg，合成质心沿末节的位置约为 0.09 m。",
+      "summaryEn": "A hexarotor with a two-joint arm modeled the added load as a point mass. During flight with the arm held nearly outstretched, the estimator converged to about 0.238 kg for the loaded distal link and about 0.09 m for its center-of-mass coordinate.",
+      "boundaryZh": "实验辨识的是末节与载荷合成后的单轴质心坐标。任意三维偏心物体在抓取瞬间的恢复仍需其他证据。",
+      "boundaryEn": "The identified coordinate is the loaded link’s center of mass along one axis. Recovery at pickup for a payload with an arbitrary three-dimensional offset requires separate evidence.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "topics": [
+        "inertia"
+      ]
+    },
+    {
+      "id": "q3-baraban-2020",
+      "year": 2020,
+      "venue": "American Control Conference",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "Adaptive Parameter Estimation for Aerial Manipulation",
+      "zh": "空中操作的自适应参数估计",
+      "url": "https://doi.org/10.23919/ACC45564.2020.9147517",
+      "authors": "Gabriel Baraban, Matthew Sheckells, Soowon Kim, Marin Kobilarov",
+      "summaryZh": "四旋翼配两自由度磁吸臂，在动捕环境分别抓取 146 g 和 173 g 箱体，各四次。抓后模型参考自适应参数平均上升时间为 10.04 s 和 10.30 s，滤波基线为 4.44 s 和 5.96 s。作者观察到自适应估计更平滑。",
+      "summaryEn": "A quadrotor with a two-DoF arm and magnetic gripper picked up 146 g and 173 g boxes in four motion-capture trials per mass. Mean post-pickup parameter rise times were 10.04 and 10.30 s versus 4.44 and 5.96 s with the filtered baseline. The adaptive estimate was smoother.",
+      "boundaryZh": "作者说明更重的箱体超过平台载荷能力，并将转动惯量辨识列为后续工作。表 I 衡量参数响应时间，姿态稳定时间需另外测量。",
+      "boundaryEn": "The authors report that heavier boxes exceeded platform capacity and leave rotational inertia estimation to future work. Table I measures parameter response time. Attitude settling needs its own measurement.",
+      "boundaryKind": "author-reported",
+      "checked": "2026-12-07",
+      "topics": [
+        "inertia",
+        "recovery"
+      ]
+    },
+    {
+      "id": "q3-lee-kim-2021",
+      "year": 2021,
+      "venue": "Sensors",
+      "type": "journal",
+      "scope": "adjacent",
+      "title": "Estimation and Control of Cooperative Aerial Manipulators for a Payload with an Arbitrary Center-of-Mass",
+      "zh": "任意质心载荷的多空中机械臂协同估计与控制",
+      "url": "https://doi.org/10.3390/s21196452",
+      "authors": "Hyeonbeom Lee, Uikyum Kim",
+      "summaryZh": "多个带两自由度臂的飞行器协同搬运同一非均匀物体，估计末端之间的相对位置、共同载荷质量及其质心偏移。作者在含噪仿真中报告，质量估计误差比一阶动量基线低 60%。",
+      "summaryEn": "Several aerial manipulators with two-DoF arms estimate inter-grasp geometry, shared payload mass and center-of-mass offset during cooperative transport. In noisy simulations the authors report a 60% reduction in mass-estimation error against a first-order momentum baseline.",
+      "boundaryZh": "论文以多机数值仿真验证。单机抓取后有多少质心偏移可辨识、可容许多大姿态偏差，需要另设实飞试验。",
+      "boundaryEn": "Validation uses multi-robot numerical simulations. A single-aircraft flight test would be needed to establish which offsets are observable after pickup and how far the vehicle attitude can deviate.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "topics": [
+        "inertia"
+      ]
+    },
+    {
+      "id": "q3-mcarthur-2024",
+      "year": 2024,
+      "venue": "MECC / IFAC-PapersOnLine",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "Coordinated Admittance-Impedance Control with Force Excitation for Compliant, Underactuated Aerial Manipulation",
+      "zh": "利用共享力激励协调欠驱动空中机械臂的导纳与阻抗控制",
+      "url": "https://doi.org/10.1016/j.ifacol.2025.01.024",
+      "authors": "Daniel R. McArthur, Jonathon E. Slightam, Steven J. Spencer, Stephen P. Buerger",
+      "summaryZh": "四旋翼采用导纳控制，可反驱的两关节臂采用阻抗控制，二者共享力激励。真机连续五次接触并离开白板，还能持续滑动完成画框和擦拭。臂根和末端均装有力/力矩传感器。",
+      "summaryEn": "A shared force command coordinates an admittance-controlled quadrotor and a backdrivable, impedance-controlled two-joint arm. Hardware repeated five whiteboard contact-and-separation cycles, then maintained sliding contact in drawing and swabbing tasks. Wrench sensors were fitted at both ends of the arm.",
+      "boundaryZh": "画框和擦拭由人遥操作。实验证据支持固定表面的接触过渡，抓起物体后的质量阶跃属于另一种工况。",
+      "boundaryEn": "An operator guided the drawing and swabbing trials. The experiments establish transitions at a fixed surface. A mass step after picking up an object is a different condition.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "topics": [
+        "event",
+        "recovery"
+      ]
+    },
+    {
+      "id": "q3-yadav-2025",
+      "year": 2025,
+      "venue": "IEEE/ASME Transactions on Mechatronics",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "Modular Adaptive Aerial Manipulation Under Unknown Dynamic Coupling Forces",
+      "zh": "未知动态耦合力下空中机械臂的模块化自适应控制",
+      "url": "https://doi.org/10.1109/TMECH.2024.3457806",
+      "authors": "Rishabh Dev Yadav, Swati Dantu, Wei Pan, Sihao Sun, Spandan Roy, Simone Baldi",
+      "summaryZh": "约 2.2 kg 的四旋翼和两关节臂拾取约 0.2 kg 物体，运输中把臂摆向另一侧，释放后返回。全过程高度跟踪 RMS 误差为 0.09 m，两种自适应滑模基线为 0.22 m 和 0.31 m。",
+      "summaryEn": "A roughly 2.2 kg quadrotor–arm system picked up a 0.2 kg payload, moved the two-joint arm across the vehicle in transit, released the load and returned. Height-tracking RMS error over the task was 0.09 m versus 0.22 m and 0.31 m for two adaptive sliding-mode baselines.",
+      "boundaryZh": "抓取和释放按预设时间触发，物体位置由动捕给出。全过程 RMS 可比较整体跟踪，抓后或释后峰值与恢复时间还需要按事件单独报告。",
+      "boundaryEn": "Grip and release were triggered at preset times, and motion capture supplied object position. Whole-task RMS measures aggregate tracking. Peak deviations and settling times after each event require separate reporting.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "topics": [
+        "event",
+        "inertia",
+        "recovery"
+      ]
+    },
+    {
+      "id": "q3-deshmukh-2026",
+      "year": 2026,
+      "venue": "IEEE ICRA",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning",
+      "zh": "基于强化学习的欠驱动空中机械臂末端全局位姿控制",
+      "url": "https://doi.org/10.1109/ICRA57385.2026.11696202",
+      "authors": "Shlok Deshmukh, Javier Alonso-Mora, Sihao Sun",
+      "summaryZh": "学习策略协调四旋翼与差动两自由度臂。分别携带 50 g 与 140 g 时，两组各达到七个目标中的七个，末端平均位置误差分别约 10.0 cm 和 9.5 cm。另一实飞试验将 590 g 箱子水平推移 30 cm。",
+      "summaryEn": "A learned policy coordinated a quadrotor with a differential two-DoF arm. It reached seven of seven poses for each of the 50 g and 140 g loads, with mean position errors of about 10.0 and 9.5 cm. In a separate flight test it pushed a 590 g box by 30 cm.",
+      "boundaryZh": "作者指出负载下仍有稳定位姿误差，单靠域随机化不足以精确补偿扰动。在本文设置中，140 g 时平均方向误差为 15.7°。",
+      "boundaryEn": "The authors report residual pose errors under load and discuss the need for better low-level disturbance compensation. Mean orientation error reached 15.7° at 140 g.",
+      "boundaryKind": "author-reported",
+      "checked": "2026-12-07",
+      "topics": [
+        "direction",
+        "inertia",
+        "recovery"
+      ]
+    },
+    {
+      "id": "q3-simonyan-2026",
+      "year": 2026,
+      "venue": "Journal of Automation, Mobile Robotics and Intelligent Systems",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "Fast Aerial Manipulation of a Varying Payload",
+      "zh": "面向变化载荷的快速空中操作",
+      "url": "https://doi.org/10.14313/jamris-2026-043",
+      "authors": "Tariel Simonyan, Oleg Gasparyan",
+      "summaryZh": "对四旋翼两关节臂的构型、载荷质量与尺寸做离线聚类，各区间整定鲁棒 PD 增益，再在线插值。在数值仿真中检验了快速摆臂和载荷切换时的轨迹跟踪。",
+      "summaryEn": "This study clusters arm configurations, payload masses and dimensions offline, tunes a robust PD controller in each region and interpolates the gains online. Simulations test trajectory tracking during fast maneuvers and payload switches on a quadrotor with a two-joint arm.",
+      "boundaryZh": "结论来自数值仿真。移用到未知物体时，还需说明如何在线取得调度所用的质量和尺寸，以及真实抓取过渡产生的冲击。",
+      "boundaryEn": "The evidence is numerical. Application to unfamiliar objects also requires a way to obtain scheduling inputs such as mass and dimensions and to assess the impulse during physical pickup.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "topics": [
+        "inertia",
+        "recovery"
+      ]
+    },
+    {
+      "id": "q3-liang-2026",
+      "year": 2026,
+      "venue": "arXiv:2609.28044",
+      "type": "preprint",
+      "scope": "aerial",
+      "title": "AeRSoM: An Aerial Rigid-Soft Integrated Manipulator for Contact-Rich Manipulation",
+      "zh": "AeRSoM 刚柔一体空中机械臂的多接触任务",
+      "url": "https://arxiv.org/abs/2609.28044",
+      "authors": "Jiacheng Liang, Hang Zhong, Yaonan Wang, Ge Chen, Zhixing Zhang, Bocheng Tian, Hui Zhang, Li Wen",
+      "summaryZh": "全驱动平台搭载可调刚度的刚柔一体臂，用结构顺应性吸收接触扰动，复合控制器跟踪末端轨迹。作者报告实物导线抓取、风机叶片接触、轴孔插装和旋拧实验。",
+      "summaryEn": "A fully actuated platform carries a variable-stiffness rigid–soft arm. Mechanical compliance absorbs contact disturbances while a composite controller tracks the end effector. The authors report hardware demonstrations of wire grasping, blade contact, peg insertion and screwing.",
+      "boundaryZh": "截至检索日可核实的版本为预印本。多任务演示支持接触适应性；判断未知偏心载荷下的恢复仍需质量、偏心距及事件对齐的误差数据。",
+      "boundaryEn": "The verified version is a preprint. Its multi-task demonstrations support contact adaptability. Evaluating recovery with an unknown off-center load also requires mass, offset and event-aligned error measurements.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "topics": [
+        "event",
+        "recovery"
+      ]
+    },
+    {
+      "id": "incmpc",
+      "year": 2026,
+      "venue": "IEEE Robotics and Automation Letters",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator",
+      "zh": "欠驱动空中机械臂的接触感知增量模型预测控制",
+      "url": "https://doi.org/10.1109/LRA.2026.3748692",
+      "authors": "Darwin Liu, Tamas Keviczky, Sihao Sun",
+      "summaryZh": "四旋翼配单关节刚性臂，以非线性模型预测控制跟踪末端与法向力，用全身增量非线性动态逆补偿摩擦和气动扰动。真机在竖直与倾斜表面书写，改变参考力、摩擦与风扰，同时跟踪五个末端位姿分量与接触力。",
+      "summaryEn": "A quadrotor with a single-joint rigid arm combined contact-aware nonlinear MPC with whole-body incremental nonlinear dynamic inversion. Writing trials varied surface inclination, reference force, friction and wind while tracking five end-effector pose coordinates and contact force.",
+      "boundaryZh": "试验对象是硬质工具的持续表面接触。抓取物体造成的质量阶跃和偏心载荷恢复应在拾放任务中另行测量。",
+      "boundaryEn": "The tool maintains surface contact during writing. Evaluating a pickup mass step and recovery with an eccentric load requires a pick-and-place task with corresponding measurements.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "topics": [
+        "event",
+        "recovery"
+      ]
+    },
+    {
       "id": "am-survey",
       "topics": [
-        "air-body",
-        "air-whole",
-        "ct-force"
+        "margin",
+        "recovery"
       ],
       "year": 2022,
       "venue": "IEEE Transactions on Robotics",
@@ -311,83 +914,15 @@
       "summaryEn": "Reviews aerial embodiments, perception, planning and control.",
       "boundaryZh": "用于定义领域；2022年的不足不等于2026年空白。",
       "boundaryEn": "Defines the field; historical limitations are not necessarily current gaps.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
-      "scope": "aerial"
-    },
-    {
-      "id": "softdrone",
-      "topics": [
-        "per-part",
-        "ct-force",
-        "air-body"
-      ],
-      "year": 2024,
-      "venue": "npj Robotics",
-      "type": "journal",
-      "title": "High-speed aerial grasping using a soft drone with onboard perception",
-      "zh": "机载感知柔性无人机高速抓取",
-      "url": "https://doi.org/10.1038/s44182-024-00012-1",
-      "authors": "Ubellacker et al.",
-      "summaryZh": "机载关键点、目标位姿估计及柔顺抓手缓解定位和反力误差。",
-      "summaryEn": "Onboard keypoints, pose estimation and compliant gripper address localization and reaction forces.",
-      "boundaryZh": "作者管线需要目标几何与视觉特征先验。",
-      "boundaryEn": "Authors' pipeline requires target geometry and visual-feature priors.",
-      "boundaryKind": "author-reported",
-      "checked": "2026-12-01",
-      "scope": "aerial"
-    },
-    {
-      "id": "avocado",
-      "topics": [
-        "per-part",
-        "per-scale",
-        "air-bench",
-        "ct-state"
-      ],
-      "year": 2025,
-      "venue": "Advanced Robotics Research (online 2025; issue 2026)",
-      "type": "journal",
-      "title": "Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation",
-      "zh": "视觉辅助空中双臂牛油果采摘",
-      "url": "https://doi.org/10.1002/adrr.202500003",
-      "authors": "Liu et al.",
-      "summaryZh": "双臂分别固定果梗和采摘果实，视觉估计目标位姿。",
-      "summaryEn": "Separate stabilizing and harvesting arms use vision-based target pose estimates.",
-      "boundaryZh": "作者在受控及半受控环境展示可行性；需验证广域连续任务。",
-      "boundaryEn": "Controlled/semi-controlled feasibility; broad continuous tasks need testing.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
-      "scope": "aerial"
-    },
-    {
-      "id": "softplatform",
-      "topics": [
-        "per-scale",
-        "air-bench",
-        "air-body"
-      ],
-      "year": 2025,
-      "venue": "PMLR / CoRL proceedings",
-      "type": "conference",
-      "title": "An Open-Source Soft Robotic Platform for Autonomous Aerial Manipulation in the Wild",
-      "zh": "面向野外自主空中操作的开源柔性机器人平台",
-      "url": "https://proceedings.mlr.press/v270/bauer25a.html",
-      "authors": "Bauer et al.",
-      "summaryZh": "完全机载感知支持室内外自主抓取。",
-      "summaryEn": "Onboard-only sensing supports indoor/outdoor grasping.",
-      "boundaryZh": "硬件可行性不是通用 VLA 语言泛化证据。",
-      "boundaryEn": "Hardware feasibility is not general VLA language generalization.",
-      "boundaryKind": "editorial scope / reading question",
+      "boundaryKind": "editorial",
       "checked": "2026-12-01",
       "scope": "aerial"
     },
     {
       "id": "proximity",
       "topics": [
-        "per-scale",
-        "per-active",
-        "ct-state"
+        "anchor",
+        "event"
       ],
       "year": 2025,
       "venue": "Sensors",
@@ -400,16 +935,15 @@
       "summaryEn": "Tracking/depth cameras and proximity sensing support approach and grasp.",
       "boundaryZh": "接近觉与定量接触力反馈不同。",
       "boundaryEn": "Proximity sensing is distinct from quantitative contact force feedback.",
-      "boundaryKind": "editorial scope / reading question",
+      "boundaryKind": "editorial",
       "checked": "2026-12-01",
       "scope": "aerial"
     },
     {
       "id": "flyinghand",
       "topics": [
-        "pol-chunk",
-        "air-whole",
-        "air-bench"
+        "margin",
+        "recovery"
       ],
       "year": 2025,
       "venue": "RSS",
@@ -420,108 +954,60 @@
       "authors": "He et al.",
       "summaryZh": "末端中心接口与全身 MPC 分离任务策略和本体控制。",
       "summaryEn": "End-effector interface and whole-body MPC separate policy and embodiment control.",
-      "boundaryZh": "已有本体无关动作接口；需要针对跨尺度观测条件评估。",
-      "boundaryEn": "Embodiment-independent interface exists; evaluate scale-conditioned observations.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
-      "scope": "aerial"
-    },
-    {
-      "id": "se3",
-      "topics": [
-        "air-body",
-        "air-whole",
-        "per-active"
-      ],
-      "year": 2026,
-      "venue": "IJRR (online Dec 2025)",
-      "type": "journal",
-      "title": "Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning",
-      "zh": "SE(3)任意姿态下鲁棒控制和全身规划的自主空中操作",
-      "url": "https://doi.org/10.1177/02783649251378195",
-      "authors": "Lee et al.",
-      "summaryZh": "全向平台扩大操作工作空间，联合优化基座与关节。",
-      "summaryEn": "Omnidirectional flight expands workspace; joint base/arm planning.",
-      "boundaryZh": "已明确基座姿态与工作空间的耦合，不宜仅重复此关系。",
-      "boundaryEn": "Base pose/workspace coupling is established; avoid restating it as novelty.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
+      "boundaryZh": "全驱六旋翼配四自由度臂。同一末端接口可作为控制变量；在欠驱动机体上可执行的姿态集合需重新评估。",
+      "boundaryEn": "A fully actuated hexarotor carries a four-DoF arm. Hold the end-effector interface fixed for comparison and re-evaluate the pose set on an underactuated platform.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
       "scope": "aerial"
     },
     {
       "id": "flyaware",
       "topics": [
-        "air-body",
-        "pol-adapt",
-        "ct-state"
+        "inertia",
+        "recovery"
       ],
       "year": 2026,
       "venue": "IEEE RA-L",
       "type": "journal",
       "title": "FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation",
-      "zh": "FlyAware：视觉惯性估计与抓取后自适应空中操作",
-      "url": "https://flyaware.github.io/",
+      "zh": "FlyAware 抓前视觉惯性参数估计与抓后适应",
+      "url": "https://doi.org/10.1109/LRA.2026.3662562",
       "authors": "Ye et al.",
-      "summaryZh": "抓取前视觉惯性估计与抓取后自适应控制。",
-      "summaryEn": "Vision-based pre-grasp inertia estimation and post-grasp adaptation.",
-      "boundaryZh": "视觉物性预测需与实际动力学测量分开。",
-      "boundaryEn": "Separate inferred properties from measured dynamics.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
-      "scope": "aerial"
+      "summaryZh": "用抓前视觉先验和抓后传感反馈更新载荷相关惯性参数，按惯量调节控制增益；实机比较悬停、抓取与运输。",
+      "summaryEn": "Combines visual priors before grasp with sensor feedback after grasp, schedules gains by inertia, and evaluates hover, pickup and transport on hardware.",
+      "boundaryZh": "作者将力与惯性的前瞻预测纳入规划、预补偿预期扰动列为后续方向，并计划验证不同平台和多物体户外场景。",
+      "boundaryEn": "The authors propose predictive force–inertia compensation in the planner, transfer to other airframes and multi-object outdoor tests.",
+      "boundaryKind": "author-reported",
+      "checked": "2026-12-07",
+      "scope": "aerial",
+      "evidenceUrl": "https://arxiv.org/html/2601.22686v1"
     },
     {
       "id": "contactvio",
       "topics": [
-        "per-scale",
-        "ct-state",
-        "ct-force",
-        "air-whole"
+        "event"
       ],
       "year": 2026,
-      "venue": "ICRA (author publication list)",
+      "venue": "IEEE ICRA",
       "type": "conference",
       "title": "Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control",
       "zh": "接触感知机载估计与混合控制的空中操作",
-      "url": "https://arxiv.org/abs/2602.08251",
+      "url": "https://doi.org/10.1109/ICRA57385.2026.11696434",
       "authors": "Zhan et al.",
       "summaryZh": "接触一致性因子增强 VIO，视觉伺服与力—运动控制结合。",
       "summaryEn": "Contact consistency augments VIO; visual servoing and hybrid force-motion control.",
-      "boundaryZh": "直接近邻：接触反馈修正状态估计已有实现。",
-      "boundaryEn": "Direct neighbor: contact feedback for state estimation already exists.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
-      "scope": "aerial"
-    },
-    {
-      "id": "incmpc",
-      "topics": [
-        "ct-force",
-        "air-whole",
-        "air-body"
-      ],
-      "year": 2026,
-      "venue": "IEEE RA-L · Dec issue",
-      "type": "journal",
-      "title": "Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator",
-      "zh": "欠驱动飞行机械臂的接触感知增量MPC",
-      "url": "https://doi.org/10.1109/LRA.2026.3748692",
-      "authors": "Liu et al.",
-      "summaryZh": "NMPC 与全身增量非线性动态逆支持位置—法向力跟踪。",
-      "summaryEn": "NMPC plus whole-body incremental nonlinear inversion tracks pose and normal force.",
-      "boundaryZh": "接触控制基线；未从摘要确认语言层级机制。",
-      "boundaryEn": "Contact-control baseline; language hierarchy not established by abstract.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
-      "scope": "aerial"
+      "boundaryZh": "实机力保持使用刚性固定探杆。其接触状态估计可作基线；验证有源关节臂的机臂动作分配需更换本体或对照实验。",
+      "boundaryEn": "Hardware force holding uses a fixed rigid probe. It provides a contact-estimation baseline. Testing active-joint base–arm allocation requires another embodiment or a controlled comparison.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
+      "scope": "aerial",
+      "evidenceUrl": "https://arxiv.org/html/2602.08251v2"
     },
     {
       "id": "airvla",
       "topics": [
-        "per-part",
-        "pol-prompt",
-        "pol-adapt",
-        "air-bench"
+        "anchor",
+        "margin"
       ],
       "year": 2026,
       "venue": "ICML",
@@ -532,20 +1018,17 @@
       "authors": "Sun et al.",
       "summaryZh": "物理仿真与3000条遥操作示范，涵盖空间、语义与长程规划。",
       "summaryEn": "Physics simulation and 3,000 teleoperated demos spanning spatial, semantic and long-horizon tasks.",
-      "boundaryZh": "与 Tucker 等 AirVLA 是两篇不同论文；复现核对动作接口。",
-      "boundaryEn": "Distinct from Tucker et al.'s AirVLA; verify action interfaces for replication.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
+      "boundaryZh": "适合评估指令、空间理解和策略执行。预测区间校准、旋翼净空和载荷转移时刻需要独立标注或测量。",
+      "boundaryEn": "Supports instruction, spatial and policy evaluation. Calibrated forecasts, rotor clearance and load-transfer times need independent annotations or measurements.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
       "scope": "aerial"
     },
     {
       "id": "pifly",
       "topics": [
-        "per-scale",
-        "pol-adapt",
-        "pol-chunk",
-        "air-body",
-        "air-bench"
+        "inertia",
+        "recovery"
       ],
       "year": 2026,
       "venue": "arXiv · Mar",
@@ -556,20 +1039,18 @@
       "authors": "Tucker et al.",
       "summaryZh": "作者发现视觉表征可迁移但控制动力学不同；载荷约束引导流匹配采样。",
       "summaryEn": "Authors report transferable vision but a dynamics gap; payload-guided flow sampling.",
-      "boundaryZh": "需与物理引导迁移比较，而不是简单将地面 VLA 改为空中 VLA。",
-      "boundaryEn": "Compare physics-guided transfer, not just ground-to-air fine-tuning.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
+      "boundaryZh": "物理引导采样提供VLA载荷条件对照。检验机臂协同还需观察机体与关节对相同末端任务分别做了什么。",
+      "boundaryEn": "Payload-guided sampling is a policy comparator. Assess coordination by measuring how the base and joints contribute to the same end-effector task.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-07",
       "scope": "aerial"
     },
     {
       "id": "ambench",
       "topics": [
-        "air-bench",
-        "air-body",
-        "air-whole",
-        "ct-force",
-        "pol-chunk"
+        "margin",
+        "event",
+        "recovery"
       ],
       "year": 2026,
       "venue": "CoRL",
@@ -583,99 +1064,14 @@
       "boundaryZh": "作者明确：单机刚性臂、简化气动与执行器模型，全面 sim-to-real 待扩展。",
       "boundaryEn": "Authors explicitly limit scope to single rigid-arm platforms and reduced-order dynamics; broader sim-to-real remains.",
       "boundaryKind": "author-reported",
-      "checked": "2026-12-02",
-      "scope": "aerial"
-    },
-    {
-      "id": "act3d",
-      "topics": [
-        "per-part",
-        "per-scale"
-      ],
-      "year": 2023,
-      "venue": "CoRL",
-      "type": "conference",
-      "title": "Act3D: 3D Feature Field Transformers for Multi-Task Robotic Manipulation",
-      "zh": "Act3D：多任务操作三维特征场 Transformer",
-      "url": "https://proceedings.mlr.press/v229/gervet23a.html",
-      "authors": "Gervet et al.",
-      "summaryZh": "自适应分辨率三维特征场支持由粗到细的末端动作预测。",
-      "summaryEn": "Adaptive-resolution 3D feature fields support coarse-to-fine end-effector prediction.",
-      "boundaryZh": "静态三维操作几何与浮动基座耦合需区分。",
-      "boundaryEn": "Static 3D manipulation geometry differs from floating-base coupling.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
-      "scope": "transfer"
-    },
-    {
-      "id": "saycan",
-      "topics": [
-        "pol-prompt",
-        "per-part"
-      ],
-      "year": 2022,
-      "venue": "CoRL (2022)",
-      "type": "conference",
-      "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
-      "zh": "SayCan：将语言计划落地到机器人技能可供性",
-      "url": "https://say-can.github.io/",
-      "authors": "Ahn et al.",
-      "summaryZh": "将语言模型技能选择和技能可行性评分结合。",
-      "summaryEn": "Combines language-model skill selection with feasibility scores.",
-      "boundaryZh": "物理条件驱动子任务选择已有经典先例。",
-      "boundaryEn": "Feasibility-driven subgoal selection has a clear precedent.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
-      "scope": "transfer"
-    },
-    {
-      "id": "graspness",
-      "topics": [
-        "per-active",
-        "per-part"
-      ],
-      "year": 2024,
-      "venue": "NeurIPS",
-      "type": "conference",
-      "title": "Active Perception for Grasp Detection via Neural Graspness Field",
-      "zh": "基于神经抓取场的主动抓取感知",
-      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/4364fef031fdf7bfd9d1c9c56b287084-Abstract-Conference.html",
-      "authors": "Neural Graspness Field authors",
-      "summaryZh": "利用抓取预测的不确定性进行观察选择。",
-      "summaryEn": "Uses grasp prediction uncertainty to guide viewpoint choice.",
-      "boundaryZh": "需比较观察收益与基座运动后可达性变化。",
-      "boundaryEn": "Compare observation utility with reachability changes under base motion.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
-      "scope": "transfer"
-    },
-    {
-      "id": "ota",
-      "topics": [
-        "per-active",
-        "per-scale"
-      ],
-      "year": 2025,
-      "venue": "IEEE RA-L",
-      "type": "journal",
-      "title": "Observe Then Act: Asynchronous Active Vision-Action Model for Robotic Manipulation",
-      "zh": "先观察后行动：异步主动视觉—动作模型",
-      "url": "https://doi.org/10.1109/LRA.2025.3541334",
-      "authors": "Wang et al.",
-      "summaryZh": "相机下一最佳视点与夹爪下一最佳位姿的异步策略。",
-      "summaryEn": "Serial next-best-view and next-best-pose policies coordinate sensing and manipulation.",
-      "boundaryZh": "已连接感知和动作策略；空中耦合需额外验证。",
-      "boundaryEn": "Sensor–action coordination exists; test aerial coupling separately.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
-      "scope": "transfer"
+      "checked": "2026-12-07",
+      "scope": "aerial",
+      "evidenceUrl": "https://arxiv.org/abs/2609.00641"
     },
     {
       "id": "activevla",
       "topics": [
-        "per-scale",
-        "per-part",
-        "per-active"
+        "anchor"
       ],
       "year": 2026,
       "venue": "CVPR",
@@ -688,139 +1084,14 @@
       "summaryEn": "Critical 3D region localization, view selection and local 3D zoom.",
       "boundaryZh": "直接近邻：粗到细与主动视点不能单独作为创新。",
       "boundaryEn": "Direct neighbor: coarse-to-fine and active views alone are not novel.",
-      "boundaryKind": "editorial scope / reading question",
+      "boundaryKind": "editorial",
       "checked": "2026-12-02",
-      "scope": "transfer"
-    },
-    {
-      "id": "activescale",
-      "topics": [
-        "per-scale",
-        "per-active"
-      ],
-      "year": 2026,
-      "venue": "arXiv · Sep",
-      "type": "preprint",
-      "title": "ActiveScale: Scaling Active Perception for Robots across Model, Data, and Hardware",
-      "zh": "ActiveScale：模型、数据、硬件协同扩展主动感知",
-      "url": "https://arxiv.org/abs/2609.18514",
-      "authors": "Zhou et al.",
-      "summaryZh": "历史视频、相机位姿监督和主动移动操作平台。",
-      "summaryEn": "Video history, camera-pose supervision and mobile manipulation platform.",
-      "boundaryZh": "需要区分相机位姿与全身受力控制。",
-      "boundaryEn": "Distinguish camera pose from whole-body force control.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
-      "scope": "transfer"
-    },
-    {
-      "id": "affvla",
-      "topics": [
-        "per-part",
-        "pol-adapt"
-      ],
-      "year": 2026,
-      "venue": "arXiv · Jun",
-      "type": "preprint",
-      "title": "AffordanceVLA: A Vision-Language-Action Model Empowering Action Generation through Affordance-Aware Understanding",
-      "zh": "AffordanceVLA：可供性感知驱动动作生成",
-      "url": "https://arxiv.org/abs/2606.06155",
-      "authors": "Yu et al.",
-      "summaryZh": "Which2Act、Where2Act、How2Act 递进组织对象、部位与三维几何。",
-      "summaryEn": "Structures object, interaction location and 3D geometry as action-coupled representations.",
-      "boundaryZh": "直接近邻：需要超越通用可供性中间表示，检验空中约束。",
-      "boundaryEn": "Direct neighbor: go beyond generic affordance representations to aerial constraints.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
-      "scope": "transfer"
-    },
-    {
-      "id": "partbottleneck",
-      "topics": [
-        "per-part"
-      ],
-      "year": 2026,
-      "venue": "arXiv · Sep",
-      "type": "preprint",
-      "title": "Part Grounding, Not Action Knowledge: Locating the Bottleneck in VLM Affordance Prediction",
-      "zh": "部件定位而非动作知识：VLM可供性预测瓶颈",
-      "url": "https://arxiv.org/abs/2609.13225",
-      "authors": "Sattigeri",
-      "summaryZh": "通过给定部位名称干预区分部位定位与动作知识。",
-      "summaryEn": "Intervenes on part names to separate part grounding from action knowledge.",
-      "boundaryZh": "证据来自有限对象和问答设置；需闭环复现。",
-      "boundaryEn": "Evidence comes from limited objects and QA; verify closed-loop relevance.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
-      "scope": "transfer"
-    },
-    {
-      "id": "spacepose",
-      "topics": [
-        "per-active",
-        "air-whole"
-      ],
-      "year": 2026,
-      "venue": "Aerospace Science and Technology · Dec",
-      "type": "journal",
-      "title": "Perception-driven relative pose selection for space robots approaching and capturing non-cooperative targets",
-      "zh": "感知驱动的空间机器人接近与捕获相对位姿选择",
-      "url": "https://doi.org/10.1016/j.ast.2026.113516",
-      "authors": "Dong et al.",
-      "summaryZh": "以抓取可观测性和 IK 可达性引导自由飞行空间机器人基座位姿选择。",
-      "summaryEn": "Uses grasp observability and IK reachability for relative base-pose selection in space robotics.",
-      "boundaryZh": "仅作为视点—可达性联合优化的近邻对照，非大气飞行机械臂或 VLA；不能将两者结合声称为首创。",
-      "boundaryEn": "Retained solely as a direct comparison for view–reachability optimization, not an atmospheric aerial manipulator or VLA. Their joint use is not itself novel.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
-      "scope": "adjacent"
-    },
-    {
-      "id": "hirobot",
-      "topics": [
-        "pol-prompt"
-      ],
-      "year": 2025,
-      "venue": "ICML",
-      "type": "conference",
-      "title": "Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models",
-      "zh": "Hi Robot：开放指令的层级视觉语言动作模型",
-      "url": "https://proceedings.mlr.press/v267/shi25d.html",
-      "authors": "Shi et al.",
-      "summaryZh": "高层理解复杂指令与反馈，低层执行语言子目标。",
-      "summaryEn": "High-level reasoning over commands and feedback; low-level subgoal execution.",
-      "boundaryZh": "动态语言提示已有先例；应研究物理状态切换证据。",
-      "boundaryEn": "Dynamic language prompts have precedent; focus on physical switching evidence.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
-      "scope": "transfer"
-    },
-    {
-      "id": "hivla-study",
-      "topics": [
-        "pol-prompt",
-        "ct-rate"
-      ],
-      "year": 2026,
-      "venue": "arXiv · Jun",
-      "type": "preprint",
-      "title": "What Matters in Orchestrating Robot Policies: A Systematic Study of Hierarchical VLA Agents",
-      "zh": "层级VLA智能体的策略编排系统研究",
-      "url": "https://arxiv.org/abs/2606.10267",
-      "authors": "Hu et al.",
-      "summaryZh": "以 options 视角比较高层规划、低层控制、切换与记忆。",
-      "summaryEn": "Options-style comparison of planners, controllers, switching and memory.",
-      "boundaryZh": "不能仅提出高低层架构；需要受控接口对照。",
-      "boundaryEn": "Hierarchy alone is insufficient; control the interfaces.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
       "scope": "transfer"
     },
     {
       "id": "tactilevla",
       "topics": [
-        "ct-force",
-        "ct-state"
+        "event"
       ],
       "year": 2025,
       "venue": "arXiv · Jul",
@@ -833,233 +1104,191 @@
       "summaryEn": "Connects tactile reasoning with hybrid position-force control.",
       "boundaryZh": "接触泛化需在浮动基座与动态载荷下重新验证。",
       "boundaryEn": "Retest contact generalization under floating bases and dynamic loads.",
-      "boundaryKind": "editorial scope / reading question",
+      "boundaryKind": "editorial",
       "checked": "2026-12-01",
       "scope": "transfer"
-    },
-    {
-      "id": "vlatouch",
-      "topics": [
-        "ct-force",
-        "ct-rate"
-      ],
-      "year": 2025,
-      "venue": "arXiv · Jul",
-      "type": "preprint",
-      "title": "VLA-Touch: Enhancing Vision-Language-Action Models with Dual-Level Tactile Feedback",
-      "zh": "VLA-Touch：双层触觉反馈增强VLA",
-      "url": "https://arxiv.org/abs/2507.17294",
-      "authors": "Bi et al.",
-      "summaryZh": "不微调基础 VLA 的双层触觉增强。",
-      "summaryEn": "Adds dual-level tactile feedback without base VLA fine-tuning.",
-      "boundaryZh": "需区分触觉反馈、力传感与控制接口。",
-      "boundaryEn": "Separate tactile feedback, force sensing and control interfaces.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
-      "scope": "transfer"
-    },
-    {
-      "id": "atvla",
-      "topics": [
-        "ct-rate",
-        "ct-state",
-        "pol-adapt"
-      ],
-      "year": 2026,
-      "venue": "CVPR",
-      "type": "conference",
-      "title": "AT-VLA: Adaptive Tactile Injection for Enhanced Feedback Reaction in Vision-Language-Action Models",
-      "zh": "AT-VLA：自适应触觉注入与快速反馈",
-      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Li_AT-VLA_Adaptive_Tactile_Injection_for_Enhanced_Feedback_Reaction_in_Vision-Language-Action_CVPR_2026_paper.html",
-      "authors": "Li et al.",
-      "summaryZh": "条件化触觉注入及慢视觉语言、快触觉控制双流。",
-      "summaryEn": "Adaptive tactile injection and slow semantic/fast tactile streams.",
-      "boundaryZh": "直接近邻：多频率触觉闭环已有方法。",
-      "boundaryEn": "Direct neighbor: multi-rate tactile feedback already exists.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02",
-      "scope": "transfer"
-    },
-    {
-      "id": "tafvla",
-      "topics": [
-        "ct-state",
-        "ct-force"
-      ],
-      "year": 2026,
-      "venue": "arXiv · Jan",
-      "type": "preprint",
-      "title": "TaF-VLA: Tactile-Force Alignment in Vision-Language-Action Models for Force-aware Manipulation",
-      "zh": "TaF-VLA：触觉—力对齐的力感知操作",
-      "url": "https://arxiv.org/abs/2601.20321",
-      "authors": "Huang et al.",
-      "summaryZh": "同步触觉和六轴力矩数据，学习物理力相关触觉特征。",
-      "summaryEn": "Synchronizes tactile and wrench data to learn force-aligned features.",
-      "boundaryZh": "外力、夹持力和飞行基座扰动需要独立辨识。",
-      "boundaryEn": "Separate external force, grip force and base disturbances.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-01",
-      "scope": "transfer"
-    },
-    {
-      "id": "hvla",
-      "topics": [
-        "pol-prompt",
-        "pol-chunk"
-      ],
-      "year": 2026,
-      "venue": "arXiv · Sep",
-      "type": "preprint",
-      "scope": "transfer",
-      "title": "H-VLA: Hierarchical Vision-Language-Action Model with Key-Action Reasoning and Motion Planning in a Unified Action Space",
-      "zh": "H-VLA：统一动作空间中的关键动作推理与层级运动生成",
-      "url": "https://arxiv.org/abs/2609.22895",
-      "authors": "Peng et al.",
-      "summaryZh": "将关键动作预测与连续运动生成分层，并采用相机中心动作空间。",
-      "summaryEn": "Separates key-action reasoning from dense motion generation using a camera-centric action space.",
-      "boundaryZh": "地面操作近邻；关键动作层级已有先例，须区分真实空中接触事件的切换证据。",
-      "boundaryEn": "Ground-manipulation reference; key-action hierarchy already exists. Test event-grounded switching in aerial contact.",
-      "boundaryKind": "editorial scope / reading question",
-      "checked": "2026-12-02"
     }
   ],
   "questions": [
     {
       "id": "q1",
+      "group": "approach",
+      "zh": "飞行接近中的目标状态辨识与预测",
+      "en": "Target state identification and prediction during aerial approach",
+      "titleZh": "接近动作怎样改变观测和目标，接触时目标会在哪里？",
+      "titleEn": "How does the approach change the observation and the target, and where will the target be at contact?",
+      "outputZh": "目标状态预测及其不确定性",
+      "outputEn": "Predicted target state and its uncertainty",
+      "descZh": "同一目标在画面中移动，可能源于相机运动、遮挡物移动，也可能源于目标本身受风或旋翼气流而动。假设在目标可动且扰动可观测时，联合机体运动、局部观测和候选接近动作，可比匀速外推更准确地预测接触点。",
+      "descEn": "Image displacement can reflect camera motion, an occluder or actual motion driven by ambient wind or rotor wash. For movable targets with observable disturbance, vehicle motion, local views and the intended approach may improve on constant-velocity extrapolation at contact time.",
+      "scopeZh": "远景提供冠层或候选区域，只有近景证据充足时才确认枝、果或抓取部位。首轮可选一个柔性悬挂目标及刚性对照。",
+      "scopeEn": "Start with a crown or candidate region in the overhead view. Resolve a branch, fruit or grasp point only when local evidence permits. One compliant target and a rigid control suffice for an initial study.",
+      "testZh": "在相机轨迹匹配的条件下交叉改变目标固定方式、遮挡和气流，独立记录目标世界坐标、机体位姿及实际接触时刻。比较末次观测保持、近匀速外推与动作条件预测。按遮挡时长报告位置误差，同时报告标称预测区间的覆盖率与宽度。",
+      "testEn": "Match camera trajectories and vary target support, occlusion and airflow. Independently measure the target in world coordinates, vehicle pose and contact time. Compare last observation, near-constant velocity and action-conditioned prediction. Report error by occlusion duration along with interval coverage and width.",
       "topics": [
-        "per-scale",
-        "per-part",
-        "pol-chunk"
+        "anchor",
+        "motion",
+        "forecast"
       ],
-      "zh": "接近—对准时何时切换视觉证据？",
-      "en": "When should visual evidence switch during approach and alignment?",
+      "status": "hypothesis",
+      "evidenceBlocks": [
+        {
+          "zh": "遥感能够先确定应采哪一冠层。Gravel 等把冠顶阳生叶样与航空光谱配对；DeLeaves 的实地取样还记录了取样杆长度、旋翼与枝条间距、枝条运动之间的联系。这给远景候选区域和近景取样部位赋予不同的真值。",
+          "en": "Gravel et al. paired sunlit crown-top samples with airborne spectra. DeLeaves field work connects tool stand-off distance to branch motion. These studies motivate distinct ground truths for the overhead candidate region and the local sampling part.",
+          "papers": [
+            "gravel2026",
+            "deleaves"
+          ]
+        },
+        {
+          "zh": "运动目标闭环跟随与遮挡期外推已有基线。Ubellacker 等以世界系位姿、近匀速模型和短时平滑估计目标；其移动目标实验使用动捕。Carvajal 等实机抓取移动地面目标。可据此比较接近动作是否给接触时刻预测提供额外信息。",
+          "en": "Ubellacker et al. use world-frame estimates, smoothing and near-constant velocity. Their moving-target trials use motion capture. Carvajal et al. demonstrate closed-loop grasping of moving ground targets. These are comparators for the additional value of a proposed approach action.",
+          "papers": [
+            "softdrone",
+            "carvajal2026hybrid"
+          ]
+        },
+        {
+          "zh": "扰动有条件性。Bauer 等报告目标出视野后可能被吹移，多数试验采取固定或增摩措施；Liu 等的人工牛油果整机试验由人操控接近，当次未见明显下洗效应。Chat-PM 通过改变接近路径减小轻质物体的气流暴露。棉苗叶片的实测轨迹可帮助设计气流对照。",
+          "en": "Bauer et al. report possible displacement outside the camera view and frequently restrain objects. Liu et al. observe no noticeable downwash in a manually positioned artificial-avocado trial. Chat-PM changes the approach to limit rotor-wash exposure. Measured cotton-leaf motion informs experimental controls.",
+          "papers": [
+            "softplatform",
+            "avocado",
+            "zhang2023chatpm",
+            "yang2026cotton"
+          ]
+        }
+      ],
       "papers": [
-        "activevla",
-        "proximity",
+        "gravel2026",
+        "deleaves",
+        "softdrone",
+        "carvajal2026hybrid",
+        "softplatform",
         "avocado",
-        "pifly",
-        "ambench"
-      ],
-      "titleZh": "飞行机械臂接近—对准过程中的跨尺度视觉证据选择机制研究",
-      "titleEn": "Cross-scale visual evidence selection during aerial approach and alignment",
-      "descZh": "假设：在目标已经确定的条件下，远近视觉证据的动作价值随目标像素尺度、遮挡及基座扰动而变化；固定融合可能在对准阶段引入无效信息。",
-      "descEn": "Hypothesis: given an identified target, the action value of wide and close visual evidence varies with target pixel scale, occlusion and base disturbance; static fusion may inject irrelevant evidence during alignment.",
-      "testZh": "在同一抓取/采摘任务中按距离和遮挡分层，匹配训练样本和控制器，比较仅机载、仅末端、固定双视角融合和条件选择。分别测相对位姿误差、对准率与动作成功率。",
-      "testEn": "In one grasping or harvesting task, stratify range and occlusion; match data and controller; compare base-only, wrist-only, static fusion and conditional selection. Measure relative-pose error, alignment and success separately.",
-      "scopeZh": "只研究接近与对准两个阶段；不做广域搜索、卫星定位或整套导航系统。需先配置两路相机及远近初始位姿。",
-      "scopeEn": "Only approach and alignment; no wide-area search, satellite localization or full navigation. Requires paired cameras and initial range variants.",
-      "status": "hypothesis"
+        "zhang2023chatpm",
+        "yang2026cotton"
+      ]
     },
     {
       "id": "q2",
+      "group": "reach",
+      "zh": "移动基座约束下的定向接触可达性",
+      "en": "Directional contact reachability under mobile-base constraints",
+      "titleZh": "面对这个目标状态，机体和机械臂能否到达所需接触位姿？",
+      "titleEn": "Given the target state, can the base and arm attain the required contact pose?",
+      "outputZh": "可行的接近位姿与伸臂条件",
+      "outputEn": "Feasible approach poses and conditions for arm extension",
+      "descZh": "一对等距悬停位姿可有截然不同的接触结果。检验目标预测误差、工具入射方向与整机扫掠净空如何共同改变允许伸臂的位置、姿态和时机。",
+      "descEn": "Two equally distant hover poses can yield different outcomes. Test how prediction error, the required tool direction and swept-body clearance change where, at what attitude and when the arm can extend.",
+      "scopeZh": "沿用第一问的接触点及其预测区间，限定同一机型、一个工具和一道预接触至接触的短轨迹。可行域依赖平台的驱动形式和任务的方向公差。",
+      "scopeEn": "Use the contact point and prediction interval from Q1. Fix the aircraft, tool and final approach segment. The feasible set depends on the actuation layout and the directional tolerance of the task.",
+      "testZh": "构造与目标距离相同、入射方向和障碍净空不同的起点。比较到点阈值、只检查末端逆解、整机路径检查，以及加入目标预测区间的检查。用独立执行结果统计错误放行率、错误拒绝率、方向误差及最小净空；再以真值目标替代预测，区分感知误差与规划误差。",
+      "testEn": "Pair equidistant starts with different approach directions or clearance. Compare a distance threshold, endpoint inverse kinematics, whole-body path checks and checks with target uncertainty. Use independent execution outcomes to measure false admissions and rejections, angular error and minimum clearance. Substitute ground-truth targets to isolate perception errors.",
       "topics": [
-        "pol-prompt",
-        "ct-state"
+        "direction",
+        "clearance",
+        "margin"
       ],
-      "zh": "物理事件如何决定子任务提示切换？",
-      "en": "How should physical events trigger subgoal prompts?",
+      "status": "hypothesis",
+      "evidenceBlocks": [
+        {
+          "zh": "可达首先取决于方向。Zhang 等在同一抓取任务中观察到工具轴与接近速度方向不合导致碰撞；调整方向约束后完成抓取。Peng 等直接量化同一末端位置的可用方向，并以实机穿环检验受限空间运动。",
+          "en": "Zhang et al. show a collision caused by misalignment of tool orientation and approach velocity, and successful grasping under revised directional constraints. Peng et al. quantify directional dexterity at fixed positions and demonstrate motion through a ring.",
+          "papers": [
+            "zhang2025endeffector",
+            "peng2025continuum"
+          ]
+        },
+        {
+          "zh": "全身规划已有实机基础。AeroGrab 用多视点生成六自由度抓取候选，并检查可达性和整机碰撞。Lee 等的全向平台在极端姿态能执行抓拉，但在特定推力分配设置下，侧向悬停时个别旋翼已接近饱和。几何净空和剩余控制能力需要分别判断。",
+          "en": "AeroGrab generates six-DoF candidates from multiple views and checks whole-body feasibility. Lee et al. demonstrate large-angle manipulation but report near-saturation of individual rotors in sideways hover with a particular allocation. Clearance and remaining control authority are distinct tests.",
+          "papers": [
+            "singh2026aerograb",
+            "se3"
+          ]
+        },
+        {
+          "zh": "动力学和环境条件会改变可行判据。Tognon 等在管壁检测仿真中同时检查方向、避碰与动力学跟踪；Deng 等展示多类实机操作，并报告准静态力模型在抓取时出现推力预测偏差。值得量化的是目标预测误差怎样压缩可伸臂的窗口。",
+          "en": "Tognon et al. test direction, collision and dynamic tracking in simulated pipe inspection. Deng et al. demonstrate several hardware tasks and identify thrust prediction errors under a quasi-static force model. This motivates measuring the extension window under target uncertainty.",
+          "papers": [
+            "tognon2018control",
+            "deng2025integrated"
+          ]
+        }
+      ],
       "papers": [
-        "hirobot",
-        "saycan",
-        "hvla",
-        "airvla",
-        "contactvio",
-        "ambench"
-      ],
-      "titleZh": "飞行机械臂接触事件驱动的语言子任务切换机制研究",
-      "titleEn": "Contact-event-driven language subgoal switching for aerial manipulators",
-      "descZh": "假设：受基座扰动和接触状态变化影响，动作执行时间不能可靠代表子任务完成；基于物理证据的语言切换可减少过早进入下一阶段。",
-      "descEn": "Hypothesis: elapsed execution time is unreliable under base disturbances and variable contact; event-grounded language transitions may reduce premature stage switches.",
-      "testZh": "固定同一 VLA 与语言词表，比较单一固定指令、定时提示、oracle 事件提示和可部署的事件估计提示。测抓取→转移切换错误、恢复率和最终成功率。",
-      "testEn": "Fix VLA and language vocabulary; compare a single instruction, timed prompts, oracle event prompts and observable event-estimator prompts. Measure grasp-to-transfer switch errors, recovery and success.",
-      "scopeZh": "只研究抓取完成到转移的切换；不训练通用 Agent、不重新学习底层飞控。语言子任务需要有对应训练监督。",
-      "scopeEn": "Only grasp completion to transfer; no general-purpose agent training or low-level flight redesign. Subgoal-conditioned training supervision is required.",
-      "status": "hypothesis"
+        "zhang2025endeffector",
+        "peng2025continuum",
+        "singh2026aerograb",
+        "se3",
+        "tognon2018control",
+        "deng2025integrated"
+      ]
     },
     {
       "id": "q3",
+      "group": "interaction",
+      "zh": "接触与载荷变化下的机臂协同",
+      "en": "Base–arm coordination during contact and payload change",
+      "titleZh": "接触、脱离和带载引起状态变化时，机体与机械臂怎样配合？",
+      "titleEn": "How should the base and arm coordinate through contact, detachment and loaded flight?",
+      "outputZh": "接触稳定与抓后恢复策略",
+      "outputEn": "Strategies for stable contact and post-grasp recovery",
+      "descZh": "夹具接触物体、物体脱离支撑、载荷稳定转移到飞行平台，是不同的动力学事件。假设在相同末端任务下，依据接触状态和偏心负载重新分配机体与手臂的运动，可同时改善接触误差和抓后恢复。",
+      "descEn": "Touch, detachment from a support and full load transfer are distinct dynamical events. For a fixed end-effector task, allocating motion using contact state and eccentric load may improve both contact accuracy and post-grasp recovery.",
+      "scopeZh": "从第二问筛出的可行位姿出发，研究一次接触、夹持与提离；限定末端运动、底层控制器和起始飞行条件。脱离原支撑与随后松爪卸载要分别记录。",
+      "scopeEn": "Start at feasible poses from Q2. Study one touch–grasp–lift cycle with matched tool references, low-level control and initial flight conditions. Record detachment from the support separately from later gripper release.",
+      "testZh": "一组改变质量并保持抓点，另一组等质量但改变抓点与重心偏置；分别比较固定分配、仅飞控载荷补偿、事件触发的机臂分配。同步记录力、末端轨迹和机体姿态；分阶段报告接触峰值、提离后高度损失、超调和恢复时间。",
+      "testEn": "Vary mass at a fixed grasp point, then vary the grasp point and CoM offset at equal mass. Compare fixed allocation, flight-only load compensation and event-triggered base–arm allocation. Synchronize forces, tool trajectory and base pose. Report peak contact force, height loss after lift-off, overshoot and settling time.",
       "topics": [
-        "ct-state",
-        "ct-force",
-        "ct-rate",
-        "pol-chunk"
+        "event",
+        "inertia",
+        "recovery"
       ],
-      "zh": "接触反馈何时应打断动作块？",
-      "en": "When should contact feedback interrupt an action chunk?",
+      "status": "hypothesis",
+      "evidenceBlocks": [
+        {
+          "zh": "稳定接触可以在不同本体上实现。Zhan 等用固定探杆验证接触辅助估计与力保持。McArthur 等则用可反驱的两关节臂反复接触、离开白板。Liu 等在单关节臂上同时控制末端运动和表面法向力。三类试验所支持的机臂协调结论不同。",
+          "en": "Zhan et al. demonstrate contact-aided estimation and force holding with a fixed probe. McArthur et al. repeatedly touch and leave a board using a backdrivable two-joint arm. Liu et al. regulate tool motion and normal force with an active joint. The embodiments support different claims about coordination.",
+          "papers": [
+            "contactvio",
+            "q3-mcarthur-2024",
+            "incmpc"
+          ]
+        },
+        {
+          "zh": "抓后适应和载荷辨识已有直接对照。FlyAware 用抓前视觉先验和抓后适应调节控制；Baraban 等比较两个箱重的参数上升时间；早期 Lee 等估计了末节连同载荷的质量与沿末节的质心位置。估计器收敛、机体恢复和接触质量需要分别测量。",
+          "en": "FlyAware combines pre-grasp visual priors and post-grasp adaptation. Baraban et al. compare parameter rise time for two masses. Lee et al. estimate mass and the combined link–payload CoM along the terminal link. Estimator convergence, vehicle settling and contact quality are separate observables.",
+          "papers": [
+            "flyaware",
+            "q3-baraban-2020",
+            "q3-lee-2015"
+          ]
+        },
+        {
+          "zh": "Yadav 等已用真机完成拾取、带载摆臂和释放。抓取与释放按预设时刻触发，论文报告全程跟踪误差。下一步可在等质量、不同抓点下，对齐真实脱离时刻，比较不同机臂动作分配引起的瞬态。",
+          "en": "Yadav et al. demonstrate pickup, loaded arm motion and release on hardware. Events are scheduled and tracking errors cover the trajectory. Equal-mass trials with different grasps can isolate event-aligned transients under alternative base–arm allocations.",
+          "papers": [
+            "q3-yadav-2025",
+            "q3-deshmukh-2026"
+          ]
+        }
+      ],
       "papers": [
-        "atvla",
-        "vlatouch",
-        "tactilevla",
         "contactvio",
+        "q3-mcarthur-2024",
         "incmpc",
-        "ambench"
-      ],
-      "titleZh": "浮动基座扰动下飞行机械臂接触事件触发的动作块修正研究",
-      "titleEn": "Contact-triggered action-chunk correction under aerial base disturbances",
-      "descZh": "假设：接触发生后，预先生成的剩余动作可能因基座扰动或接触变化失效；接触事件触发的局部重预测或修正有望降低过冲。",
-      "descEn": "Hypothesis: remaining chunk actions may become invalid after contact due to base disturbance or contact change; event-triggered local replanning or correction may reduce overshoot.",
-      "testZh": "固定底层控制器和动作预测长度，在相同接触刚度及基座扰动下比较固定执行长度、短步重预测和力反馈触发修正；记录力峰值、响应延迟、推理次数及采摘成功率。",
-      "testEn": "Fix controller and prediction horizon; match stiffness and disturbance; compare fixed execution horizon, short receding horizon and force-triggered correction. Record peak force, latency, inference count and harvest success.",
-      "scopeZh": "只研究首次接触到稳定抓取；力反馈用于目标修正，不承诺开发通用六维力控或全身动力学控制器。须验证力信号及动作中断接口。",
-      "scopeEn": "Only first contact to stable grasp. Force feedback revises targets; no universal wrench or whole-body controller. Verify force signals and interruption interface.",
-      "status": "hypothesis"
-    },
-    {
-      "id": "q4",
-      "topics": [
-        "per-active",
-        "air-whole",
-        "air-body"
-      ],
-      "zh": "对准前应移动基座还是机械臂？",
-      "en": "Move the base or arm before alignment?",
-      "papers": [
-        "flyinghand",
-        "se3",
-        "spacepose",
-        "activevla",
-        "ota",
-        "ambench"
-      ],
-      "titleZh": "飞行机械臂接触前视觉可观测性与局部可达性约束下的基座微调决策研究",
-      "titleEn": "Pre-contact base adjustment under visibility and local reachability constraints",
-      "descZh": "假设：在固定目标与末端参考下，最佳视觉视点和最佳局部工作空间可能不一致；基座微调会同时改变两者。已有空间机器人联合观测与可达性方法，差异需由空中姿态裕度和机械臂运动证实。",
-      "descEn": "Hypothesis: with a fixed target and end-effector reference, best visibility and local workspace may disagree; base adjustment affects both. Space-robot studies already combine visibility and reachability; aerial attitude margins must establish the distinction.",
-      "testZh": "只在接触前比较臂优先、视点优先、IK 可达优先及联合约束的局部基座微调；匹配目标、候选位姿和控制器，测可见性、IK 可达、跟踪误差与移动成本。",
-      "testEn": "Before contact, compare arm-first, visibility-first, IK-first and joint-constraint base corrections under matched targets, candidates and controller; measure visibility, IK, tracking and motion cost.",
-      "scopeZh": "固定平台与已有低层控制器，仅优化少量局部位姿候选或动作分配；不做全身 MPC 创新。需核对独立基座/关节动作接口。",
-      "scopeEn": "Fix embodiment and existing controller; optimize a small set of local poses or action allocations, not a new whole-body MPC. Verify independent base/joint interface.",
-      "status": "hypothesis"
-    },
-    {
-      "id": "q5",
-      "topics": [
-        "pol-adapt",
-        "air-body",
-        "pol-chunk"
-      ],
-      "zh": "抓取后载荷变化怎样影响低秩动作适配？",
-      "en": "How does post-grasp payload change affect low-rank action adaptation?",
-      "papers": [
-        "pifly",
         "flyaware",
-        "flyinghand",
-        "airvla",
-        "ambench"
-      ],
-      "titleZh": "飞行机械臂抓取后载荷条件化低秩动作适配研究",
-      "titleEn": "Payload-conditioned low-rank action adaptation after aerial grasping",
-      "descZh": "假设：抓取后不同载荷引起的跟踪误差对动作适配方向的需求可能不同；同一静态低秩更新在等参数容量下未必适合所有载荷。已有 AirVLA 推理物理引导及 FlyAware 自适应控制，应区分学习侧与控制侧。",
-      "descEn": "Hypothesis: payload-dependent tracking errors may require different action adaptation directions; one static low-rank update may not fit all loads at equal capacity. AirVLA guidance and FlyAware control are direct comparisons; separate policy from controller effects.",
-      "testZh": "冻结同一骨干与控制器，在相同训练预算下比较静态 LoRA、载荷条件化低秩适配、已有物理引导及载荷条件打乱对照。只测抓取后短距离转移在不同质量下的末端跟踪和成功率。",
-      "testEn": "Freeze backbone and controller, match training budgets; compare static LoRA, payload-conditioned low rank, physics guidance and shuffled payload conditioning. Evaluate short post-grasp transport under mass variation.",
-      "scopeZh": "仅研究一种平台的抓取后转移；载荷条件必须由可测/可估计信号提供，仿真质量真值只用于诊断上界。不做新型控制器或机载模型压缩。",
-      "scopeEn": "One platform and post-grasp transport only. Payload conditioning must be measured/estimated; simulator mass is an oracle diagnostic only. No new controller or onboard compression.",
-      "status": "hypothesis"
+        "q3-baraban-2020",
+        "q3-lee-2015",
+        "q3-yadav-2025",
+        "q3-deshmukh-2026"
+      ]
     }
   ],
   "methodology": {
-    "zh": "聚焦无人机搭载机械臂的空中精细操作，保留直接空中操作文献及与候选机制紧密相关的迁移对照，排除独立遥感表征、地理定位、纯导航与泛化机器人综述。五个问题为独立备选，不应合并成一个项目。文献沿用上一轮索引，部分重点论文于12月2日复核，并补入 H-VLA。主题边非引用/因果；阅读边界默认是编者提示。",
-    "en": "Focused on fine manipulation by UAV-mounted arms. Retains direct aerial work and tightly related transfer comparators, excluding standalone remote sensing, geolocalization, pure navigation and broad robotics reviews. Five questions are alternative project scopes, not one combined project. Retains the prior curated sources, rechecks selected key papers on Dec 2, and adds H-VLA. Edges are thematic, not citations or causality; boundaries are editorial unless marked otherwise."
+    "zh": "按目标预测、定向可达性和机臂协同组织公开文献。问题间箭头表示前一步输出，主题连线表示编者整理的研究关联。",
+    "en": "Sources are organized by target prediction, directional reachability and base–arm coordination. Question arrows carry outputs. Topic links express editorial associations."
   }
 }

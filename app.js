@@ -1,57 +1,513 @@
 "use strict";
-const $=id=>document.getElementById(id);
-const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-const svg=(tag,attrs={},txt)=>{const n=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,String(v));if(txt!==undefined)n.textContent=txt;return n};
-const tr=(zh,en)=>state.lang==="zh"?zh:en;
-const other=(zh,en)=>state.lang==="zh"?en:zh;
-const b=(id,zh,en)=>$(id).textContent=tr(zh,en);
-const typeNames={journal:["期刊","Journal"],conference:["会议","Conference"],preprint:["预印本","Preprint"],perspective:["观点","Perspective"]};
-const state={lang:"zh",group:"all",year:"all",type:"all",query:"",tab:"graph",selected:null,paper:null,zoom:1,tx:0,ty:0,expanded:false,sort:"new"};
-try{state.lang=localStorage.getItem("ers-lang")==="en"?"en":"zh"}catch{}
-let data, topics, groups, papers, questions, pos={}, defaults={}, links=[], nodes={}, clusterNodes=[], drag=null, fitPending=true;
-const W=760,H=760,NW=326,NH=53,QW=228,QH=63;
-const saved=()=>{try{return JSON.parse(localStorage.getItem("uam-layout-v2")||"{}")}catch{return{}}};
-const persist=()=>{try{localStorage.setItem("uam-layout-v2",JSON.stringify(pos))}catch{}};
-function primary(n){return tr(n.zh,n.en)}
-function secondary(n){return other(n.zh,n.en)}
-function fmt(s){return String(s??"").toLowerCase()}
-function matchPaper(p){const q=fmt(state.query);return (state.group==="all"||p.topics.some(t=>topics[t].group===state.group))&&(state.year==="all"||String(p.year)===state.year)&&(state.type==="all"||p.type===state.type)&&(!q||fmt([p.title,p.zh,p.authors,p.venue,p.year,p.summaryZh,p.summaryEn,p.boundaryZh,p.boundaryEn,p.scope,...p.topics.map(t=>topics[t].zh+" "+topics[t].en)].join(" ")).includes(q))}
-function matched(){return data.papers.filter(matchPaper)}
-function topicMatches(n,pm){if(state.group!=="all"&&n.group!==state.group)return false;const q=fmt(state.query);const self=!q||fmt(n.zh+" "+n.en+" "+n.descZh+" "+n.descEn).includes(q);const has=pm.some(p=>p.topics.includes(n.id));return (state.year==="all"&&state.type==="all"&&self)||has}
-function questionMatches(q,pm){const text=fmt(q.zh+" "+q.en+" "+q.titleZh+" "+q.titleEn+" "+q.scopeZh+" "+q.scopeEn+" "+q.descZh+" "+q.descEn+" "+q.testZh+" "+q.testEn);const matching=q.papers.some(p=>pm.some(x=>x.id===p));const relevant=state.group==="all"||q.topics.some(t=>topics[t].group===state.group);return relevant&&((state.year==="all"&&state.type==="all"&&(!state.query||text.includes(fmt(state.query))))||matching)}
-function titleText(n){return n.id.startsWith("q")?n.id.toUpperCase()+" · "+primary(n):primary(n)}
-function clipped(s,n){return s.length>n?s.slice(0,n-1)+"…":s}
-function wrap(s,n=25){const chunks=[];let line="";const words=/[\u3400-\u9fff]/.test(s)?Array.from(s):s.split(/\s+/);const sep=/[\u3400-\u9fff]/.test(s)?"":" ";for(const word of words){if(line&&(line+sep+word).length>n){chunks.push(line);line=word}else line+=(line?sep:"")+word}if(line)chunks.push(line);return chunks}
-function makeTextLines(g,s,x,y,maxChars,maxLines,cls,lineHeight){const lines=wrap(s,maxChars).slice(0,maxLines);if(wrap(s,maxChars).length>maxLines)lines[lines.length-1]=clipped(lines[lines.length-1]+"…",maxChars);lines.forEach((l,i)=>g.append(svg("text",{x,y:y+i*lineHeight,class:cls},l)))}
-function getSize(id){return questions[id]?[QW,QH]:[NW,NH]}
-function buildLayout(){const old=saved();data.groups.forEach((g,i)=>{const col=i%2,row=Math.floor(i/2),x=20+col*365,y=18+row*246;const ns=data.topics.filter(t=>t.group===g.id);ns.forEach((n,j)=>{defaults[n.id]={x:x+12,y:y+42+j*61}});});data.questions.forEach((q,i)=>{defaults[q.id]={x:20+(i%3)*245,y:559+Math.floor(i/3)*88}});for(const[id,v]of Object.entries(defaults)){const p=old[id];pos[id]=p&&Number.isFinite(p.x)&&Number.isFinite(p.y)?{x:Math.max(-300,Math.min(W+300,p.x)),y:Math.max(-300,Math.min(H+300,p.y))}:{...v}}}
-function drawClusters(){const layer=$("clusters");layer.replaceChildren();data.groups.forEach((g,i)=>{const x=20+(i%2)*365,y=18+Math.floor(i/2)*246;const n=data.topics.filter(t=>t.group===g.id).length;const grp=svg("g",{class:"cluster"});grp.append(svg("rect",{x,y,width:350,height:48+n*61,rx:12}));grp.append(svg("rect",{x:x+11,y:y+11,width:5,height:18,rx:2,style:"fill:"+g.color+";stroke:none"}));grp.append(svg("text",{x:x+23,y:y+24},clipped(primary(g),36)));layer.append(grp)});const h=svg("g",{class:"cluster"});h.append(svg("rect",{x:8,y:518,width:744,height:215,rx:12,style:"fill:#fff8ef;stroke:#e2c8ad;fill-opacity:.75"}));h.append(svg("text",{x:21,y:543,style:"fill:#9b6332"},tr("交叉研究问题 · 假设与待检验机制","Cross-disciplinary questions · hypotheses and tests")));layer.append(h)}
-function drawGraph(){drawClusters();links=[];nodes={};$("links").replaceChildren();$("nodes").replaceChildren();const allEdges=[...data.edges,...data.questions.flatMap(q=>q.topics.map(t=>({a:t,b:q.id,zh:"关联问题",en:"research question",question:true})))];allEdges.forEach(e=>{const path=svg("path",{class:"edge"+(e.question?" q-edge":""),"marker-end":"url(#arrow)"});const label=svg("text",{class:"edge-label",visibility:"hidden","text-anchor":"middle"},tr(e.zh,e.en));$("links").append(path,label);links.push({e,path,label})});for(const n of [...data.topics,...data.questions]){const isQ=!!questions[n.id],color=isQ?"#b07b44":groups[n.group].color,[w,h]=getSize(n.id);const g=svg("g",{class:"node"+(isQ?" question":""),tabindex:0,role:"button","aria-label":primary(n),"data-node":n.id});g.append(svg("title",{},primary(n)+" / "+secondary(n)));g.append(svg("rect",{class:"node-bg",width:w,height:h,stroke:color}));g.append(svg("rect",{class:"bar",x:1,y:6,width:4,height:h-12,fill:color}));if(isQ){makeTextLines(g,titleText(n),12,18,state.lang==="zh"?18:30,2,"node-label",15);g.append(svg("text",{x:12,y:50,class:"node-alt"},clipped(secondary(n),state.lang==="zh"?40:20)));}else{makeTextLines(g,primary(n),12,19,state.lang==="zh"?18:29,1,"node-label",14);g.append(svg("text",{x:12,y:36,class:"node-alt"},clipped(secondary(n),state.lang==="zh"?44:20)));const count=data.papers.filter(p=>p.topics.includes(n.id)).length;g.append(svg("circle",{cx:w-19,cy:19,r:12,fill:color,"fill-opacity":.13}));g.append(svg("text",{x:w-19,y:19,class:"count-text",fill:color},count))}g.addEventListener("pointerdown",ev=>{if(ev.button!==0)return;ev.stopPropagation();startDrag(ev,n.id)});g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectNode(n.id)}});$("nodes").append(g);nodes[n.id]=g}updateGeometry();highlight()}
-function updateGeometry(){for(const[id,g]of Object.entries(nodes))g.setAttribute("transform","translate("+pos[id].x+" "+pos[id].y+")");for(const{e,path,label}of links){const a=pos[e.a],b=pos[e.b],[aw,ah]=getSize(e.a),[bw,bh]=getSize(e.b);const ac={x:a.x+aw/2,y:a.y+ah/2},bc={x:b.x+bw/2,y:b.y+bh/2};let dx=bc.x-ac.x,dy=bc.y-ac.y;const edge=(c,w,h,dx,dy)=>{const r=Math.min((w/2+2)/Math.max(Math.abs(dx),.01),(h/2+2)/Math.max(Math.abs(dy),.01));return{x:c.x+dx*r,y:c.y+dy*r}};const s=edge(ac,aw,ah,dx,dy),t=edge(bc,bw,bh,-dx,-dy);const d="M"+s.x+","+s.y+" C"+(s.x+(t.x-s.x)*.5)+","+s.y+" "+(s.x+(t.x-s.x)*.5)+","+t.y+" "+t.x+","+t.y;path.setAttribute("d",d);label.setAttribute("x",(s.x+t.x)/2);label.setAttribute("y",(s.y+t.y)/2-4)}}
-function transform(){ $("world").setAttribute("transform","translate("+state.tx+" "+state.ty+") scale("+state.zoom+")");$("graph-scale").textContent=Math.round(state.zoom*100)+"%"}
-function fit(){const r=$("graph").getBoundingClientRect();if(!r.width||!r.height)return;state.zoom=Math.max(.2,Math.min(1.5,Math.min((r.width-24)/W,(r.height-24)/H)));state.tx=(r.width-W*state.zoom)/2;state.ty=12;transform()}
-function zoomAt(f,x,y){const z=Math.max(.16,Math.min(3,state.zoom*f));state.tx=x-(x-state.tx)*z/state.zoom;state.ty=y-(y-state.ty)*z/state.zoom;state.zoom=z;transform()}
-function startDrag(ev,id=null){const g=$("graph");g.setPointerCapture(ev.pointerId);drag={id,pointer:ev.pointerId,startX:ev.clientX,startY:ev.clientY,ox:id?pos[id].x:state.tx,oy:id?pos[id].y:state.ty,moved:false};g.classList.add("dragging")}
-$("graph").addEventListener("pointerdown",e=>{if(e.button===0)startDrag(e)});
-$("graph").addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.pointer)return;const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;if(drag.id){pos[drag.id]={x:drag.ox+dx/state.zoom,y:drag.oy+dy/state.zoom};updateGeometry()}else{state.tx=drag.ox+dx;state.ty=drag.oy+dy;transform()}});
-function endDrag(e,cancel=false){if(!drag||e.pointerId!==drag.pointer)return;const d=drag;drag=null;$("graph").classList.remove("dragging");try{$("graph").releasePointerCapture(e.pointerId)}catch{}if(!cancel&&d.id&&!d.moved)selectNode(d.id);if(d.id&&d.moved)persist()}
-$("graph").addEventListener("pointerup",e=>endDrag(e));$("graph").addEventListener("pointercancel",e=>endDrag(e,true));
-$("graph").addEventListener("wheel",e=>{e.preventDefault();const r=$("graph").getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
-function highlight(){const pm=matched(),visible=new Set([...data.topics.filter(n=>topicMatches(n,pm)),...data.questions.filter(q=>questionMatches(q,pm))].map(n=>n.id)),selected=state.selected,related=new Set();links.forEach(({e,path,label})=>{const incident=selected&&(e.a===selected||e.b===selected);if(incident){related.add(e.a);related.add(e.b)}path.classList.toggle("highlight",!!incident);path.classList.toggle("dim",!visible.has(e.a)||!visible.has(e.b)||!!selected&&!incident);label.setAttribute("visibility",incident?"visible":"hidden")});for(const[id,n]of Object.entries(nodes)){n.classList.toggle("dim",!visible.has(id)||!!selected&&selected!==id&&!related.has(id));n.classList.toggle("selected",id===selected);n.classList.toggle("related",id!==selected&&related.has(id))}b("match-count",pm.length+" 篇匹配论文 · "+visible.size+" 个匹配节点",pm.length+" matching papers · "+visible.size+" matching nodes")}
-function goTab(tab){state.tab=tab;for(const t of ["graph","papers","questions"]){$(t+"-panel").hidden=t!==tab;$("tab-"+t).classList.toggle("active",t===tab);$("tab-"+t).setAttribute("aria-selected",String(t===tab))}if(tab==="graph")requestAnimationFrame(()=>{if(fitPending){fit();fitPending=false}});renderLists()}
-function selectNode(id){state.selected=state.selected===id?null:id;state.paper=null;highlight();renderDetail();if(innerWidth<=980&&state.selected)$("details").scrollIntoView({behavior:"smooth",block:"start"})}
-function selectPaper(id){state.paper=id;renderDetail();if(innerWidth<=980)$("details").scrollIntoView({behavior:"smooth",block:"start"})}
-function paperMeta(p){const m=el("div","meta");const scopes={aerial:["空中操作","Direct aerial"],transfer:["迁移对照","Transfer comparator"],adjacent:["邻域对照","Adjacent comparator"]};if(scopes[p.scope])m.append(el("span","tag",tr(...scopes[p.scope])));m.append(el("span","tag "+p.type,tr(...typeNames[p.type])),el("span","",p.year+" · "+p.venue),el("span","",p.authors));return m}
-function linkPaper(p,label=tr("查看原文 ↗","Read source ↗")){const a=el("a","paper-link",label);a.href=p.url;a.target="_blank";a.rel="noopener noreferrer";return a}
-function relatedChip(id){const n=topics[id]||questions[id];const but=el("button","chip",primary(n));but.type="button";but.addEventListener("click",()=>{goTab("graph");state.selected=id;state.paper=null;highlight();renderDetail()});return but}
-function smallPaper(p){const c=el("div","smallcard");c.tabIndex=0;c.setAttribute("role","button");c.append(paperMeta(p),el("h4","",primary({zh:p.zh,en:p.title})),el("p","",tr(p.summaryZh,p.summaryEn)));c.addEventListener("click",()=>selectPaper(p.id));c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectPaper(p.id)}});return c}
-function renderDetail(){const root=$("detail-content");root.replaceChildren();if(state.paper){const p=papers[state.paper];const back=el("button","text-button",tr("← 返回节点","← Back to node"));back.onclick=()=>{state.paper=null;renderDetail()};root.append(back,el("p","detail-kicker",tr("论文证据","PAPER EVIDENCE")),el("h2","",tr(p.zh,p.title)),el("p","alt",other(p.zh,p.title)),paperMeta(p),el("h3","",tr("主要贡献","Contribution")),el("p","bodycopy",tr(p.summaryZh,p.summaryEn)),el("p","alt",other(p.summaryZh,p.summaryEn)),el("h3","",tr("阅读边界","Reading boundary")),el("div","evidence-note",tr(p.boundaryZh,p.boundaryEn)),el("p","fine",p.boundaryKind==="author-reported"?tr("标记：作者报告的范围或限制；见原文。","Author-reported scope or limitation; consult source."):tr("标记：编者阅读提示，不是作者原话或经证实的研究空白。","Editorial reading prompt, not an author quotation or proven gap.")),el("p","fine",tr("核对日期：","Checked: ")+p.checked));const a=linkPaper(p);a.className="primary-link";root.append(a,el("h3","",tr("相关主题","Related topics")));p.topics.forEach(id=>root.append(relatedChip(id)));const qs=data.questions.filter(q=>q.papers.includes(p.id));if(qs.length){root.append(el("h3","",tr("相关研究问题","Related research questions")));qs.forEach(q=>root.append(relatedChip(q.id)))}return}
-const n=topics[state.selected]||questions[state.selected];if(!n){root.append(el("p","detail-kicker","ATLAS GUIDE"),el("h2","",tr("飞行机械臂 · 五个独立候选","Aerial manipulator · five alternatives")),el("p","bodycopy",tr("只关注无人机搭载机械臂的精细操作。四条路线是阅读索引；橙色节点是五个独立选题，任选一个深入，不是一个项目的五项任务。","Focused on fine manipulation with UAV-mounted arms. Four routes organize the literature; five orange nodes are standalone alternatives, not five work packages.")),el("h3","",tr("核心阅读路线","Core reading routes")));["per-scale","per-part","pol-prompt","ct-rate","air-whole","air-bench"].forEach(id=>root.append(relatedChip(id)));root.append(el("h3","",tr("直接近邻与重要约束","Direct neighbors & constraints")));["ambench","airvla","pifly","flyinghand","activevla","contactvio"].filter(id=>papers[id]).slice(0,6).forEach(id=>root.append(smallPaper(papers[id])));root.append(el("p","fine",tr("注意：连线仅表示编辑归纳的技术关联，不能当作引用关系或因果证据。","Edges are editorial thematic associations, not citation or causal evidence.")));return}
-const q=!!questions[n.id];root.append(el("p","detail-kicker",q?tr("待验证科学问题","RESEARCH HYPOTHESIS"):primary(groups[n.group])),el("h2","",primary(n)),el("p","alt",secondary(n)),el("p","bodycopy",tr(n.descZh,n.descEn)),el("p","alt",other(n.descZh,n.descEn)));if(q){root.append(el("div","evidence-note",tr("独立候选题目，不是一个项目的子任务，也不是已证实的研究空白。","Standalone candidate, not a work package or a confirmed gap.")),el("h3","",tr("候选题目","Working title")),el("p","bodycopy",tr(n.titleZh,n.titleEn)),el("p","alt",other(n.titleZh,n.titleEn)),el("h3","",tr("研究范围与边界","Scope and exclusions")),el("p","bodycopy",tr(n.scopeZh,n.scopeEn)),el("p","alt",other(n.scopeZh,n.scopeEn)),el("h3","",tr("建议的诊断实验","Diagnostic experiment")),el("p","bodycopy",tr(n.testZh,n.testEn)),el("p","alt",other(n.testZh,n.testEn)),el("h3","",tr("涉及主题","Related topics")));n.topics.forEach(t=>root.append(relatedChip(t)))}else{root.append(el("h3","",tr("评价指标","Evaluation metrics")),el("p","bodycopy",tr(n.metricZh,n.metricEn)),el("p","alt",other(n.metricZh,n.metricEn)),el("h3","",tr("相邻主题","Adjacent topics")));const ns=data.edges.filter(e=>e.a===n.id||e.b===n.id);ns.forEach(e=>{const id=e.a===n.id?e.b:e.a;const c=relatedChip(id);c.title=tr(e.zh,e.en);root.append(c)});const qs=data.questions.filter(q=>q.topics.includes(n.id));if(qs.length){root.append(el("h3","",tr("交叉研究问题","Cross-disciplinary questions")));qs.forEach(q=>root.append(relatedChip(q.id)))}}const pp=(q?n.papers.map(id=>papers[id]):data.papers.filter(p=>p.topics.includes(n.id))).sort((a,b)=>b.year-a.year);root.append(el("h3","",tr("相关文献","Related papers")+" ("+pp.length+")"));pp.forEach(p=>root.append(smallPaper(p)))}
-function renderLists(){if(!data)return;const pp=matched().sort((a,b)=>state.sort==="old"?a.year-b.year:state.sort==="title"?a.title.localeCompare(b.title):b.year-a.year||a.title.localeCompare(b.title));const rp=$("paper-results");rp.replaceChildren();if(!pp.length)rp.append(el("p","empty",tr("没有匹配文献。请调整过滤条件。","No matching papers. Adjust your filters.")));pp.forEach(p=>{const c=el("article","result-card");c.append(paperMeta(p),el("h3","",tr(p.zh,p.title)),el("p","alt",other(p.zh,p.title)),el("p","",tr(p.summaryZh,p.summaryEn)));const d=el("button","",tr("查看详情","Details"));d.onclick=()=>selectPaper(p.id);c.append(linkPaper(p),d);rp.append(c)});const rq=$("question-results");rq.replaceChildren();const qs=data.questions.filter(q=>questionMatches(q,pp));if(!qs.length)rq.append(el("p","empty",tr("没有匹配问题。","No matching questions.")));qs.forEach(q=>{const c=el("article","result-card question-card");c.append(el("p","detail-kicker",q.id.toUpperCase()+" · "+tr("待验证","HYPOTHESIS")),el("h3","",primary(q)),el("p","alt",secondary(q)),el("p","",tr(q.titleZh,q.titleEn)),el("p","",tr(q.descZh,q.descEn)),el("div","evidence-note",tr(q.scopeZh,q.scopeEn)),el("p","",tr(q.testZh,q.testEn)));const d=el("button","",tr("相关证据 "+q.papers.length+" 篇","Evidence ("+q.papers.length+")"));d.onclick=()=>{state.selected=q.id;state.paper=null;renderDetail();highlight();if(innerWidth<=980)$("details").scrollIntoView({behavior:"smooth"})};c.append(d);rq.append(c)})}
-function renderFilters(){const route=$("routes");route.replaceChildren();const all=[{id:"all",zh:"全部路线",en:"All routes",color:"#7a8d98"},...data.groups];all.forEach(g=>{const btn=el("button","route"+(state.group===g.id?" active":""));const d=el("span","dot");d.style.background=g.color;const count=g.id==="all"?data.papers.length:data.papers.filter(p=>p.topics.some(id=>topics[id].group===g.id)).length;btn.append(d,el("span","",primary(g)),el("span","n",count));btn.setAttribute("aria-pressed",String(state.group===g.id));btn.onclick=()=>{state.group=g.id;renderFilters();refresh()};route.append(btn)});const year=$("year"),type=$("type");year.replaceChildren();type.replaceChildren();const add=(s,v,l)=>{const o=el("option","",l);o.value=v;s.append(o)};add(year,"all",tr("全部","All"));[...new Set(data.papers.map(p=>p.year))].sort((a,b)=>b-a).forEach(y=>add(year,String(y),String(y)));add(type,"all",tr("全部","All"));Object.entries(typeNames).forEach(([k,v])=>add(type,k,tr(...v)));year.value=state.year;type.value=state.type}
-function languageUI(){document.documentElement.lang=state.lang==="zh"?"zh-CN":"en";document.title=tr(data.titleZh,data.titleEn);$("title").textContent=tr(data.titleZh,data.titleEn);$("subtitle").textContent=other(data.titleZh,data.titleEn);b("language","English","中文");b("readlink","文献索引","Literature index");b("intro-title","从局部空中观测到精细物理操作","From local aerial observations to precise interaction");b("intro-desc","聚焦无人机搭载机械臂：接近、对准、接触、抓取与转移；四条阅读路线，五个可独立验证的科学问题。","UAV-mounted arms: approach, alignment, contact, grasp and transfer. Four reading routes and five independently testable research questions.");b("tab-graph","研究图谱","Knowledge graph");b("tab-papers","文献库","Literature");b("tab-questions","科学问题","Research questions");b("updated","更新 "+data.updated,"Updated "+data.updated);b("filter-title","探索图谱","Explore atlas");b("search-label","关键词","Keywords");$("search").placeholder=tr("论文、概念、作者…","Papers, concepts, authors…");b("year-label","年份","Year");b("type-label","类型","Type");b("route-label","研究路线","Research routes");b("clear","清除","Clear");b("legend-title","图例","Legend");b("legend-1","主题关联（非引用）","Thematic link (not citation)");b("legend-2","待验证研究问题","Research hypothesis");b("legend-3","相关文献数量","Related paper count");b("method",data.methodology.zh,data.methodology.en);b("graph-title","研究关系网络","Research network");b("graph-help","点击节点查看证据 · 拖动节点 · 滚轮缩放 · 拖动画布平移","Click for evidence · Drag nodes · Wheel to zoom · Drag canvas to pan");b("fit","适应","Fit");b("reset","重置","Reset");b("graph-note","虚线为候选科学问题；点击节点突出相关连接。","Dashed nodes are hypotheses; select a node to highlight its connections.");b("papers-title","双语文献库","Bilingual literature library");b("papers-help","按主题、年份和来源筛选。查看论文详细证据。","Filter by route, year and publication type; inspect evidence.");b("questions-title","交叉科学问题","Cross-disciplinary research questions");b("questions-help","五选一，非五项研究内容；每项包含候选题目、研究边界和诊断实验。","Choose one of five, not all five work packages; each includes a working title, scope and diagnostic experiment.");b("footer-text","公开资料主题式索引；不包含未公开项目数据。","Curated public literature; no unpublished project data.");const sort=$("sort");sort.options[0].text=tr("最新优先","Newest");sort.options[1].text=tr("最早优先","Oldest");sort.options[2].text=tr("标题","Title");const m=$("metrics");m.replaceChildren();[[data.papers.length,tr("论文","Papers")],[data.papers.filter(p=>p.year===2026).length,tr("2026 年","2026 papers")],[data.topics.length,tr("技术主题","Topics")],[data.questions.length,tr("科学问题","Questions")]].forEach(([n,l])=>{const x=el("div","metric");x.append(el("strong","",n),el("span","",l));m.append(x)});renderFilters();drawGraph();renderDetail();renderLists()}
-function refresh(){highlight();renderLists();renderDetail()}
-$("search").addEventListener("input",e=>{state.query=e.target.value.trim();refresh()});$("year").addEventListener("change",e=>{state.year=e.target.value;refresh()});$("type").addEventListener("change",e=>{state.type=e.target.value;refresh()});$("sort").addEventListener("change",e=>{state.sort=e.target.value;renderLists()});$("clear").onclick=()=>{state.group=state.year=state.type="all";state.query="";state.selected=null;state.paper=null;$("search").value="";renderFilters();refresh()};document.querySelectorAll("[data-tab]").forEach(n=>n.onclick=()=>goTab(n.dataset.tab));$("language").onclick=()=>{state.lang=state.lang==="zh"?"en":"zh";try{localStorage.setItem("ers-lang",state.lang)}catch{}languageUI()};$("fit").onclick=fit;$("reset").onclick=()=>{pos=JSON.parse(JSON.stringify(defaults));persist();updateGeometry();fit()};$("zoom-in").onclick=()=>{const r=$("graph").getBoundingClientRect();zoomAt(1.25,r.width/2,r.height/2)};$("zoom-out").onclick=()=>{const r=$("graph").getBoundingClientRect();zoomAt(.8,r.width/2,r.height/2)};$("expand").onclick=()=>{state.expanded=!state.expanded;document.querySelector(".workspace").classList.toggle("expanded",state.expanded);$("expand").textContent=state.expanded?"↙":"⛶";requestAnimationFrame(fit)};window.addEventListener("resize",()=>{if(state.tab==="graph")fit()});
-async function init(){try{const res=await fetch("data.json");if(!res.ok)throw Error("HTTP "+res.status);data=await res.json();topics=Object.fromEntries(data.topics.map(n=>[n.id,n]));groups=Object.fromEntries(data.groups.map(n=>[n.id,n]));papers=Object.fromEntries(data.papers.map(n=>[n.id,n]));questions=Object.fromEntries(data.questions.map(n=>[n.id,n]));buildLayout();languageUI();goTab("graph");requestAnimationFrame(fit)}catch(e){$("error").hidden=false;$("error").textContent="无法载入图谱 / Unable to load atlas: "+e.message+". 请通过 HTTP 服务器打开 / Serve via HTTP (python3 -m http.server 8000).";console.error(e)}}
+
+const $ = (id) => document.getElementById(id);
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+function svg(tag, attrs = {}, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+const state = { lang: "zh", group: "all", year: "all", type: "all", query: "", tab: "graph", selected: null, paper: null, zoom: 1, tx: 0, ty: 0, expanded: false, sort: "new" };
+try { state.lang = localStorage.getItem("ers-lang") === "en" ? "en" : "zh"; } catch {}
+const tr = (zh, en) => state.lang === "zh" ? zh : en;
+const alt = (zh, en) => state.lang === "zh" ? en : zh;
+const primary = n => tr(n.zh, n.en);
+const secondary = n => alt(n.zh, n.en);
+const tField = (n, field) => tr(n[field + "Zh"], n[field + "En"]);
+const typeNames = { journal: ["期刊", "Journal"], conference: ["会议", "Conference"], preprint: ["预印本", "Preprint"], perspective: ["观点", "Perspective"] };
+const scopeNames = { aerial: ["空中操作", "Aerial manipulation"], transfer: ["迁移对照", "Transfer comparator"], adjacent: ["邻域对照", "Adjacent work"] };
+const W = 710, H = 620, NW = 309, NH = 46, QW = 245, QH = 103;
+const layoutKey = "uam-three-stage-layout-v3";
+let data, topics, groups, papers, questions;
+let positions = {}, defaults = {}, nodes = {}, links = [], clusters = {}, drag = null;
+const byId = items => Object.fromEntries(items.map(item => [item.id, item]));
+const handoffs = () => data.handoffs || [];
+const nodeSize = id => questions[id] ? [QW, QH] : [NW, NH];
+const searchIn = parts => !state.query || parts.join(" ").toLowerCase().includes(state.query.toLowerCase());
+function matchedPapers() {
+  return data.papers.filter(p =>
+    (state.group === "all" || p.topics.some(id => topics[id].group === state.group)) &&
+    (state.year === "all" || String(p.year) === state.year) &&
+    (state.type === "all" || p.type === state.type) &&
+    searchIn([p.title, p.zh, p.authors, p.venue, p.year, p.summaryZh, p.summaryEn, p.boundaryZh, p.boundaryEn,
+      ...p.topics.flatMap(id => [topics[id].zh, topics[id].en])])
+  );
+}
+function visibleNodes(matches) {
+  const ids = new Set(), matchingPapers = new Set(matches.map(p => p.id));
+  const canMatchText = state.year === "all" && state.type === "all";
+  for (const topic of data.topics) {
+    if (state.group !== "all" && topic.group !== state.group) continue;
+    if ((canMatchText && searchIn([topic.zh, topic.en, topic.descZh, topic.descEn, topic.metricZh, topic.metricEn])) ||
+        matches.some(p => p.topics.includes(topic.id))) ids.add(topic.id);
+  }
+  for (const q of data.questions) {
+    if (state.group !== "all" && q.group !== state.group) continue;
+    const words = [q.zh, q.en, q.titleZh, q.titleEn, q.descZh, q.descEn, q.scopeZh, q.scopeEn, q.testZh, q.testEn, q.outputZh, q.outputEn,
+      ...(q.evidenceBlocks || []).flatMap(block => [block.zh, block.en])];
+    if ((canMatchText && searchIn(words)) || q.papers.some(id => matchingPapers.has(id)) || q.topics.some(id => ids.has(id))) ids.add(q.id);
+  }
+  return ids;
+}
+function questionNumber(id) { return data.questions.findIndex(q => q.id === id) + 1; }
+function questionLabel(id) {
+  const number = questionNumber(id);
+  return tr("科学问题 " + number, "Research question " + number);
+}
+function buildLayout() {
+  let old = {};
+  try { old = JSON.parse(localStorage.getItem(layoutKey) || "{}") || {}; } catch {}
+  data.questions.forEach((q, index) => {
+    const top = 17 + index * 212;
+    defaults[q.id] = { x: 25, y: top + 34 };
+    q.topics.forEach((id, j) => { defaults[id] = { x: 360, y: top + 7 + j * 55 }; });
+  });
+  for (const [id, fallback] of Object.entries(defaults)) {
+    const p = old[id];
+    const [w, h] = nodeSize(id);
+    positions[id] = p && Number.isFinite(p.x) && Number.isFinite(p.y)
+      && p.x >= 0 && p.x + w <= W && p.y >= 0 && p.y + h <= H ? { ...p } : { ...fallback };
+  }
+}
+function saveLayout() {
+  try { localStorage.setItem(layoutKey, JSON.stringify(positions)); } catch {}
+}
+const measure = document.createElement("canvas").getContext("2d");
+function svgLines(text, width, font) {
+  measure.font = font + ' Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
+  const tokens = text.match(/[\u3400-\u9fff\u3000-\u303f\uff00-\uffef]|[^\s\u3400-\u9fff\u3000-\u303f\uff00-\uffef]+|\s+/gu) || [];
+  const lines = [];
+  let line = "";
+  for (const token of tokens) {
+    const next = line + token;
+    if (line.trim() && measure.measureText(next.trimEnd()).width > width) {
+      lines.push(line.trim());
+      line = token.trimStart();
+    } else { line = next; }
+  }
+  if (line.trim()) lines.push(line.trim());
+  return lines;
+}
+function putLines(parent, lines, x, y, cls, lineHeight) {
+  lines.forEach((line, i) => parent.append(svg("text", { x, y: y + i * lineHeight, class: cls }, line)));
+}
+function graphNode(n) {
+  const isQ = Boolean(questions[n.id]);
+  const [w, h] = nodeSize(n.id);
+  const group = groups[n.group];
+  const g = svg("g", { class: "node" + (isQ ? " question" : ""), tabindex: 0, role: "button",
+    "aria-label": (isQ ? questionLabel(n.id) + " · " : "") + primary(n), "data-node": n.id });
+  g.append(svg("title", {}, primary(n) + " / " + secondary(n)));
+  g.append(svg("rect", { class: "node-bg", width: w, height: h, stroke: group.color }));
+  g.append(svg("rect", { class: "bar", x: 1, y: 6, width: 4, height: h - 12, fill: group.color }));
+  if (isQ) {
+    g.append(svg("text", { x: 13, y: 18, class: "question-tag", fill: group.color }, questionLabel(n.id)));
+    const main = svgLines(primary(n), w - 34, "650 14px"), sub = svgLines(secondary(n), w - 34, "11px");
+    putLines(g, main, 13, 40, "node-label", 16);
+    putLines(g, sub, 13, 42 + main.length * 16, "node-alt", 13);
+  } else {
+    const lines = svgLines(primary(n), w - 54, "650 13px");
+    putLines(g, lines, 13, lines.length > 1 ? 14 : 19, "node-label", 13);
+    g.append(svg("text", { x: 13, y: 36, class: "node-alt" }, secondary(n)));
+    g.append(svg("circle", { cx: w - 19, cy: 21, r: 12, fill: group.color, "fill-opacity": .13 }));
+    g.append(svg("text", { x: w - 19, y: 21, class: "count-text", fill: group.color }, data.papers.filter(p => p.topics.includes(n.id)).length));
+  }
+  g.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    e.stopPropagation();
+    startDrag(e, n.id);
+  });
+  g.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selectNode(n.id); }
+  });
+  return g;
+}
+function drawGraph() {
+  links = []; nodes = {}; clusters = {};
+  const cl = $("clusters"), edgeLayer = $("links"), nl = $("nodes");
+  cl.replaceChildren(); edgeLayer.replaceChildren(); nl.replaceChildren();
+  data.questions.forEach((q, i) => {
+    const cluster = svg("rect", { x: 10, y: 17 + i * 212, width: 686, height: 172, rx: 13, class: "stage-cluster" });
+    cl.append(cluster);
+    clusters[q.group] = cluster;
+  });
+  const edges = [
+    ...data.questions.flatMap(q => q.topics.map(id => ({ a: q.id, b: id, kind: "membership" }))),
+    ...data.edges.map(e => ({ ...e, kind: "theme" })),
+    ...handoffs().map(e => ({ ...e, kind: "handoff" }))
+  ];
+  edges.forEach(e => {
+    const path = svg("path", { class: "edge " + e.kind, "marker-end": e.kind === "handoff" ? "url(#handoff-arrow)" : e.kind === "theme" ? "url(#arrow)" : "" });
+    if (e.zh) path.append(svg("title", {}, tr(e.zh, e.en)));
+    edgeLayer.append(path);
+    let label = null;
+    if (e.kind === "handoff") {
+      label = svg("text", { class: "handoff-label" }, tr(e.zh, e.en));
+      edgeLayer.append(label);
+    }
+    links.push({ e, path, label });
+  });
+  for (const n of [...data.topics, ...data.questions]) { const g = graphNode(n); nl.append(g); nodes[n.id] = g; }
+  updateGeometry();
+}
+function updateGeometry() {
+  for (const [id, g] of Object.entries(nodes)) g.setAttribute("transform", "translate(" + positions[id].x + " " + positions[id].y + ")");
+  for (const { e, path, label } of links) {
+    const a = positions[e.a], b = positions[e.b];
+    const [aw, ah] = nodeSize(e.a), [bw, bh] = nodeSize(e.b);
+    let d;
+    if (e.kind === "handoff") {
+      const x = a.x + 23, endX = b.x + 23, y = a.y + ah + 2, endY = b.y - 4, middle = (y + endY) / 2;
+      d = 'M' + x + ',' + y + ' C' + x + ',' + middle + ' ' + endX + ',' + middle + ' ' + endX + ',' + endY;
+      label.setAttribute("x", (x + endX) / 2 + 12);
+      label.setAttribute("y", middle + 4);
+    } else if (e.kind === "membership") {
+      const sx = a.x + aw, sy = a.y + ah / 2, tx = b.x, ty = b.y + bh / 2, middle = (sx + tx) / 2;
+      d = 'M' + sx + ',' + sy + ' C' + middle + ',' + sy + ' ' + middle + ',' + ty + ' ' + tx + ',' + ty;
+    } else if (topics[e.a].group === topics[e.b].group || Math.abs(a.y - b.y) < 130) {
+      const sx = a.x + aw * .80, sy = a.y + ah, tx = b.x + bw * .80, ty = b.y - 2;
+      d = 'M' + sx + ',' + sy + ' L' + tx + ',' + ty;
+    } else {
+      const sx = a.x + aw, tx = b.x + bw, sy = a.y + ah / 2, ty = b.y + bh / 2, rail = Math.max(sx, tx) + 14;
+      d = 'M' + sx + ',' + sy + ' H' + rail + ' V' + ty + ' H' + (tx + 2);
+    }
+    path.setAttribute("d", d);
+  }
+}
+function transform() {
+  $("world").setAttribute("transform", "translate(" + state.tx + " " + state.ty + ") scale(" + state.zoom + ")");
+  $("graph-scale").textContent = Math.round(state.zoom * 100) + "%";
+}
+function fit() {
+  const r = $("graph").getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  state.zoom = Math.min(1.65, (r.width - 16) / W, (r.height - 16) / H);
+  state.tx = (r.width - W * state.zoom) / 2;
+  state.ty = (r.height - H * state.zoom) / 2;
+  transform();
+}
+function zoomAt(factor, x, y) {
+  const z = Math.max(.20, Math.min(3, state.zoom * factor));
+  state.tx = x - (x - state.tx) * z / state.zoom;
+  state.ty = y - (y - state.ty) * z / state.zoom;
+  state.zoom = z; transform();
+}
+function startDrag(e, id = null) {
+  $("graph").setPointerCapture(e.pointerId);
+  drag = { id, pointer: e.pointerId, x: e.clientX, y: e.clientY, ox: id ? positions[id].x : state.tx, oy: id ? positions[id].y : state.ty, moved: false };
+  $("graph").classList.add("dragging");
+}
+$("graph").addEventListener("pointerdown", e => { if (e.button === 0) startDrag(e); });
+$("graph").addEventListener("pointermove", e => {
+  if (!drag || drag.pointer !== e.pointerId) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+  drag.moved = true;
+  if (drag.id) {
+    const [w, h] = nodeSize(drag.id);
+    positions[drag.id] = { x: Math.max(0, Math.min(W - w, drag.ox + dx / state.zoom)), y: Math.max(0, Math.min(H - h, drag.oy + dy / state.zoom)) };
+    updateGeometry();
+  } else { state.tx = drag.ox + dx; state.ty = drag.oy + dy; transform(); }
+});
+function endDrag(e) {
+  if (!drag || drag.pointer !== e.pointerId) return;
+  const d = drag; drag = null; $("graph").classList.remove("dragging");
+  if ($("graph").hasPointerCapture(e.pointerId)) $("graph").releasePointerCapture(e.pointerId);
+  if (d.id && d.moved) saveLayout();
+  if (d.id && !d.moved && e.type === "pointerup") selectNode(d.id);
+}
+$("graph").addEventListener("pointerup", endDrag);
+$("graph").addEventListener("pointercancel", endDrag);
+$("graph").addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = $("graph").getBoundingClientRect();
+  zoomAt(Math.exp(-e.deltaY * .0015), e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+function highlight(matches, visible) {
+  const related = new Set();
+  links.forEach(({ e, path, label }) => {
+    const incident = e.a === state.selected || e.b === state.selected;
+    if (incident) { related.add(e.a); related.add(e.b); }
+    const dim = !visible.has(e.a) || !visible.has(e.b) || (state.selected && !incident);
+    path.classList.toggle("highlight", incident); path.classList.toggle("dim", Boolean(dim));
+    if (label) label.classList.toggle("dim", Boolean(dim));
+  });
+  Object.entries(nodes).forEach(([id, n]) => {
+    n.classList.toggle("dim", !visible.has(id) || Boolean(state.selected && state.selected !== id && !related.has(id)));
+    n.classList.toggle("selected", id === state.selected);
+    n.setAttribute("aria-pressed", String(id === state.selected));
+  });
+  Object.entries(clusters).forEach(([group, n]) => n.classList.toggle("dim", state.group !== "all" && group !== state.group));
+  $("match-count").textContent = tr(matches.length + " 篇匹配文献 · " + visible.size + " 个节点", matches.length + " matching papers · " + visible.size + " nodes");
+}
+function selectNode(id) {
+  if (state.expanded) toggleWide();
+  state.selected = id; state.paper = null;
+  refresh();
+  if (innerWidth <= 980) $("details").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function selectPaper(id) {
+  state.paper = id; renderDetail(matchedPapers());
+  if (innerWidth <= 980) $("details").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function button(label, cls, action) {
+  const node = el("button", cls, label); node.type = "button"; node.onclick = action; return node;
+}
+function chip(id) {
+  const n = topics[id] || questions[id];
+  return button(primary(n), "chip", () => selectNode(id));
+}
+function paperMeta(p) {
+  const m = el("div", "meta");
+  m.append(el("span", "tag", tr(...scopeNames[p.scope])), el("span", "tag " + p.type, tr(...typeNames[p.type])), el("span", "", p.year + " · " + p.venue));
+  return m;
+}
+function paperSource(p, supporting = false) {
+  const label = supporting ? tr("实验与补充原文 ↗", "Supporting source ↗") : tr("阅读原文 ↗", "Read paper ↗");
+  const a = el("a", "paper-link", label);
+  a.href = supporting ? p.evidenceUrl : p.url; a.target = "_blank"; a.rel = "noopener noreferrer"; return a;
+}
+function paperCard(p, compact = false) {
+  const c = el("article", compact ? "smallcard" : "result-card");
+  const h = el(compact ? "h4" : "h3");
+  h.append(button(tr(p.zh, p.title), "title-link", () => selectPaper(p.id)));
+  c.append(paperMeta(p), h, el("p", "alt", alt(p.zh, p.title)));
+  if (!compact) c.append(el("p", "", tField(p, "summary")), paperSource(p));
+  return c;
+}
+function section(root, title, copy, cls = "bodycopy") {
+  root.append(el("h3", "", title), el("p", cls, copy));
+}
+function paperList(root, ids) {
+  for (const id of ids) {
+    const p = papers[id];
+    if (p) root.append(paperCard(p, true));
+  }
+}
+function renderMobile(visible) {
+  const root = $("mobile-graph"); root.replaceChildren();
+  data.questions.forEach(q => {
+    if (!visible.has(q.id)) return;
+    const stage = el("section", "mobile-stage");
+    stage.style.setProperty("--branch", groups[q.group].color);
+    stage.append(el("span", "detail-kicker", questionLabel(q.id)), button(primary(q), "mobile-question" + (state.selected === q.id ? " chosen" : ""), () => selectNode(q.id)));
+    q.topics.filter(id => visible.has(id)).forEach(id => {
+      const count = data.papers.filter(p => p.topics.includes(id)).length;
+      const choice = button(primary(topics[id]), "mobile-topic" + (state.selected === id ? " chosen" : ""), () => selectNode(id));
+      choice.append(el("span", "n", count)); stage.append(choice);
+    });
+    root.append(stage);
+    const edge = handoffs().find(e => e.a === q.id && visible.has(e.b));
+    if (edge) root.append(el("p", "mobile-handoff", "↓ " + primary(edge)));
+  });
+  if (!root.childElementCount) root.append(el("p", "empty", tr("没有匹配节点。", "No matching nodes.")));
+}
+function renderDetail(matches) {
+  const root = $("detail-content"); root.replaceChildren();
+  if (state.paper) {
+    const p = papers[state.paper];
+    root.append(button(tr("← 返回", "← Back"), "text-button", () => { state.paper = null; renderDetail(matchedPapers()); }));
+    root.append(el("p", "detail-kicker", tr("论文证据", "Paper evidence")), el("h2", "", tr(p.zh, p.title)), el("p", "alt", alt(p.zh, p.title)), paperMeta(p));
+    root.append(el("p", "fine", Array.isArray(p.authors) ? p.authors.join(", ") : p.authors));
+    section(root, tr("方法与结果", "Methods and findings"), tField(p, "summary"));
+    const boundaryName = p.boundaryKind === "author-reported" ? tr("作者报告的范围或限制", "Author-reported scope or limitation") : tr("编者的证据解读", "Editorial assessment of the evidence");
+    section(root, boundaryName, tField(p, "boundary"), "evidence-note");
+    if (p.checked) root.append(el("p", "fine", tr("核对日期 ", "Checked ") + p.checked));
+    const sources = el("div", "paper-sources");
+    sources.append(paperSource(p));
+    if (p.evidenceUrl && p.evidenceUrl !== p.url) sources.append(paperSource(p, true));
+    root.append(sources);
+    root.append(el("h3", "", tr("关联主题", "Related topics")));
+    p.topics.forEach(id => root.append(chip(id)));
+    const qs = data.questions.filter(q => q.papers.includes(p.id));
+    if (qs.length) { root.append(el("h3", "", tr("关联问题", "Related questions"))); qs.forEach(q => root.append(chip(q.id))); }
+    return;
+  }
+  const n = topics[state.selected] || questions[state.selected];
+  if (!n) {
+    root.append(el("h2", "", tr("沿研究问题阅读", "Read by research question")));
+    const visible = visibleNodes(matches);
+    for (const q of data.questions.filter(q => visible.has(q.id))) {
+      const card = el("div", "guide-question");
+      card.style.setProperty("--branch", groups[q.group].color);
+      card.append(el("p", "detail-kicker", questionLabel(q.id)), button(primary(q), "title-link", () => selectNode(q.id)), el("p", "bodycopy", tField(q, "title")));
+      root.append(card);
+    }
+    if (!visible.size) root.append(el("p", "empty", tr("当前筛选条件下没有研究问题。", "No questions match these filters.")));
+    return;
+  }
+  const isQ = Boolean(questions[n.id]);
+  root.append(el("p", "detail-kicker", isQ ? questionLabel(n.id) : primary(groups[n.group])), el("h2", "", primary(n)), el("p", "alt", secondary(n)));
+  if (isQ) {
+    root.append(el("p", "question-statement", tField(n, "title")));
+    section(root, tr("工作假设", "Working hypothesis"), tField(n, "desc"));
+    section(root, tr("研究范围", "Scope"), tField(n, "scope"));
+    if (n.evidenceBlocks?.length) {
+      root.append(el("h3", "", tr("文献依据", "Evidence from the literature")));
+      n.evidenceBlocks.forEach(block => {
+        const box = el("div", "evidence-block"); box.append(el("p", "bodycopy", primary(block)));
+        for (const id of block.papers || []) {
+          const p = papers[id]; if (!p) continue;
+          const cite = button(tr(p.zh, p.title), "citation-link", () => selectPaper(id));
+          box.append(cite);
+        }
+        root.append(box);
+      });
+    }
+    section(root, tr("验证实验", "Diagnostic experiment"), tField(n, "test"));
+    section(root, tr("阶段输出", "Stage output"), tField(n, "output"), "stage-output");
+    const next = handoffs().find(e => e.a === n.id);
+    if (next) root.append(chip(next.b));
+    root.append(el("h3", "", tr("研究主题", "Research topics")));
+    n.topics.forEach(id => root.append(chip(id)));
+  } else {
+    root.append(el("p", "bodycopy", tField(n, "desc")));
+    section(root, tr("评价指标", "Evaluation metrics"), tField(n, "metric"));
+    const edges = data.edges.filter(e => e.a === n.id || e.b === n.id);
+    if (edges.length) {
+      root.append(el("h3", "", tr("主题关联", "Thematic relations")));
+      edges.forEach(e => {
+        const id = e.a === n.id ? e.b : e.a;
+        const entry = el("div", "relation-item"); entry.append(chip(id), el("span", "fine", primary(e))); root.append(entry);
+      });
+    }
+    const q = data.questions.find(q => q.topics.includes(n.id));
+    if (q) { root.append(el("h3", "", tr("所属问题", "Research question"))); root.append(chip(q.id)); }
+  }
+  const pp = matches.filter(p => isQ ? n.papers.includes(p.id) : p.topics.includes(n.id)).sort((a, b) => b.year - a.year);
+  root.append(el("h3", "", tr("匹配文献", "Matching papers") + " (" + pp.length + ")")); paperList(root, pp.map(p => p.id));
+}
+function renderLists(matches, visible) {
+  const pp = [...matches].sort((a, b) => {
+    if (state.sort === "title") return a.title.localeCompare(b.title);
+    return (state.sort === "old" ? a.year - b.year : b.year - a.year) || a.title.localeCompare(b.title);
+  });
+  const rp = $("paper-results"); rp.replaceChildren();
+  if (!pp.length) rp.append(el("p", "empty", tr("当前筛选条件下没有文献。", "No papers match these filters.")));
+  pp.forEach(p => rp.append(paperCard(p)));
+  const rq = $("question-results"); rq.replaceChildren();
+  for (const q of data.questions.filter(q => visible.has(q.id))) {
+    const card = el("article", "result-card question-card"); card.style.setProperty("--branch", groups[q.group].color);
+    card.append(el("p", "detail-kicker", questionLabel(q.id)), el("h3", "", primary(q)), el("p", "alt", secondary(q)), el("p", "question-statement", tField(q, "title")),
+      el("p", "", tField(q, "desc")), el("p", "stage-output", tr("阶段输出 · ", "Stage output · ") + tField(q, "output")),
+      button(tr("查看研究边界、实验与文献", "Inspect scope, experiment and literature"), "", () => selectNode(q.id)));
+    rq.append(card);
+  }
+  if (!rq.childElementCount) rq.append(el("p", "empty", tr("当前筛选条件下没有问题。", "No questions match these filters.")));
+}
+function renderFilters() {
+  const routes = $("routes"); routes.replaceChildren();
+  const all = { id: "all", zh: "全部阶段", en: "All stages", color: "#7a8d98" };
+  for (const g of [all, ...data.groups]) {
+    const active = state.group === g.id;
+    const btn = button("", "route" + (active ? " active" : ""), () => {
+      state.group = g.id; state.selected = null; state.paper = null; renderFilters(); refresh();
+    });
+    const dot = el("span", "dot"); dot.style.background = g.color;
+    const count = g.id === "all" ? data.papers.length : data.papers.filter(p => p.topics.some(id => topics[id].group === g.id)).length;
+    btn.append(dot, el("span", "", primary(g)), el("span", "n", count));
+    btn.setAttribute("aria-pressed", String(active)); routes.append(btn);
+  }
+  const fill = (id, options) => {
+    const select = $(id); select.replaceChildren();
+    for (const [value, label] of [["all", tr("全部", "All")], ...options]) select.add(new Option(label, value));
+    select.value = state[id];
+  };
+  fill("year", [...new Set(data.papers.map(p => p.year))].sort((a, b) => b - a).map(y => [String(y), String(y)]));
+  fill("type", Object.entries(typeNames).filter(([type]) => data.papers.some(p => p.type === type)).map(([type, name]) => [type, tr(...name)]));
+}
+const labels = {
+  language: ["English", "中文"], readlink: ["文献索引", "Literature index"], "intro-title": ["从飞行接近到带载恢复", "From aerial approach to post-grasp recovery"],
+  "intro-desc": ["接近时估计目标状态，接触前判断整机可达性，抓取后协调机体与机械臂。", "Estimate the target state during approach, test whole-body reachability before contact, and coordinate flight and arm motion as the payload changes."],
+  "tab-graph": ["研究图谱", "Knowledge graph"], "tab-papers": ["文献库", "Literature"], "tab-questions": ["科学问题", "Research questions"],
+  "filter-title": ["探索图谱", "Explore atlas"], "search-label": ["关键词", "Keywords"], "year-label": ["年份", "Year"], "type-label": ["类型", "Type"],
+  "route-label": ["研究阶段", "Research stage"], clear: ["清除", "Clear"], "legend-title": ["图例", "Legend"],
+  "legend-1": ["传给下一问题的研究输出", "Output used by the next question"], "legend-2": ["研究主题之间的关联", "Relation between topics"], "legend-3": ["主题的文献数", "Papers on the topic"],
+  "graph-title": ["科学问题与研究主题", "Questions and research topics"], "graph-help": ["选择节点查看证据。可拖动节点或平移、缩放画布。", "Select a node for evidence. Drag to move nodes or pan, and scroll to zoom."],
+  fit: ["适应", "Fit"], reset: ["重置", "Reset"], "papers-title": ["双语文献库", "Bilingual literature library"],
+  "papers-help": ["选择论文查看研究方法、证据及实验边界。", "Select a paper for its methods, findings and experimental scope."],
+  "questions-title": ["三个递进的科学问题", "Three connected research questions"], "questions-help": ["查看各问题的研究假设、验证方式和阶段输出。", "Explore the hypothesis, proposed experiment and output for each stage."],
+  "footer-text": ["公开文献、研究假设与诊断实验", "Public literature, research hypotheses and diagnostic experiments"]
+};
+function languageUI() {
+  document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+  document.title = tField(data, "title"); $("title").textContent = document.title;
+  $("subtitle").textContent = alt(data.titleZh, data.titleEn);
+  for (const [id, pair] of Object.entries(labels)) $(id).textContent = tr(...pair);
+  $("updated").textContent = tr("更新 ", "Updated ") + data.updated;
+  $("search").placeholder = tr("论文、主题、作者…", "Papers, topics, authors…");
+  $("method").textContent = primary(data.methodology);
+  $("graph").setAttribute("aria-label", tr("科学问题与研究主题", "Research questions and topics"));
+  $("sort").setAttribute("aria-label", tr("文献排序", "Sort papers"));
+  for (const [i, pair] of [["最新优先", "Newest"], ["最早优先", "Oldest"], ["标题", "Title"]].entries()) $("sort").options[i].text = tr(...pair);
+  for (const [id, pair] of Object.entries({ "zoom-in": ["放大", "Zoom in"], "zoom-out": ["缩小", "Zoom out"], fit: ["显示完整图谱", "Fit graph"], reset: ["恢复默认布局", "Reset layout"], expand: ["切换宽屏视图", "Toggle wide view"] })) {
+    $(id).title = tr(...pair); $(id).setAttribute("aria-label", tr(...pair));
+  }
+  const m = $("metrics"); m.replaceChildren();
+  [[data.papers.length, tr("论文", "Papers")], [data.papers.filter(p => p.year === 2026).length, tr("2026 年", "In 2026")],
+    [data.topics.length, tr("研究主题", "Topics")], [data.questions.length, tr("科学问题", "Questions")]].forEach(([num, label]) => {
+    const box = el("div", "metric"); box.append(el("strong", "", num), el("span", "", label)); m.append(box);
+  });
+  renderFilters(); drawGraph(); refresh();
+}
+function refresh() {
+  const matches = matchedPapers(), visible = visibleNodes(matches);
+  highlight(matches, visible); renderMobile(visible); renderLists(matches, visible); renderDetail(matches);
+}
+function goTab(tab) {
+  const returnToGraph = state.tab !== tab && tab === "graph"; state.tab = tab;
+  for (const t of ["graph", "papers", "questions"]) {
+    $(t + "-panel").hidden = t !== tab;
+    $("tab-" + t).classList.toggle("active", t === tab);
+    $("tab-" + t).setAttribute("aria-pressed", String(t === tab));
+  }
+  if (tab !== "graph" && state.expanded) toggleWide();
+  if (returnToGraph) requestAnimationFrame(fit);
+}
+function toggleWide() {
+  state.expanded = !state.expanded;
+  document.querySelector(".workspace").classList.toggle("expanded", state.expanded);
+  $("expand").textContent = state.expanded ? "↙" : "⛶"; $("expand").setAttribute("aria-pressed", String(state.expanded)); requestAnimationFrame(fit);
+}
+for (const id of ["year", "type", "sort", "search"]) $(id).addEventListener(id === "search" ? "input" : "change", e => {
+  if (!data) return;
+  if (id === "search") state.query = e.target.value.trim(); else state[id] = e.target.value;
+  if (id !== "sort") { state.selected = null; state.paper = null; }
+  refresh();
+});
+$("clear").onclick = () => {
+  state.group = state.year = state.type = "all"; state.query = ""; state.selected = state.paper = null;
+  $("search").value = ""; renderFilters(); refresh();
+};
+document.querySelectorAll("[data-tab]").forEach(n => n.onclick = () => goTab(n.dataset.tab));
+$("language").onclick = () => {
+  state.lang = state.lang === "zh" ? "en" : "zh";
+  try { localStorage.setItem("ers-lang", state.lang); } catch {}
+  languageUI();
+};
+$("fit").onclick = fit;
+$("reset").onclick = () => { positions = structuredClone(defaults); saveLayout(); updateGeometry(); fit(); };
+for (const [id, factor] of [["zoom-in", 1.25], ["zoom-out", .8]]) $(id).onclick = () => {
+  const r = $("graph").getBoundingClientRect(); zoomAt(factor, r.width / 2, r.height / 2);
+};
+$("expand").onclick = toggleWide;
+window.addEventListener("resize", () => { if (data && state.tab === "graph") fit(); });
+async function init() {
+  try {
+    const res = await fetch("data.json");
+    if (!res.ok) throw Error("HTTP " + res.status);
+    data = await res.json(); topics = byId(data.topics); groups = byId(data.groups); papers = byId(data.papers); questions = byId(data.questions);
+    buildLayout(); languageUI(); goTab("graph"); requestAnimationFrame(fit);
+  } catch (error) {
+    $("error").hidden = false;
+    $("error").textContent = "无法载入图谱 / Unable to load atlas: " + error.message;
+    console.error(error);
+  }
+}
 init();

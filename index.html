@@ -2,39 +2,41 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A focused bilingual atlas of VLA for UAV-mounted manipulators, contact interaction and local flight-arm coordination.">
-<title>飞行机械臂 VLA 研究图谱 | UAM VLA Atlas</title>
+<meta name="description" content="Bilingual research atlas of aerial manipulators: target state during approach, directional reachability and base–arm coordination.">
+<title>飞行机械臂研究图谱 | Aerial Manipulation Research Atlas</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="masthead">
-  <div class="brand"><div class="brand-icon" aria-hidden="true">UA<span>M</span></div><div><p class="eyebrow">RESEARCH ATLAS / 研究图谱</p><h1 id="title">飞行机械臂 VLA</h1><p id="subtitle">Unmanned Aerial Manipulator · VLA</p></div></div>
-  <div class="header-actions"><a class="quiet" href="papers.md" id="readlink">文献索引 / Index</a><a class="quiet" href="evidence.csv" download id="csvlink">CSV ↓</a><button id="language" class="outline" type="button">English</button></div>
+  <div class="brand"><div class="brand-icon" aria-hidden="true">UA<span>M</span></div><div><p class="eyebrow">RESEARCH ATLAS / 研究图谱</p><h1 id="title">飞行机械臂研究图谱</h1><p id="subtitle">Aerial Manipulation Research Atlas</p></div></div>
+  <div class="header-actions"><a class="quiet" href="https://github.com/LianYi233/paper-reading/blob/main/papers.md" id="readlink">文献索引</a><a class="quiet" href="evidence.csv" download>CSV ↓</a><button id="language" class="outline" type="button">English</button></div>
 </header>
-<section class="intro"><div><p class="eyebrow" id="intro-kicker">OBSERVATION → ACTION → INTERACTION</p><h2 id="intro-title">从局部空中观测到精细物理操作</h2><p id="intro-desc">聚焦空中精细操作，四条研究路线与五个独立候选问题。</p></div><div class="metrics" id="metrics" aria-live="polite"></div></section>
+<section class="intro"><div><h2 id="intro-title">从飞行接近到带载恢复</h2><p id="intro-desc">接近时估计目标状态，接触前判断整机可达性，抓取后协调机体与机械臂。</p></div><div class="metrics" id="metrics"></div></section>
 <nav class="tabs" aria-label="Atlas views"><button data-tab="graph" class="tab active" id="tab-graph" type="button">研究图谱</button><button data-tab="papers" class="tab" id="tab-papers" type="button">文献库</button><button data-tab="questions" class="tab" id="tab-questions" type="button">科学问题</button><span class="date" id="updated"></span></nav>
 <div id="error" hidden role="alert"></div>
 <main class="workspace">
  <aside class="filters">
-   <h2 id="filter-title">探索图谱</h2><label for="search" id="search-label">关键词</label><input id="search" type="search" placeholder="论文、概念、作者…" autocomplete="off">
+   <h2 id="filter-title">探索图谱</h2><label for="search" id="search-label">关键词</label><input id="search" type="search" placeholder="论文、主题、作者…" autocomplete="off">
    <div class="field-grid"><div><label for="year" id="year-label">年份</label><select id="year"><option value="all">全部</option></select></div><div><label for="type" id="type-label">类型</label><select id="type"><option value="all">全部</option></select></div></div>
-   <div class="filter-heading"><h3 id="route-label">研究路线</h3><button id="clear" class="text-button" type="button">清除</button></div>
-   <div id="routes"></div>
-   <div class="legend"><h3 id="legend-title">图例</h3><div><i class="legend-line"></i><span id="legend-1">主题关联（非引用关系）</span></div><div><i class="legend-line dashed"></i><span id="legend-2">待验证研究问题</span></div><div><i class="legend-dot"></i><span id="legend-3">相关文献数量</span></div></div>
+   <div class="filter-heading"><h3 id="route-label">研究阶段</h3><button id="clear" class="text-button" type="button">清除</button></div><div id="routes"></div>
+   <div class="legend"><h3 id="legend-title">图例</h3><div><i class="legend-line handoff"></i><span id="legend-1">前一问题的输出</span></div><div><i class="legend-line"></i><span id="legend-2">主题关联</span></div><div><i class="legend-dot"></i><span id="legend-3">主题的文献数</span></div></div>
    <p class="fine" id="method"></p>
  </aside>
  <section class="main-panel" aria-label="Atlas">
    <div id="graph-panel">
-     <div class="panel-head"><div><h2 id="graph-title">研究关系网络</h2><p id="graph-help">点击节点查看证据 · 拖动节点 · 滚轮缩放 · 拖动画布平移</p></div><div class="toolbar"><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button><button id="fit" title="Fit view">适应</button><button id="reset" title="Reset layout">重置</button><button id="expand" title="Expand graph">⛶</button></div></div>
-     <div class="graph-viewport" id="viewport"><svg id="graph" role="img" aria-label="Interactive topic relationship graph" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#95a4b5"/></marker></defs><g id="world"><g id="clusters"></g><g id="links"></g><g id="nodes"></g></g></svg><div class="graph-note" id="graph-note"></div></div>
-     <div class="panel-foot"><span id="match-count" role="status"></span><span id="graph-scale"></span></div>
+     <div class="panel-head"><div><h2 id="graph-title">科学问题与研究主题</h2><p id="graph-help">选择问题或主题查看研究证据。</p></div><div class="toolbar"><button id="zoom-out" type="button">−</button><button id="zoom-in" type="button">+</button><button id="fit" type="button">适应</button><button id="reset" type="button">重置</button><button id="expand" type="button">⛶</button></div></div>
+     <div class="graph-viewport" id="viewport"><svg id="graph" role="group" aria-label="科学问题与研究主题" xmlns="http://www.w3.org/2000/svg"><defs>
+       <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8496a1"/></marker>
+       <marker id="handoff-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#206b71"/></marker>
+       </defs><g id="world"><g id="clusters"></g><g id="links"></g><g id="nodes"></g></g></svg></div>
+     <div id="mobile-graph"></div><div class="panel-foot"><span id="match-count" role="status"></span><span id="graph-scale"></span></div>
    </div>
-   <div id="papers-panel" hidden><div class="panel-head"><div><h2 id="papers-title">双语文献库</h2><p id="papers-help">按主题、年份和来源筛选。点击论文查看详细证据。</p></div><select id="sort" aria-label="Sort papers"><option value="new">最新优先</option><option value="old">最早优先</option><option value="title">标题</option></select></div><div id="paper-results" class="result-grid"></div></div>
-   <div id="questions-panel" hidden><div class="panel-head"><div><h2 id="questions-title">交叉科学问题</h2><p id="questions-help">待验证假设，不代表已证实的文献空白。每项附相关研究与诊断实验。</p></div></div><div id="question-results" class="result-grid"></div></div>
+   <div id="papers-panel" hidden><div class="panel-head"><div><h2 id="papers-title">双语文献库</h2><p id="papers-help">选择论文查看研究方法、证据及实验边界。</p></div><select id="sort" aria-label="文献排序"><option value="new">最新优先</option><option value="old">最早优先</option><option value="title">标题</option></select></div><div id="paper-results" class="result-grid"></div></div>
+   <div id="questions-panel" hidden><div class="panel-head"><div><h2 id="questions-title">三个递进的科学问题</h2><p id="questions-help">查看各问题的研究假设、验证方式和阶段输出。</p></div></div><div id="question-results" class="result-grid"></div></div>
  </section>
  <aside class="details" id="details" aria-live="polite"><div id="detail-content"></div></aside>
 </main>
-<footer><span id="footer-text">基于公开研究资料的主题式索引；不包含未公开项目数据。</span><a href="README.md">README</a><a href="https://github.com/LianYi233/paper-reading">GitHub</a></footer>
-<noscript>Enable JavaScript to explore the atlas. <a href="papers.md">Read the literature index</a>.</noscript>
+<footer><span id="footer-text">公开文献、研究假设与诊断实验</span><a href="https://github.com/LianYi233/paper-reading/blob/main/README.md">README</a><a href="https://github.com/LianYi233/paper-reading">GitHub</a></footer>
+<noscript><a href="https://github.com/LianYi233/paper-reading/blob/main/questions.md">科学问题 / Research questions</a> · <a href="https://github.com/LianYi233/paper-reading/blob/main/papers.md">文献索引 / Literature index</a></noscript>
 <script src="app.js" defer></script>
 </body></html>

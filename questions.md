@@ -1,103 +1,219 @@
-# 五个独立候选科学问题 / Five alternative research questions
+# 三个递进的研究问题 / Three linked research questions
 
-每个方向限定单一机制、单个平台及少量典型操作；五选一，不是五项研究内容。均为待验证问题，不是已确认文献空白。 / Each is a standalone alternative centered on one mechanism, one platform and a small task set; choose one, not all five. Hypotheses are not confirmed literature gaps.
+## 阶段之间传递的信息 / Information passed between stages
 
-## 1. 接近—对准时何时切换视觉证据？ / When should visual evidence switch during approach and alignment?
+| 上游 / From | 下游 / To | 传递内容 / Handoff |
+| --- | --- | --- |
+| [Q1](#question-q1) | [Q2](#question-q2) | 目标状态预测及其不确定性 / Predicted target state and its uncertainty |
+| [Q2](#question-q2) | [Q3](#question-q3) | 可行的接近位姿与伸臂条件 / Feasible approach poses and conditions for arm extension |
 
-**候选题目 / Working title:** 飞行机械臂接近—对准过程中的跨尺度视觉证据选择机制研究
+<a id="question-q1"></a>
 
-Cross-scale visual evidence selection during aerial approach and alignment
+## Q1 · 飞行接近中的目标状态辨识与预测 / Target state identification and prediction during aerial approach
 
-**假设 / Hypothesis:** 假设：在目标已经确定的条件下，远近视觉证据的动作价值随目标像素尺度、遮挡及基座扰动而变化；固定融合可能在对准阶段引入无效信息。
+**接近动作怎样改变观测和目标，接触时目标会在哪里？**
 
-Hypothesis: given an identified target, the action value of wide and close visual evidence varies with target pixel scale, occlusion and base disturbance; static fusion may inject irrelevant evidence during alignment.
+**How does the approach change the observation and the target, and where will the target be at contact?**
 
-**范围边界 / Scope:** 只研究接近与对准两个阶段；不做广域搜索、卫星定位或整套导航系统。需先配置两路相机及远近初始位姿。
+### 待检验的假设 / Hypothesis
 
-Only approach and alignment; no wide-area search, satellite localization or full navigation. Requires paired cameras and initial range variants.
+同一目标在画面中移动，可能源于相机运动、遮挡物移动，也可能源于目标本身受风或旋翼气流而动。假设在目标可动且扰动可观测时，联合机体运动、局部观测和候选接近动作，可比匀速外推更准确地预测接触点。
 
-**诊断实验 / Diagnostic experiment:** 在同一抓取/采摘任务中按距离和遮挡分层，匹配训练样本和控制器，比较仅机载、仅末端、固定双视角融合和条件选择。分别测相对位姿误差、对准率与动作成功率。
+Image displacement can reflect camera motion, an occluder or actual motion driven by ambient wind or rotor wash. For movable targets with observable disturbance, vehicle motion, local views and the intended approach may improve on constant-velocity extrapolation at contact time.
 
-In one grasping or harvesting task, stratify range and occlusion; match data and controller; compare base-only, wrist-only, static fusion and conditional selection. Measure relative-pose error, alignment and success separately.
+### 输出 / Output
 
-**近邻研究 / Related work:** [ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_ActiveVLA_Injecting_Active_Perception_into_Vision-Language-Action_Models_for_Precise_3D_CVPR_2026_paper.html); [Development of an Aerial Manipulation System Using Onboard Cameras and a Multi-Fingered Robotic Hand with Proximity Sensors](https://doi.org/10.3390/s25020470); [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](https://doi.org/10.1002/adrr.202500003); [π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](https://arxiv.org/abs/2603.25038); [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](https://ambench.github.io/).
+目标状态预测及其不确定性
 
-## 2. 物理事件如何决定子任务提示切换？ / How should physical events trigger subgoal prompts?
+Predicted target state and its uncertainty
 
-**候选题目 / Working title:** 飞行机械臂接触事件驱动的语言子任务切换机制研究
+### 研究范围 / Scope
 
-Contact-event-driven language subgoal switching for aerial manipulators
+远景提供冠层或候选区域，只有近景证据充足时才确认枝、果或抓取部位。首轮可选一个柔性悬挂目标及刚性对照。
 
-**假设 / Hypothesis:** 假设：受基座扰动和接触状态变化影响，动作执行时间不能可靠代表子任务完成；基于物理证据的语言切换可减少过早进入下一阶段。
+Start with a crown or candidate region in the overhead view. Resolve a branch, fruit or grasp point only when local evidence permits. One compliant target and a rigid control suffice for an initial study.
 
-Hypothesis: elapsed execution time is unreliable under base disturbances and variable contact; event-grounded language transitions may reduce premature stage switches.
+### 文献证据 / Evidence from the literature
 
-**范围边界 / Scope:** 只研究抓取完成到转移的切换；不训练通用 Agent、不重新学习底层飞控。语言子任务需要有对应训练监督。
+遥感能够先确定应采哪一冠层。Gravel 等把冠顶阳生叶样与航空光谱配对；DeLeaves 的实地取样还记录了取样杆长度、旋翼与枝条间距、枝条运动之间的联系。这给远景候选区域和近景取样部位赋予不同的真值。
 
-Only grasp completion to transfer; no general-purpose agent training or low-level flight redesign. Subgoal-conditioned training supervision is required.
+Gravel et al. paired sunlit crown-top samples with airborne spectra. DeLeaves field work connects tool stand-off distance to branch motion. These studies motivate distinct ground truths for the overhead candidate region and the local sampling part.
 
-**诊断实验 / Diagnostic experiment:** 固定同一 VLA 与语言词表，比较单一固定指令、定时提示、oracle 事件提示和可部署的事件估计提示。测抓取→转移切换错误、恢复率和最终成功率。
+文献 / Sources · [Mapping canopy foliar functional traits in a mixed temperate forest using imaging spectroscopy](https://doi.org/10.1080/07038992.2025.2608440) · [The DeLeaves: a UAV device for efficient tree canopy sampling](https://doi.org/10.1139/juvs-2020-0005)
 
-Fix VLA and language vocabulary; compare a single instruction, timed prompts, oracle event prompts and observable event-estimator prompts. Measure grasp-to-transfer switch errors, recovery and success.
+运动目标闭环跟随与遮挡期外推已有基线。Ubellacker 等以世界系位姿、近匀速模型和短时平滑估计目标；其移动目标实验使用动捕。Carvajal 等实机抓取移动地面目标。可据此比较接近动作是否给接触时刻预测提供额外信息。
 
-**近邻研究 / Related work:** [Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models](https://proceedings.mlr.press/v267/shi25d.html); [Do As I Can, Not As I Say: Grounding Language in Robotic Affordances](https://say-can.github.io/); [H-VLA: Hierarchical Vision-Language-Action Model with Key-Action Reasoning and Motion Planning in a Unified Action Space](https://arxiv.org/abs/2609.22895); [AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](https://proceedings.mlr.press/v306/sun26an.html); [Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](https://arxiv.org/abs/2602.08251); [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](https://ambench.github.io/).
+Ubellacker et al. use world-frame estimates, smoothing and near-constant velocity. Their moving-target trials use motion capture. Carvajal et al. demonstrate closed-loop grasping of moving ground targets. These are comparators for the additional value of a proposed approach action.
 
-## 3. 接触反馈何时应打断动作块？ / When should contact feedback interrupt an action chunk?
+文献 / Sources · [High-speed aerial grasping using a soft drone with onboard perception](https://doi.org/10.1038/s44182-024-00012-1) · [A hybrid bio-inspired visual servoing strategy for aerial grasping of static and moving targets](https://doi.org/10.1016/j.conengprac.2026.106967)
 
-**候选题目 / Working title:** 浮动基座扰动下飞行机械臂接触事件触发的动作块修正研究
+扰动有条件性。Bauer 等报告目标出视野后可能被吹移，多数试验采取固定或增摩措施；Liu 等的人工牛油果整机试验由人操控接近，当次未见明显下洗效应。Chat-PM 通过改变接近路径减小轻质物体的气流暴露。棉苗叶片的实测轨迹可帮助设计气流对照。
 
-Contact-triggered action-chunk correction under aerial base disturbances
+Bauer et al. report possible displacement outside the camera view and frequently restrain objects. Liu et al. observe no noticeable downwash in a manually positioned artificial-avocado trial. Chat-PM changes the approach to limit rotor-wash exposure. Measured cotton-leaf motion informs experimental controls.
 
-**假设 / Hypothesis:** 假设：接触发生后，预先生成的剩余动作可能因基座扰动或接触变化失效；接触事件触发的局部重预测或修正有望降低过冲。
+文献 / Sources · [An Open-Source Soft Robotic Platform for Autonomous Aerial Manipulation in the Wild](https://proceedings.mlr.press/v270/bauer25a.html) · [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](https://doi.org/10.1002/adrr.202500003) · [Grasping Lightweight Objects With Chat-PM: A Rotorwash-Aware Motion Planning Method](https://doi.org/10.1109/LRA.2023.3325759) · [Wind-Induced Response Characteristics of Cotton Seedlings Under Multi-Rotor Plant-Protection UAV Downwash Airflow](https://doi.org/10.3390/agriculture16222513)
 
-Hypothesis: remaining chunk actions may become invalid after contact due to base disturbance or contact change; event-triggered local replanning or correction may reduce overshoot.
+### 诊断实验 / Diagnostic experiment
 
-**范围边界 / Scope:** 只研究首次接触到稳定抓取；力反馈用于目标修正，不承诺开发通用六维力控或全身动力学控制器。须验证力信号及动作中断接口。
+在相机轨迹匹配的条件下交叉改变目标固定方式、遮挡和气流，独立记录目标世界坐标、机体位姿及实际接触时刻。比较末次观测保持、近匀速外推与动作条件预测。按遮挡时长报告位置误差，同时报告标称预测区间的覆盖率与宽度。
 
-Only first contact to stable grasp. Force feedback revises targets; no universal wrench or whole-body controller. Verify force signals and interruption interface.
+Match camera trajectories and vary target support, occlusion and airflow. Independently measure the target in world coordinates, vehicle pose and contact time. Compare last observation, near-constant velocity and action-conditioned prediction. Report error by occlusion duration along with interval coverage and width.
 
-**诊断实验 / Diagnostic experiment:** 固定底层控制器和动作预测长度，在相同接触刚度及基座扰动下比较固定执行长度、短步重预测和力反馈触发修正；记录力峰值、响应延迟、推理次数及采摘成功率。
+### 主题与观测指标 / Topics and observables
 
-Fix controller and prediction horizon; match stiffness and disturbance; compare fixed execution horizon, short receding horizon and force-triggered correction. Record peak force, latency, inference count and harvest success.
+| 主题 / Topic | 观测指标 / Observables |
+| --- | --- |
+| 冠层线索与操作部位 / Canopy cues and target parts | 候选区域召回率、目标部位匹配率、首次可辨距离 / Region recall, part matching accuracy, distance at first identification |
+| 视差、遮挡与目标真运动 / Ego-motion and target motion | 世界系位置误差、误关联率、遮挡后恢复时间 / World-frame error, identity switches, reacquisition time |
+| 接触时刻的状态预测 / State at contact time | 接触时刻误差、预测区间覆盖率及宽度 / Error at contact, prediction interval coverage and width |
 
-**近邻研究 / Related work:** [AT-VLA: Adaptive Tactile Injection for Enhanced Feedback Reaction in Vision-Language-Action Models](https://openaccess.thecvf.com/content/CVPR2026/html/Li_AT-VLA_Adaptive_Tactile_Injection_for_Enhanced_Feedback_Reaction_in_Vision-Language-Action_CVPR_2026_paper.html); [VLA-Touch: Enhancing Vision-Language-Action Models with Dual-Level Tactile Feedback](https://arxiv.org/abs/2507.17294); [Tactile-VLA: Unlocking Vision-Language-Action Model's Physical Knowledge for Tactile Generalization](https://arxiv.org/abs/2507.09160); [Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](https://arxiv.org/abs/2602.08251); [Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](https://doi.org/10.1109/LRA.2026.3748692); [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](https://ambench.github.io/).
+### 关联文献与适用范围 / Related papers and their boundaries
 
-## 4. 对准前应移动基座还是机械臂？ / Move the base or arm before alignment?
+- [Mapping canopy foliar functional traits in a mixed temperate forest using imaging spectroscopy](papers.md#paper-gravel2026) (2026) · 航空成像光谱与无人机树冠采样的叶片性状制图
+- [The DeLeaves: a UAV device for efficient tree canopy sampling](papers.md#paper-deleaves) (2020) · DeLeaves 无人机冠层枝叶取样器
+- [High-speed aerial grasping using a soft drone with onboard perception](papers.md#paper-softdrone) (2024) · 基于机载感知的软体无人机高速抓取
+- [A hybrid bio-inspired visual servoing strategy for aerial grasping of static and moving targets](papers.md#paper-carvajal2026hybrid) (2026) · 面向静止与运动目标空中抓取的混合仿生视觉伺服
+- [An Open-Source Soft Robotic Platform for Autonomous Aerial Manipulation in the Wild](papers.md#paper-softplatform) (2025) · 面向野外自主空中操作的开源软体机器人平台
+- [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](papers.md#paper-avocado) (2026) · 视觉辅助的空中双臂牛油果采摘
+- [Grasping Lightweight Objects With Chat-PM: A Rotorwash-Aware Motion Planning Method](papers.md#paper-zhang2023chatpm) (2023) · 考虑旋翼气流的轻物体抓取运动规划
+- [Wind-Induced Response Characteristics of Cotton Seedlings Under Multi-Rotor Plant-Protection UAV Downwash Airflow](papers.md#paper-yang2026cotton) (2026) · 多旋翼植保无人机下洗气流作用下棉苗的风致运动响应
 
-**候选题目 / Working title:** 飞行机械臂接触前视觉可观测性与局部可达性约束下的基座微调决策研究
+<a id="question-q2"></a>
 
-Pre-contact base adjustment under visibility and local reachability constraints
+## Q2 · 移动基座约束下的定向接触可达性 / Directional contact reachability under mobile-base constraints
 
-**假设 / Hypothesis:** 假设：在固定目标与末端参考下，最佳视觉视点和最佳局部工作空间可能不一致；基座微调会同时改变两者。已有空间机器人联合观测与可达性方法，差异需由空中姿态裕度和机械臂运动证实。
+**面对这个目标状态，机体和机械臂能否到达所需接触位姿？**
 
-Hypothesis: with a fixed target and end-effector reference, best visibility and local workspace may disagree; base adjustment affects both. Space-robot studies already combine visibility and reachability; aerial attitude margins must establish the distinction.
+**Given the target state, can the base and arm attain the required contact pose?**
 
-**范围边界 / Scope:** 固定平台与已有低层控制器，仅优化少量局部位姿候选或动作分配；不做全身 MPC 创新。需核对独立基座/关节动作接口。
+### 待检验的假设 / Hypothesis
 
-Fix embodiment and existing controller; optimize a small set of local poses or action allocations, not a new whole-body MPC. Verify independent base/joint interface.
+一对等距悬停位姿可有截然不同的接触结果。检验目标预测误差、工具入射方向与整机扫掠净空如何共同改变允许伸臂的位置、姿态和时机。
 
-**诊断实验 / Diagnostic experiment:** 只在接触前比较臂优先、视点优先、IK 可达优先及联合约束的局部基座微调；匹配目标、候选位姿和控制器，测可见性、IK 可达、跟踪误差与移动成本。
+Two equally distant hover poses can yield different outcomes. Test how prediction error, the required tool direction and swept-body clearance change where, at what attitude and when the arm can extend.
 
-Before contact, compare arm-first, visibility-first, IK-first and joint-constraint base corrections under matched targets, candidates and controller; measure visibility, IK, tracking and motion cost.
+### 输出 / Output
 
-**近邻研究 / Related work:** [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](https://arxiv.org/abs/2504.10334); [Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning](https://doi.org/10.1177/02783649251378195); [Perception-driven relative pose selection for space robots approaching and capturing non-cooperative targets](https://doi.org/10.1016/j.ast.2026.113516); [ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation](https://openaccess.thecvf.com/content/CVPR2026/html/Liu_ActiveVLA_Injecting_Active_Perception_into_Vision-Language-Action_Models_for_Precise_3D_CVPR_2026_paper.html); [Observe Then Act: Asynchronous Active Vision-Action Model for Robotic Manipulation](https://doi.org/10.1109/LRA.2025.3541334); [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](https://ambench.github.io/).
+可行的接近位姿与伸臂条件
 
-## 5. 抓取后载荷变化怎样影响低秩动作适配？ / How does post-grasp payload change affect low-rank action adaptation?
+Feasible approach poses and conditions for arm extension
 
-**候选题目 / Working title:** 飞行机械臂抓取后载荷条件化低秩动作适配研究
+### 研究范围 / Scope
 
-Payload-conditioned low-rank action adaptation after aerial grasping
+沿用第一问的接触点及其预测区间，限定同一机型、一个工具和一道预接触至接触的短轨迹。可行域依赖平台的驱动形式和任务的方向公差。
 
-**假设 / Hypothesis:** 假设：抓取后不同载荷引起的跟踪误差对动作适配方向的需求可能不同；同一静态低秩更新在等参数容量下未必适合所有载荷。已有 AirVLA 推理物理引导及 FlyAware 自适应控制，应区分学习侧与控制侧。
+Use the contact point and prediction interval from Q1. Fix the aircraft, tool and final approach segment. The feasible set depends on the actuation layout and the directional tolerance of the task.
 
-Hypothesis: payload-dependent tracking errors may require different action adaptation directions; one static low-rank update may not fit all loads at equal capacity. AirVLA guidance and FlyAware control are direct comparisons; separate policy from controller effects.
+### 文献证据 / Evidence from the literature
 
-**范围边界 / Scope:** 仅研究一种平台的抓取后转移；载荷条件必须由可测/可估计信号提供，仿真质量真值只用于诊断上界。不做新型控制器或机载模型压缩。
+可达首先取决于方向。Zhang 等在同一抓取任务中观察到工具轴与接近速度方向不合导致碰撞；调整方向约束后完成抓取。Peng 等直接量化同一末端位置的可用方向，并以实机穿环检验受限空间运动。
 
-One platform and post-grasp transport only. Payload conditioning must be measured/estimated; simulator mass is an oracle diagnostic only. No new controller or onboard compression.
+Zhang et al. show a collision caused by misalignment of tool orientation and approach velocity, and successful grasping under revised directional constraints. Peng et al. quantify directional dexterity at fixed positions and demonstrate motion through a ring.
 
-**诊断实验 / Diagnostic experiment:** 冻结同一骨干与控制器，在相同训练预算下比较静态 LoRA、载荷条件化低秩适配、已有物理引导及载荷条件打乱对照。只测抓取后短距离转移在不同质量下的末端跟踪和成功率。
+文献 / Sources · [An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments](https://doi.org/10.1109/TMECH.2025.3550562) · [A dexterous and compliant aerial continuum manipulator for cluttered and constrained environments](https://doi.org/10.1038/s41467-024-55157-2)
 
-Freeze backbone and controller, match training budgets; compare static LoRA, payload-conditioned low rank, physics guidance and shuffled payload conditioning. Evaluate short post-grasp transport under mass variation.
+全身规划已有实机基础。AeroGrab 用多视点生成六自由度抓取候选，并检查可达性和整机碰撞。Lee 等的全向平台在极端姿态能执行抓拉，但在特定推力分配设置下，侧向悬停时个别旋翼已接近饱和。几何净空和剩余控制能力需要分别判断。
 
-**近邻研究 / Related work:** [π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](https://arxiv.org/abs/2603.25038); [FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](https://flyaware.github.io/); [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](https://arxiv.org/abs/2504.10334); [AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](https://proceedings.mlr.press/v306/sun26an.html); [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](https://ambench.github.io/).
+AeroGrab generates six-DoF candidates from multiple views and checks whole-body feasibility. Lee et al. demonstrate large-angle manipulation but report near-saturation of individual rotors in sideways hover with a particular allocation. Clearance and remaining control authority are distinct tests.
+
+文献 / Sources · [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](https://aerograb.github.io/) · [Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning](https://doi.org/10.1177/02783649251378195)
+
+动力学和环境条件会改变可行判据。Tognon 等在管壁检测仿真中同时检查方向、避碰与动力学跟踪；Deng 等展示多类实机操作，并报告准静态力模型在抓取时出现推力预测偏差。值得量化的是目标预测误差怎样压缩可伸臂的窗口。
+
+Tognon et al. test direction, collision and dynamic tracking in simulated pipe inspection. Deng et al. demonstrate several hardware tasks and identify thrust prediction errors under a quasi-static force model. This motivates measuring the extension window under target uncertainty.
+
+文献 / Sources · [Control-Aware Motion Planning for Task-Constrained Aerial Manipulation](https://doi.org/10.1109/LRA.2018.2803206) · [Whole-Body Integrated Motion Planning for Aerial Manipulators](https://doi.org/10.1109/TRO.2025.3626619)
+
+### 诊断实验 / Diagnostic experiment
+
+构造与目标距离相同、入射方向和障碍净空不同的起点。比较到点阈值、只检查末端逆解、整机路径检查，以及加入目标预测区间的检查。用独立执行结果统计错误放行率、错误拒绝率、方向误差及最小净空；再以真值目标替代预测，区分感知误差与规划误差。
+
+Pair equidistant starts with different approach directions or clearance. Compare a distance threshold, endpoint inverse kinematics, whole-body path checks and checks with target uncertainty. Use independent execution outcomes to measure false admissions and rejections, angular error and minimum clearance. Substitute ground-truth targets to isolate perception errors.
+
+### 主题与观测指标 / Topics and observables
+
+| 主题 / Topic | 观测指标 / Observables |
+| --- | --- |
+| 接触点与允许入射方向 / Contact point and approach direction | 接触位置及角误差、方向约束满足率 / Contact position and angle error, approach-cone satisfaction |
+| 整机扫掠与障碍净空 / Whole-body path clearance | 分部件最小净空、整机无碰撞接触率 / Minimum clearance by component, collision-free contact rate |
+| 伸臂条件与控制余量 / Arm extension and control margin | 可行性误判率、最小推力余量、有效伸臂窗口 / False-feasible rate, minimum thrust margin, feasible extension window |
+
+### 关联文献与适用范围 / Related papers and their boundaries
+
+- [An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments](papers.md#paper-zhang2025endeffector) (2025) · 受限环境下面向空中机械臂末端的耦合运动规划
+- [A dexterous and compliant aerial continuum manipulator for cluttered and constrained environments](papers.md#paper-peng2025continuum) (2025) · 面向杂乱与受限环境的灵巧柔顺空中连续体机械臂
+- [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](papers.md#paper-singh2026aerograb) (2026) · 面向杂乱环境空中抓取的统一框架
+- [Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning](papers.md#paper-se3) (2026) · 基于鲁棒控制和全身规划的任意 SE(3) 位姿自主空中操作
+- [Control-Aware Motion Planning for Task-Constrained Aerial Manipulation](papers.md#paper-tognon2018control) (2018) · 面向任务约束空中操作的控制感知运动规划
+- [Whole-Body Integrated Motion Planning for Aerial Manipulators](papers.md#paper-deng2025integrated) (2025) · 空中机械臂的全身一体化运动规划
+
+<a id="question-q3"></a>
+
+## Q3 · 接触与载荷变化下的机臂协同 / Base–arm coordination during contact and payload change
+
+**接触、脱离和带载引起状态变化时，机体与机械臂怎样配合？**
+
+**How should the base and arm coordinate through contact, detachment and loaded flight?**
+
+### 待检验的假设 / Hypothesis
+
+夹具接触物体、物体脱离支撑、载荷稳定转移到飞行平台，是不同的动力学事件。假设在相同末端任务下，依据接触状态和偏心负载重新分配机体与手臂的运动，可同时改善接触误差和抓后恢复。
+
+Touch, detachment from a support and full load transfer are distinct dynamical events. For a fixed end-effector task, allocating motion using contact state and eccentric load may improve both contact accuracy and post-grasp recovery.
+
+### 输出 / Output
+
+接触稳定与抓后恢复策略
+
+Strategies for stable contact and post-grasp recovery
+
+### 研究范围 / Scope
+
+从第二问筛出的可行位姿出发，研究一次接触、夹持与提离；限定末端运动、底层控制器和起始飞行条件。脱离原支撑与随后松爪卸载要分别记录。
+
+Start at feasible poses from Q2. Study one touch–grasp–lift cycle with matched tool references, low-level control and initial flight conditions. Record detachment from the support separately from later gripper release.
+
+### 文献证据 / Evidence from the literature
+
+稳定接触可以在不同本体上实现。Zhan 等用固定探杆验证接触辅助估计与力保持。McArthur 等则用可反驱的两关节臂反复接触、离开白板。Liu 等在单关节臂上同时控制末端运动和表面法向力。三类试验所支持的机臂协调结论不同。
+
+Zhan et al. demonstrate contact-aided estimation and force holding with a fixed probe. McArthur et al. repeatedly touch and leave a board using a backdrivable two-joint arm. Liu et al. regulate tool motion and normal force with an active joint. The embodiments support different claims about coordination.
+
+文献 / Sources · [Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](https://doi.org/10.1109/ICRA57385.2026.11696434) · [Coordinated Admittance-Impedance Control with Force Excitation for Compliant, Underactuated Aerial Manipulation](https://doi.org/10.1016/j.ifacol.2025.01.024) · [Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](https://doi.org/10.1109/LRA.2026.3748692)
+
+抓后适应和载荷辨识已有直接对照。FlyAware 用抓前视觉先验和抓后适应调节控制；Baraban 等比较两个箱重的参数上升时间；早期 Lee 等估计了末节连同载荷的质量与沿末节的质心位置。估计器收敛、机体恢复和接触质量需要分别测量。
+
+FlyAware combines pre-grasp visual priors and post-grasp adaptation. Baraban et al. compare parameter rise time for two masses. Lee et al. estimate mass and the combined link–payload CoM along the terminal link. Estimator convergence, vehicle settling and contact quality are separate observables.
+
+文献 / Sources · [FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](https://doi.org/10.1109/LRA.2026.3662562) · [Adaptive Parameter Estimation for Aerial Manipulation](https://doi.org/10.23919/ACC45564.2020.9147517) · [Control of an aerial manipulator using on-line parameter estimator for an unknown payload](https://doi.org/10.1109/CoASE.2015.7294098)
+
+Yadav 等已用真机完成拾取、带载摆臂和释放。抓取与释放按预设时刻触发，论文报告全程跟踪误差。下一步可在等质量、不同抓点下，对齐真实脱离时刻，比较不同机臂动作分配引起的瞬态。
+
+Yadav et al. demonstrate pickup, loaded arm motion and release on hardware. Events are scheduled and tracking errors cover the trajectory. Equal-mass trials with different grasps can isolate event-aligned transients under alternative base–arm allocations.
+
+文献 / Sources · [Modular Adaptive Aerial Manipulation Under Unknown Dynamic Coupling Forces](https://doi.org/10.1109/TMECH.2024.3457806) · [Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](https://doi.org/10.1109/ICRA57385.2026.11696202)
+
+### 诊断实验 / Diagnostic experiment
+
+一组改变质量并保持抓点，另一组等质量但改变抓点与重心偏置；分别比较固定分配、仅飞控载荷补偿、事件触发的机臂分配。同步记录力、末端轨迹和机体姿态；分阶段报告接触峰值、提离后高度损失、超调和恢复时间。
+
+Vary mass at a fixed grasp point, then vary the grasp point and CoM offset at equal mass. Compare fixed allocation, flight-only load compensation and event-triggered base–arm allocation. Synchronize forces, tool trajectory and base pose. Report peak contact force, height loss after lift-off, overshoot and settling time.
+
+### 主题与观测指标 / Topics and observables
+
+| 主题 / Topic | 观测指标 / Observables |
+| --- | --- |
+| 接触、承载与脱离事件 / Contact, load transfer and release | 相位切换延迟、峰值接触力、误触发率 / Event latency, peak contact force, false triggers |
+| 载荷质量与重心偏置 / Payload mass and centre of mass | 质量与重心估计误差、姿态峰值、推力饱和时长 / Mass and CoM error, peak attitude excursion, saturation duration |
+| 机臂动作分配与抓后恢复 / Base–arm allocation and recovery | 接触力误差、末端漂移、抓后高度损失、恢复时间 / Force error, tool drift, post-grasp height loss, settling time |
+
+### 关联文献与适用范围 / Related papers and their boundaries
+
+- [Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](papers.md#paper-contactvio) (2026) · 接触感知机载估计与混合控制的空中操作
+- [Coordinated Admittance-Impedance Control with Force Excitation for Compliant, Underactuated Aerial Manipulation](papers.md#paper-q3-mcarthur-2024) (2024) · 利用共享力激励协调欠驱动空中机械臂的导纳与阻抗控制
+- [Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](papers.md#paper-incmpc) (2026) · 欠驱动空中机械臂的接触感知增量模型预测控制
+- [FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](papers.md#paper-flyaware) (2026) · FlyAware 抓前视觉惯性参数估计与抓后适应
+- [Adaptive Parameter Estimation for Aerial Manipulation](papers.md#paper-q3-baraban-2020) (2020) · 空中操作的自适应参数估计
+- [Control of an aerial manipulator using on-line parameter estimator for an unknown payload](papers.md#paper-q3-lee-2015) (2015) · 未知载荷下空中机械臂的在线参数估计与控制
+- [Modular Adaptive Aerial Manipulation Under Unknown Dynamic Coupling Forces](papers.md#paper-q3-yadav-2025) (2025) · 未知动态耦合力下空中机械臂的模块化自适应控制
+- [Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](papers.md#paper-q3-deshmukh-2026) (2026) · 基于强化学习的欠驱动空中机械臂末端全局位姿控制

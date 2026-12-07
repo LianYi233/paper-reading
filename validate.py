@@ -1,67 +1,287 @@
 #!/usr/bin/env python3
-"""Validate atlas IDs/references and regenerate bilingual exports."""
+"""Validate the bilingual atlas and reproduce its Markdown and CSV exports."""
+
 import argparse
 import csv
+import io
 import json
+import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
-root = Path(__file__).resolve().parent
-d = json.loads((root / "data.json").read_text(encoding="utf-8"))
-def index(key):
-    items = d[key]
-    result = {x["id"]: x for x in items}
-    assert len(result) == len(items), f"Duplicate IDs in {key}"
+
+ROOT = Path(__file__).resolve().parent
+QUESTION_ORDER = ('q1', 'q2', 'q3')
+COLUMNS = (
+    'id', 'year', 'venue', 'type', 'scope', 'title', 'zh', 'authors', 'url',
+    'topics', 'summaryZh', 'summaryEn', 'boundaryZh', 'boundaryEn',
+    'boundaryKind', 'checked', 'questions', 'evidenceUrl',
+)
+SCOPES = {
+    'aerial': '空中操作 / Aerial manipulation',
+    'adjacent': '相关领域 / Adjacent work',
+    'transfer': '可迁移方法 / Transfer method',
+}
+PUBLICATIONS = {
+    'journal': '期刊 / Journal', 'conference': '会议 / Conference',
+    'preprint': '预印本 / Preprint', 'perspective': '观点 / Perspective',
+}
+BOUNDARIES = {
+    'author-reported': '作者报告的边界 / Author-reported boundary',
+    'editorial': '编者界定的适用范围 / Editorial reading boundary',
+    'editorial scope / reading question': '编者界定的适用范围 / Editorial reading boundary',
+}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def require_text(record, fields, context):
+    for field in fields.split():
+        value = record.get(field)
+        require(isinstance(value, str) and value.strip(), f'{context}: missing text for {field}')
+
+
+def by_id(records, name):
+    require(isinstance(records, list) and records, f'{name}: expected a nonempty list')
+    result = {}
+    for record in records:
+        key = record['id']
+        require(isinstance(key, str) and re.fullmatch(r'[A-Za-z0-9_-]+', key),
+                f'{name}: invalid link anchor {key!r}')
+        require(key not in result, f'{name}: duplicate ID {key}')
+        result[key] = record
     return result
-groups, topics, papers, questions = map(index, ("groups", "topics", "papers", "questions"))
-for t in topics.values():
-    assert t["group"] in groups, t["id"]
-    assert all(t[k] for k in ("zh","en","descZh","descEn","metricZh","metricEn")), t["id"]
-for p in papers.values():
-    assert p["topics"] and set(p["topics"]) <= topics.keys(), p["id"]
-    assert p["url"].startswith("https://"), p["id"]
-    assert all(p[k] for k in ("zh","title","summaryZh","summaryEn","boundaryZh","boundaryEn")), p["id"]
-    assert p["type"] in {"journal","conference","preprint","perspective"}, p["id"]
-    assert p["scope"] in {"aerial","transfer","adjacent"}, p["id"]
-for e in d["edges"]:
-    assert e["a"] in topics and e["b"] in topics and e["a"] != e["b"], e
-assert len(questions) == 5, "Keep exactly five standalone alternatives"
-for q in questions.values():
-    assert set(q["topics"]) <= topics.keys() and set(q["papers"]) <= papers.keys(), q["id"]
-    assert q["status"] == "hypothesis" and all(q[k] for k in ("titleZh","titleEn","scopeZh","scopeEn","testZh","testEn")), q["id"]
-assert len({p["url"] for p in papers.values()}) == len(papers), "Duplicate source URLs"
-cols = ["id","year","venue","type","scope","title","zh","authors","url","topics","summaryZh","summaryEn","boundaryZh","boundaryEn","boundaryKind","checked"]
-ap = argparse.ArgumentParser()
-ap.add_argument("--export", action="store_true")
-args = ap.parse_args()
-if args.export:
-    with (root / "evidence.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
-        w.writeheader()
-        for p in d["papers"]:
-            w.writerow({**p, "topics":";".join(p["topics"])})
-    lines = ["# 文献索引 / Literature index", "", d["methodology"]["zh"], "", d["methodology"]["en"], ""]
-    for g in d["groups"]:
-        lines += [f"## {g['zh']} / {g['en']}", ""]
-        ps = [p for p in d["papers"] if any(topics[t]["group"] == g["id"] for t in p["topics"])]
-        for p in sorted(ps, key=lambda x: -x["year"]):
-            lines += [f"- **[{p['title']}]({p['url']})** ({p['year']}, {p['venue']}; {p['scope']}) — {p['zh']}",
-                      f"  - {p['summaryZh']}", f"  - {p['summaryEn']}",
-                      f"  - 阅读边界 / Reading boundary: {p['boundaryZh']} / {p['boundaryEn']}"]
-        lines += [""]
-    (root / "papers.md").write_text("\n".join(lines), encoding="utf-8")
-    qlines = ["# 五个独立候选科学问题 / Five alternative research questions", "", "五选一，非五项研究内容。 / Choose one, not five work packages.", ""]
-    for i, q in enumerate(d["questions"], 1):
-        qlines.extend([f"## {i}. {q['zh']} / {q['en']}", "",
-                       f"**候选题目 / Working title:** {q['titleZh']} / {q['titleEn']}", "",
-                       q["descZh"], "", q["descEn"], "",
-                       "**研究边界 / Scope:** " + q["scopeZh"], "", q["scopeEn"], "",
-                       "**诊断实验 / Diagnostic experiment:** " + q["testZh"], "", q["testEn"], "",
-                       "**近邻研究 / Related work:** " + "; ".join(f"[{papers[p]['title']}]({papers[p]['url']})" for p in q["papers"]), ""])
-    (root / "questions.md").write_text("\n".join(qlines), encoding="utf-8")
-with (root / "evidence.csv").open(encoding="utf-8-sig", newline="") as f:
-    rows = list(csv.DictReader(f))
-assert len(rows) == len(papers), "CSV row count mismatch; use --export"
-for r in rows:
-    assert r["id"] in papers and r["url"] == papers[r["id"]]["url"], r["id"]
-print(f"OK: {len(groups)} routes, {len(topics)} topics, {len(d['edges'])} thematic links, "
-      f"{len(papers)} papers, {len(questions)} research questions.")
+
+
+def check_refs(record, field, targets, context):
+    refs = record.get(field)
+    require(isinstance(refs, list) and refs, f'{context}: {field} must be a nonempty list')
+    for ref in refs:
+        require(isinstance(ref, str) and ref in targets, f'{context}: unknown {field} reference {ref!r}')
+    require(len(refs) == len(set(refs)), f'{context}: duplicate reference in {field}')
+
+
+def source_key(url, context):
+    require(isinstance(url, str), f'{context}: invalid source URL {url!r}')
+    parsed = urlsplit(url)
+    require(parsed.scheme == 'https' and parsed.hostname and not any(c.isspace() for c in url),
+            f'{context}: invalid HTTPS source URL {url!r}')
+    if parsed.hostname in {'doi.org', 'dx.doi.org'}:
+        return 'doi.org' + parsed.path.rstrip('/').lower()
+    return parsed._replace(netloc=parsed.netloc.lower(), fragment='').geturl().rstrip('/')
+
+
+def validate(data):
+    require_text(data, 'titleZh titleEn updated', 'atlas')
+    require_text(data['methodology'], 'zh en', 'methodology')
+    groups, topics, questions, papers = (
+        by_id(data[name], name) for name in ('groups', 'topics', 'questions', 'papers')
+    )
+    require(tuple(questions) == QUESTION_ORDER, 'Expected the progression q1, q2, q3 in order')
+    require(len(groups) == len(questions), 'Each question needs its own stage')
+    for group in groups.values():
+        require_text(group, 'zh en', group['id'])
+    for key, topic in topics.items():
+        require_text(topic, 'zh en descZh descEn metricZh metricEn', key)
+        require(topic['group'] in groups, f'{key}: unknown stage {topic["group"]}')
+
+    sources = {}
+    titles = {}
+    covered_topics = set()
+    for key, paper in papers.items():
+        require_text(paper, 'venue title zh authors summaryZh summaryEn boundaryZh boundaryEn checked', key)
+        require(isinstance(paper['year'], int) and not isinstance(paper['year'], bool),
+                f'{key}: publication year must be an integer')
+        require(paper['type'] in PUBLICATIONS, f'{key}: unknown publication type {paper["type"]}')
+        require(paper['scope'] in SCOPES, f'{key}: unknown evidence scope {paper["scope"]}')
+        require(paper['boundaryKind'] in BOUNDARIES, f'{key}: unknown boundary kind {paper["boundaryKind"]}')
+        url_key = source_key(paper['url'], key)
+        require(url_key not in sources, f'{key}: same source URL as {sources.get(url_key)}')
+        sources[url_key] = key
+        title_key = ' '.join(paper['title'].casefold().split())
+        require(title_key not in titles, f'{key}: same paper title as {titles.get(title_key)}')
+        titles[title_key] = key
+        if paper.get('evidenceUrl'):
+            source_key(paper['evidenceUrl'], key)
+        check_refs(paper, 'topics', topics, key)
+        covered_topics.update(paper['topics'])
+    require(covered_topics == set(topics), f'Topics without papers: {sorted(set(topics) - covered_topics)}')
+
+    group_order = []
+    question_topics = set()
+    for key, question in questions.items():
+        require_text(question, 'zh en titleZh titleEn outputZh outputEn descZh descEn scopeZh scopeEn testZh testEn', key)
+        require(question['status'] == 'hypothesis', f'{key}: question must be marked as a hypothesis')
+        require(question['group'] in groups, f'{key}: unknown stage {question["group"]}')
+        group_order.append(question['group'])
+        check_refs(question, 'topics', topics, key)
+        require(any(topics[topic]['group'] == question['group'] for topic in question['topics']),
+                f'{key}: include a topic from its own stage')
+        question_topics.update(question['topics'])
+        check_refs(question, 'papers', papers, key)
+        blocks = question['evidenceBlocks']
+        require(isinstance(blocks, list) and blocks, f'{key}: missing evidence blocks')
+        for i, block in enumerate(blocks, 1):
+            context = f'{key} evidence block {i}'
+            require_text(block, 'zh en', context)
+            check_refs(block, 'papers', question['papers'], context)
+    require(group_order == list(groups), 'Question order must match the three distinct stage groups')
+    require(question_topics == set(topics), f'Topics without questions: {sorted(set(topics) - question_topics)}')
+
+    edge_pairs = set()
+    for edge in data['edges']:
+        a, b = edge['a'], edge['b']
+        require(a in topics and b in topics and a != b, f'Invalid thematic link {a} → {b}')
+        require((a, b) not in edge_pairs, f'Duplicate thematic link {a} → {b}')
+        require_text(edge, 'zh en', f'{a} → {b}')
+        edge_pairs.add((a, b))
+    links = [(link['a'], link['b']) for link in data['handoffs']]
+    require(links == list(zip(QUESTION_ORDER, QUESTION_ORDER[1:])), 'Expected handoffs q1 → q2 and q2 → q3')
+    for link in data['handoffs']:
+        require_text(link, 'zh en', f'{link["a"]} → {link["b"]}')
+    return groups, topics, questions, papers
+
+
+def label(text):
+    """Escape link text so technical titles with brackets remain clickable."""
+    return text.replace('\\', '\\\\').replace('[', '\\[').replace(']', '\\]')
+
+
+def link(text, url):
+    target = f'<{url}>' if any(character in url for character in '() ') else url
+    return f'[{label(text)}]({target})'
+
+
+def anchor(kind, key):
+    return f'<a id="{kind}-{key}"></a>'
+
+
+def table_text(text):
+    return text.replace('|', r'\|').replace('\n', ' ')
+
+
+def stage_link(question, path='questions.md'):
+    return link(question['id'].upper(), f'{path}#question-{question["id"]}')
+
+
+def question_membership(questions, topics, papers):
+    """Keep topic-derived stages separate from questions explicitly citing a paper."""
+    stages, cited_by = {}, {}
+    for key, paper in papers.items():
+        cited_by[key] = [q for q in questions.values() if key in q['papers']]
+        topic_stages = {topics[t]['group'] for t in paper['topics']}
+        stages[key] = [q for q in questions.values() if q['group'] in topic_stages or q in cited_by[key]]
+    return stages, cited_by
+
+
+def render_questions(data, questions, topics, papers):
+    lines = ['# 三个递进的研究问题 / Three linked research questions', '',
+             '## 阶段之间传递的信息 / Information passed between stages', '',
+             '| 上游 / From | 下游 / To | 传递内容 / Handoff |', '| --- | --- | --- |']
+    for handoff in data['handoffs']:
+        a, b = questions[handoff['a']], questions[handoff['b']]
+        value = table_text(f'{handoff["zh"]} / {handoff["en"]}')
+        lines.append(f'| {stage_link(a, "")} | {stage_link(b, "")} | {value} |')
+    lines.append('')
+    for key, question in questions.items():
+        lines.extend([anchor('question', key), '', f'## {key.upper()} · {question["zh"]} / {question["en"]}', '',
+                      f'**{question["titleZh"]}**', '', f'**{question["titleEn"]}**', '',
+                      '### 待检验的假设 / Hypothesis', '', question['descZh'], '', question['descEn'], '',
+                      '### 输出 / Output', '', question['outputZh'], '', question['outputEn'], '',
+                      '### 研究范围 / Scope', '', question['scopeZh'], '', question['scopeEn'], '',
+                      '### 文献证据 / Evidence from the literature', ''])
+        for block in question['evidenceBlocks']:
+            refs = ' · '.join(link(papers[p]['title'], papers[p]['url']) for p in block['papers'])
+            lines.extend([block['zh'], '', block['en'], '', f'文献 / Sources · {refs}', ''])
+        lines.extend(['### 诊断实验 / Diagnostic experiment', '', question['testZh'], '', question['testEn'], '',
+                      '### 主题与观测指标 / Topics and observables', '',
+                      '| 主题 / Topic | 观测指标 / Observables |', '| --- | --- |'])
+        for topic_id in question['topics']:
+            t = topics[topic_id]
+            name = table_text(f'{t["zh"]} / {t["en"]}')
+            metrics = table_text(f'{t["metricZh"]} / {t["metricEn"]}')
+            lines.append(f'| {name} | {metrics} |')
+        lines.extend(['', '### 关联文献与适用范围 / Related papers and their boundaries', ''])
+        for pid in question['papers']:
+            p = papers[pid]
+            lines.append(f'- {link(p["title"], "papers.md#paper-" + pid)} ({p["year"]}) · {p["zh"]}')
+        lines.append('')
+    return '\n'.join(lines)
+
+
+def render_papers(data, questions, topics, papers, stages, cited_by):
+    lines = ['# 文献索引 / Literature index', '', data['methodology']['zh'], '', data['methodology']['en'], '',
+             '## 按阶段查找 / Find papers by stage', '']
+    for key, question in questions.items():
+        lines.append(f'- {stage_link(question)} · {question["zh"]} / {question["en"]}')
+    lines.extend(['', '阶段包括主题归属与问题直接引用。直接引用另列，便于追溯问题中的论断。', '',
+                  'Stage membership includes topic assignments and explicit question citations. The direct-citation column identifies papers listed under each question.', '',
+                  '| 文献 / Paper | 年份 / Year | 关联阶段 / Stages | 问题直接引用 / Cited by |',
+                  '| --- | --- | --- | --- |'])
+    ordered = sorted(papers.values(), key=lambda p: (-p['year'], p['title'].casefold(), p['id']))
+    for p in ordered:
+        pid = p['id']
+        membership = ', '.join(stage_link(q) for q in stages[pid])
+        direct = ', '.join(stage_link(q) for q in cited_by[pid]) or '—'
+        paper_link = table_text(link(p['title'], f'#paper-{pid}'))
+        lines.append(f'| {paper_link} | {p["year"]} | {membership} | {direct} |')
+    lines.extend(['', '## 逐篇证据与边界 / Evidence and boundaries by paper', ''])
+    for p in ordered:
+        key = p['id']
+        names = ' · '.join(f'{topics[t]["zh"]} / {topics[t]["en"]}' for t in p['topics'])
+        source_links = [link('原始记录 / Publication record', p['url'])]
+        if p.get('evidenceUrl') and p['evidenceUrl'] != p['url']:
+            source_links.append(link('补充来源 / Supporting source', p['evidenceUrl']))
+        lines.extend([anchor('paper', key), '', f'### {p["title"]}', '', p['zh'], '',
+                      f'{p["authors"]} · {p["year"]} · {p["venue"]}', '',
+                      f'{PUBLICATIONS[p["type"]]} · {SCOPES[p["scope"]]} · ID `{key}`', '',
+                      f'主题 / Topics · {names}', '', p['summaryZh'], '', p['summaryEn'], '',
+                      f'**{BOUNDARIES[p["boundaryKind"]]}**', '', p['boundaryZh'], '', p['boundaryEn'], '',
+                      ' · '.join(source_links), ''])
+    return '\n'.join(lines)
+
+
+def render_csv(papers, cited_by):
+    output = io.StringIO(newline='')
+    writer = csv.DictWriter(output, fieldnames=COLUMNS, extrasaction='ignore')
+    writer.writeheader()
+    for key, paper in papers.items():
+        writer.writerow({**paper, 'topics': ';'.join(paper['topics']),
+                         'questions': ';'.join(q['id'] for q in cited_by[key])})
+    return output.getvalue().encode('utf-8-sig')
+
+
+def exports(data, topics, questions, papers):
+    stages, cited_by = question_membership(questions, topics, papers)
+    return {
+        'questions.md': render_questions(data, questions, topics, papers).encode('utf-8'),
+        'papers.md': render_papers(data, questions, topics, papers, stages, cited_by).encode('utf-8'),
+        'evidence.csv': render_csv(papers, cited_by),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--export', action='store_true', help='regenerate the three derived files')
+    args = parser.parse_args()
+    try:
+        data = json.loads((ROOT / 'data.json').read_text(encoding='utf-8'))
+        groups, topics, questions, papers = validate(data)
+        files = exports(data, topics, questions, papers)
+        if args.export:
+            for name, content in files.items():
+                (ROOT / name).write_bytes(content)
+        stale = [name for name, content in files.items()
+                 if not (ROOT / name).is_file() or (ROOT / name).read_bytes() != content]
+        require(not stale, f'Stale or missing exports: {", ".join(stale)}. Run python validate.py --export.')
+    except (ValueError, KeyError, OSError, TypeError) as error:
+        parser.exit(1, f'Atlas validation failed: {error}\n')
+    print(f'OK: {len(groups)} stages, {len(questions)} research questions, {len(topics)} topics, '
+          f'{len(papers)} papers, {len(data["handoffs"])} handoffs and 3 matching exports.')
+
+
+if __name__ == '__main__':
+    main()
