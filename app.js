@@ -423,8 +423,8 @@ function renderFilters() {
   fill("type", Object.entries(typeNames).filter(([type]) => data.papers.some(p => p.type === type)).map(([type, name]) => [type, tr(...name)]));
 }
 const labels = {
-  language: ["English", "中文"], readlink: ["文献索引", "Literature index"], "intro-title": ["从飞行接近到带载恢复", "From aerial approach to post-grasp recovery"],
-  "intro-desc": ["接近时估计目标状态，接触前判断整机可达性，抓取后协调机体与机械臂。", "Estimate the target state during approach, test whole-body reachability before contact, and coordinate flight and arm motion as the payload changes."],
+  language: ["English", "中文"], readlink: ["文献索引", "Literature index"], "intro-title": ["从空中寻找目标到协同抓取", "From aerial target search to coordinated grasping"],
+  "intro-desc": ["在接近中辨认操作部位，选择给后续动作留有余量的机位，协调机体与机械臂完成抓取和纠偏。", "Localize the grasp region during approach, choose a base pose with room for the next motion, and coordinate the base and arm to grasp and correct errors."],
   "tab-graph": ["研究图谱", "Knowledge graph"], "tab-papers": ["文献库", "Literature"], "tab-questions": ["科学问题", "Research questions"],
   "filter-title": ["探索图谱", "Explore atlas"], "search-label": ["关键词", "Keywords"], "year-label": ["年份", "Year"], "type-label": ["类型", "Type"],
   "route-label": ["研究阶段", "Research stage"], clear: ["清除", "Clear"], "legend-title": ["图例", "Legend"],
@@ -499,6 +499,13 @@ for (const [id, factor] of [["zoom-in", 1.25], ["zoom-out", .8]]) $(id).onclick 
 $("expand").onclick = toggleWide;
 window.addEventListener("resize", () => { if (data && state.tab === "graph") fit(); });
 async function init() {
+  // GitHub Pages serves Markdown as source. Use the rendered main-branch
+  // documentation there and keep local previews on their own version.
+  if (location.hostname === "lianyi233.github.io") {
+    for (const link of document.querySelectorAll('a[href$=".md"]')) {
+      link.href = "https://github.com/LianYi233/paper-reading/blob/main/" + link.getAttribute("href");
+    }
+  }
   try {
     const res = await fetch("data.json");
     if (!res.ok) throw Error("HTTP " + res.status);

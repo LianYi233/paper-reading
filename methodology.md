@@ -1,59 +1,46 @@
 # 检索与证据判读 · Search and interpretation of evidence
 
-**检索截止日为 2026-12-07。** 这是一份按科学问题编排的选择性文献图谱。纳入依据是论文能否回答一段具体问题，例如如何把树冠影像连到实物样品、如何检查最后一段伸臂轨迹，以及如何测量提离后的飞行恢复。检索为非穷尽式，条目数量反映本图谱的选择范围。
+**检索截止日为 2026-12-07。** 本图谱按三个连续的决定选择公开文献：如何在接近时确认操作部位，如何为具体抓取动作选择作业位姿，以及如何在执行中协调机体、机械臂并纠正偏差。同一问题可以有多种技术路线，收录数量仅描述本图谱的选择范围。
 
-**Search cutoff: 7 December 2026.** This selective atlas organizes primary research around three linked questions. A paper qualifies by informing a specific step, such as linking a crown image to a physical sample, checking the final arm-extension path or measuring flight recovery after lift-off. The search is non-exhaustive. Record counts describe this collection.
+**Search cutoff, 7 December 2026.** This selective atlas follows three decisions during aerial manipulation. Which part should the tool act on? Where can the base and arm execute the intended grasp? How can the system coordinate and correct their motion as the task unfolds? The record counts describe the coverage of this collection.
 
-[三问与实验 / Questions and experiments](questions.md) · [文献索引 / Paper index](papers.md) · [结构化证据 / Evidence CSV](evidence.csv)
+[本版说明 / Overview](README.md) · [三问与对照实验 / Questions and comparisons](questions.md) · [文献索引 / Paper index](papers.md) · [结构化证据 / Evidence CSV](evidence.csv)
 
-## 检索与筛选 · Search and selection
+## 检索与纳入 · Search and selection
 
-围绕三问的中英文表述及下列关键词族，查找期刊原文、会议论文集、arXiv 版本和作者项目页，再循原文参考文献、同名论文的正式版本和实验室发表记录补查。英文题名用于核对出处，中文题名便于按问题检索。优先采用可核实的正式发表信息，保留只有预印本记录的相关工作并注明版本类型。
+中英文检索从下列术语族出发，参照原文引用、后续版本和作者项目页补查。每条记录须有可核验的题名与来源，并能指向具体观测、决策、实验条件或评价指标。期刊和会议优先使用正式版本；仅有预印本的条目标记其发表阶段，同一研究的多种版本合并为一条。 / Searches used the Chinese and English terms below, then followed citations, later versions and author project pages. Each record links an identifiable primary source to a specific observation, decision, experimental condition or measure. Archival journal or conference versions take precedence where available. Preprints are identified by publication stage. Multiple versions of one study share a record.
 
-Searches used Chinese and English formulations of the questions and the term families below. Sources included journal articles, conference proceedings, arXiv manuscripts and author project pages. Reference lists, archival versions of manuscripts and laboratory publication records supplied additional leads. Original titles anchor source checks and Chinese titles support topic searches. Entries use verified publication details where available and identify preprints by type.
-
-| 问题 · Question | 中文关键词族 | English term families |
+| 科学问题 · Question | 中文检索词 | English search terms |
 |---|---|---|
-| Q1 接近与预测 / Approach and prediction | 单木树冠、冠层取样、影像与样点配准、枝条或果实跟踪、遮挡、无人机自运动、旋翼下洗 | individual crowns, canopy sampling, image-to-sample registration, branch or fruit tracking, occlusion, ego-motion, rotor wash |
-| Q2 定向可达 / Directional reachability | 飞行机械臂、移动基座、接近方向、整机规划、关节限位、扫掠净空、推力余量 | aerial manipulator, floating base, approach direction, whole-body planning, joint limits, swept volume, thrust margin |
-| Q3 接触与承载 / Contact and load transfer | 空中接触、力跟踪、顺应控制、抓取提离、载荷质量、质心偏置、抓后恢复 | aerial physical interaction, force tracking, compliance, grasp and lift, payload mass, center-of-mass offset, post-grasp recovery |
+| Q1 飞行接近中操作部位的逐级定位 / Part localization during approach | 单木树冠、冠层取样、目标与部位关联、尺度变化、多视角定位、遮挡重观测、末端视觉伺服 | individual crown, canopy sampling, object-to-part association, scale change, multiview localization, occlusion, visual servoing |
+| Q2 抓取动作约束下的作业位姿选择 / Working poses for the grasp action | 抓取方向、预抓取位姿、进退路径、移动基座、机臂构型、关节限位、扫掠净空 | grasp direction, pregrasp pose, approach and retreat, floating base, whole-body configuration, joint limits, swept-volume clearance |
+| Q3 连续操作中的机臂协同与在线纠偏 / Coordination and correction during execution | 全身控制、机臂分工、阶段切换、执行进度、视觉或接触反馈、带载跟踪、失败恢复 | whole-body control, base–arm coordination, phase transition, measured progress, visual or contact feedback, payload tracking, recovery |
 
-筛选时保留能确定实验对象、方法或比较条件，并对某一问有可说明贡献的论文。与某一环节相关的遥感与地面机器人论文可以提供对照。独立的遥感分类、一般导航和语言指令任务只有在原文能与三问的一个具体变量对应时才纳入。相同工作以正式版本为主记录，预印本与项目页可帮助核对装置、实验或版本沿革。
+## 证据适用到哪一步 · Reading the experimental evidence
 
-Selection requires an identifiable system, method or comparison and a concrete contribution to a question. Remote sensing and ground robotics can supply supporting evidence for a particular step. Standalone image classification, general navigation and language-conditioned tasks enter only when the paper informs a variable in these questions. For multiple versions of one work, the archival publication is the primary record. Manuscripts and project pages help verify apparatus, experiments and publication history.
-
-## 证据适用到哪一步 · What each study establishes
-
-| 实际研究对象 · Setting | 从原文核对的事实 · What to check |
+| 实验对象 · Setting | 核对的条件与可回答的问题 · What to establish |
 |---|---|
-| 遥感与实物配准 / Remote sensing and sample registration | 树冠、像元或样地是何种尺度？样本怎样与影像对应？ / Identify the unit of analysis and the method linking image pixels, crowns or plots to physical samples. |
-| 取样平台 / Field sampling platform | 记录取样器、操作者、样本类型和评价单位。一次成功取样支持现场可行性；自动选枝或近场姿态预测需各自的测量。 / Record the sampler, operator, sample and unit of evaluation. A successful collection establishes field feasibility. Autonomous part selection and near-field pose prediction need their own measurements. |
-| 仿真 / Simulation | 记录接触、风扰、载荷和传感模型，以及控制器可知的真值；同一算法另有实飞时，分开报告两组条件。 / Identify contact, wind, payload and sensor models and any ground truth supplied to the controller. Report flight tests separately when a study includes both settings. |
-| 固定工具或夹具 / Fixed tool or gripper | 明确机体能提供的自由度、夹具能否开合、探杆是否有主动关节。机体施加法向力和手臂调整接触位姿是两类不同的能力。 / Check the aircraft’s actuation, gripper closure and active tool joints. A body-generated normal force and an arm-driven change in contact pose test different capabilities. |
-| 有源关节臂实飞 / Flights with an actuated arm | 核对臂的自由度、关节在试验中是否活动、载荷与事件触发方式，以及外部动捕、机载反馈、遥操作分别承担什么。 / Check the arm DoFs, joints actually moved, payload, event triggers and respective roles of motion capture, onboard feedback and teleoperation. |
+| 遥感与野外取样 / Remote sensing and field sampling | 记录空间单位为树冠、物体或具体部位，如何与样本配准，谁操作工具。树冠尺度配准支持选树；枝段级定位需要同一枝段的参照位置和身份记录。 / Record the spatial unit, image-to-sample registration and who operates the tool. Crown registration supports tree selection. Branch-level localization requires a reference position and identity for the particular segment. |
+| 飞行数字孪生 / Flight in digital twins | 区分场景实采、训练轨迹来源与策略测试地点。HUGE-Bench 另采集 500 条真实建筑巡检轨迹作训练对照，两组策略都在数字孪生内测试。 / Distinguish scene capture, training trajectories and the test environment. HUGE-Bench also collected 500 real building-inspection trajectories for a training comparison. Both conditions were evaluated in simulation. [Guo et al., Appendix B](https://arxiv.org/html/2603.19822v4) |
+| 空中操作仿真 / Simulated aerial manipulation | 记录机体和主动臂关节数、策略输出、控制器观测，以及目标位置或阶段标签是否由仿真器给定。AIR-VLA 分开评价计划与动作。AeroManip-VLA 同时建模固定夹爪和三关节臂加夹爪。 / Record the base and arm actuation, policy output, controller inputs and any simulator-supplied targets or phase labels. AIR-VLA evaluates plans and actions separately. AeroManip-VLA models both a fixed gripper and a three-joint arm with a gripper. [AIR-VLA, Appendices B–C](https://arxiv.org/html/2601.21602v2) · [AeroManip-VLA](https://arxiv.org/abs/2609.36915) |
+| 机体固定工具或夹爪实飞 / Flight with a body-mounted tool or gripper | 记录工具相对机体能怎样运动，分别由机体、夹爪及底层控制器完成哪些动作。Tucker 等的飞行末端输出三维平移、偏航增量及夹爪命令。 / Check which tool motions are independently actuated and how each command is realized. Tucker and colleagues command relative translation, yaw and gripper motion on a physical quadrotor. [Tucker et al., III-B](https://arxiv.org/html/2603.25038v1) |
+| 带主动关节臂的实飞 / Flight with an actuated arm | 记录哪些关节活动、外部动捕与机载观测各承担什么、任务起止条件、分母及人工干预。Weixiang Guo 等的 21/50 是五类跨点仿真任务合计，2/5 是真机取瓶浇花试验；各自保留原分母。 / Check the active joints, onboard and external sensing, start and completion conditions, trial counts and interventions. Weixiang Guo and colleagues report 21/50 across five simulated multisite task types and 2/5 for physical bottle-to-plant watering. Keep each result with its denominator. [Weixiang Guo et al.](https://arxiv.org/abs/2609.39670) |
 
-**Q1 的配对原文。** Gravel 等用高分辨率无人机影像绘制和分割单木树冠，再用 DeLeaves 采集选定树冠顶部的受光叶样，将影像光谱与实测叶性状配准。Charron 等介绍取样工具和野外作业。两者共同给出树冠选样与物理取样之间的实证联系。把目标细化到某一枝段后，仍要单独验证接近期间的误关联、枝段世界坐标误差和接触时刻预测区间。[Gravel et al., 2026](https://doi.org/10.1080/07038992.2025.2608440) · [Charron et al., 2020](https://doi.org/10.1139/juvs-2020-0005)
+## 从论文结果到可检验的问题 · From findings to testable questions
 
-**A primary-source pair for Q1.** Gravel and colleagues mapped and segmented individual crowns in high-resolution drone imagery, sampled sunlit foliage near selected crown tops with DeLeaves and linked imaging spectra to measured foliar traits. Charron and colleagues describe the sampling tool and its field use. Together the papers connect crown selection to physical sampling. Extending the task to a particular branch segment requires measurements of identity switches, world-frame position error and uncertainty at the expected contact time. [Gravel et al., 2026](https://doi.org/10.1080/07038992.2025.2608440) · [Charron et al., 2020](https://doi.org/10.1139/juvs-2020-0005)
+1. **Q1 的评价单位是操作部位。** 候选物体识别、同一部位跨视角关联和近距三维定位可分别记录；按接近距离和遮挡程度统计误关联、定位误差、重新找到正确部位所需时间。若部位会摆动，还应记录采样时刻和参照坐标系。Gravel 与 Charron 的研究可用于核对树冠与实际样本间的对应关系。 / **Q1 uses the interaction part as the unit of evaluation.** Score object selection, cross-view part association and near-field 3D localization separately. Report identity errors, position error and time to reacquire the correct part by distance and occlusion. Timestamp moving targets and specify the reference frame. Crown-sampling studies illustrate how the image and physical sample are paired. [Gravel et al.](https://doi.org/10.1080/07038992.2025.2608440) · [Charron et al.](https://doi.org/10.1139/juvs-2020-0005)
+2. **Q2 要检验候选位姿是否允许完整抓取。** 在相同目标、夹具和动作规则下，对照仅检查终点可达与同时检查接近方向、闭合空间和撤出路径的选择方法。分别记录误判可行、最小全机净空以及实际完成抓取和撤出的比例。若只测试静态构型，就保留这一条件。 / **Q2 tests whether a candidate pose admits the entire grasp.** For the same target, tool and grasp sequence, compare endpoint reachability with checks on approach direction, finger closure and withdrawal. Record false feasible decisions, minimum whole-body clearance and completed grasp-and-retreat trials. Identify experiments that test only a static configuration. [Zhang et al.](https://doi.org/10.1109/TMECH.2025.3550562)
+3. **Q3 要确定偏差何时出现、动作如何修正、后续阶段是否完成。** 同一初始条件下对照预定序列、局部机臂纠偏及允许重新观测或换位的策略。用独立信号标记对准、接触、抓稳、提离或释放事件，分别记录误差、反应时延、恢复及整项任务结果。参数估计的上升时间、全程高度 RMS 误差、整项成功率都有各自的观测对象和时间范围。 / **Q3 tests when an error appears, how the system responds and whether it can continue.** From matched initial conditions, compare a fixed sequence, local correction, and a policy that can reobserve or reposition. Mark alignment, contact, secure grasp, lift and release with independent evidence where available. Record error, response time, recovery and mission completion. Parameter-estimate rise time, whole-run altitude RMS error and task success each describe a different observation and time window. [Baraban et al.](https://doi.org/10.23919/ACC45564.2020.9147517) · [Yadav et al.](https://doi.org/10.1109/TMECH.2024.3457806)
 
-## 论文结论、适用边界与待验问题 · Findings, limits and hypotheses
+这些对照与指标是图谱提出的实验设计。论文条目中的实测数字保留原论文的比较条件、单位及场景。主题连线表达编辑归纳的研究联系，科学问题间的箭头表达相邻决策所用的信息，例如部位定位、作业位姿与执行反馈。 / The comparisons above are proposed diagnostic tests. Quantitative findings in paper records retain their original conditions, units and settings. Topic edges express editorial associations. Arrows between research questions show the information used by the next decision, such as the localized part, working pose or execution feedback.
 
-- **论文报告的结果 / Reported finding.** 每项数值跟随原文的对象、单位、比较基线及试验阶段。Baraban 等测量抓后估计参数的上升时间；Yadav 等用全过程高度 RMS 误差比较控制器。要比较提离后的飞行恢复时间，需另外标记提离事件并约定稳定误差带。 / Keep each number with its measured variable, unit, baseline and phase. Baraban and colleagues report the rise time of an estimated parameter after pickup. Yadav and colleagues compare height RMS errors over the whole task. Measuring post-detachment flight recovery requires an aligned event time and a settling band. [Baraban et al., 2020](https://doi.org/10.23919/ACC45564.2020.9147517) · [Yadav et al., 2025](https://doi.org/10.1109/TMECH.2024.3457806)
-- **适用边界 / Boundary.** `author-reported` 表示原作者明确指出的局限或后续问题。`editorial` 是编者根据装置、观测量、仿真假设或比较条件给出的阅读判断。 / An `author-reported` boundary attributes a limitation or future direction to the authors. An `editorial` boundary records a judgment based on the apparatus, observables, simulation assumptions or comparisons.
-- **研究假设与诊断实验 / Hypothesis and diagnostic test.** 三问中的假设、对照设计与指标是供检验的研究建议。第一问用独立目标真值分辨视差和实际位移；第二问用实际接触结果检查可达性误判；第三问按接触、提离和释放对齐力、末端位姿和飞行状态。 / The hypotheses, controls and metrics are proposed tests. Q1 uses independent target measurements to separate parallax from real motion. Q2 checks reachability decisions against contact outcomes. Q3 aligns force, tool pose and flight state at touch, detachment and release.
-- **主题关系与问题衔接 / Topic links and handoffs.** 图中的主题边是编者归纳的关联。三问间的箭头标明下一问接收什么信息。判定引用关系需查原文参考文献，判定因果效应需查具有相应对照的试验。 / Topic edges express editorial associations. Arrows between questions show which output enters the following question. The source reference list establishes citation links, while causal claims require comparisons designed for that purpose.
+## 数据与版本 · Data and versions
 
-## 数据与更新 · Records and updates
+`type` 标明发表阶段，`scope` 标记直接空中操作、邻域证据或可迁移方法。`boundaryKind` 区分作者明确报告的限制与编辑从装置、观测或评价范围作出的判断。`checked` 记录核对日期。四条新增记录为 HUGE-Bench、AIR-VLA+、AeroManip-VLA 和 Weixiang Guo 等的跨点空中操作研究。 / The fields `type`, `scope`, `boundaryKind` and `checked` identify publication category, relevance, attribution of the stated limit and verification date. This revision adds HUGE-Bench, AIR-VLA+, AeroManip-VLA and the scene-scale aerial manipulation study by Weixiang Guo and colleagues. [主数据 / Primary data](data.json) · [上一版固定快照 / Previous edition](https://github.com/LianYi233/paper-reading/tree/b1331f46b397d6a45b7de7e003d7e7e0bbf9a3af)
 
-`type` 标明期刊、会议或预印本等出版类型。`scope` 标明直接空中操作、邻域研究或方法迁移，实验环境还需查阅该条目的摘要和边界。`boundaryKind` 标记边界判断的归属，`checked` 记录条目核对日期。主数据包含论文、主题、问题及其联系，静态页面与 CSV 供逐条审核。
-
-The `type` field records the publication category. The `scope` field identifies direct aerial, adjacent or transfer evidence. The finding and boundary describe the experimental setting. The `boundaryKind` field attributes the limit, and `checked` records the verification date. The primary data hold papers, topics, questions and their links. Static pages and the CSV support record-by-record review.
-
-更新条目时，核对题名、作者、出处、发表阶段和原始链接，在中英文摘要中保留同一组实验条件与单位。修改主数据后在仓库根目录运行导出与校验。 / To update an entry, verify its original title, authors, venue, publication status and source link. Keep conditions and units aligned in both languages. After editing the primary data, regenerate exports and validate from the repository root.
+修改记录时，核对原始出处、实验装置、结果与边界，并使中英文保留相同的实验条件与单位。修改主数据后，在仓库根目录重建导出并校验。 / When revising a record, check the primary source, apparatus, findings and limits. Preserve the same conditions and units in both languages. Rebuild and validate the exports from the repository root.
 
 ```bash
 python3 validate.py --export
 python3 validate.py
 ```
-
-[主数据 / Primary data](data.json) · [历史快照 / Historical snapshot](https://github.com/LianYi233/paper-reading/tree/1ab68a2c728a4699113074b8ed2a3cfdf8f8577e)
