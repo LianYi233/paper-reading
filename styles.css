@@ -98,3 +98,12 @@ body{overflow-wrap:break-word}
   .mobile-topic { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 6px 9px; margin: 4px 0; background: #f8fafb; font-size: 12px; text-align: left; }
   .mobile-topic .n { font-size: 10px; color: #57707a; }
 }
+#return-graph { display: none; }
+@media (min-width: 761px) and (max-width: 1239px) {
+  .workspace.graph-view { grid-template-columns: 166px minmax(0, 1fr); }
+  .graph-view .details { grid-column: 1 / -1; position: static; max-height: none; }
+  .workspace.graph-view.expanded { grid-template-columns: 1fr; }
+}
+@media (max-width: 1239px) {
+  .graph-view #return-graph { display: inline-block; margin-bottom: 12px; }
+}

@@ -255,15 +255,20 @@ function highlight(matches, visible) {
   Object.entries(clusters).forEach(([group, n]) => n.classList.toggle("dim", state.group !== "all" && group !== state.group));
   $("match-count").textContent = tr(matches.length + " 篇匹配文献 · " + visible.size + " 个节点", matches.length + " matching papers · " + visible.size + " nodes");
 }
+function showSelectedDetail() {
+  if (innerWidth <= 980 || (state.tab === "graph" && innerWidth <= 1239)) {
+    $("details").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
 function selectNode(id) {
   if (state.expanded) toggleWide();
   state.selected = id; state.paper = null;
   refresh();
-  if (innerWidth <= 980) $("details").scrollIntoView({ behavior: "smooth", block: "start" });
+  showSelectedDetail();
 }
 function selectPaper(id) {
   state.paper = id; renderDetail(matchedPapers());
-  if (innerWidth <= 980) $("details").scrollIntoView({ behavior: "smooth", block: "start" });
+  showSelectedDetail();
 }
 function button(label, cls, action) {
   const node = el("button", cls, label); node.type = "button"; node.onclick = action; return node;
@@ -450,7 +455,7 @@ const labels = {
   "route-label": ["研究分支", "Research branches"], clear: ["清除", "Clear"], "legend-title": ["图例", "Legend"],
   "legend-1": ["总问题的三个分支", "Branches of the overarching question"], "legend-2": ["分支下的研究主题", "Topics within a branch"], "legend-3": ["主题的文献数", "Papers on the topic"],
   "graph-title": ["总问题与三个研究分支", "Overarching question and three branches"], "graph-help": ["选择科学问题或主题，查看实验和文献。", "Select a question or topic to explore its experiments and sources."],
-  "handoff-toggle-label": ["显示问题之间的衔接", "Show links between questions"],
+  "handoff-toggle-label": ["显示问题之间的衔接", "Show links between questions"], "return-graph": ["↑ 返回图谱", "↑ Back to graph"],
   fit: ["适应", "Fit"], reset: ["重置", "Reset"], "papers-title": ["双语文献库", "Bilingual literature library"],
   "papers-help": ["选择论文查看研究方法、证据及实验边界。", "Select a paper for its methods, findings and experimental scope."],
   "questions-title": ["三个递进的科学问题", "Three connected research questions"], "questions-help": ["查看各问题的研究假设、验证方式和阶段输出。", "Explore the hypothesis, proposed experiment and output for each stage."],
@@ -494,6 +499,12 @@ function refresh() {
   }
 }
 $("show-handoffs").addEventListener("change", () => { if (data) refresh(); });
+$("return-graph").addEventListener("click", () => {
+  const graphNode = nodes[state.selected] || nodes[data.centralQuestion.id];
+  const target = innerWidth <= 760 ? document.querySelector(".mobile-question.chosen, .mobile-topic.chosen") || document.querySelector(".mobile-core") : graphNode;
+  if (target) target.focus({ preventScroll: true });
+  $("graph-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+});
 function goTab(tab) {
   const returnToGraph = state.tab !== tab && tab === "graph"; state.tab = tab;
   document.querySelector(".workspace").classList.toggle("graph-view", tab === "graph");
