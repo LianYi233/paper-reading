@@ -87,6 +87,7 @@ def validate(data):
     text_fields(data, "updated", "atlas")
     date.fromisoformat(data["updated"])
     families, methods, papers = (indexed(data, key) for key in ("families", "methods", "papers"))
+    require(set(families) == {"flight", "arm", "coordination"}, "Expected the three decision families.")
     for f in families.values():
         text_fields(f, "zh en descZh descEn", f["id"])
 
@@ -107,7 +108,7 @@ def validate(data):
     by_family = defaultdict(list)
     by_paper = defaultdict(list)
     for mid, m in methods.items():
-        text_fields(m, "zh en howZh howEn readZh readEn", mid)
+        text_fields(m, "zh en outputZh outputEn howZh howEn readZh readEn", mid)
         fid = m.get("family")
         require(isinstance(fid, str) and fid in families, f"{mid}: unknown family {fid!r}")
         by_family[fid].append(mid)
@@ -119,6 +120,17 @@ def validate(data):
             by_paper[pid].append(mid)
     require(by_family.keys() == families.keys(), f"Families without methods: {sorted(families.keys() - by_family.keys())}")
     require(by_paper.keys() == papers.keys(), f"Unclassified papers: {sorted(papers.keys() - by_paper.keys())}")
+
+    for topic in indexed(data, "shared").values():
+        text_fields(topic, "zh en descZh descEn", topic["id"])
+        for key, catalog in (("methods", methods), ("papers", papers)):
+            ids = topic.get(key)
+            require(isinstance(ids, list) and ids and len(ids) == len(set(ids))
+                    and all(i in catalog for i in ids), f"{topic['id']}: invalid {key} in shared index")
+    for key in ("legacyMethods", "legacyFamilies"):
+        for old, new in data.get(key, {}).items():
+            require(isinstance(new, list) and new and all(mid in methods for mid in new),
+                    f"{key}: invalid replacement for {old}")
 
     links = data.get("links")
     require(isinstance(links, list) and links, "Expected annotated connections between methods.")
@@ -172,16 +184,17 @@ def markdown(data, families, methods, papers, by_family, by_paper):
     out = [
         "# 低空作业机械臂方法图谱 / Aerial Manipulation Method Atlas", "",
         f"[交互图谱 / Interactive atlas]({LIVE}) · [仓库首页 / Repository home](../) · "
-        "[方法目录 / Browse families](#families) · [论文索引 / Paper index](#studies)", "",
+        "[方法目录 / Browse families](#families) · [共用技术 / Shared techniques](#techniques) · [论文索引 / Paper index](#studies)", "",
         f"[![低空作业机械臂学习方法总图 / Learning methods for aerial manipulation](overview.svg)]({LIVE})", "",
         f"[中文矢量全图]({LIVE}overview.svg) · [Full figure in English]({LIVE}overview-en.svg)", "",
-        "所有方法和它们之间的联系显示在同一张画布上。点选节点可以查看模型输入、动作输出和代表论文，点选连线可以阅读两种方法的关系。"
-        "文献范围涵盖低空作业机械臂的深度学习、具身智能和视觉语言动作模型，以及支持飞行接近或主动观测的研究与评测。"
-        "论文卡片分别注明了飞行器、云台、夹爪或多关节臂的动作和实验条件。", "",
-        "Every method and connection appears on one canvas. Select a node for model inputs, action outputs and representative papers, "
-        "or a connection for the relationship between two methods. Coverage includes deep learning, embodied policies and vision–language–action "
-        "models for aerial manipulation, alongside research and benchmarks for approach and active observation. Paper cards identify the controlled "
-        "vehicle, gimbal, gripper or articulated arm and the setting used for evaluation.", "",
+        "每个方法节点按它直接决定的作业变量归入一类。飞行与观测方法选择航迹、停止位置或相机视角。末端操作方法选择抓放目标、末端动作或夹爪指令。"
+        "机臂协同方法联合选择机体和末端动作，或显式考虑两者的可达性、时序或动力学耦合。"
+        "同一篇论文可分别为多个方法提供证据。训练、数据和评测技术通过共用技术索引查阅。", "",
+        "Each method belongs to one family according to the decision it makes. Flight and observation methods select a flight path, stopping point or viewpoint. "
+        "Tool methods specify a grasp or placement goal, tool action or gripper command. Coordination methods choose linked base and tool actions "
+        "or explicitly account for their joint reachability, timing or dynamics. Papers can support multiple methods. The shared index covers training, data and evaluation.", "",
+        "拖动节点移动位置，拖动任一连线调整弯曲方向。布局保存在当前浏览器。“适应”调整视野，“恢复默认布局”恢复初始排版，“导出当前布局 SVG”可保存排好的矢量图。", "",
+        "Drag nodes to reposition them and drag lines to bend them. The layout is saved in this browser. Fit frames the drawing, Reset layout restores the default, and Export layout as SVG saves your arrangement.", "",
         f"**{data['updated']}** · {len(families)} 个方法领域 / families · {len(methods)} 种方法 / methods · "
         f"{len(papers)} 条文献 / publications · {len(data['links'])} 条方法关联 / method connections", "",
         f"文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。"
@@ -225,7 +238,8 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         for mid in by_family[fid]:
             m = methods[mid]
             out += heading(3, "m-" + mid, label(m))
-            out += [m["howZh"], "", m["howEn"], "",
+            out += ["**归类依据与直接输出 / Decision output and classification**", "", m["outputZh"], "", m["outputEn"], "",
+                    m["howZh"], "", m["howEn"], "",
                     "**比较时关注 / What to compare**", "", m["readZh"], "", m["readEn"], "",
                     "**代表工作 / Representative studies**", ""]
             for pid in m["papers"]:
@@ -243,6 +257,15 @@ def markdown(data, families, methods, papers, by_family, by_paper):
                         name = escape(p["zh"]) + " / " + escape(p["title"])
                         out.append(f"  - {p['year']} · {local('p', p, name)}")
             out += ["", web("m", m) + " · [返回目录 / Families](#families)", ""]
+    out += heading(2, "techniques", "共用技术索引 / Shared techniques")
+    for topic in data["shared"]:
+        out += heading(3, "s-" + topic["id"], label(topic))
+        out += [topic["descZh"], "", topic["descEn"], "", web("s", topic), "",
+                " · ".join(local("m", methods[mid]) for mid in topic["methods"]), ""]
+        for pid in topic["papers"]:
+            p = papers[pid]
+            out.append("- " + local("p", p, escape(p["zh"]) + " / " + escape(p["title"])))
+        out.append("")
     out += heading(2, "studies", "论文与实验证据 / Studies and experimental evidence")
     out += ["每篇论文只列一次。方法链接可返回对应的分支，原文链接指向期刊、会议、预印本或作者项目页。", "",
             "Each paper appears once below. Method links lead back to the relevant branches. Source links open the publication or author project page.", ""]

@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const words = {
   title: ["低空作业机械臂方法图谱", "Aerial Manipulation Method Atlas"],
   other: ["科学问题图谱", "Research questions"], docs: ["文档版", "Markdown edition"],
-  vector: ["矢量全图 ↗", "Full figure ↗"], filters: ["搜索与筛选", "Search and filter"], search: ["搜索方法或论文", "Find a method or paper"],
+  vector: ["导出当前布局 SVG", "Export layout as SVG"], filters: ["搜索与筛选", "Search and filter"], search: ["搜索方法或论文", "Find a method or paper"],
   placeholder: ["名称、作者、关键词…", "Name, author, keyword…"], clear: ["清除筛选", "Clear filters"],
   settings: ["实验条件", "Evidence setting"], all: ["全部实验条件", "All settings"],
   hardware: ["真机实验", "Hardware"], mixed: ["仿真与真机", "Simulation and hardware"],
@@ -21,7 +21,11 @@ const words = {
   cross: ["显示方法之间的联系", "Show related methods"], detail: ["节点详情", "Node details"],
   mapTitle: ["低空作业机械臂", "Aerial manipulation"],
   graphHeading: ["深度学习与具身智能方法总图", "Deep learning and embodied AI methods"],
-  help: ["点选方法或连线查看论文，拖动画布或缩放以细读。", "Select a method or a connection to read its sources. Drag to pan or zoom for a closer look."],
+  help: ["拖动节点调整位置，拖动连线调整弯曲方向。点击可查看详情，布局保存在此浏览器。", "Drag a node to move it or a line to bend it. Click for details. This browser remembers your layout."],
+  reset: ["恢复默认布局","Reset layout"], shared: ["共用技术索引","Shared techniques"],
+  sharedEntry: ["共用技术","Shared technique"], output: ["归类依据与直接输出","Decision output and classification"],
+  sharedIntro: ["同一种训练或评测技术可以用于不同的作业决策。选一项查看对应的方法和论文。","Select a training or evaluation technique to see the decisions it supports and the papers that use it."],
+  oldIndex: ["专题索引","Topic index"],
   jump: ["查看所选节点详情 ↓", "Read selected node ↓"], back: ["↑ 返回图谱", "↑ Back to map"],
   skip: ["跳到图谱", "Skip to map"], out: ["缩小", "Zoom out"], zoom: ["放大", "Zoom in"],
   fit: ["适应", "Fit"], full: ["全屏", "Full screen"], exit: ["退出全屏", "Exit full screen"],
@@ -33,7 +37,7 @@ const words = {
   path: ["图中位置", "Map location"], updated: ["更新", "Updated"], match: ["检索结果", "Search results"],
   none: ["没有符合条件的结果。", "No results match these filters."],
   matched: ["匹配", "Matches"], overview: ["全图", "Overview"],
-  summary: ["图中汇总低空作业机械臂的学习方法，以及与飞行接近和主动观察相关的空中 VLA。论文卡片注明模型看到了什么、预测什么动作，以及在仿真或真机上验证了什么。", "The map covers learning for aerial manipulation and aerial VLAs for approach and active observation. Each paper card explains the model’s inputs, its actions and the tasks evaluated in simulation or on a physical robot."],
+  summary: ["按方法直接决定的作业变量归类：飞行位置与观察视角、末端操作目标与动作，或需要机体和末端共同满足的动作与约束。每个方法节点只归一类，一篇论文可以支持多个节点。", "Methods are grouped by the decision they make: a flight or viewing command, a tool goal or action, or a decision that explicitly couples the base and tool. Each method belongs to one group. A paper can contribute to several methods."],
   start: ["按方法阅读", "Explore by method"], popular: ["按论文阅读", "Browse publications"],
   chosen: ["当前阅读路径", "Current reading path"], missing: ["此条目未收录在当前的学习方法图谱中。", "This entry is outside the current learning-method atlas."],
   failed: ["图谱暂时无法载入。", "The map could not be loaded."], roots: ["全部方法分支", "All method families"],
@@ -46,9 +50,14 @@ const label = obj => english ? obj.en : obj.zh;
 const translated = (obj, stem) => obj[stem + (english ? "En" : "Zh")];
 const paperTitle = p => english ? p.title : p.zh;
 const author = p => Array.isArray(p.authors) ? p.authors.join(", ") : p.authors;
-const prefixes = {family:"f", method:"m", paper:"p"};
+const prefixes = {family:"f", method:"m", paper:"p", technique:"s"};
+const earlierFamilies = {
+  perception:["作业目标感知","Perception for manipulation"], reasoning:["语言任务推理","Language-based task reasoning"],
+  demonstration:["模仿学习与生成策略","Imitation and generative policies"], learning:["强化学习与机臂协同","Reinforcement learning and coordination"],
+  "aerial-vla":["空中视觉语言动作","Aerial VLA"], evaluation:["训练数据与策略评测","Training data and policy evaluation"]
+};
 const collatePapers = (a,b) => b.year - a.year || a.title.localeCompare(b.title);
-let data, families, methods, papers, familyMethods, paperMethods, graph;
+let data, families, methods, papers, techniques, familyMethods, paperMethods, graph;
 let current = {kind:"root", id:"", familyId:"", methodId:""};
 let page = "map";
 let selectedRelation = null;
@@ -84,6 +93,7 @@ function indexes() {
   families = index(data.families);
   methods = index(data.methods);
   papers = index(data.papers);
+  techniques = index(data.shared);
   familyMethods = new Map(data.families.map(f => [f.id,[]]));
   paperMethods = new Map(data.papers.map(p => [p.id,[]]));
   for (const m of data.methods) {
@@ -120,6 +130,7 @@ function readRoute() {
   const path = cut < 0 ? raw : raw.slice(0,cut);
   const params = new URLSearchParams(cut < 0 ? "" : raw.slice(cut+1));
   const root = {kind:"root",id:"",familyId:"",methodId:""};
+  if (path === "techniques") return {page:"techniques",state:root};
   if (path === "papers") return {page:"index", state:root};
   if (!path || path === "overview" || path === "content") return {page:"map",state:root};
   const prefix = path.slice(0,2);
@@ -127,10 +138,13 @@ function readRoute() {
   try { id = decodeURIComponent(path.slice(2)); } catch { return {page:"missing", state:root}; }
   if (prefix === "f-" && families.has(id)) return {page:"map",state:{kind:"family",id,familyId:id,methodId:""}};
   if (prefix === "m-" && methods.has(id)) return {page:"map",state:{kind:"method",id,familyId:methods.get(id).family,methodId:id}};
+  if ((prefix==="s-" || prefix==="m-") && techniques.has(id)) return {page:"map",state:{...root,kind:"technique",id}};
+  const previous = prefix==="f-" ? data.legacyFamilies?.[id] : prefix==="m-" ? data.legacyMethods?.[id] : null;
+  if (Array.isArray(previous) && previous.length) return {page:"map",state:{...root,kind:"collection",id,previous,oldFamily:prefix==="f-"}};
   if (prefix === "p-" && papers.has(id)) {
     const parents = paperMethods.get(id);
     const m = parents.find(p => p.id === params.get("via")) || parents[0];
-    return {page:"map",state:{kind:"paper",id,familyId:m.family,methodId:m.id}};
+    return {page:"map",state:{kind:"paper",id,familyId:m?.family || "",methodId:m?.id || ""}};
   }
   return {page:"missing",state:root};
 }
@@ -140,7 +154,7 @@ function translateShell() {
   const stringIds = {
     "site-title":"title",other:"other",markdown:"docs","vector-map":"vector","filter-title":"filters","search-label":"search",clear:"clear",
     "setting-label":"settings","links-label":"cross",overview:"map",papers:"index",
-    "key-hierarchy":"hierarchy","key-combined":"combined","key-comparison":"comparison",
+    "shared-index":"shared","reset-layout":"reset","key-hierarchy":"hierarchy","key-combined":"combined","key-comparison":"comparison",
     "graph-title":"graphHeading","graph-description":"help","inspector-label":"detail","jump-details":"jump",
     "back-to-map":"back",fit:"fit",skip:"skip"
   };
@@ -178,7 +192,7 @@ function getMatches() {
   const exactFamilies = data.families.filter(f => tokens.length && matches([f.id,f.en,f.zh]));
   const selectedMethods = data.methods.filter(m => {
     const f = families.get(m.family);
-    return m.papers.some(id => allowed.has(id)) && matches([m.id,m.zh,m.en,m.howZh,m.howEn,m.readZh,m.readEn,f.en,f.zh]);
+    return m.papers.some(id => allowed.has(id)) && matches([m.id,m.zh,m.en,m.outputZh,m.outputEn,...data.shared.filter(s=>s.methods.includes(m.id)).flatMap(s=>[s.zh,s.en]),m.howZh,m.howEn,m.readZh,m.readEn,f.en,f.zh]);
   });
   const selectedPapers = settingPapers.filter(p => matches([
     p.id,p.year,p.title,p.zh,p.authors,p.venue,p.type,p.setting,p.methodZh,p.methodEn,p.evidenceZh,p.evidenceEn,
@@ -299,7 +313,10 @@ function relationCard(parent,rel) {
 }
 function methodCard(parent,m) {
   detailHeader(parent,"method",label(m),otherLabel(m));
+  addSection(parent,t("output"),translated(m,"output"));
   addSection(parent,t("how"),translated(m,"how"));
+  const tags=data.shared.filter(x=>x.methods.includes(m.id));
+  if(tags.length) addSection(parent,t("shared"),listing(tags,x=>[itemLink("technique",x)]));
   addSection(parent,t("read"),translated(m,"read"));
   addSection(parent,t("sources")+" · "+m.papers.length,allPapers(m.papers.map(id=>papers.get(id)),m.id));
   const related = data.links.filter(row=>row.a===m.id || row.b===m.id);
@@ -315,13 +332,36 @@ function paperCard(parent,p) {
   parent.append(source);
   addSection(parent,t("approach"),translated(p,"method"));
   addSection(parent,t("evidence"),translated(p,"evidence"));
+  const shared=data.shared.filter(row=>row.papers.includes(p.id));
+  if(shared.length) addSection(parent,t("shared"),listing(shared,row=>[itemLink("technique",row)]));
   addSection(parent,t("routes"),listing(paperMethods.get(p.id),m=>[itemLink("method",m),element("small","meta",label(families.get(m.family)))]));
+}
+function groupedMethodLinks(parent, ids) {
+  for(const f of families.values()) {
+    const selected=familyMethods.get(f.id).filter(m=>ids.includes(m.id));
+    if(selected.length) addSection(parent,label(f),listing(selected,m=>[itemLink("method",m)]));
+  }
+}
+function techniqueCard(parent, row) {
+  detailHeader(parent,"sharedEntry",label(row),otherLabel(row));
+  parent.append(element("p","",translated(row,"desc")));
+  groupedMethodLinks(parent,row.methods);
+  addSection(parent,t("sources"),allPapers(row.papers.map(id=>papers.get(id)),null));
 }
 function drawInspector(resetScroll) {
   const panel=$("detail-content");
   const fragment=document.createDocumentFragment();
   if (selectedRelation) {
     relationCard(fragment,selectedRelation);
+  } else if(page==="techniques") {
+    detailHeader(fragment,"index",t("shared"),"");
+    fragment.append(element("p","",t("sharedIntro")),listing(data.shared,row=>[itemLink("technique",row)]));
+  } else if(current.kind==="technique") {
+    techniqueCard(fragment,techniques.get(current.id));
+  } else if(current.kind==="collection") {
+    const names=current.oldFamily && earlierFamilies[current.id];
+    detailHeader(fragment,"oldIndex",names ? names[english?1:0] : t("related"),"");
+    groupedMethodLinks(fragment,current.previous);
   } else if (page==="index") {
     detailHeader(fragment,"index",t("index"),"");
     const subset=filtered?.papers || data.papers;
@@ -349,8 +389,15 @@ function draw(resetScroll = false) {
   $("relation-legend").hidden=!$("show-links").checked;
   filtered=getMatches();
   sidebar(); drawInspector(resetScroll);
-  graph.render(data,{...current,english,showLinks:$("show-links").checked,selectedRelation,matches:filtered?.ids || null});
-  $("overview").setAttribute("aria-pressed",String(page!=="index"));
+  const ids=current.kind==="technique" ? techniques.get(current.id).methods : current.previous;
+  let matches=filtered?.ids || null;
+  if(ids && !selectedRelation) {
+    const scoped=ids.filter(id=>!matches || matches.has(id));
+    matches=new Set(scoped.flatMap(id=>[id,methods.get(id).family]));
+  }
+  graph.render(data,{...current,english,showLinks:$("show-links").checked,selectedRelation,matches});
+  $("overview").setAttribute("aria-pressed",String(page!=="index" && page!=="techniques" && current.kind!=="technique"));
+  $("shared-index").setAttribute("aria-pressed",String(page==="techniques" || current.kind==="technique"));
   $("papers").setAttribute("aria-pressed",String(page==="index"));
   const family = families.get(current.familyId);
   const method = methods.get(current.methodId);
@@ -377,7 +424,7 @@ function go(href,userSelected=true) {
     const replacement = [...document.querySelectorAll("#search-results a")].find(a => a.hash === href);
     replacement?.focus({preventScroll:true});
   }
-  if (userSelected && page==="index") mobileDetails();
+  if (userSelected && (page==="index" || page==="techniques")) mobileDetails();
 }
 function setFull(active) {
   expandedFallback = active;
@@ -404,11 +451,11 @@ function onFull() {
 document.addEventListener("click",e=>{
   const a=e.target.closest?.('a[href^="#"]');
   if (!data || !a || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-  if (!/^#(?:[fmp]-|overview(?:\?|$)|papers(?:\?|$))/.test(a.hash)) return;
+  if (!/^#(?:[fmps]-|overview(?:\?|$)|papers(?:\?|$)|techniques(?:\?|$))/.test(a.hash)) return;
   if (a.hash.includes("edge=")) $("show-links").checked=true;
   e.preventDefault();go(a.hash,a.hash!=="#overview");
 });
-for (const id of ["zoom-in","zoom-out","fit","fullscreen","overview","papers","jump-details","back-to-map","skip"]) {
+for (const id of ["zoom-in","zoom-out","fit","reset-layout","fullscreen","overview","papers","shared-index","jump-details","back-to-map","skip"]) {
   $(id).addEventListener("click",e=>{
     e.preventDefault();
     if (id==="jump-details") return scrollToPanel("inspector");
@@ -416,10 +463,20 @@ for (const id of ["zoom-in","zoom-out","fit","fullscreen","overview","papers","j
     if (!graph) return;
     if (id==="zoom-in" || id==="zoom-out") graph.zoom(id==="zoom-in"?1.25:0.8);
     else if (id==="fit") graph.fit();
+    else if (id==="reset-layout") graph.resetLayout();
+    else if (id==="shared-index") go("#techniques");
     else if (id==="fullscreen") fullscreen();
     else go(id==="overview"?"#overview":"#papers",id==="papers");
   });
 }
+$("vector-map").addEventListener("click",e=>{
+  if(!graph || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const xml=AtlasFigure.serialize($("graph"),data,english,$("show-links").checked);
+  const url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download=english?"Aerial-manipulation-methods.svg":"低空作业机械臂方法图谱.svg";
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+});
 function changeSearch(){draw();}
 $("search").addEventListener("compositionend",changeSearch);
 $("search").addEventListener("input",e=>{if(!e.isComposing)changeSearch();});

@@ -2,54 +2,115 @@
   "updated": "2026-12-08",
   "families": [
     {
-      "id": "perception",
-      "zh": "作业目标感知",
-      "en": "Embodied perception",
-      "descZh": "从空中观测和语言描述中找出物体，定位手可以抓在哪里、物体可以放在哪里。",
-      "descEn": "Use aerial observations and language to locate a target, a graspable part or a placement site."
+      "id": "flight",
+      "zh": "无人机飞行与观测",
+      "en": "UAV flight and observation",
+      "descZh": "决定无人机飞到哪里、何时停下、从哪里观察，或怎样调整机身运动。云台随飞行器取景，也属于这一类。抓取状态可以作为输入，所求动作仍可以只有飞行。",
+      "descEn": "Determines flight, stopping or viewpoint commands, including gimbal motion for sensing. Grasp state can inform a flight-only decision."
     },
     {
-      "id": "reasoning",
-      "zh": "语言任务推理",
-      "en": "Language-guided reasoning",
-      "descZh": "从一个语言目标确定作业地点、选择下一项技能，或利用执行反馈修改任务程序。",
-      "descEn": "Ground a goal in a worksite, choose a skill from current observations or revise a program using execution feedback."
+      "id": "arm",
+      "zh": "机械臂与末端操作",
+      "en": "Arm and end-effector manipulation",
+      "descZh": "决定夹爪抓哪里、何时开闭、工具怎么移动或物体应放在哪里。输出位于末端或物体空间，机身和关节各应如何移动由后续环节决定。",
+      "descEn": "Determines a grasp, gripper command, tool motion or placement goal in tool or object space. Allocation of vehicle and joint motion belongs to a later stage."
     },
     {
-      "id": "demonstration",
-      "zh": "模仿学习与生成策略",
-      "en": "Imitation and generative policies",
-      "descZh": "从示范学会操作动作，再让生成的轨迹适应飞行平台的运动能力和抓后的载荷。",
-      "descEn": "Learn motion from demonstrations, then adapt sampled trajectories to flight dynamics and payloads."
-    },
-    {
-      "id": "learning",
-      "zh": "强化学习与机臂协同",
-      "en": "Whole-body reinforcement learning",
-      "descZh": "用任务奖励学习机身与关节怎样配合，并研究观测不完整、惯性变化时的策略执行。",
-      "descEn": "Learn to coordinate vehicle and arm motion under task rewards, partial observations and changing dynamics."
-    },
-    {
-      "id": "aerial-vla",
-      "zh": "空中视觉语言动作（VLA）",
-      "en": "Aerial VLA policies",
-      "descZh": "比较图像和指令如何映射到不同动作，包括机臂联合动作、夹爪开闭、飞行航点和观察视角。",
-      "descEn": "Compare the action spaces predicted from images and language, including arm and base targets, gripper commands, flight waypoints and camera motion."
-    },
-    {
-      "id": "evaluation",
-      "zh": "训练数据与策略评测",
-      "en": "Policy data and evaluation",
-      "descZh": "比较专家轨迹和真实场景数据的生成方式，再按作业阶段、机器人动作接口和任务结果检验策略。",
-      "descEn": "Compare how expert trajectories and scene data are generated, then evaluate policies by task stage, action interface and outcome."
+      "id": "coordination",
+      "zh": "机臂协同作业",
+      "en": "Coordinated flight and manipulation",
+      "descZh": "决定飞行与操作如何共同完成任务，包括同时输出两者的动作、分配末端运动、筛选整机可执行的姿态，以及安排飞行与操作之间的交接。区分多关节臂和仅带夹爪的机体。",
+      "descEn": "Determines a joint action, a distribution of motion, a whole-body feasible configuration or the handoff between flight and manipulation. Evidence identifies whether the vehicle carries an articulated arm or just a gripper."
     }
   ],
   "methods": [
     {
-      "family": "perception",
+      "family": "flight",
+      "id": "vla-flight",
+      "zh": "语言引导航迹与停止",
+      "en": "Language-guided flight and stopping",
+      "outputZh": "机体航点、位移或停止信号。",
+      "outputEn": "Vehicle waypoint, displacement or stop signal.",
+      "howZh": "由图像、指令及观测历史预测下一段飞行或终止时机。HUGE-Bench 的 Landing 在目标上方下降到指定高度并悬停。",
+      "howEn": "Images, instructions and observation history determine the next flight segment or when to stop. Landing in HUGE-Bench ends in a hover at a prescribed altitude above the target.",
+      "readZh": "核对停止触发后的动作、到达容差和人工确认。下降到目标上方悬停、落地与接触物体是不同的任务终点。",
+      "readEn": "Check the stop action, arrival tolerance and human supervision. A hover above a target, touchdown and object contact are distinct endpoints.",
+      "papers": [
+        "aerovlaxu26",
+        "aerovlaplusxu26",
+        "huge2026",
+        "aerialdialogue26",
+        "pifly"
+      ]
+    },
+    {
+      "family": "flight",
+      "id": "clarify",
+      "zh": "对话消歧与航点更新",
+      "en": "Clarification and waypoint updates",
+      "outputZh": "飞行前的一次询问，或更新后的三维航点。",
+      "outputEn": "A clarification request or an updated 3D flight waypoint.",
+      "howZh": "AerialVLA 将带地理位置的历史俯视信息与对话结合，根据估计进度决定是向指挥员提问还是输出航点增量。",
+      "howEn": "AerialVLA combines geographically grounded aerial observation history with dialogue and estimated progress to choose between asking the commander a question and emitting a waypoint increment.",
+      "readZh": "检查回答来自谁、导航终点如何定义，以及发问能否减少走错方向。",
+      "readEn": "Check who supplies the answer, how arrival is defined and whether asking resolves the route ambiguity.",
+      "papers": [
+        "aerialdialogue26"
+      ]
+    },
+    {
+      "family": "flight",
+      "id": "next-view",
+      "zh": "绕飞搜索与视角选择",
+      "en": "Orbit search and view selection",
+      "outputZh": "下一处观察机位或绕飞方向。",
+      "outputEn": "The next camera-carrying vehicle position or orbit motion.",
+      "howZh": "AeroGrab 先偏航扫视寻找场景，再围绕场景中心移动，以新的 RGB-D 观测暴露被遮挡的目标。候选抓姿是否可执行由后续筛选模块判断。",
+      "howEn": "AeroGrab scans in yaw to find the scene, then orbits its center to reveal an occluded target in RGB-D observations. A later stage checks candidate grasps for feasibility.",
+      "readZh": "分别检查目标是否入镜，以及后续是否产生可执行抓姿。",
+      "readEn": "Measure target visibility separately from the availability of an executable grasp.",
+      "papers": [
+        "singh2026aerograb"
+      ]
+    },
+    {
+      "family": "flight",
+      "id": "vla-view",
+      "zh": "机体与云台主动观测",
+      "en": "Active vehicle and gimbal control",
+      "outputZh": "机体运动与云台角度，改变下一帧看到的内容。",
+      "outputEn": "Vehicle motion and gimbal angles that change the next observation.",
+      "howZh": "由问题、观测指令或构图要求生成机体和相机的动作序列，下一帧观测再进入策略。",
+      "howEn": "A question, observation instruction or framing request determines vehicle and camera actions, with subsequent views fed back to the policy.",
+      "readZh": "检查是否分别控制云台和机体，以及任务以获取问题所需信息、满足画面构图还是到达位置计分。",
+      "readEn": "Check independent gimbal and vehicle control, and whether evaluation measures information acquisition, framing or arrival.",
+      "papers": [
+        "activefly26",
+        "cinepilot26"
+      ]
+    },
+    {
+      "family": "flight",
+      "id": "payload-flight",
+      "zh": "抓后飞行高度修正",
+      "en": "Payload-aware altitude guidance",
+      "outputZh": "飞行动作的高度分量。夹爪开度与历史命令用来判断是否带载。",
+      "outputEn": "The altitude component of flight action, informed by aperture and recent gripper commands.",
+      "howZh": "π, But Make It Fly 在动作生成时，根据抓取置信度在高度维施加引导，以补偿提起物体时的高度损失。该项可以与模型的飞行、夹爪联合动作分开分析。",
+      "howEn": "During action generation, π, But Make It Fly applies a payload-dependent guidance term to the altitude dimension to counter height loss after pickup. This term can be examined separately from the full flight-and-gripper policy.",
+      "readZh": "比较高度引导的作用、载荷判断来源和飞控仍需承担的跟踪任务。",
+      "readEn": "Compare the role of altitude guidance, its payload indicator and the tracking still performed by flight control.",
+      "papers": [
+        "pifly"
+      ]
+    },
+    {
+      "family": "arm",
       "id": "site",
-      "zh": "语言目标与抓点定位",
-      "en": "Target and grasp grounding",
+      "zh": "目标定位与候选抓姿",
+      "en": "Target grounding and grasp proposals",
+      "outputZh": "目标操作位置或候选夹爪位姿。",
+      "outputEn": "Object interaction position or candidate gripper poses.",
       "howZh": "AeroGrab 根据场景短语和物体描述定位目标，抓取网络从目标区域的 RGB-D 观测生成候选抓姿。AERMANI-VLM 用分割掩膜和深度为抓取或放置技能提供位置。",
       "howEn": "AeroGrab grounds a scene and object description, then proposes grasps from the target region in the RGB-D observation. AERMANI-VLM supplies positions to pick and place skills using masks and depth.",
       "readZh": "比较语言描述定位的是环境、物体还是抓取部位，以及深度怎样把二维掩膜转换为可执行的空间目标。",
@@ -60,25 +121,46 @@
       ]
     },
     {
-      "family": "perception",
-      "id": "active",
-      "zh": "主动观察与抓姿筛选",
-      "en": "Active grasp viewpoints",
-      "howZh": "当前视角无法提供可行抓取时，移动机体复观目标，再按机械臂可达性及机身避碰条件排序。",
-      "howEn": "The aircraft moves to reveal further grasp candidates and ranks them for arm reach and whole-body collision clearance.",
-      "readZh": "看下一视角由哪项判断触发，以及候选姿态检查是否包括旋翼和机身。",
-      "readEn": "Identify what triggers a new view and which parts of the vehicle enter collision checks.",
+      "family": "arm",
+      "id": "vla-gripper",
+      "zh": "夹爪开闭预测",
+      "en": "Gripper opening and closing",
+      "outputZh": "夹爪的开或闭。",
+      "outputEn": "A binary gripper command.",
+      "howZh": "DroneVLA 依据图像和语言预测机载夹爪开闭。飞行接近由另一个模块完成。",
+      "howEn": "DroneVLA uses an image and instruction to decide whether the aerial gripper should open or close. A separate module handles the approach.",
+      "readZh": "区分仿真中的开闭预测、真机定位与实飞闭环抓取。",
+      "readEn": "Distinguish simulated command predictions, real flight localization and closed-loop physical grasps.",
       "papers": [
-        "singh2026aerograb"
+        "dronevla26"
       ]
     },
     {
-      "family": "perception",
+      "family": "arm",
+      "id": "imitation",
+      "zh": "从示范预测末端运动",
+      "en": "Tool motion from demonstrations",
+      "outputZh": "工具位姿序列及策略接口定义的夹爪动作。",
+      "outputEn": "A sequence of tool poses, with any gripper action defined by the policy interface.",
+      "howZh": "从操作示范的观测和工具轨迹学习末端运动。Flying Hand 复用以末端为中心的接口，UMI-on-Air 从手持夹爪示范得到动作先验，Zhan 等将室内示范训练的扩散策略用于室外插入。",
+      "howEn": "Learn tool motion from recorded observations and trajectories. Flying Hand reuses a tool-centered interface, UMI-on-Air starts from handheld-gripper demonstrations, and Zhan et al. use an indoor-trained diffusion policy for outdoor insertion.",
+      "readZh": "把策略输出的末端轨迹和下游如何分配机体、关节运动分别记录。",
+      "readEn": "Record the policy’s tool trajectory separately from the downstream allocation of base and joint motion.",
+      "papers": [
+        "flyinghand",
+        "zhanwild",
+        "umionair"
+      ]
+    },
+    {
+      "family": "arm",
       "id": "vlm-placement",
-      "zh": "目标图像引导的放置",
-      "en": "Visual goals for placement",
-      "howZh": "由语言和场景图像生成放置标记或完成后的场景，再用深度恢复放置点、物体姿态或可执行轨迹。",
-      "howEn": "An edited image depicts a placement marker or a completed scene. Depth and geometry recover a placement point, object pose or executable path.",
+      "zh": "视觉语言放置点定位",
+      "en": "Language-grounded placement goals",
+      "outputZh": "释放位置或物体应达到的目标位姿。",
+      "outputEn": "A release position or target object pose.",
+      "howZh": "AERMANI-PLACE 在图像上标出放置位置后借助深度恢复三维坐标。AeroPlace-Flow 从目标图像和深度估计物体满足语言要求时的放置构型。",
+      "howEn": "AERMANI-PLACE marks a placement location in the image and recovers 3D coordinates from depth. AeroPlace-Flow estimates a language-consistent object placement configuration from a goal image and depth.",
       "readZh": "比较模型输出的几何量、后续规划器和实机释放误差，尤其区分预测落点与直接输出机臂动作。",
       "readEn": "Compare the predicted geometry, downstream planner and physical release error. A predicted placement point differs from direct arm or vehicle action.",
       "papers": [
@@ -87,37 +169,73 @@
       ]
     },
     {
-      "family": "reasoning",
+      "family": "arm",
+      "id": "object-flow",
+      "zh": "持物放置轨迹生成",
+      "en": "Held-object placement paths",
+      "outputZh": "已抓物体通往放置位姿的轨迹，以及对应的末端参考。",
+      "outputEn": "A path for the held object and its corresponding end-effector reference.",
+      "howZh": "AeroPlace-Flow 依据放置目标和场景几何生成绕开障碍的持物轨迹，并把该轨迹交给跟踪控制器执行。",
+      "howEn": "AeroPlace-Flow uses the placement goal and scene geometry to compute a collision-aware path for a held object, then passes it to a tracking controller.",
+      "readZh": "阅读实验时区分起点已经持物、物体到位误差以及从头抓取的成功率。",
+      "readEn": "Check whether each trial starts with the object already held and how placement error is measured.",
+      "papers": [
+        "aeroplaceflow26"
+      ]
+    },
+    {
+      "family": "coordination",
       "id": "scene-graph",
-      "zh": "场景图定位作业点",
-      "en": "Scene-graph task grounding",
+      "zh": "从飞行接近切换到操作",
+      "en": "Handoff from flight to manipulation",
+      "outputZh": "既能飞抵、又能启动局部操作的交接状态。",
+      "outputEn": "A handoff state reachable in flight and suitable for starting the manipulation skill.",
+      "howZh": "场景图解析语言指定的物体实例，根据任务构造交互区域，结合整机可行性选择交接状态。只有测得的机体位姿与运动满足条件，才启动局部 VLA。",
+      "howEn": "A scene graph resolves the object instance specified by language. The system constructs a skill-specific interaction region, filters whole-body feasible handoff states and checks measured vehicle pose and motion before starting the local VLA.",
+      "readZh": "核对地图怎样获得，并分别看找对物体、到达合适位姿和完成局部操作的成功率。",
+      "readEn": "Check how the map is obtained and distinguish object grounding, feasible arrival and local execution outcomes.",
       "papers": [
         "wholebodyvla2026"
-      ],
-      "howZh": "把语言目标对应到地图中的物体实例，在对象附近找到可进入操作的区域，再调用局部机臂策略。",
-      "howEn": "Resolve a language goal to an object instance in a mapped scene, find a feasible region around it and hand control to a local whole-body skill.",
-      "readZh": "核对地图怎样获得，并分别看找对物体、到达合适位姿和完成局部操作的成功率。",
-      "readEn": "Check how the map is obtained and distinguish object grounding, feasible arrival and local execution outcomes."
+      ]
     },
     {
-      "family": "reasoning",
+      "family": "coordination",
+      "id": "active",
+      "zh": "整机可达的抓姿筛选",
+      "en": "Whole-body grasp feasibility",
+      "outputZh": "同时满足机械臂可达性与机体接近条件的抓取方案。",
+      "outputEn": "A grasp feasible for both arm reach and vehicle approach.",
+      "howZh": "AeroGrab 把视觉网络提出的抓姿变换到世界坐标，用逆运动学检验可达性，并检查接近过程中整机各部分与障碍物的距离。得分太低时继续观测。",
+      "howEn": "AeroGrab transforms proposed grasps into world coordinates, tests kinematic reach and checks the approaching robot against obstacles. If all scores fall below the threshold, exploration continues.",
+      "readZh": "比较抓姿的视觉得分与整机筛选后的得分，检查候选被淘汰的物理原因。",
+      "readEn": "Compare visual grasp scores with the full-system scores and inspect which physical constraint rejects a candidate.",
+      "papers": [
+        "singh2026aerograb"
+      ]
+    },
+    {
+      "family": "coordination",
       "id": "skill-call",
-      "zh": "视觉语言模型选择技能",
-      "en": "Visual skill selection",
+      "zh": "飞行与操作技能编排",
+      "en": "Sequencing flight and manipulation",
+      "outputZh": "跨飞行、抓取、放置等阶段的技能选择与次序。",
+      "outputEn": "Choice and order of skills across flight, grasping and placement.",
+      "howZh": "视觉语言模型或语言规划器根据指令和任务状态，依次选择接近、取物、转移或放置技能，再由各技能实现运动。",
+      "howEn": "A vision-language model or language planner selects approach, pickup, transfer or placement skills from the instruction and task state. Each skill implements its own motion.",
+      "readZh": "检查技能清单中哪些动作已经写好，以及高层模型是否读取执行结果。",
+      "readEn": "Check which skills are preimplemented and whether the high-level model reads their outcomes.",
       "papers": [
         "aermanivlm26",
-        "activefly26"
-      ],
-      "howZh": "AERMANI-VLM 结合指令、当前画面和执行历史，从预定义技能中选择下一步。ActiveFly 把问题先分解成观察动作，再由策略控制机体和云台采集证据。",
-      "howEn": "AERMANI-VLM selects a predefined skill using the instruction, current view and execution history. ActiveFly turns a question into an observation plan before a vehicle-and-gimbal policy acquires evidence.",
-      "readZh": "记录上层模型可以选择的动作，以及各项技能接收的参数、执行反馈和终止条件。",
-      "readEn": "Identify the available high-level actions and the parameters, feedback and stopping conditions used by each skill."
+        "wholebodyvla2026"
+      ]
     },
     {
-      "family": "reasoning",
+      "family": "coordination",
       "id": "task-program",
-      "zh": "反馈驱动的程序修订",
-      "en": "Program repair from feedback",
+      "zh": "跨阶段任务程序修订",
+      "en": "Revising multistage task programs",
+      "outputZh": "安排飞行观察和物理交互的可执行程序。",
+      "outputEn": "An executable program that sequences flight observations and physical interactions.",
       "howZh": "语言模型生成调用机器人接口的任务程序。执行结果含糊时，模型另外生成观察或交互探查程序，在仿真中补充证据后修订原程序。",
       "howEn": "A language model writes a task program that calls robot APIs. When outcomes are ambiguous, it writes a separate program for visual inspection or interaction probes in simulation, then revises the task.",
       "readZh": "区分产生诊断信息的仿真过程与最终程序的实机执行，并比较误报完成和整次任务成功。",
@@ -127,94 +245,12 @@
       ]
     },
     {
-      "family": "demonstration",
-      "id": "imitation",
-      "zh": "视觉示范与动作模仿",
-      "en": "Visuomotor imitation",
-      "howZh": "从图像和所记录的示范学习工具动作序列，再用机体控制器跟踪策略给出的参考。",
-      "howEn": "Learn tool action sequences from images and demonstrations, then execute the resulting reference with an embodiment controller.",
-      "readZh": "核对示范来自机器人、手持设备还是仿真，区分示范者完成任务与策略自主复现。",
-      "readEn": "Check demonstration source and distinguish demonstrated tasks from autonomous rollouts.",
-      "papers": [
-        "flyinghand",
-        "zhanwild",
-        "umionair"
-      ]
-    },
-    {
-      "family": "demonstration",
-      "id": "guided",
-      "zh": "跨本体示范迁移",
-      "en": "Cross-embodiment transfer",
-      "howZh": "UMI-on-Air 从手持夹爪轨迹学习空中作业所需的工具动作。π, But Make It Fly 从地面机械臂数据预训练的 π₀ 出发，用空中任务数据适配模型。",
-      "howEn": "UMI-on-Air learns tool motion from handheld-gripper trajectories. π, But Make It Fly adapts a model pretrained on fixed-base manipulation to aerial data.",
-      "readZh": "记录源示范和目标平台各自能执行的动作，以及迁移后如何处理飞行器的跟踪误差与载荷。",
-      "readEn": "Identify the action spaces of the source demonstrations and target platform, then examine tracking errors and payloads after transfer.",
-      "papers": [
-        "umionair",
-        "pifly"
-      ]
-    },
-    {
-      "family": "demonstration",
-      "id": "physics",
-      "zh": "物理约束引导动作采样",
-      "en": "Physics-guided sampling",
-      "howZh": "在动作生成过程中引入平台跟踪代价或载荷物理约束，调整扩散或流匹配给出的动作样本。",
-      "howEn": "Shape diffusion or flow-based action samples with platform tracking costs or payload constraints during generation.",
-      "readZh": "辨别引导来自轨迹可跟踪性还是载荷约束；两种系统采用的操作机构不同。",
-      "readEn": "Identify guidance from trackability versus payload physics, and compare the physical end effectors.",
-      "papers": [
-        "umionair",
-        "pifly"
-      ]
-    },
-    {
-      "family": "learning",
-      "id": "rl",
-      "zh": "奖励驱动的机臂控制",
-      "en": "Whole-body RL control",
-      "howZh": "用任务奖励在仿真中训练策略，将末端目标映射为机体与关节指令，并由内环跟踪。",
-      "howEn": "Train policies against task rewards to map tool targets into base and joint commands tracked by an inner loop.",
-      "readZh": "比较策略的观测、动作接口与内环补偿能力，并单独核查真机载荷条件。",
-      "readEn": "Compare observations, action interface and inner-loop compensation, then check physical payload tests.",
-      "papers": [
-        "q3-deshmukh-2026",
-        "rlest26",
-        "partialgrasp26"
-      ]
-    },
-    {
-      "family": "learning",
-      "id": "teacher",
-      "zh": "特权教师与视觉蒸馏",
-      "en": "Visual policy distillation",
-      "howZh": "先让教师策略读取仿真完整状态，再训练仅依赖可部署观测及历史的学生复现行为。",
-      "howEn": "Distill a teacher with access to simulator state into a student restricted to deployable observations and history.",
-      "readZh": "检查学生仍使用的状态量，区分仿真锁定物体、原生接触和真机保持抓持。",
-      "readEn": "Check student inputs and distinguish virtual attachment, native contact and physical grasp retention.",
-      "papers": [
-        "partialgrasp26"
-      ]
-    },
-    {
-      "family": "learning",
-      "id": "residual",
-      "zh": "强化策略与动力学补偿",
-      "en": "RL with dynamics compensation",
-      "howZh": "强化学习外环从六自由度末端目标产生机臂联合指令，内环在跟踪时估计并补偿由快速臂运动或载荷造成的未知动力学变化。",
-      "howEn": "An RL outer policy maps six-dimensional tool targets to vehicle and arm commands. An inner estimator compensates for dynamics changes from arm motion or payloads during tracking.",
-      "readZh": "用相同外环在不同内环和载荷下的实验，判断末端跟踪误差改善属于策略还是执行环节。",
-      "readEn": "Compare inner loops and payloads with the same outer policy to identify where tracking accuracy changes.",
-      "papers": [
-        "rlest26"
-      ]
-    },
-    {
-      "family": "aerial-vla",
+      "family": "coordination",
       "id": "vla",
-      "zh": "机身与机械臂联合解码",
-      "en": "Joint base and arm decoding",
+      "zh": "机身与关节联合预测",
+      "en": "Joint base and arm prediction",
+      "outputZh": "同一动作决策中的机体运动与机械臂关节目标。",
+      "outputEn": "Vehicle motion and articulated-arm joint targets from one policy decision.",
       "howZh": "把指令、观测及本体状态映射为机臂动作。可共同预测，也可先解码手臂，再以其特征生成飞行动作。",
       "howEn": "Map language, observations and robot state to base and arm actions jointly or via an arm-conditioned flight decoder.",
       "readZh": "比较动作坐标系、同步方式、底层执行器和用于报告结果的任务集合。",
@@ -226,122 +262,69 @@
       ]
     },
     {
-      "family": "aerial-vla",
-      "id": "vla-gripper",
-      "zh": "飞行夹爪动作预测",
-      "en": "Flying-gripper actions",
-      "howZh": "用图像和语言确定抓取动作。较小的动作接口只判断夹爪开闭，较大的接口还给出供飞控跟踪的相对位姿及夹爪动作。",
-      "howEn": "Images and language specify the grasp. Interfaces range from a binary gripper decision to a relative tool pose plus a gripper command tracked by flight control.",
-      "readZh": "看夹爪是否固定在机腹，动作是否接入实机闭环；预测对一次开闭与成功完成一次空中取放需要不同证据。",
-      "readEn": "Check how the gripper is mounted and whether its policy was in the physical loop. Command accuracy and complete aerial pick-and-place are different endpoints.",
+      "family": "coordination",
+      "id": "base-gripper",
+      "zh": "飞行与夹爪联合预测",
+      "en": "Joint flight and gripper prediction",
+      "outputZh": "同一策略输出飞行参考和夹爪指令。该接口可用于仅带夹爪的飞行器。",
+      "outputEn": "One policy outputs both a flight reference and a gripper command, including on gripper-only aircraft.",
+      "howZh": "π, But Make It Fly 同时给出飞行器的相对运动和机腹夹爪动作。AeroManip-VLA 的五维策略接口包含三向飞行速度、偏航角速度和夹爪开度。",
+      "howEn": "π, But Make It Fly predicts relative motion for the vehicle and commands for its underbody gripper. AeroManip-VLA uses a five-dimensional policy interface with three flight velocities, yaw rate and gripper opening.",
+      "readZh": "报告机身动作和夹爪动作各自的自由度，另标明平台是否具有可独立控制的手臂关节。",
+      "readEn": "Report the degrees of freedom for flight and grasping, and identify whether the platform has independently controlled arm joints.",
       "papers": [
-        "dronevla26",
-        "pifly"
-      ]
-    },
-    {
-      "family": "aerial-vla",
-      "id": "vla-flight",
-      "zh": "语言引导的接近与停止",
-      "en": "Approach and stop actions",
-      "howZh": "用机载或俯视图像、目标指令及历史预测下一段位移、航点或停止动作。有的策略在目标含糊时先发问。",
-      "howEn": "Images, language goals and history condition the next displacement, waypoint or stop signal. Dialogue policies can request clarification before moving.",
-      "readZh": "核对停止触发后的动作、到达容差和人工确认。下降到目标上方悬停、落地与接触物体是不同的任务终点。",
-      "readEn": "Check the stop action, arrival tolerance and human supervision. A hover above a target, touchdown and object contact are distinct endpoints.",
-      "papers": [
-        "aerovlaxu26",
-        "aerovlaplusxu26",
-        "huge2026",
-        "aerialdialogue26"
-      ]
-    },
-    {
-      "family": "aerial-vla",
-      "id": "vla-view",
-      "zh": "机体与云台主动观测",
-      "en": "Vehicle and gimbal actions",
-      "howZh": "由问题、观测指令或构图要求生成机体和相机的动作序列，下一帧观测再进入策略。",
-      "howEn": "A question, observation instruction or framing request determines vehicle and camera actions, with subsequent views fed back to the policy.",
-      "readZh": "检查是否分别控制云台和机体，以及任务以获取问题所需信息、满足画面构图还是到达位置计分。",
-      "readEn": "Check independent gimbal and vehicle control, and whether evaluation measures information acquisition, framing or arrival.",
-      "papers": [
-        "activefly26",
-        "cinepilot26"
-      ]
-    },
-    {
-      "family": "evaluation",
-      "id": "expert",
-      "zh": "脚本与策略生成示范",
-      "en": "Scripted and RL demonstrations",
-      "howZh": "在并行仿真中用脚本或学得的子技能生成轨迹，按阶段、接触或成功事件筛选。",
-      "howEn": "Generate simulated trajectories with scripts or learned subskills and filter using contact, stage or success events.",
-      "readZh": "检查示范生成在哪些构型运行，下游策略训练和评测用了哪些任务。",
-      "readEn": "Check which embodiments generated demonstrations and which tasks trained and evaluated downstream policies.",
-      "papers": [
-        "aeromanipvla",
-        "ambench"
-      ]
-    },
-    {
-      "family": "evaluation",
-      "id": "digital-twin",
-      "zh": "真实场景合成观测",
-      "en": "Scene-based synthetic views",
-      "papers": [
-        "huge2026",
         "pifly",
-        "wholebodyvla2026"
-      ],
-      "howZh": "用真实场景重建渲染轨迹沿途的相机画面。HUGE-Bench 把三维高斯与碰撞网格对齐，其他工作用高斯场景补充飞行数据或合成机身与手腕视角。",
-      "howEn": "Render camera observations along trajectories in reconstructed scenes. HUGE-Bench aligns Gaussian splats to a collision mesh. Other systems synthesize navigation data or paired body and wrist views.",
-      "readZh": "分别核对视觉观测、飞行轨迹与接触动力学的来源，以及模型是在数字场景还是真实机器人上评测。",
-      "readEn": "Check the sources of images, flight trajectories and contact dynamics, and where evaluation takes place."
-    },
-    {
-      "family": "evaluation",
-      "id": "modular",
-      "zh": "跨本体策略对照评测",
-      "en": "Matched embodiment evaluation",
-      "howZh": "固定任务后独立更换本体、控制器或策略，用成对的条件比较定位系统性能差异。",
-      "howEn": "Hold the task fixed and vary the embodiment, controller or policy independently for matched comparisons.",
-      "readZh": "核查四种机臂配置和理想末端参照的含义，并区分仿真交叉比较与少量实机验证。",
-      "readEn": "Differentiate the four aerial platforms from the idealized tool reference and hardware checks from simulator comparisons.",
-      "papers": [
-        "ambench"
+        "aeromanipvla"
       ]
     },
     {
-      "family": "evaluation",
-      "id": "vla-evaluation",
-      "zh": "动作接口与任务评测",
-      "en": "Action-interface evaluation",
-      "howZh": "在带图像和语言的空中任务上运行策略，记录其输出层级，并用任务阶段或执行结果检验飞行、操作与指令完成情况。",
-      "howEn": "Evaluate policies on visual, language-conditioned aerial tasks. Record their action interface and score stages of flight, manipulation or instruction fulfillment.",
-      "readZh": "先问基准提供了哪些机型，再查实测 VLA 用了哪种构型和动作接口。整套仿真数据与实机个案须分别解读。",
-      "readEn": "Distinguish supported embodiments from those used in reported VLA experiments, and simulated suites from individual hardware checks.",
+      "family": "coordination",
+      "id": "wholebody-map",
+      "zh": "末端运动的机臂分配",
+      "en": "Allocating tool motion to base and arm",
+      "outputZh": "共同实现末端目标的机体与关节命令。",
+      "outputEn": "Coordinated vehicle and joint commands that realize a tool target.",
+      "howZh": "学习策略先指定末端参考，整机控制器求解机身和关节运动。Flying Hand 使用全身模型预测控制，AM-Bench 可比较末端参考经逆运动学或全身控制执行的接口。",
+      "howEn": "The learned policy supplies a tool reference and a whole-body controller allocates vehicle and joint motion. Flying Hand uses whole-body MPC; AM-Bench supports comparisons of IK and whole-body control interfaces for tool targets.",
+      "readZh": "将策略生成末端参考的质量与执行器把参考转换为机体、关节运动的效果分开评估。",
+      "readEn": "Evaluate tool reference generation separately from conversion of that reference into base and arm motion.",
       "papers": [
+        "flyinghand",
+        "zhanwild",
         "ambench",
-        "airvla",
-        "aeromanipvla",
-        "huge2026",
-        "cinepilot26"
+        "umionair"
       ]
     },
     {
-      "family": "evaluation",
-      "id": "task-metrics",
-      "zh": "分阶段任务评测",
-      "en": "Task-stage metrics",
-      "howZh": "按空间、语义或长程指令分组，或标注释放、意外接触等事件，以识别任务在哪一段失败。",
-      "howEn": "Group instructions by spatial, semantic or long-horizon demands, or label events to locate the stage of failure.",
-      "readZh": "综合得分、阶段成功率、整次任务成功率有不同分母，跨论文比较时应保留原指标。",
-      "readEn": "Composite scores, stage success and end-to-end success use different denominators. Retain the original metrics.",
+      "family": "coordination",
+      "id": "physics",
+      "zh": "按机臂跟踪能力调整轨迹",
+      "en": "Whole-body-guided trajectory sampling",
+      "outputZh": "经机臂联合跟踪代价修正、可供整机执行的末端轨迹。",
+      "outputEn": "A tool trajectory revised using the coupled platform’s tracking cost.",
+      "howZh": "UMI-on-Air 把目标平台控制器的跟踪代价梯度反馈给扩散采样。手持示范给出动作先验，机体与关节的共同跟踪能力决定采样修正。",
+      "howEn": "UMI-on-Air feeds the target controller’s tracking-cost gradient back into diffusion sampling. Handheld demonstrations provide the action prior, and the combined tracking capability of base and arm shapes the correction.",
+      "readZh": "比较同一动作先验在有无整机代价反馈时的可执行性。",
+      "readEn": "Compare feasibility with and without whole-body cost feedback for the same action prior.",
       "papers": [
-        "airvla",
-        "aeromanipvla",
-        "wholebodyvla2026",
-        "huge2026"
+        "umionair"
+      ]
+    },
+    {
+      "family": "coordination",
+      "id": "rl",
+      "zh": "强化学习机臂联合控制",
+      "en": "Whole-body reinforcement learning",
+      "outputZh": "任务奖励训练出的联合机体与关节指令。",
+      "outputEn": "Vehicle and joint commands jointly learned from task rewards.",
+      "howZh": "策略将作业目标和当前状态映射为联合动作。实现包括由特权教师向双视角视觉学生蒸馏，以及用内环动力学估计补偿臂运动或载荷造成的跟踪误差。",
+      "howEn": "Policies map the task goal and current state to whole-body actions. Implementations include distilling a privileged teacher into a dual-view visual student and tracking with an inner-loop dynamics estimator that compensates for arm motion or payload effects.",
+      "readZh": "比较策略的观测、动作接口与内环补偿能力，并单独核查真机载荷条件。",
+      "readEn": "Compare observations, action interface and inner-loop compensation, then check physical payload tests.",
+      "papers": [
+        "q3-deshmukh-2026",
+        "partialgrasp26",
+        "rlest26"
       ]
     }
   ],
@@ -709,31 +692,31 @@
   ],
   "links": [
     {
-      "a": "site",
-      "b": "active",
-      "zh": "AeroGrab 用候选抓点的可达性决定当前观测是否足够，反馈可触发再观察。",
-      "en": "AeroGrab uses grasp feasibility to decide whether the current view suffices or another observation is needed.",
+      "a": "vla-flight",
+      "b": "clarify",
+      "zh": "AerialVLA 在一次导航中交替选择更新航点和请求澄清。",
+      "en": "Within one navigation episode, AerialVLA alternates waypoint updates with requests for clarification.",
       "kind": "combined",
       "refs": [
-        "singh2026aerograb"
+        "aerialdialogue26"
       ]
     },
     {
-      "a": "vlm-placement",
-      "b": "site",
-      "zh": "语言和深度既可用于寻找物体上的抓点，也可落到环境中的放置点。两种空间参照和评价误差不同。",
-      "en": "Language and depth can localize a site on an object for grasping or a site in the scene for release. The spatial references and errors differ.",
+      "a": "vla-flight",
+      "b": "vla-view",
+      "zh": "一个以到达或停止为目标，另一个同时调节机体与云台以满足构图。",
+      "en": "One policy aims to arrive or stop; the other also adjusts the gimbal to achieve a requested composition.",
       "kind": "comparison",
       "refs": [
-        "aermaniplace26",
-        "singh2026aerograb"
+        "aerovlaxu26",
+        "cinepilot26"
       ]
     },
     {
       "a": "vla-view",
-      "b": "active",
-      "zh": "ActiveFly 为回答问题获取视角，AeroGrab 为露出可抓部位改变视角。两者都主动移动相机，选择下一次观察的依据不同。",
-      "en": "ActiveFly seeks views that support an answer. AeroGrab seeks views that expose a reachable grasp site. Their criteria for moving the camera differ.",
+      "b": "next-view",
+      "zh": "两者都改变下一帧观测，观察目标分别来自待回答的问题和被遮挡的待抓物体。",
+      "en": "Both change the next observation. One seeks evidence for a question and the other seeks a view of an occluded grasp target.",
       "kind": "comparison",
       "refs": [
         "activefly26",
@@ -741,32 +724,190 @@
       ]
     },
     {
+      "a": "next-view",
+      "b": "site",
+      "zh": "AeroGrab 绕飞显露目标后，抓取网络从相应图像区域提出候选抓姿。",
+      "en": "AeroGrab reveals the target through orbital viewing, then proposes grasps from its image region.",
+      "kind": "combined",
+      "refs": [
+        "singh2026aerograb"
+      ]
+    },
+    {
+      "a": "next-view",
+      "b": "active",
+      "zh": "整机筛选若找不到安全抓姿，系统继续绕飞采集新视角。",
+      "en": "If full-body feasibility checks find no safe grasp, AeroGrab continues orbiting to collect new views.",
+      "kind": "combined",
+      "refs": [
+        "singh2026aerograb"
+      ]
+    },
+    {
+      "a": "site",
+      "b": "active",
+      "zh": "同一批视觉候选先看夹爪如何抓，再检查飞行器带臂接近时能否无碰到达。",
+      "en": "Visual gripper candidates are subsequently checked for reach and whole-platform collision along the approach.",
+      "kind": "combined",
+      "refs": [
+        "singh2026aerograb"
+      ]
+    },
+    {
+      "a": "site",
+      "b": "vlm-placement",
+      "zh": "前者求夹爪接近并抓住对象的候选姿态，后者求满足语言描述的释放位置。",
+      "en": "One estimates candidate gripper poses for pickup, the other a release location meeting the language description.",
+      "kind": "comparison",
+      "refs": [
+        "singh2026aerograb",
+        "aermaniplace26"
+      ]
+    },
+    {
       "a": "vlm-placement",
-      "b": "vla",
-      "zh": "一种方法让模型给出放置后的视觉目标，再规划三维轨迹；另一种让局部策略直接预测机身、关节和夹爪动作。",
-      "en": "One system predicts a visual goal and plans a 3D path. The other directly decodes local base, joint and gripper action chunks.",
+      "b": "object-flow",
+      "zh": "AeroPlace-Flow 先生成目标构型，再用显式几何求物体到达该构型的运动。",
+      "en": "AeroPlace-Flow generates the goal configuration before using explicit geometry to plan object motion toward it.",
+      "kind": "combined",
+      "refs": [
+        "aeroplaceflow26"
+      ]
+    },
+    {
+      "a": "object-flow",
+      "b": "imitation",
+      "zh": "两者都能向跟踪器交付工具轨迹，轨迹分别由显式物体几何和示范训练的扩散策略产生。",
+      "en": "Both deliver a tool path to a tracker. One computes it from object geometry, the other predicts it with a diffusion policy trained on demonstrations.",
       "kind": "comparison",
       "refs": [
         "aeroplaceflow26",
+        "zhanwild"
+      ]
+    },
+    {
+      "a": "site",
+      "b": "vla-gripper",
+      "zh": "抓取网络估计夹爪应摆到哪里，二值策略判断夹爪此刻应开还是闭。",
+      "en": "A grasp network estimates where to place the gripper, while a binary policy decides whether it should open or close now.",
+      "kind": "comparison",
+      "refs": [
+        "singh2026aerograb",
+        "dronevla26"
+      ]
+    },
+    {
+      "a": "vla-gripper",
+      "b": "base-gripper",
+      "zh": "DroneVLA 的预测变量只含夹爪开闭；飞行与夹爪联合策略还输出给机体的运动参考。",
+      "en": "DroneVLA predicts gripper opening or closing. A joint flight-and-gripper policy also supplies a reference for vehicle motion.",
+      "kind": "comparison",
+      "refs": [
+        "dronevla26",
+        "pifly"
+      ]
+    },
+    {
+      "a": "vla",
+      "b": "vla-gripper",
+      "zh": "多关节平台可以联合解码机身、关节及夹爪动作。DroneVLA 的视觉语言策略仅预测夹爪开闭。",
+      "en": "An articulated platform can decode base, joint and gripper commands together. DroneVLA’s language-conditioned interface predicts only gripper opening or closing.",
+      "kind": "comparison",
+      "refs": [
+        "wholebodyvla2026",
+        "dronevla26"
+      ]
+    },
+    {
+      "a": "base-gripper",
+      "b": "vla",
+      "zh": "两类接口都控制飞行和操作，只有后者显式给出可独立移动的手臂关节目标。",
+      "en": "Both interfaces command flight and manipulation. Only the articulated one explicitly commands independently movable arm joints.",
+      "kind": "comparison",
+      "refs": [
+        "pifly",
+        "aeromanipvla",
+        "wholebodyvla2026"
+      ]
+    },
+    {
+      "a": "payload-flight",
+      "b": "base-gripper",
+      "zh": "π, But Make It Fly 生成飞行和夹爪指令时，使用近期抓取命令与实测开度形成高度引导项。",
+      "en": "During joint flight-and-gripper action generation, π, But Make It Fly uses recent grasp commands and measured aperture to guide altitude.",
+      "kind": "combined",
+      "refs": [
+        "pifly"
+      ]
+    },
+    {
+      "a": "payload-flight",
+      "b": "physics",
+      "zh": "前者针对带载后的飞行高度，后者用目标平台的整机跟踪代价引导工具轨迹采样。",
+      "en": "The first guides flight altitude after pickup. The second shapes tool trajectories using the deployment platform’s whole-body tracking cost.",
+      "kind": "comparison",
+      "refs": [
+        "pifly",
+        "umionair"
+      ]
+    },
+    {
+      "a": "vla-flight",
+      "b": "base-gripper",
+      "zh": "同一套 π₀ 飞行取放策略在长程实验中连续执行穿门、悬停和夹取。",
+      "en": "The same π₀ aerial policy executes traversal, hover and pickup in a compositional mission.",
+      "kind": "combined",
+      "refs": [
+        "pifly"
+      ]
+    },
+    {
+      "a": "vla-flight",
+      "b": "scene-graph",
+      "zh": "HUGE 的 Landing 按到达指定悬停位置评价。局部操作交接还要满足操作所需的整机状态。",
+      "en": "HUGE Landing measures arrival at a specified hover. Handoff to local manipulation additionally tests the whole-body state required for interaction.",
+      "kind": "comparison",
+      "refs": [
+        "huge2026",
         "wholebodyvla2026"
       ]
     },
     {
       "a": "scene-graph",
-      "b": "skill-call",
-      "zh": "两种系统都把长指令拆成可执行步骤。一种在地图中选物体与作业区域，另一种根据当前图像和历史决定下一项离散技能。",
-      "en": "Both decompose instructions. One selects a mapped object and worksite. The other chooses a discrete skill from current views and execution history.",
+      "b": "active",
+      "zh": "一个筛选可启动局部技能的交接状态，另一个从视觉候选中筛选可安全飞抵的抓取姿态。",
+      "en": "One filters handoff states for initiating a skill. The other filters visual grasps for a safe aerial approach.",
       "kind": "comparison",
       "refs": [
         "wholebodyvla2026",
+        "singh2026aerograb"
+      ]
+    },
+    {
+      "a": "scene-graph",
+      "b": "skill-call",
+      "zh": "场景图解析实体与可交接区域，任务逻辑安排导航、启动局部 VLA 或恢复。",
+      "en": "The scene graph grounds an instance and interaction region; mission logic schedules navigation, local VLA execution or recovery.",
+      "kind": "combined",
+      "refs": [
+        "wholebodyvla2026"
+      ]
+    },
+    {
+      "a": "skill-call",
+      "b": "site",
+      "zh": "AERMANI-VLM 用视觉定位结果为抓取和放置技能提供目标参数。",
+      "en": "AERMANI-VLM grounds targets visually and supplies their locations to grasp and placement skills.",
+      "kind": "combined",
+      "refs": [
         "aermanivlm26"
       ]
     },
     {
       "a": "skill-call",
       "b": "task-program",
-      "zh": "AERMANI-VLM 在执行时从技能库选择动作。Fly-by-Code 生成调用机器人接口的程序，另写诊断程序检查失败后再修改。",
-      "en": "AERMANI-VLM selects skills during execution. Fly-by-Code writes a program that calls robot APIs and uses a separate diagnostic program to investigate failures.",
+      "zh": "一种办法逐步选择既有技能，另一种根据观察与探查结果修改可执行程序。",
+      "en": "One approach repeatedly selects an existing skill; the other revises executable programs from observation and probing outcomes.",
       "kind": "comparison",
       "refs": [
         "aermanivlm26",
@@ -774,40 +915,10 @@
       ]
     },
     {
-      "a": "scene-graph",
-      "b": "vla",
-      "zh": "场景图把指令定位到对象和作业点，局部全身 VLA 接管后联合预测机身、关节与夹爪动作。",
-      "en": "A scene graph grounds the instruction to an object and worksite. There a local whole-body VLA predicts base, joint and gripper actions.",
-      "kind": "combined",
-      "refs": [
-        "wholebodyvla2026"
-      ]
-    },
-    {
-      "a": "skill-call",
-      "b": "site",
-      "zh": "AERMANI-VLM 选出抓取或放置技能后，将掩膜和深度恢复的位置作为该技能的目标。",
-      "en": "After AERMANI-VLM selects pick or place, mask and depth estimates supply the target position for that skill.",
-      "kind": "combined",
-      "refs": [
-        "aermanivlm26"
-      ]
-    },
-    {
-      "a": "skill-call",
-      "b": "vla-view",
-      "zh": "ActiveFly 先根据问题生成观察计划，再由动作模型预测机体和云台运动，以获得回答所需的画面。",
-      "en": "ActiveFly converts a question to a viewing plan. Its action model then moves the vehicle and gimbal to acquire images needed for the answer.",
-      "kind": "combined",
-      "refs": [
-        "activefly26"
-      ]
-    },
-    {
       "a": "task-program",
-      "b": "active",
-      "zh": "AeroGrab 主动换视角寻找可行抓姿。Fly-by-Code 的诊断程序在仿真中换视角，用于核实先前执行是否成功。",
-      "en": "AeroGrab changes viewpoint to find feasible grasps. Fly-by-Code changes viewpoint during simulated diagnosis to verify an earlier task outcome.",
+      "b": "next-view",
+      "zh": "Fly-by-Code 在仿真中改变观察视角以诊断已执行的任务；AeroGrab 在真实作业环中寻找能看到目标的视角。",
+      "en": "Fly-by-Code changes views in simulated diagnosis after execution. AeroGrab searches for informative target views during physical operation.",
       "kind": "comparison",
       "refs": [
         "flybycode",
@@ -815,277 +926,336 @@
       ]
     },
     {
-      "a": "imitation",
-      "b": "guided",
-      "zh": "手持示范训练视觉扩散策略，部署到飞行平台时，控制器给出的跟踪代价进一步调整同一策略的动作样本。",
-      "en": "Handheld demonstrations train the diffusion policy. During airborne deployment, controller tracking costs steer that policy’s action samples.",
-      "kind": "combined",
-      "refs": [
-        "umionair"
-      ]
-    },
-    {
-      "a": "physics",
-      "b": "imitation",
-      "zh": "同一扩散策略先从动作示范拟合，再在推理时利用飞行器可跟踪的运动范围引导采样。",
-      "en": "The diffusion policy is learned from demonstrations, and then its action sampling is steered by the trackability of the target aircraft.",
-      "kind": "combined",
-      "refs": [
-        "umionair"
-      ]
-    },
-    {
-      "a": "guided",
-      "b": "physics",
-      "zh": "手持示范的扩散策略和地面操作预训练的 π₀ 都迁移到飞行平台。前者以跟踪代价引导采样，后者让采样符合载荷约束。",
-      "en": "Both transfer learned actions to flight. UMI-on-Air steers diffusion by tracking cost, while π, But Make It Fly steers sampling using payload constraints.",
-      "kind": "combined",
-      "refs": [
-        "umionair",
-        "pifly"
-      ]
-    },
-    {
-      "a": "rl",
-      "b": "teacher",
-      "zh": "教师用特权状态和奖励学习抓取，学生再依赖腕部、机身点云和本体反馈复现动作；两阶段共享同一机臂任务。",
-      "en": "A teacher learns the grasp from rewards and privileged states. A student reproduces it using body and wrist point clouds and proprioception.",
-      "kind": "combined",
-      "refs": [
-        "partialgrasp26"
-      ]
-    },
-    {
-      "a": "residual",
-      "b": "rl",
-      "zh": "Pratap Singh 等的学习外环产生联合动作，内环估计执行期间出现的未知动力学误差。",
-      "en": "In Pratap Singh and colleagues’ design, the learned outer loop requests joint action while the inner estimator compensates dynamics errors.",
-      "kind": "combined",
-      "refs": [
-        "rlest26"
-      ]
-    },
-    {
-      "a": "teacher",
-      "b": "residual",
-      "zh": "教师蒸馏让依赖有限观测的学生复现抓取。另一项工作把飞行中的动力学误差交给内环估计器，两者处理的未知量和所需监督不同。",
-      "en": "Distillation teaches a student to grasp from partial observations. An alternative RL system estimates dynamics errors during flight. They address different unknowns using different supervision.",
-      "kind": "comparison",
-      "refs": [
-        "partialgrasp26",
-        "rlest26"
-      ]
-    },
-    {
-      "a": "teacher",
-      "b": "expert",
-      "zh": "策略蒸馏传递的是教师行为；专家轨迹生成管线还能产生带阶段标签、供多种下游策略复用的数据。",
-      "en": "Distillation transfers teacher behavior, while expert-data pipelines can also export labeled trajectories for different downstream policies.",
-      "kind": "comparison",
-      "refs": [
-        "partialgrasp26",
-        "aeromanipvla"
-      ]
-    },
-    {
-      "a": "vla",
-      "b": "vla-gripper",
-      "zh": "机腹夹爪可用飞行器运动把夹爪送到目标；带关节臂的策略还要分配机体与手臂动作。三种工作的输出自由度与实机证据不同。",
-      "en": "Body-mounted grippers rely on base motion for reach. With an articulated arm, the policy can allocate motion to the joints as well. Compare output dimensions and hardware evidence.",
-      "kind": "comparison",
-      "refs": [
-        "wholebodyvla2026",
-        "dronevla26",
-        "pifly"
-      ]
-    },
-    {
-      "a": "vla-flight",
-      "b": "vla-view",
-      "zh": "到达策略输出机体位移与停止信号；主动观察或构图还需要控制相机朝向，同一飞行位置可以产生不同的作业结果。",
-      "en": "Arrival policies predict vehicle motion and stopping. Observation and framing also depend on camera orientation at that position.",
-      "kind": "comparison",
-      "refs": [
-        "aerovlaxu26",
-        "activefly26",
-        "cinepilot26"
-      ]
-    },
-    {
-      "a": "vla-gripper",
-      "b": "vla-flight",
-      "zh": "飞到目标附近与夹爪在正确时刻闭合需要不同的输出。对照两篇工作的实飞结果时，可查清实际进入飞行闭环的是哪项动作。",
-      "en": "Arriving near an object and closing the gripper at the right instant require different outputs. Compare which decisions actually reached the physical flight loop.",
-      "kind": "comparison",
-      "refs": [
-        "dronevla26",
-        "aerovlaplusxu26"
-      ]
-    },
-    {
-      "a": "vla",
-      "b": "vla-evaluation",
-      "zh": "AIR-VLA+ 在 AIR-VLA 任务上检验级联动作解码。基准给出比较所用的指令与场景，模型定义怎样分配机臂动作。",
-      "en": "AIR-VLA+ tests its cascaded action decoder on AIR-VLA. The benchmark defines instructions and scenarios, while the decoder specifies how actions are allocated.",
-      "kind": "combined",
-      "refs": [
-        "airvlaplus",
-        "airvla"
-      ]
-    },
-    {
-      "a": "vla-flight",
-      "b": "vla-evaluation",
-      "zh": "HUGE-Bench 的目标接近、道路和建筑巡检采用不同终点与过程指标。读策略结果时可沿此边查看每个指标实际测了什么。",
-      "en": "HUGE-Bench evaluates target approach, road and building inspection using task-specific stages and endpoints.",
-      "kind": "combined",
-      "refs": [
-        "huge2026"
-      ]
-    },
-    {
-      "a": "vla-view",
-      "b": "vla-evaluation",
-      "zh": "UAV-CinePilot 同时给出机体和云台的动作，并分别检查运镜达成、主体在画和指定构图。",
-      "en": "UAV-CinePilot pairs vehicle-and-gimbal controls with separate measures of camera motion, subject retention and requested framing.",
-      "kind": "combined",
-      "refs": [
-        "cinepilot26"
-      ]
-    },
-    {
-      "a": "vla-gripper",
-      "b": "physics",
-      "zh": "π, But Make It Fly 将载荷约束加入动作采样，影响的是抓起物体时给飞控的动作，而语言条件与机腹夹爪接口仍由同一策略使用。",
-      "en": "In π, But Make It Fly, payload-aware sampling shapes the actions passed to flight control while the same policy uses language and a body-mounted gripper interface.",
-      "kind": "combined",
-      "refs": [
-        "pifly"
-      ]
-    },
-    {
-      "a": "vla-evaluation",
-      "b": "expert",
-      "zh": "AeroManip-VLA 将强化学习子技能与任务规则合成的示范用于策略评测，轨迹上的事件还能把失败定位到具体阶段。",
-      "en": "AeroManip-VLA evaluates policies using demonstrations generated from RL skills and task rules, with events that localize failures to task stages.",
-      "kind": "combined",
-      "refs": [
-        "aeromanipvla"
-      ]
-    },
-    {
-      "a": "vla-evaluation",
-      "b": "modular",
-      "zh": "AM-Bench 在可切换本体、控制器和动作接口的仿真中评测包括 π₀ 系列在内的策略，以配对设置分辨系统差异。",
-      "en": "AM-Bench tests policies including the π₀ family in a modular simulator with matched embodiment, controller and action-interface conditions.",
-      "kind": "combined",
-      "refs": [
-        "ambench"
-      ]
-    },
-    {
-      "a": "vla-evaluation",
-      "b": "task-metrics",
-      "zh": "导航的终点、操作任务的阶段完成和带语言的综合评分对应不同评测量；这些基准给出了各自的指标定义。",
-      "en": "Navigation endpoints, manipulation-stage completion and composite language-task scores quantify different outcomes. Each benchmark defines its own metrics.",
-      "kind": "combined",
-      "refs": [
-        "huge2026",
-        "airvla",
-        "aeromanipvla"
-      ]
-    },
-    {
-      "a": "task-metrics",
-      "b": "expert",
-      "zh": "AeroManip-VLA 生成专家示范时记录事件，后续可用同一事件定义定位策略失败环节。",
-      "en": "AeroManip-VLA logs events during expert data generation and reuses event definitions to locate policy failures.",
-      "kind": "combined",
-      "refs": [
-        "aeromanipvla"
-      ]
-    },
-    {
-      "a": "modular",
-      "b": "expert",
-      "zh": "AM-Bench 在可独立配置机体与控制器的任务中提供脚本专家，能把数据生成条件与待评估策略的配置对应起来。",
-      "en": "AM-Bench supplies scripted experts on tasks with configurable platforms and controllers, allowing demonstration conditions to be paired with policy tests.",
-      "kind": "combined",
-      "refs": [
-        "ambench"
-      ]
-    },
-    {
-      "a": "digital-twin",
-      "b": "vla-flight",
-      "zh": "HUGE-Bench 将数字场景中的飞行轨迹与图像、子任务标注配对，以训练并评测识别、接近和停止。",
-      "en": "HUGE-Bench pairs digital-twin flight trajectories with views and subtask labels to train and evaluate recognition, approach and stopping.",
-      "kind": "combined",
-      "refs": [
-        "huge2026"
-      ]
-    },
-    {
-      "a": "digital-twin",
-      "b": "vla",
-      "zh": "机身和腕部相机沿同一条合成轨迹生成观测，训练局部 π₀.₅ 预测同步的机身与关节动作。",
-      "en": "Body and wrist observations are synthesized along the same trajectory to train a local π₀.₅ policy to predict coordinated vehicle and joint actions.",
-      "kind": "combined",
-      "refs": [
-        "wholebodyvla2026"
-      ]
-    },
-    {
-      "a": "digital-twin",
-      "b": "expert",
-      "zh": "真实场景重建提供多视角画面与碰撞几何。强化学习专家和脚本提供操作动作；两种数据生成途径对接触与视觉的覆盖不同。",
-      "en": "Reconstructed scenes provide views and collision geometry. RL experts and scripts provide manipulation actions. These data pipelines cover visual conditions and contact in different ways.",
-      "kind": "comparison",
-      "refs": [
-        "huge2026",
-        "aeromanipvla"
-      ]
-    },
-    {
-      "a": "rl",
-      "b": "expert",
-      "zh": "AeroManip-VLA 先用奖励训练空中操作子技能，再由专家按任务阶段编排子技能生成供模仿的轨迹。",
-      "en": "In AeroManip-VLA, reward-trained aerial subskills are sequenced by a task expert to produce trajectories for imitation.",
-      "kind": "combined",
-      "refs": [
-        "aeromanipvla"
-      ]
-    },
-    {
-      "a": "imitation",
-      "b": "expert",
-      "zh": "生成器提供带状态、图像和动作标签的操作示范，后续比较在这些轨迹上学习的视觉策略与 VLA。",
-      "en": "The generator supplies manipulation demonstrations with states, images and actions. Visuomotor and language-conditioned policies learn from these trajectories.",
-      "kind": "combined",
-      "refs": [
-        "aeromanipvla"
-      ]
-    },
-    {
       "a": "scene-graph",
-      "b": "task-metrics",
-      "zh": "跨作业点实验证明阶段可能各自失败。论文分别统计语言定位、跨区飞行、进入操作条件和局部技能结果。",
-      "en": "Cross-site experiments score grounding, transfer, handoff and local skills separately to identify where execution fails.",
+      "b": "vla",
+      "zh": "场景图先确定交接状态，局部 VLA 在该处向机身、关节和夹爪同时发送动作目标。",
+      "en": "The scene graph establishes a handoff state; the local VLA there produces vehicle, joint and gripper targets.",
       "kind": "combined",
       "refs": [
         "wholebodyvla2026"
       ]
     },
     {
-      "a": "vla",
-      "b": "imitation",
-      "zh": "两者都从示范学动作块。局部全身 VLA 还读取语言并输出机体与关节指令；户外插入系统的扩散策略输出工具运动供全身控制器跟踪。",
-      "en": "Both learn action sequences from demonstrations. The language-conditioned whole-body policy issues base and arm targets, while the outdoor insertion policy predicts tool motion for a whole-body controller.",
-      "kind": "comparison",
+      "a": "imitation",
+      "b": "wholebody-map",
+      "zh": "策略先给出末端运动。执行器分配机身与关节运动，以跟踪同一参考。",
+      "en": "The policy supplies tool motion. The execution layer allocates base and joint motion to track that reference.",
+      "kind": "combined",
       "refs": [
-        "wholebodyvla2026",
+        "flyinghand",
         "zhanwild"
       ]
+    },
+    {
+      "a": "imitation",
+      "b": "physics",
+      "zh": "UMI-on-Air 先从手持示范学到工具轨迹分布，再在采样时加入目标平台的跟踪代价。",
+      "en": "UMI-on-Air learns a tool-trajectory distribution from handheld demonstrations and uses the target platform’s tracking cost during sampling.",
+      "kind": "combined",
+      "refs": [
+        "umionair"
+      ]
+    },
+    {
+      "a": "wholebody-map",
+      "b": "physics",
+      "zh": "整机控制器的跟踪代价及其梯度被反馈给生成器，改变随后要由机臂执行的轨迹。",
+      "en": "The whole-body controller’s tracking cost and its gradient feed back into the generator to change the trajectory to be executed.",
+      "kind": "combined",
+      "refs": [
+        "umionair"
+      ]
+    },
+    {
+      "a": "wholebody-map",
+      "b": "vla",
+      "zh": "可先输出工具目标再由控制器分配动作，也可让策略直接给出机体和关节目标。",
+      "en": "The controller can allocate motion from tool targets, or the policy can directly predict both vehicle and joint targets.",
+      "kind": "comparison",
+      "refs": [
+        "flyinghand",
+        "ambench",
+        "wholebodyvla2026"
+      ]
+    },
+    {
+      "a": "vla",
+      "b": "rl",
+      "zh": "两类策略都能输出联合动作。一个由语言和图像指定任务，另一个用末端目标与奖励训练姿态跟踪。",
+      "en": "Both policies can emit whole-body actions. One conditions on language and images; the other uses a tool target and a tracking reward.",
+      "kind": "comparison",
+      "refs": [
+        "wholebodyvla2026",
+        "q3-deshmukh-2026"
+      ]
+    },
+    {
+      "a": "wholebody-map",
+      "b": "rl",
+      "zh": "两条路线都把末端目标落实为机体和关节运动。分别比较整机预测控制和强化策略加动力学估计内环。",
+      "en": "Both convert a tool target into base and joint motion. Compare whole-body predictive control with a learned policy and an inner-loop dynamics estimator.",
+      "kind": "comparison",
+      "refs": [
+        "flyinghand",
+        "rlest26"
+      ]
+    },
+    {
+      "a": "vla-flight",
+      "b": "payload-flight",
+      "zh": "下降与悬停的飞行参考可以来自任务目标，也可以由检测到带载后的高度修正给出。",
+      "en": "A flight reference can follow a hover objective or an altitude correction activated by detecting a grasped load.",
+      "kind": "comparison",
+      "refs": [
+        "huge2026",
+        "pifly"
+      ]
     }
-  ]
+  ],
+  "shared": [
+    {
+      "id": "guided",
+      "zh": "跨本体示范与预训练迁移",
+      "en": "Cross-embodiment transfer",
+      "descZh": "比较示范来源、原策略动作空间与目标平台。手持示范可提供工具动作先验，地面操作预训练也可迁移到飞行与夹爪联合策略。",
+      "descEn": "Compare source demonstrations, pretrained action spaces and target platforms. Handheld examples can supply a tool-motion prior; ground manipulation pretraining can also transfer to a flight-and-gripper policy.",
+      "papers": [
+        "umionair",
+        "pifly"
+      ],
+      "methods": [
+        "imitation",
+        "physics",
+        "base-gripper"
+      ]
+    },
+    {
+      "id": "teacher",
+      "zh": "特权教师与视觉蒸馏",
+      "en": "Privileged-teacher distillation",
+      "descZh": "教师可使用仿真状态，学生仅凭部署时可得的视觉、本体观测和历史复现整机动作。",
+      "descEn": "A teacher uses simulator observations and a student reproduces its whole-body actions using deployable vision, proprioception and history.",
+      "papers": [
+        "partialgrasp26"
+      ],
+      "methods": [
+        "rl"
+      ]
+    },
+    {
+      "id": "residual",
+      "zh": "学习策略的内环动力学补偿",
+      "en": "Inner-loop dynamics compensation",
+      "descZh": "机臂策略给出联合指令后，动力学估计器在内环补偿跟踪误差。此项记录联合控制器的实现与对照。",
+      "descEn": "After the policy commands the base and arm together, a dynamics estimator compensates tracking errors in the inner loop. This entry records an implementation and comparison for whole-body control.",
+      "papers": [
+        "rlest26"
+      ],
+      "methods": [
+        "rl"
+      ]
+    },
+    {
+      "id": "expert",
+      "zh": "脚本与策略生成示范",
+      "en": "Scripted and RL demonstrations",
+      "descZh": "在并行仿真中用脚本或学得的子技能生成轨迹，按阶段、接触或成功事件筛选。",
+      "descEn": "Generate simulated trajectories with scripts or learned subskills and filter using contact, stage or success events.",
+      "papers": [
+        "aeromanipvla",
+        "ambench"
+      ],
+      "methods": [
+        "base-gripper",
+        "wholebody-map"
+      ]
+    },
+    {
+      "id": "digital-twin",
+      "zh": "真实场景合成观测",
+      "en": "Scene-based synthetic views",
+      "descZh": "用真实场景重建渲染轨迹沿途的相机画面。HUGE-Bench 把三维高斯与碰撞网格对齐，其他工作用高斯场景补充飞行数据或合成机身与手腕视角。",
+      "descEn": "Render camera observations along trajectories in reconstructed scenes. HUGE-Bench aligns Gaussian splats to a collision mesh. Other systems synthesize navigation data or paired body and wrist views.",
+      "papers": [
+        "huge2026",
+        "pifly",
+        "wholebodyvla2026"
+      ],
+      "methods": [
+        "vla-flight",
+        "vla"
+      ]
+    },
+    {
+      "id": "modular",
+      "zh": "跨本体策略对照评测",
+      "en": "Matched embodiment evaluation",
+      "descZh": "固定任务后独立更换本体、控制器或策略，用成对的条件比较定位系统性能差异。",
+      "descEn": "Hold the task fixed and vary the embodiment, controller or policy independently for matched comparisons.",
+      "papers": [
+        "ambench"
+      ],
+      "methods": [
+        "wholebody-map"
+      ]
+    },
+    {
+      "id": "vla-evaluation",
+      "zh": "动作接口与任务评测",
+      "en": "Action-interface evaluation",
+      "descZh": "在带图像和语言的空中任务上运行策略，记录其输出层级，并用任务阶段或执行结果检验飞行、操作与指令完成情况。",
+      "descEn": "Evaluate policies on visual, language-conditioned aerial tasks. Record their action interface and score stages of flight, manipulation or instruction fulfillment.",
+      "papers": [
+        "ambench",
+        "airvla",
+        "aeromanipvla",
+        "huge2026",
+        "cinepilot26"
+      ],
+      "methods": [
+        "vla-flight",
+        "vla-view",
+        "vla",
+        "base-gripper",
+        "wholebody-map"
+      ]
+    },
+    {
+      "id": "task-metrics",
+      "zh": "分阶段任务评测",
+      "en": "Task-stage metrics",
+      "descZh": "按空间、语义或长程指令分组，或标注释放、意外接触等事件，以识别任务在哪一段失败。",
+      "descEn": "Group instructions by spatial, semantic or long-horizon demands, or label events to locate the stage of failure.",
+      "papers": [
+        "airvla",
+        "aeromanipvla",
+        "wholebodyvla2026",
+        "huge2026"
+      ],
+      "methods": [
+        "vla-flight",
+        "vla",
+        "base-gripper",
+        "scene-graph"
+      ]
+    }
+  ],
+  "legacyMethods": {
+    "site": [
+      "site"
+    ],
+    "active": [
+      "next-view",
+      "active"
+    ],
+    "vlm-placement": [
+      "vlm-placement"
+    ],
+    "scene-graph": [
+      "scene-graph"
+    ],
+    "skill-call": [
+      "skill-call",
+      "vla-view"
+    ],
+    "task-program": [
+      "task-program"
+    ],
+    "imitation": [
+      "imitation"
+    ],
+    "physics": [
+      "physics",
+      "payload-flight"
+    ],
+    "rl": [
+      "rl"
+    ],
+    "vla": [
+      "vla"
+    ],
+    "vla-gripper": [
+      "vla-gripper",
+      "base-gripper"
+    ],
+    "vla-flight": [
+      "vla-flight"
+    ],
+    "vla-view": [
+      "vla-view"
+    ],
+    "guided": [
+      "imitation",
+      "physics",
+      "base-gripper"
+    ],
+    "teacher": [
+      "rl"
+    ],
+    "residual": [
+      "rl"
+    ],
+    "expert": [
+      "base-gripper",
+      "wholebody-map"
+    ],
+    "digital-twin": [
+      "vla-flight",
+      "vla"
+    ],
+    "modular": [
+      "wholebody-map"
+    ],
+    "vla-evaluation": [
+      "vla-flight",
+      "vla-view",
+      "vla",
+      "base-gripper",
+      "wholebody-map"
+    ],
+    "task-metrics": [
+      "vla-flight",
+      "vla",
+      "base-gripper",
+      "scene-graph"
+    ]
+  },
+  "legacyFamilies": {
+    "perception": [
+      "site",
+      "next-view",
+      "active",
+      "vlm-placement"
+    ],
+    "reasoning": [
+      "scene-graph",
+      "skill-call",
+      "vla-view",
+      "task-program"
+    ],
+    "demonstration": [
+      "imitation",
+      "physics",
+      "base-gripper",
+      "payload-flight"
+    ],
+    "learning": [
+      "rl"
+    ],
+    "aerial-vla": [
+      "vla",
+      "vla-gripper",
+      "base-gripper",
+      "vla-flight",
+      "vla-view"
+    ],
+    "evaluation": [
+      "base-gripper",
+      "wholebody-map",
+      "vla-flight",
+      "vla",
+      "vla-view",
+      "scene-graph"
+    ]
+  }
 }

@@ -4,7 +4,7 @@
 
 | 阅读入口 / Atlas | 内容 / Scope |
 | --- | --- |
-| [领域方法图谱 / Field methods atlas](https://lianyi233.github.io/paper-reading/methods/) · [文档版 / Markdown](methods/README.md) | 在一张图中浏览低空作业机械臂的深度学习、具身智能与 VLA 方法，点选节点或连线查看论文。 / Explore learning, embodied AI and VLA methods on one canvas. [矢量全图 / Full figure](https://lianyi233.github.io/paper-reading/methods/overview.svg) · [低空作业与空中操作 VLA / Aerial VLAs](https://lianyi233.github.io/paper-reading/methods/#f-aerial-vla) |
+| [领域方法图谱 / Field methods atlas](https://lianyi233.github.io/paper-reading/methods/) · [文档版 / Markdown](methods/README.md) | 按飞行与观测、末端操作、机臂协同浏览学习方法。节点和连线可以自由拖动。 / Drag nodes and lines to explore flight, tool use and base–arm coordination. [矢量全图 / Full figure](https://lianyi233.github.io/paper-reading/methods/overview.svg) · [共用技术索引 / Shared techniques](https://lianyi233.github.io/paper-reading/methods/#techniques) |
 | [科学问题图谱 / Research questions](https://lianyi233.github.io/paper-reading/) | 机臂协同、抓取技能泛化与面向抓取的无人机视觉理解。 / Explore base–arm coordination, grasp skill generalization and aerial perception for manipulation. |
 
 [![低空作业机械臂的深度学习、具身智能与 VLA 方法总图](methods/overview.svg)](https://lianyi233.github.io/paper-reading/methods/)

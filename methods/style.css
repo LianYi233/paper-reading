@@ -83,7 +83,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .map-head { justify-content: space-between; align-items: flex-start; gap: 10px; padding: 13px 15px; }
 .map-heading { min-width: 0; overflow-wrap: anywhere; }
 .map-head p { color: var(--muted); margin-top: 2px; line-height: 1.45; font-size: 12px; }
-.toolbar { gap: 4px; flex: 0 0 auto; }
+.toolbar { gap: 4px; flex: 0 0 auto; flex-wrap: wrap; max-width: 100%; }
 .toolbar button { min-width: 30px; min-height: 30px; padding: 3px 6px; font-size: 12px; }
 #zoom-out, #zoom-in, #fullscreen { font-size: 16px; line-height: 1.2; }
 .graph-view {

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="graph.css">
   <script src="graph.js" defer></script>
+  <script src="figure.js" defer></script>
   <script src="atlas.js" defer></script>
 </head>
 <body>
@@ -20,13 +21,14 @@
     </div>
     <nav id="resources" class="resource-nav" aria-label="相关资源">
       <a id="other" href="../">科学问题图谱</a>
-      <a id="vector-map" href="overview.svg" target="_blank" rel="noopener">矢量全图 ↗</a>
+      <a id="vector-map" href="overview.svg" download="低空作业机械臂方法图谱.svg">导出当前布局 SVG</a>
       <a id="markdown" href="https://github.com/LianYi233/paper-reading/blob/main/methods/README.md">文档版</a>
       <button id="language" type="button" lang="en">English</button>
     </nav>
   </header>
   <nav id="views" class="viewbar" aria-label="浏览方式">
     <button id="overview" class="tab" aria-pressed="true" type="button">方法图谱</button>
+    <button id="shared-index" class="tab" aria-pressed="false" type="button">共用技术索引</button>
     <button id="papers" class="tab" aria-pressed="false" type="button">论文索引</button>
   </nav>
   <main id="content" class="workspace">
@@ -53,11 +55,12 @@
     </aside>
     <section id="map-panel" class="map-panel panel" tabindex="-1" aria-labelledby="graph-title">
       <header class="map-head">
-        <div class="map-heading"><h2 id="graph-title">深度学习与具身智能方法总图</h2><p id="graph-description">点选方法或连线查看论文，拖动画布或缩放以细读。</p></div>
+        <div class="map-heading"><h2 id="graph-title">深度学习与具身智能方法总图</h2><p id="graph-description">拖动节点调整位置，拖动连线调整弯曲方向。点击可查看详情，布局保存在此浏览器。</p></div>
         <div class="toolbar" aria-label="图谱视图" id="graph-tools">
           <button id="zoom-out" type="button" aria-label="缩小" title="缩小">−</button>
           <button id="zoom-in" type="button" aria-label="放大" title="放大">+</button>
           <button id="fit" type="button" title="适应画布">适应</button>
+          <button id="reset-layout" type="button">恢复默认布局</button>
           <button id="fullscreen" type="button" aria-label="全屏" title="全屏">⛶</button>
         </div>
       </header>

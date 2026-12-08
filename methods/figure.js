@@ -1,0 +1,77 @@
+/* A standalone SVG of the full layout, including any manually moved items. */
+(() => {
+  "use strict";
+  const ns="http://www.w3.org/2000/svg";
+  const font="Inter, 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif";
+  function el(tag,attrs,text) {
+    const node=document.createElementNS(ns,tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    if(text!==undefined) node.textContent=text;
+    return node;
+  }
+  function caption(x,y,size,content,attrs={}) {
+    return el("text",{x,y,"font-size":size,"font-family":font,fill:"#294a50",...attrs},content);
+  }
+  function serialize(source,data,en,showLinks) {
+    // Measure chart coordinates, independent of the live pan and zoom.
+    const measuring=source.cloneNode(true);
+    measuring.removeAttribute("id");
+    measuring.setAttribute("aria-hidden","true");
+    measuring.style.cssText="position:fixed;left:-100000px;top:0;width:1200px;height:800px;pointer-events:none";
+    measuring.classList.remove("mg-tracing");
+    measuring.querySelectorAll(".is-selected,.is-reading,.is-neighbor,.is-muted,.mg-neighbor,.mg-region-active").forEach(node=>{
+      node.classList.remove("is-selected","is-reading","is-neighbor","is-muted","mg-neighbor","mg-region-active");
+    });
+    measuring.querySelectorAll(".mg-wire-target,.mg-hierarchy-target,.mg-handle,.mg-bend-handle").forEach(node=>node.remove());
+    if(!showLinks) measuring.querySelector(".mg-associations")?.remove();
+    document.body.append(measuring);
+    try {
+      const box=measuring.getBBox(), padding=20;
+      const width=Math.max(760,Math.ceil(box.width+padding*2)), h=Math.ceil(box.height+padding*2);
+      const picture=el("svg",{viewBox:`0 0 ${width} ${h+118}`,width,height:h+118,role:"img",
+        "xml:lang":en?"en":"zh-CN","aria-labelledby":"figure-name figure-description"});
+      const title=en?"Learning methods for aerial manipulation":"低空作业机械臂学习方法总图";
+      const subtitle=en?"Grouped by the decision each method makes":"按方法直接决定的作业变量归类";
+      picture.append(el("title",{id:"figure-name"},title),el("desc",{id:"figure-description"},subtitle),
+        el("rect",{width:"100%",height:"100%",fill:"#fcfcfa"}),caption(22,37,25,title,{"font-weight":700}),
+        caption(22,61,14,subtitle),el("line",{x1:22,x2:width-22,y1:73,y2:73,stroke:"#d3dfdb"}));
+      const count=en?`${data.methods.length} methods · ${data.papers.length} papers`:`${data.methods.length} 种方法 · ${data.papers.length} 篇文献`;
+      picture.append(caption(width-22,37,13,count,{"text-anchor":"end"}));
+      const drawing=el("g",{transform:`translate(${(width-box.width)/2-box.x},${78+padding-box.y})`});
+      const props=["fill","fill-opacity","stroke","stroke-opacity","stroke-width","stroke-dasharray","stroke-dashoffset","stroke-linecap","stroke-linejoin","opacity"];
+      const selector="g,path,line,rect,polyline,polygon,circle,ellipse,text,tspan";
+      for(const child of measuring.children) drawing.append(child.cloneNode(true));
+      const originals=measuring.querySelectorAll(selector);
+      drawing.querySelectorAll(selector).forEach((node,index)=>{
+        const style=getComputedStyle(originals[index]);
+        node.removeAttribute("style");
+        if(node.localName==="g") {
+          if(style.opacity!=="1") node.setAttribute("opacity",style.opacity);
+          if(style.display==="none") node.setAttribute("display","none");
+        } else {
+          for(const key of props) node.setAttribute(key,style.getPropertyValue(key));
+          if(node.localName==="text" || node.localName==="tspan") {
+            node.setAttribute("font-family",font);
+            for(const key of ["font-size","font-weight","text-anchor"]) node.setAttribute(key,style.getPropertyValue(key));
+          }
+        }
+        for(const key of ["tabindex","role","focusable","aria-pressed"]) node.removeAttribute(key);
+      });
+      picture.append(drawing);
+      let x=22;
+      const legends=[[en?"Hierarchy":"层级","#839b91","",118]];
+      if(showLinks) legends.push([en?"Used together":"组合使用","#a36934","6 4",146],[en?"Method comparison":"方法对照","#527996","2 4",184]);
+      for(const [name,color,dash,offset] of legends) {
+        const y=h+96;
+        picture.append(el("line",{x1:x,x2:x+22,y1:y-4,y2:y-4,stroke:color,"stroke-width":2,"stroke-dasharray":dash}),
+          caption(x+31,y,12,name));
+        x+=offset;
+      }
+      const site=el("a",{href:"https://lianyi233.github.io/paper-reading/methods/"});
+      site.append(caption(width-22,h+96,12,en?"Interactive atlas ↗":"打开交互图谱 ↗",{"text-anchor":"end"}));
+      picture.append(site);
+      return new XMLSerializer().serializeToString(picture);
+    } finally {measuring.remove();}
+  }
+  window.AtlasFigure={serialize};
+})();

@@ -61,40 +61,8 @@
   const groupWidth=238, horizontalGap=63, outer=40, rowGap=59;
   const methodWidth=202, headerHeight=40, methodFont=15, headerFont=16;
 
-  // Put collaborating branches near each other. Try assignments within each
-  // displayed row, keeping curated row order; data order breaks ties.
-  function orderFamilies(data,columns,owners) {
-    const strength=new Map();
-    for (const {a,b} of data.links) {
-      const key=pairKey(owners.get(a),owners.get(b));
-      strength.set(key,(strength.get(key)||0)+1);
-    }
-    let candidates=[[]];
-    for(let start=0;start<data.families.length;start+=columns) {
-      const row=data.families.slice(start,start+columns);
-      let options=[[]];
-      for (const f of row) options=options.flatMap(list=>
-        Array.from({length:list.length+1},(_,i)=>[...list.slice(0,i),f,...list.slice(i)]));
-      candidates=candidates.flatMap(prev=>options.map(batch=>prev.concat(batch)));
-    }
-    let bestScore=Infinity,best=data.families;
-    for (const candidate of candidates) {
-      let score=0;
-      for(let i=0;i<candidate.length;i++) {
-        score+=Math.abs(i-data.families.indexOf(candidate[i]))*.025;
-        for(let j=0;j<i;j++) {
-          const dx=Math.abs(i%columns-j%columns), dy=Math.floor(i/columns)-Math.floor(j/columns);
-          const weight=strength.get(pairKey(candidate[i].id,candidate[j].id)) || 0;
-          score+=weight*(dx+dy+dy*.18+Math.max(0,dx-1)*1.8);
-        }
-      }
-      if(score<bestScore) {best=candidate;bestScore=score;}
-    }
-    return best;
-  }
-
-  function layoutMap(data,groupMethods,owners,columns,en) {
-    const ordered=orderFamilies(data,columns,owners);
+  function layoutMap(data,groupMethods,columns,en) {
+    const ordered=data.families;
     const w=2*outer+columns*groupWidth+(columns-1)*horizontalGap;
     const root={kind:"root",id:"",label:en?"Aerial manipulation":"低空作业机械臂",x:w/2,y:28,w:213,h:37,color:"#264f49"};
     const groups=[], methods=new Map(), dividers=[];
@@ -226,43 +194,26 @@
     }
     return routes;
   }
-  function familyBackdrop(f) {
-    const g=svgEl("g",{class:"mg-region","data-id":f.id,"aria-hidden":"true"});
-    g.style.setProperty("--node-color",f.color);
-    const x=f.x-f.w/2;
-    g.append(svgEl("rect",{class:"mg-region-base",x,y:f.top,width:f.w,height:f.bottom-f.top,rx:11}),
-      svgEl("rect",{class:"mg-region-wash",x,y:f.top,width:f.w,height:f.bottom-f.top,rx:11}));
-    return g;
-  }
-
-  function hierarchy(layout) {
-    const tree=svgEl("g",{class:"mg-edges","aria-hidden":"true"});
-    const root=layout.root, bus=layout.dividers[0].top-13;
-    const add=(d,color)=>{
-      const p=svgEl("path",{class:"mg-edge mg-branch",d});
-      if(color)p.style.setProperty("--node-color",color);
-      tree.append(p);
-    };
-    add("M"+root.x+","+(root.y+root.h/2)+" V"+bus);
-    // A single spine outside the family regions connects all row headers.
-    const spine=12;
-    for(const [i,band] of layout.dividers.entries()) {
-      const row=layout.groups.filter(f=>f.row===i), y=band.top-13;
-      const left=layout.dividers.length>1 ? spine : Math.min(root.x,row[0].x);
-      add("M"+left+","+y+" H"+Math.max(row.at(-1).x,i===0 ? root.x:0));
-      for(const f of row) add("M"+f.x+","+y+" V"+f.top);
+  function hierarchyPaths(layout) {
+    const routes=[];
+    const root=layout.root;
+    const rootPorts=layout.groups.length;
+    for(const [i,f] of layout.groups.entries()) {
+      const rx=root.x+((i+.5)/rootPorts-.5)*root.w*.74, ry=root.y+root.h/2;
+      const fy=f.y-f.h/2, turn=midpoint(ry,fy);
+      routes.push({a:root,b:f,d:"M"+[rx,ry]+" C"+[rx,turn+5]+" "+[f.x,turn-5]+" "+[f.x,fy]});
+      for(const [j,child] of f.children.entries()) {
+        // Each child gets its own slender rail and its own attachment port.
+        const left=f.x-f.w/2, gap=18/(f.children.length+1), lane=left+4+(f.children.length-1-j)*gap;
+        const top=f.y+f.h/2, targetX=child.x-child.w/2+25, targetY=child.y-child.h/2;
+        // The last run lies above the child's card, away from the left/right
+        // ports used by method links. Every structural edge can be picked.
+        const turnY=targetY-4;
+        routes.push({a:f,b:child,d:roundCorners([[lane,top],[lane,turnY],[targetX,turnY],[targetX,targetY]])});
+      }
     }
-    if(layout.dividers.length>1) add("M"+spine+","+bus+" V"+(layout.dividers.at(-1).top-13));
-    for(const f of layout.groups) {
-      const x=f.x-f.w/2+10;
-      const last=f.children.at(-1);
-      if(!last)continue;
-      add("M"+x+","+(f.top+f.h)+" V"+last.y,f.color);
-      for(const m of f.children) add("M"+x+","+m.y+" H"+(m.x-m.w/2),f.color);
-    }
-    return tree;
+    return routes;
   }
-
   function nodeShape(n) {
     const g=svgEl("g",{class:"mg-node mg-"+n.kind,role:"button",tabindex:"0",focusable:"true",
       "data-id":n.id,"data-kind":n.kind,"aria-label":n.label,
@@ -271,7 +222,6 @@
     if (n.family) g.dataset.family=n.family;
     g.append(svgEl("title",{},n.label));
     g.append(svgEl("rect",{class:"mg-box",width:n.w,height:n.h,rx:n.kind==="root"?n.h/2:n.kind==="method"?6:8}));
-    if(n.kind==="family") g.append(svgEl("rect",{class:"mg-header-fill",x:0,y:n.h-8,width:n.w,height:8}));
     const fontSize=n.kind==="family"?headerFont:n.kind==="root"?16:methodFont;
     const rows=n.lines||[n.label], centered=n.kind!=="method";
     const lines=svgEl("text",{class:"mg-label","font-size":fontSize,"font-weight":n.kind==="method"?560:700,
@@ -282,14 +232,55 @@
     return g;
   }
 
-  function relationShape(r,en) {
-    const type=r.row.kind, key=pairKey(r.a.id,r.b.id);
-    const caption=[r.a.label+" ↔ "+r.b.label,type==="comparison"?(en?"Method comparison":"方法对照"):(en?"Used together":"组合使用"),en?r.row.en:r.row.zh].join(" · ");
-    const g=svgEl("g",{class:"mg-association",tabindex:"0",role:"button",focusable:"true",
-      "aria-label":caption,"data-key":key,"data-a":r.a.id,"data-b":r.b.id,"data-kind":"method","data-count":"1","data-relation-type":type});
-    g.append(svgEl("title",{},caption),svgEl("path",{class:"mg-edge is-cross mg-wire",d:r.d}),
-      svgEl("path",{class:"mg-wire-target",d:r.d}));
+  function edgeShape(route,en,structural) {
+    const {a,b}=route;
+    const key=structural ? "h:"+a.id+"|"+b.id : pairKey(a.id,b.id);
+    const caption=structural ? a.label+" → "+b.label : [a.label+" ↔ "+b.label,
+      route.row.kind==="comparison"?(en?"Method comparison":"方法对照"):(en?"Used together":"组合使用"),
+      en?route.row.en:route.row.zh].join(" · ");
+    const g=svgEl("g",{class:structural?"mg-hierarchy":"mg-association",tabindex:"0",role:"button",focusable:"true",
+      "aria-label":caption,"data-key":key,"data-a":a.id,"data-b":b.id,"data-kind":structural?"hierarchy":"method"});
+    if(structural)g.style.setProperty("--node-color",b.color);
+    else {g.dataset.count="1";g.dataset.relationType=route.row.kind;}
+    g.append(svgEl("title",{},caption),svgEl("path",{class:structural?"mg-edge mg-branch mg-wire":"mg-edge is-cross mg-wire",d:route.d}),
+      svgEl("path",{class:"mg-wire-target",d:route.d}));
     return g;
+  }
+
+  const storageKey="uam-atlas-layout-v1";
+  const itemSelector=".mg-association,.mg-hierarchy,.mg-node";
+  const nodeKey=(node)=>node.kind+":"+node.id;
+  const shiftFor=(store,key)=>store.get(key)||{x:0,y:0};
+  function readLayout(signature) {
+    const nodes=new Map(), edges=new Map();
+    try {
+      const saved=JSON.parse(localStorage.getItem(storageKey));
+      if(saved?.signature===signature) {
+        const valid=p=>p && Number.isFinite(p.x) && Number.isFinite(p.y);
+        for(const [k,v] of Object.entries(saved.nodes||{}))if(valid(v))nodes.set(k,v);
+        for(const [k,v] of Object.entries(saved.edges||{})) {
+          if(Array.isArray(v) && v.length && v.every((p,i)=>valid(p) && p.t>0 && p.t<1 && (!i || p.t>v[i-1].t)))edges.set(k,v);
+        }
+      }
+    } catch {}
+    return {nodes,edges};
+  }
+
+  function interpolateBend(bends,t) {
+    let left={t:0,x:0,y:0},right={t:1,x:0,y:0};
+    for(const p of bends || []) {if(p.t>=t){right=p;break;}left=p;}
+    const f=(t-left.t)/(right.t-left.t);
+    const blend=f*f*(3-2*f);
+    return {x:left.x+(right.x-left.x)*blend,y:left.y+(right.y-left.y)*blend};
+  }
+
+  // Edits are stored relative to the authored curve, at fractions of arc
+  // length. Nodes can subsequently move and the two endpoints remain attached.
+  function pointOnRoute(edge,t,base,edits) {
+    const a=edits.nodes.get(nodeKey(edge.a)),b=edits.nodes.get(nodeKey(edge.b));
+    const bend=interpolateBend(edits.edges.get(edge.key),t);
+    return {x:base.x+(a?.x||0)*(1-t)+(b?.x||0)*t+bend.x,
+      y:base.y+(a?.y||0)*(1-t)+(b?.y||0)*t+bend.y};
   }
 
   class Graph {
@@ -297,7 +288,7 @@
       this.svg=svg;
       this.onSelect=onSelect;
       this.onRelation=onRelation;
-      this.scale=1;
+      this.scale=1;this.autoFit=true;
       svg.classList.add("method-graph");
       svg.setAttribute("role","group");
       svg.setAttribute("preserveAspectRatio","xMidYMid meet");
@@ -315,46 +306,52 @@
     }
     render(data,state) {
       const fresh=data!==this.data;
-      if(fresh)this.index(data);
+      if(fresh) {
+        this.index(data);
+        this.signature=data.methods.map(m=>m.family+":"+m.id).sort().join(";");
+        this.edits=readLayout(this.signature);
+      }
       this.state=state;
-      const size=this.svg.getBoundingClientRect(),en=!!state.english;
-      const maxColumns=size.width/Math.max(1,size.height)>=1.13 ? 3:2;
-      const columns=Math.min(data.families.length,maxColumns);
-      const key=columns+"|"+en;
-      // Changing the selection only restyles existing objects. Nothing opens,
-      // moves, or disappears in the graph when the inspector changes topic.
-      if(fresh || this.layoutKey!==key) {
-        const focused=this.svg.contains(document.activeElement) ? document.activeElement.closest(".mg-node,.mg-association") : null;
-        const previous=this.bounds;
-        const layout=layoutMap(data,this.groupMethods,this.owners,columns,en);
-        this.layoutKey=key;
-        this.bounds={w:layout.w,h:layout.h};
-        this.svg.setAttribute("aria-label",en?"All aerial manipulation learning methods and their connections":"低空作业机械臂学习方法及其关联总图");
-        const regions=svgEl("g",{class:"mg-regions"});
+      const size=this.svg.getBoundingClientRect(), en=!!state.english;
+      // The same column arrangement is preserved when rotating a phone or
+      // switching language, so customized geometry remains recognizable.
+      const columns=Math.min(3,data.families.length);
+      if(fresh || this.layoutKey!==en) {
+        const focused=this.svg.contains(document.activeElement)?document.activeElement.closest(itemSelector):null;
+        this.layoutKey=en;
+        const layout=layoutMap(data,this.groupMethods,columns,en);
+        this.layout=layout;
+        this.svg.setAttribute("aria-label",en?"Aerial manipulation learning methods and connections":"低空作业机械臂学习方法及其关联总图");
         const nodes=svgEl("g",{class:"mg-nodes"});
+        const branches=svgEl("g",{class:"mg-edges"});
         const wires=svgEl("g",{class:"mg-associations"});
-        nodes.append(nodeShape(layout.root));
-        for(const f of layout.groups) {
-          regions.append(familyBackdrop(f));
-          nodes.append(nodeShape(f),...f.children.map(nodeShape));
+        this.shapes=new Map();this.edges=new Map();this.incident=new Map();
+        for(const n of [layout.root,...layout.groups,...layout.methods.values()]) {
+          const el=nodeShape(n),key=nodeKey(n);
+          this.shapes.set(key,{n,el});this.incident.set(key,[]);nodes.append(el);
         }
-        for(const route of wirePaths(layout,data.links))wires.append(relationShape(route,en));
-        this.svg.replaceChildren(regions,hierarchy(layout),wires,nodes);
-        this.nodeElements=[...nodes.children];
-        this.wireElements=[...wires.children];
-        this.regionElements=[...regions.children];
-        this.wireLayer=wires;
-        if(!previous || this.scale===1)this.fit();
-        else {
-          this.cx=this.cx/previous.w*this.bounds.w;
-          this.cy=this.cy/previous.h*this.bounds.h;
-          this.updateView();
-        }
+        this.svg.replaceChildren(branches,wires,nodes);
+        const register=(route,structural)=>{
+          const g=edgeShape(route,en,structural);
+          (structural?branches:wires).append(g);
+          const path=g.querySelector(".mg-wire"), hit=g.querySelector(".mg-wire-target");
+          const length=path.getTotalLength(), count=Math.max(6,Math.ceil(length/4));
+          const base=Array.from({length:count+1},(_,i)=>path.getPointAtLength(length*i/count));
+          const edge={...route,key:g.dataset.key,structural,g,path,hit,base,length};
+          this.edges.set(edge.key,edge);
+          this.incident.get(nodeKey(edge.a)).push(edge);
+          this.incident.get(nodeKey(edge.b)).push(edge);
+          this.drawEdge(edge);
+        };
+        hierarchyPaths(layout).forEach(r=>register(r,true));
+        wirePaths(layout,data.links).forEach(r=>register(r,false));
+        for(const key of this.shapes.keys())this.placeNode(key);
+        this.nodeElements=[...nodes.children];this.wireElements=[...wires.children];this.wireLayer=wires;
+        if(!this.bounds || this.autoFit)this.fit();else this.updateView();
         if(focused) {
-          const elem=focused.classList.contains("mg-node")
-            ? this.nodeElements.find(n=>n.dataset.kind===focused.dataset.kind && n.dataset.id===focused.dataset.id)
-            : this.wireElements.find(w=>w.dataset.key===focused.dataset.key);
-          elem?.focus({preventScroll:true});
+          const restored=focused.classList.contains("mg-node")?this.shapes.get(focused.dataset.kind+":"+focused.dataset.id)?.el
+            :this.edges.get(focused.dataset.key)?.g;
+          restored?.focus({preventScroll:true});
         }
       }
       this.svg.classList.toggle("mg-compact",size.width<540);
@@ -412,31 +409,103 @@
       for(const id of nodes)groupIDs.add(this.owners.get(id));
       this.svg.classList.toggle("mg-tracing",activeWires.size>0 || nodes.size>0);
       for(const n of this.nodeElements)n.classList.toggle("mg-neighbor",nodes.has(n.dataset.id) || groupIDs.has(n.dataset.id));
-      for(const g of this.regionElements)g.classList.toggle("mg-region-active",groupIDs.has(g.dataset.id));
+
     }
     refresh(){if(this.data && this.state)this.render(this.data,this.state);}
+    placeNode(key) {
+      const {n,el}=this.shapes.get(key), offset=shiftFor(this.edits.nodes,key);
+      el.setAttribute("transform","translate("+(n.x-n.w/2+offset.x)+","+(n.y-n.h/2+offset.y)+")");
+    }
+    drawEdge(edge) {
+      const moved=this.edits.nodes.has(nodeKey(edge.a)) || this.edits.nodes.has(nodeKey(edge.b)) || this.edits.edges.has(edge.key);
+      let d=edge.d;
+      if(moved) {
+        const bends=this.edits.edges.get(edge.key)||[];
+        // Include the exact grabbed points as well as the regular samples.
+        const count=edge.base.length-1, values=edge.base.map((p,i)=>({p,t:i/count}));
+        for(const p of bends) {
+          const idx=p.t*count,i=Math.floor(idx), f=idx-i;
+          const l=edge.base[i],r=edge.base[Math.min(count,i+1)];
+          values.push({p:{x:l.x+(r.x-l.x)*f,y:l.y+(r.y-l.y)*f},t:p.t});
+        }
+        values.sort((a,b)=>a.t-b.t);
+        d=values.map(({p,t},i)=>{
+          const q=pointOnRoute(edge,t,p,this.edits);
+          return (i?"L":"M")+q.x.toFixed(2)+","+q.y.toFixed(2);
+        }).join(" ");
+      }
+      edge.path.setAttribute("d",d);edge.hit.setAttribute("d",d);
+    }
+    moveNode(key,x,y) {
+      this.edits.nodes.set(key,{x,y});this.placeNode(key);
+      for(const edge of this.incident.get(key))this.drawEdge(edge);
+    }
+    prepareBend(edge,point) {
+      let t=.5;
+      if(point) {
+        let best=Infinity;const count=edge.base.length-1;
+        for(let i=1;i<count;i++) {
+          const part=i/count,q=pointOnRoute(edge,part,edge.base[i],this.edits);
+          const d=Math.hypot(q.x-point.x,q.y-point.y);
+          if(d<best){t=part;best=d;}
+        }
+      }
+      const bends=this.edits.edges.get(edge.key)||[];
+      const existing=bends.find(p=>Math.abs(p.t-t)*edge.length<12);
+      if(existing)return {t:existing.t,x:existing.x,y:existing.y};
+      return {t,...interpolateBend(bends,t)};
+    }
+    moveBend(edge,t,x,y) {
+      const bends=this.edits.edges.get(edge.key)||[];
+      const index=bends.findIndex(p=>p.t===t);
+      if(index>=0)bends[index]={t,x,y};
+      else {bends.push({t,x,y});bends.sort((a,b)=>a.t-b.t);}
+      this.edits.edges.set(edge.key,bends);this.drawEdge(edge);
+    }
+    persist() {
+      try {localStorage.setItem(storageKey,JSON.stringify({signature:this.signature,nodes:Object.fromEntries(this.edits.nodes),edges:Object.fromEntries(this.edits.edges)}));} catch {}
+    }
+    resetLayout() {
+      if(!this.layout)return;
+      this.edits.nodes.clear();this.edits.edges.clear();
+      try{localStorage.removeItem(storageKey);}catch{}
+      for(const key of this.shapes.keys())this.placeNode(key);
+      for(const edge of this.edges.values())this.drawEdge(edge);
+      this.fit();
+    }
     fit() {
-      if(!this.bounds)return;
-      this.scale=1;this.cx=this.bounds.w/2;this.cy=this.bounds.h/2;this.updateView();
+      if(!this.layout)return;
+      let left=0,top=0,right=this.layout.w,bottom=this.layout.h;
+      if(this.edits.nodes.size || this.edits.edges.size) {
+        left=Infinity;top=Infinity;right=-Infinity;bottom=-Infinity;
+        const include=(x,y,x2,y2)=>{left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x2);bottom=Math.max(bottom,y2);};
+        for(const [key,{n}] of this.shapes){
+          const o=shiftFor(this.edits.nodes,key);
+          include(n.x+o.x-n.w/2,n.y+o.y-n.h/2,n.x+o.x+n.w/2,n.y+o.y+n.h/2);
+        }
+        for(const e of this.edges.values()){
+          const b=e.path.getBBox();include(b.x,b.y,b.x+b.width,b.y+b.height);
+        }
+        left-=24;top-=24;right+=24;bottom+=24;
+      }
+      this.bounds={w:right-left,h:bottom-top};this.scale=1;this.autoFit=true;
+      this.cx=(left+right)/2;this.cy=(top+bottom)/2;this.updateView();
     }
     updateView() {
       const w=this.bounds.w/this.scale,h=this.bounds.h/this.scale;
-      const clamp=(v,min,max)=>Math.min(Math.max(v,min),max);
-      this.cx=clamp(this.cx,w/2,this.bounds.w-w/2);
-      this.cy=clamp(this.cy,h/2,this.bounds.h-h/2);
       this.svg.setAttribute("viewBox",[this.cx-w/2,this.cy-h/2,w,h].map(v=>v.toFixed(3)).join(" "));
       this.svg.classList.toggle("mg-zoomed",this.scale>1.001);
       this.svg.dispatchEvent(new CustomEvent("methodgraphview",{detail:{scale:this.scale}}));
     }
     zoom(factor,anchor) {
       if(!this.bounds)return;
-      const next=Math.max(1,Math.min(7,this.scale*factor));
+      const next=Math.max(.2,Math.min(12,this.scale*factor));
       if(anchor){
         const ratio=this.scale/next;
         this.cx=anchor.x+(this.cx-anchor.x)*ratio;
         this.cy=anchor.y+(this.cy-anchor.y)*ratio;
       }
-      this.scale=next;this.updateView();
+      this.scale=next;this.autoFit=false;this.updateView();
     }
     point(e) {
       const transform=this.svg.getScreenCTM();
@@ -446,9 +515,10 @@
       return point.matrixTransform(transform.inverse());
     }
     installInputs() {
-      const item=".mg-association,.mg-node";
+      const item=itemSelector;
       const active=n=>{
         if(n.classList.contains("mg-association"))this.onRelation(this.associations.get(n.dataset.key));
+        else if(n.classList.contains("mg-hierarchy")){const child=this.edges.get(n.dataset.key).b;this.onSelect(child.kind,child.id);}
         else this.onSelect(n.dataset.kind,n.dataset.id);
       };
       let moved=false,drag=null,pinch=null;
@@ -468,7 +538,20 @@
         const n=e.target.closest(item);
         if(n && (e.key==="Enter" || e.key===" ")) {e.preventDefault();active(n);return;}
         if(!this.bounds)return;
-        const step=(e.shiftKey ? .3 : .1)/this.scale;
+        const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+        if(n && e.shiftKey && dirs[e.key]) {
+          e.preventDefault();
+          const dist=(e.altKey?1:8)/this.scale, [dx,dy]=dirs[e.key].map(v=>v*dist);
+          if(n.classList.contains("mg-node")){
+            const key=n.dataset.kind+":"+n.dataset.id,p=shiftFor(this.edits.nodes,key);
+            this.moveNode(key,p.x+dx,p.y+dy);
+          } else {
+            const edge=this.edges.get(n.dataset.key),p=this.prepareBend(edge,null);
+            this.moveBend(edge,p.t,p.x+dx,p.y+dy);
+          }
+          this.autoFit=false;this.persist();return;
+        }
+        const step=.1/this.scale;
         const actions={
           "+":()=>this.zoom(1.25),"=":()=>this.zoom(1.25),"-":()=>this.zoom(.8),"0":()=>this.fit(),Home:()=>this.fit(),
           ArrowLeft:()=>{this.cx-=this.bounds.w*step;this.updateView();},
@@ -476,7 +559,7 @@
           ArrowUp:()=>{this.cy-=this.bounds.h*step;this.updateView();},
           ArrowDown:()=>{this.cy+=this.bounds.h*step;this.updateView();}
         };
-        if(actions[e.key]){e.preventDefault();actions[e.key]();}
+        if(actions[e.key]){e.preventDefault();if(dirs[e.key])this.autoFit=false;actions[e.key]();}
       });
       this.svg.addEventListener("wheel",e=>{
         if(!this.bounds || !e.deltaY)return;
@@ -488,8 +571,15 @@
         pointers.set(e.pointerId,e);
         if(pointers.size===1){
           moved=false;
-          drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,origin:this.point(e)};
+          const target=e.target.closest(item), origin=this.point(e);
+          drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,origin};
+          if(target?.classList.contains("mg-node")){
+            drag.node=target.dataset.kind+":"+target.dataset.id;drag.initial=shiftFor(this.edits.nodes,drag.node);
+          } else if(target) {
+            drag.edge=this.edges.get(target.dataset.key);drag.bend=this.prepareBend(drag.edge,origin);
+          }
         } else if(pointers.size===2){
+          if(moved && (drag?.node || drag?.edge))this.persist();
           const pair=[...pointers.values()];
           pinch={distance:distance(pair),anchor:this.point(center(pair)),scale:this.scale};
           drag=null;moved=true;
@@ -509,14 +599,18 @@
           if(!moved){
             moved=true;this.svg.classList.add("mg-dragging");this.svg.setPointerCapture(e.pointerId);
           }
-          const here=this.point(e);this.cx+=drag.origin.x-here.x;this.cy+=drag.origin.y-here.y;this.updateView();
+          this.autoFit=false;
+          const here=this.point(e),dx=here.x-drag.origin.x,dy=here.y-drag.origin.y;
+          if(drag.node)this.moveNode(drag.node,drag.initial.x+dx,drag.initial.y+dy);
+          else if(drag.edge)this.moveBend(drag.edge,drag.bend.t,drag.bend.x+dx,drag.bend.y+dy);
+          else {this.cx-=dx;this.cy-=dy;this.updateView();}
         }
       });
       const stop=e=>{
         pointers.delete(e.pointerId);
         if(this.svg.hasPointerCapture(e.pointerId))this.svg.releasePointerCapture(e.pointerId);
         if(pointers.size<2)pinch=null;
-        if(drag?.pointer===e.pointerId)drag=null;
+        if(drag?.pointer===e.pointerId){if(moved && (drag.node||drag.edge))this.persist();drag=null;}
         if(!pointers.size)this.svg.classList.remove("mg-dragging");
       };
       this.svg.addEventListener("pointerup",stop);
