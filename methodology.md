@@ -1,10 +1,10 @@
 # 检索与证据判读 · Search and interpretation of evidence
 
-**检索截止日为 2026-12-07。** 本图谱按三个连续的决定选择公开文献：如何在接近时确认操作部位，如何为具体抓取动作选择作业位姿，以及如何在执行中协调机体、机械臂并纠正偏差。同一问题可以有多种技术路线，收录数量仅描述本图谱的选择范围。
+**文献检索截至 2026 年 12 月 7 日。图谱结构于 12 月 8 日更新。** 总问题是低空作业机器人的机臂协同抓取。图谱用三个分支组织研究证据，分别对应操作部位定位、作业位姿选择和机臂动作分配。文献覆盖范围由各条记录的来源、装置与实际评价指标界定。
 
-**Search cutoff, 7 December 2026.** This selective atlas follows three decisions during aerial manipulation. Which part should the tool act on? Where can the base and arm execute the intended grasp? How can the system coordinate and correct their motion as the task unfolds? The record counts describe the coverage of this collection.
+**The literature search closed on 7 December 2026. The graph structure was revised on 8 December.** The central question concerns coordinated grasping by a multirotor and an articulated arm. Its three branches organize evidence on grasp-site localization, working-pose selection and base–arm motion allocation. The source, embodiment and evaluation measures determine the scope of each paper record.
 
-[本版说明 / Overview](README.md) · [三问与对照实验 / Questions and comparisons](questions.md) · [文献索引 / Paper index](papers.md) · [结构化证据 / Evidence CSV](evidence.csv)
+[打开交互图谱 / Explore the atlas](https://lianyi233.github.io/paper-reading/) · [本版说明 / Overview](README.md) · [三问与对照实验 / Questions and experiments](questions.md) · [文献索引 / Paper index](papers.md) · [结构化证据 / Evidence CSV](evidence.csv)
 
 ## 检索与纳入 · Search and selection
 
@@ -14,7 +14,7 @@
 |---|---|---|
 | Q1 飞行接近中操作部位的逐级定位 / Part localization during approach | 单木树冠、冠层取样、目标与部位关联、尺度变化、多视角定位、遮挡重观测、末端视觉伺服 | individual crown, canopy sampling, object-to-part association, scale change, multiview localization, occlusion, visual servoing |
 | Q2 抓取动作约束下的作业位姿选择 / Working poses for the grasp action | 抓取方向、预抓取位姿、进退路径、移动基座、机臂构型、关节限位、扫掠净空 | grasp direction, pregrasp pose, approach and retreat, floating base, whole-body configuration, joint limits, swept-volume clearance |
-| Q3 连续操作中的机臂协同与在线纠偏 / Coordination and correction during execution | 全身控制、机臂分工、阶段切换、执行进度、视觉或接触反馈、带载跟踪、失败恢复 | whole-body control, base–arm coordination, phase transition, measured progress, visual or contact feedback, payload tracking, recovery |
+| Q3 抓取过程中的机臂协同与动作分配 / Coordination and motion allocation between the aerial base and arm during grasping | 全身控制、机臂分工、阶段切换、执行进度、视觉或接触反馈、带载跟踪、失败恢复 | whole-body control, base–arm coordination, phase transition, measured progress, visual or contact feedback, payload tracking, recovery |
 
 ## 证据适用到哪一步 · Reading the experimental evidence
 
@@ -30,13 +30,13 @@
 
 1. **Q1 的评价单位是操作部位。** 候选物体识别、同一部位跨视角关联和近距三维定位可分别记录；按接近距离和遮挡程度统计误关联、定位误差、重新找到正确部位所需时间。若部位会摆动，还应记录采样时刻和参照坐标系。Gravel 与 Charron 的研究可用于核对树冠与实际样本间的对应关系。 / **Q1 uses the interaction part as the unit of evaluation.** Score object selection, cross-view part association and near-field 3D localization separately. Report identity errors, position error and time to reacquire the correct part by distance and occlusion. Timestamp moving targets and specify the reference frame. Crown-sampling studies illustrate how the image and physical sample are paired. [Gravel et al.](https://doi.org/10.1080/07038992.2025.2608440) · [Charron et al.](https://doi.org/10.1139/juvs-2020-0005)
 2. **Q2 要检验候选位姿是否允许完整抓取。** 在相同目标、夹具和动作规则下，对照仅检查终点可达与同时检查接近方向、闭合空间和撤出路径的选择方法。分别记录误判可行、最小全机净空以及实际完成抓取和撤出的比例。若只测试静态构型，就保留这一条件。 / **Q2 tests whether a candidate pose admits the entire grasp.** For the same target, tool and grasp sequence, compare endpoint reachability with checks on approach direction, finger closure and withdrawal. Record false feasible decisions, minimum whole-body clearance and completed grasp-and-retreat trials. Identify experiments that test only a static configuration. [Zhang et al.](https://doi.org/10.1109/TMECH.2025.3550562)
-3. **Q3 要确定偏差何时出现、动作如何修正、后续阶段是否完成。** 同一初始条件下对照预定序列、局部机臂纠偏及允许重新观测或换位的策略。用独立信号标记对准、接触、抓稳、提离或释放事件，分别记录误差、反应时延、恢复及整项任务结果。参数估计的上升时间、全程高度 RMS 误差、整项成功率都有各自的观测对象和时间范围。 / **Q3 tests when an error appears, how the system responds and whether it can continue.** From matched initial conditions, compare a fixed sequence, local correction, and a policy that can reobserve or reposition. Mark alignment, contact, secure grasp, lift and release with independent evidence where available. Record error, response time, recovery and mission completion. Parameter-estimate rise time, whole-run altitude RMS error and task success each describe a different observation and time window. [Baraban et al.](https://doi.org/10.23919/ACC45564.2020.9147517) · [Yadav et al.](https://doi.org/10.1109/TMECH.2024.3457806)
+3. **Q3 检验各阶段怎样分配机体与机械臂动作。** 令末端初始位姿与偏差相同，改变机体停位及手臂剩余行程。比较固定分工与依据观测可信度、方向余量选择动臂、移机或联动的策略，在视野受限时加入重新观测。分别统计对准、闭合、抓稳和提离是否完成、各自运动量及完成时间。接触和载荷改变是检验分工能否随物理条件调整的两种情形。 / **Q3 tests how to allocate base and arm motion at each stage of a grasp.** Match the initial tool pose and error, and vary the base pose and remaining arm range. Compare fixed allocation with choosing arm motion, base repositioning or coordinated motion using observation confidence and directional margins. Include a new view when visibility is poor. Record movement of each subsystem, completion time and success at alignment, closure, secure grasp and lift. Contact and payload changes provide two conditions for testing how allocation adapts. [Baraban et al.](https://doi.org/10.23919/ACC45564.2020.9147517) · [Yadav et al.](https://doi.org/10.1109/TMECH.2024.3457806)
 
-这些对照与指标是图谱提出的实验设计。论文条目中的实测数字保留原论文的比较条件、单位及场景。主题连线表达编辑归纳的研究联系，科学问题间的箭头表达相邻决策所用的信息，例如部位定位、作业位姿与执行反馈。 / The comparisons above are proposed diagnostic tests. Quantitative findings in paper records retain their original conditions, units and settings. Topic edges express editorial associations. Arrows between research questions show the information used by the next decision, such as the localized part, working pose or execution feedback.
+这些对照与指标是图谱提出的实验设计。论文条目中的实测数字保留原论文的比较条件、单位及场景。图谱中从总问题到三问的分支表示研究内容的划分。实际执行时，第一问给出定位误差，第二问给出沿动作方向的余量，第三问用两者决定机体和机械臂如何配合。主题间的关联由编者归纳。 / The comparisons above are proposed experiments. Numerical findings retain the original conditions, units and settings. Branches from the central question identify its three research components. In execution, Q1 supplies localization uncertainty and Q2 supplies directional adjustment margins. Q3 uses both to allocate base and arm motion. Topic links are editorial associations.
 
 ## 数据与版本 · Data and versions
 
-`type` 标明发表阶段，`scope` 标记直接空中操作、邻域证据或可迁移方法。`boundaryKind` 区分作者明确报告的限制与编辑从装置、观测或评价范围作出的判断。`checked` 记录核对日期。四条新增记录为 HUGE-Bench、AIR-VLA+、AeroManip-VLA 和 Weixiang Guo 等的跨点空中操作研究。 / The fields `type`, `scope`, `boundaryKind` and `checked` identify publication category, relevance, attribution of the stated limit and verification date. This revision adds HUGE-Bench, AIR-VLA+, AeroManip-VLA and the scene-scale aerial manipulation study by Weixiang Guo and colleagues. [主数据 / Primary data](data.json) · [上一版固定快照 / Previous edition](https://github.com/LianYi233/paper-reading/tree/b1331f46b397d6a45b7de7e003d7e7e0bbf9a3af)
+`type` 标明发表阶段，`scope` 标记直接空中操作、邻域证据或可迁移方法。`boundaryKind` 区分作者明确报告的限制与编辑从装置、观测或评价范围作出的判断。`checked` 记录核对日期。12 月 7 日收录的四条新增记录为 HUGE-Bench、AIR-VLA+、AeroManip-VLA 和 Weixiang Guo 等的跨点空中操作研究。 / The fields `type`, `scope`, `boundaryKind` and `checked` identify publication category, relevance, attribution of the stated limit and verification date. The 7 December literature update added HUGE-Bench, AIR-VLA+, AeroManip-VLA and the scene-scale aerial manipulation study by Weixiang Guo and colleagues. [主数据 / Primary data](data.json) · [12 月 7 日文献快照 / 7 December edition](https://github.com/LianYi233/paper-reading/tree/7af236b712f6a401b9fc7b9b04e924230099811d)
 
 修改记录时，核对原始出处、实验装置、结果与边界，并使中英文保留相同的实验条件与单位。修改主数据后，在仓库根目录重建导出并校验。 / When revising a record, check the primary source, apparatus, findings and limits. Preserve the same conditions and units in both languages. Rebuild and validate the exports from the repository root.
 

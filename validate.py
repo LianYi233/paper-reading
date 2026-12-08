@@ -80,6 +80,10 @@ def validate(data):
     groups, topics, questions, papers = (
         by_id(data[name], name) for name in ('groups', 'topics', 'questions', 'papers')
     )
+    core = data['centralQuestion']
+    require_text(core, 'id zh en descZh descEn', 'overarching question')
+    require(core['id'] == 'core' and core['id'] not in questions and core['id'] not in topics,
+            'Use a unique root node for the overarching question')
     require(tuple(questions) == QUESTION_ORDER, 'Expected the progression q1, q2, q3 in order')
     require(len(groups) == len(questions), 'Each question needs its own stage')
     for group in groups.values():
@@ -118,8 +122,8 @@ def validate(data):
         require(question['group'] in groups, f'{key}: unknown stage {question["group"]}')
         group_order.append(question['group'])
         check_refs(question, 'topics', topics, key)
-        require(any(topics[topic]['group'] == question['group'] for topic in question['topics']),
-                f'{key}: include a topic from its own stage')
+        require(all(topics[topic]['group'] == question['group'] for topic in question['topics']),
+                f'{key}: each topic branch must belong to its parent question')
         question_topics.update(question['topics'])
         check_refs(question, 'papers', papers, key)
         blocks = question['evidenceBlocks']
@@ -178,9 +182,14 @@ def question_membership(questions, topics, papers):
 
 
 def render_questions(data, questions, topics, papers):
-    lines = ['# 三个递进的研究问题 / Three linked research questions', '',
+    core = data['centralQuestion']
+    lines = [f'# {core["zh"]} / {core["en"]}', '', core['descZh'], '', core['descEn'], '',
+             '## 三个研究分支 / Three research branches', '']
+    for key, q in questions.items():
+        lines.append(f'- {link(q["zh"] + " / " + q["en"], "#question-" + key)}')
+    lines.extend(['',
              '## 阶段之间传递的信息 / Information passed between stages', '',
-             '| 上游 / From | 下游 / To | 传递内容 / Handoff |', '| --- | --- | --- |']
+             '| 上游 / From | 下游 / To | 传递内容 / Handoff |', '| --- | --- | --- |'])
     for handoff in data['handoffs']:
         a, b = questions[handoff['a']], questions[handoff['b']]
         value = table_text(f'{handoff["zh"]} / {handoff["en"]}')

@@ -1,4 +1,14 @@
-# 三个递进的研究问题 / Three linked research questions
+# 低空作业机器人的机臂协同抓取 / Coordinated aerial grasping
+
+从空中发现目标到近处抓取，机器人怎样找准夹持部位、选好作业位姿，并协调机身与机械臂完成夹持和提离？
+
+As an aerial robot approaches a target seen from above, how can it locate the grasp site, choose a working pose, and coordinate its base and arm to grasp and lift the target?
+
+## 三个研究分支 / Three research branches
+
+- [飞行接近中操作部位的逐级定位 / Coarse-to-fine localization of the grasp site during aerial approach](#question-q1)
+- [抓取动作约束下的作业位姿选择 / Choosing working poses for a constrained grasp sequence](#question-q2)
+- [抓取过程中的机臂协同与动作分配 / Base–arm coordination and motion allocation during grasping](#question-q3)
 
 ## 阶段之间传递的信息 / Information passed between stages
 
@@ -117,7 +127,7 @@ AeroGrab filters multiview grasps using inverse kinematics and whole-body collis
 
 文献 / Sources · [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](https://aerograb.github.io/) · [Whole-Body Integrated Motion Planning for Aerial Manipulators](https://doi.org/10.1109/TRO.2025.3626619) · [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](https://arxiv.org/abs/2609.39670)
 
-Lee 等在特定推力分配的侧向悬停中观察到个别旋翼接近饱和。Tognon 等在管道检测仿真中把动力学跟踪加入路径评价。拟在同一抓点实测初始余量与后续纠偏范围的关系，并记录限制来自关节、整机净空还是推力。
+Lee 等在特定推力分配的侧向悬停中观察到个别旋翼接近饱和。Tognon 等在管道检测仿真中把动力学跟踪加入路径评价。拟在同一抓点实测初始余量与后续动作的可调整范围的关系，并记录限制来自关节、整机净空还是推力。
 
 Lee et al. report near-saturation of individual rotors in sideways hover under a particular allocation. Tognon et al. include dynamic tracking in simulated pipe-inspection planning. Paired trials at one grasp site can test how initial margins predict later correction and identify the limiting joint, clearance or thrust constraint.
 
@@ -149,35 +159,35 @@ Hold initial tool pose, grasp site and withdrawal trajectory fixed while varying
 
 <a id="question-q3"></a>
 
-## Q3 · 连续操作中的机臂协同与在线纠偏 / Base–arm coordination and online correction during sequential manipulation
+## Q3 · 抓取过程中的机臂协同与动作分配 / Base–arm coordination and motion allocation during grasping
 
-**从对准到夹持、提离，手和目标越错越开时，什么时候动臂、动机身或一起动，什么时候该重新看一眼？**
+**从对准、合爪到提离，什么时候只需动臂，什么时候要移动机身，什么时候两者要一起动？**
 
-**As the gripper drifts off target during alignment, grasping or withdrawal, when should the arm move, the base move, both move, or a new view be acquired?**
+**From alignment and closure to lift, when should the arm move alone, the aircraft reposition, or both move together?**
 
 ### 待检验的假设 / Hypothesis
 
-相同的末端偏差，出现在微屈的手臂和将近伸直的手臂上，单独动臂可修正的范围不同。移动机身又会改变视角与整机净空。拟检验偏差的方向、目标定位可信度及剩余作业余量能否共同解释哪种纠偏动作能完成当前步骤。
+机械臂微屈和接近伸直时，夹爪可能位于同一点，但向目标方向可再伸出的距离不同。移动机身可以改变臂的工作空间，也会改变视角与净空。拟检验操作阶段、目标定位可信度与沿动作方向的剩余余量，能否预测哪种机臂分工可以完成对准、夹持或提离。
 
-For the same tool error, a bent arm and a nearly extended arm have different ranges of arm-only correction. Repositioning the aircraft also changes the viewing geometry and clearance. Test whether error direction, localization confidence and remaining margins jointly predict which correction completes the current step.
+A bent and a nearly extended arm can place the gripper at the same point yet have different ranges of further motion toward the target. Repositioning the aircraft changes the arm workspace, the view and the clearance. Test whether the task phase, localization confidence and remaining directional margins predict which allocation of base and arm motion can complete alignment, grasp or lift.
 
 ### 输出 / Output
 
-按偏差、观测可信度和剩余余量选择纠偏动作
+各抓取阶段的机身与机械臂动作，以及切换分工的条件
 
-A correction choice based on error, observation reliability and remaining margins
+Base and arm actions for each grasp phase and conditions for switching between them
 
 ### 研究范围 / Scope
 
-从第二问给出的构型和余量出发，沿用同一对准、夹持、提离序列。覆盖接触前的目标偏移或遮挡，以及夹持后的接触或载荷变化。保持飞控内环、关节伺服和任务公差一致。
+从第二问给出的作业位姿出发，研究同一次抓取从对准到提离的机臂分工。用目标偏移、短时遮挡和抓后载荷变化分别改变观测条件或可用动作范围。保持飞控内环、关节伺服和任务公差一致。
 
-Start with a configuration and margins from Q2. Reuse the same alignment, grasp and withdrawal sequence. Include pre-contact displacement or occlusion and a post-closure change in contact or payload. Hold flight and joint controllers and task tolerances fixed.
+Start from the working pose chosen in Q2 and study motion allocation from alignment to lift within a single grasp. Use target displacement, temporary occlusion and payload changes after pickup to vary observations or the available motion range. Keep flight and joint controllers and task tolerances fixed.
 
 ### 文献证据 / Evidence from the literature
 
-Flying Hand 用末端任务指令与全身预测控制配合完成多类操作。Guo 等用实测执行进度对齐异步生成的动作，并开展仿真和实机验证。两者为连续执行提供直接对照；本问题进一步测量在给定偏差下各类纠偏动作的可恢复范围。
+Flying Hand 以末端任务指令和全身预测控制完成多类操作。Guo 等用实测执行进度对齐异步生成的机臂动作，在仿真和真机开展验证。可以据此设置两类基线，比较不同阶段、不同运动余量下机臂分工与抓取结果的关系。
 
-Flying Hand pairs task-space commands with whole-body predictive control across several tasks. Guo et al. align asynchronous actions with measured progress and evaluate the system in simulation and on hardware. These provide baselines for sequential execution. Here the comparison concerns the recoverable range of each correction at a given error.
+Flying Hand pairs end-effector commands with whole-body predictive control. Guo et al. align asynchronously generated base and arm actions with measured execution progress and test them in simulation and on hardware. These approaches provide baselines for comparing how motion allocation affects grasp success as the phase and available motion range change.
 
 文献 / Sources · [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](https://arxiv.org/abs/2504.10334) · [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](https://arxiv.org/abs/2609.39670)
 
@@ -187,25 +197,25 @@ AIR-VLA+ uses separate arm and base decoders and stage-adaptive base actions on 
 
 文献 / Sources · [AIR-VLA+: Decoupling Movement and Manipulation via Cascaded Dual-Action Decoders with Asymmetric MoE for Aerial Robots](https://arxiv.org/abs/2606.12859) · [Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](https://arxiv.org/abs/2610.12549)
 
-持续接触控制和载荷适应提供两类扰动对照。Liu 等在接触书写中同时跟踪末端运动和法向力；FlyAware 利用抓后反馈调整惯性参数；Tucker 等以载荷引导改进空中拾放。在相同低层控制下，可分别测量接触前目标偏移和抓后负载变化所需的机臂修正。
+持续接触控制和载荷适应提供两类扰动对照。Liu 等在接触书写中同时跟踪末端运动和法向力；FlyAware 利用抓后反馈调整惯性参数；Tucker 等以载荷引导改进空中拾放。在相同低层控制下，可分别测量接触前目标偏移和抓后负载变化对机身与手臂所需动作的影响。
 
-Liu et al. track tool motion and normal force during surface writing. FlyAware adapts to inertia using post-grasp feedback, and Tucker et al. use payload guidance for aerial pick-and-place. With matched low-level controllers, one can measure the base and arm corrections required for pre-contact target displacement and for post-grasp load changes.
+Liu et al. track tool motion and normal force during surface writing. FlyAware adapts to inertia using post-grasp feedback, and Tucker et al. use payload guidance for aerial pick-and-place. With matched low-level controllers, one can measure how pre-contact target displacement and post-grasp load changes affect the base and arm motions required.
 
 文献 / Sources · [Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](https://doi.org/10.1109/LRA.2026.3748692) · [FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](https://doi.org/10.1109/LRA.2026.3662562) · [π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](https://arxiv.org/abs/2603.25038)
 
 ### 诊断实验 / Diagnostic experiment
 
-分别改变偏差方向、大小以及初始余量，另设外观相似或短时遮挡引起的身份不确定条件。用配对试验实测单独动臂、移动机身、机臂联动或重观测后的结果，对比固定分工、仅按误差大小切换和按误差与余量选动作。记录每阶段恢复率、恢复时间、不必要重试和越界次数。
+在相同夹爪初始位姿下改变机身位置和机械臂伸展程度，按阶段配对比较只动臂、移动机身和机臂联动。改变目标偏移方向和大小，另设遮挡后的重新观测对照。比较固定分工、仅按偏差大小分工和依据阶段及方向余量分工的任务完成率、执行时间与约束越界次数。
 
-Vary error direction, magnitude and initial margin. Introduce similar neighbours or occlusion in separate identity-uncertainty trials. Use matched trials of arm-only, base-only and coordinated corrections and re-observation. Compare fixed allocation, an error-magnitude threshold, and selection using error and margins. Report recovery, time, unnecessary retries and constraint violations by phase.
+Match the initial gripper pose while varying base placement and arm extension. Compare arm-only motion, base repositioning and combined motion within each phase. Vary target displacement direction and magnitude, and test re-observation separately after occlusion. Compare fixed allocation, allocation by error magnitude, and allocation by phase and directional margin using task completion, execution time and constraint violations.
 
 ### 主题与观测指标 / Topics and observables
 
 | 主题 / Topic | 观测指标 / Observables |
 | --- | --- |
-| 连续动作中的相对偏差 / Relative error across the grasp sequence | 相对位姿误差、偏差检出延迟、误触发率 / Relative pose error, detection delay and false triggers |
-| 偏差方向与剩余调整能力 / Error direction and remaining correction capacity | 各方向可恢复偏差、关节或推力饱和时长 / Recoverable error by direction and duration of joint or thrust saturation |
-| 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation | 纠偏成功率、不必要重试率、恢复时间、最小净空 / Correction success, unnecessary retries, recovery time and minimum clearance |
+| 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift | 阶段判断准确率、提前合爪或提离的比例、阶段切换延迟 / Phase accuracy, premature closure or lift rate, and phase-transition delay |
+| 各阶段可用的机臂运动范围 / Available base and arm motion by phase | 分方向可用行程、最小净空、关节或推力饱和时长 / Available travel by direction, minimum clearance, and time at joint or thrust limits |
+| 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion | 分阶段完成率、动作耗时、最小净空、不必要的换位或重试次数 / Completion by phase, execution time, minimum clearance, and unnecessary repositioning or retries |
 
 ### 关联文献与适用范围 / Related papers and their boundaries
 

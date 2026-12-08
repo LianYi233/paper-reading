@@ -22,14 +22,21 @@ const secondary = n => alt(n.zh, n.en);
 const tField = (n, field) => tr(n[field + "Zh"], n[field + "En"]);
 const typeNames = { journal: ["期刊", "Journal"], conference: ["会议", "Conference"], preprint: ["预印本", "Preprint"], perspective: ["观点", "Perspective"] };
 const scopeNames = { aerial: ["空中操作", "Aerial manipulation"], transfer: ["迁移对照", "Transfer comparator"], adjacent: ["邻域对照", "Adjacent work"] };
-const W = 710, H = 620, NW = 309, NH = 46, QW = 245, QH = 103;
-const layoutKey = "uam-three-stage-layout-v3";
+const W = 876, H = 522, NW = 292, NH = 47, QW = 241, QH = 104, RW = 187, RH = 128;
+const layoutKey = "uam-root-and-branches-v1";
 let data, topics, groups, papers, questions;
 let positions = {}, defaults = {}, nodes = {}, links = [], clusters = {}, drag = null;
 const byId = items => Object.fromEntries(items.map(item => [item.id, item]));
 const handoffs = () => data.handoffs || [];
-const nodeSize = id => questions[id] ? [QW, QH] : [NW, NH];
-const searchIn = parts => !state.query || parts.join(" ").toLowerCase().includes(state.query.toLowerCase());
+const isCore = id => id === data.centralQuestion.id;
+const nodeSize = id => isCore(id) ? [RW, RH] : questions[id] ? [QW, QH] : [NW, NH];
+function searchIn(parts) {
+  const query = state.query.toLowerCase();
+  if (!query) return true;
+  const core = data.centralQuestion;
+  return [core.zh, core.en].some(label => label.toLowerCase() === query)
+    || parts.join(" ").toLowerCase().includes(query);
+}
 function matchedPapers() {
   return data.papers.filter(p =>
     (state.group === "all" || p.topics.some(id => topics[id].group === state.group)) &&
@@ -53,6 +60,7 @@ function visibleNodes(matches) {
       ...(q.evidenceBlocks || []).flatMap(block => [block.zh, block.en])];
     if ((canMatchText && searchIn(words)) || q.papers.some(id => matchingPapers.has(id)) || q.topics.some(id => ids.has(id))) ids.add(q.id);
   }
+  if (ids.size) ids.add(data.centralQuestion.id);
   return ids;
 }
 function questionNumber(id) { return data.questions.findIndex(q => q.id === id) + 1; }
@@ -63,10 +71,11 @@ function questionLabel(id) {
 function buildLayout() {
   let old = {};
   try { old = JSON.parse(localStorage.getItem(layoutKey) || "{}") || {}; } catch {}
+  defaults[data.centralQuestion.id] = { x: 10, y: (H - RH) / 2 };
   data.questions.forEach((q, index) => {
-    const top = 17 + index * 212;
-    defaults[q.id] = { x: 25, y: top + 34 };
-    q.topics.forEach((id, j) => { defaults[id] = { x: 360, y: top + 7 + j * 55 }; });
+    const top = 8 + index * 177;
+    defaults[q.id] = { x: 253, y: top + (152 - QH) / 2 };
+    q.topics.forEach((id, j) => { defaults[id] = { x: 562, y: top + j * 53 }; });
   });
   for (const [id, fallback] of Object.entries(defaults)) {
     const p = old[id];
@@ -98,25 +107,28 @@ function putLines(parent, lines, x, y, cls, lineHeight) {
   lines.forEach((line, i) => parent.append(svg("text", { x, y: y + i * lineHeight, class: cls }, line)));
 }
 function graphNode(n) {
-  const isQ = Boolean(questions[n.id]);
+  const core = isCore(n.id), isQ = Boolean(questions[n.id]);
   const [w, h] = nodeSize(n.id);
-  const group = groups[n.group];
-  const g = svg("g", { class: "node" + (isQ ? " question" : ""), tabindex: 0, role: "button",
-    "aria-label": (isQ ? questionLabel(n.id) + " · " : "") + primary(n), "data-node": n.id });
+  const color = core ? "#234856" : groups[n.group].color;
+  const prefix = core ? tr("总问题", "Overarching question") : isQ ? questionLabel(n.id) : "";
+  const g = svg("g", { class: "node" + (core ? " core" : isQ ? " question" : ""), tabindex: 0, role: "button",
+    "aria-label": (prefix ? prefix + " · " : "") + primary(n), "data-node": n.id });
   g.append(svg("title", {}, primary(n) + " / " + secondary(n)));
-  g.append(svg("rect", { class: "node-bg", width: w, height: h, stroke: group.color }));
-  g.append(svg("rect", { class: "bar", x: 1, y: 6, width: 4, height: h - 12, fill: group.color }));
-  if (isQ) {
-    g.append(svg("text", { x: 13, y: 18, class: "question-tag", fill: group.color }, questionLabel(n.id)));
-    const main = svgLines(primary(n), w - 34, "650 14px"), sub = svgLines(secondary(n), w - 34, "11px");
+  g.append(svg("rect", { class: "node-bg", width: w, height: h, stroke: color }));
+  if (!core) g.append(svg("rect", { class: "bar", x: 1, y: 6, width: 4, height: h - 12, fill: color }));
+  if (core || isQ) {
+    g.append(svg("text", { x: 13, y: 19, class: "question-tag", fill: core ? "#b7dfdc" : color }, prefix));
+    const main = svgLines(primary(n), w - 28, core ? "650 15px" : "650 14px"), sub = svgLines(secondary(n), w - 28, "11px");
     putLines(g, main, 13, 40, "node-label", 16);
     putLines(g, sub, 13, 42 + main.length * 16, "node-alt", 13);
   } else {
-    const lines = svgLines(primary(n), w - 54, "650 13px");
-    putLines(g, lines, 13, lines.length > 1 ? 14 : 19, "node-label", 13);
-    g.append(svg("text", { x: 13, y: 36, class: "node-alt" }, secondary(n)));
-    g.append(svg("circle", { cx: w - 19, cy: 21, r: 12, fill: group.color, "fill-opacity": .13 }));
-    g.append(svg("text", { x: w - 19, y: 21, class: "count-text", fill: group.color }, data.papers.filter(p => p.topics.includes(n.id)).length));
+    const lines = svgLines(primary(n), w - 50, "650 13px");
+    const sub = svgLines(secondary(n), w - 50, "10px");
+    const y = lines.length + sub.length > 2 ? 13 : 20;
+    putLines(g, lines, 13, y, "node-label", 13);
+    putLines(g, sub, 13, y + lines.length * 13 + 1, "node-alt", 11);
+    g.append(svg("circle", { cx: w - 19, cy: 23, r: 12, fill: color, "fill-opacity": .13 }));
+    g.append(svg("text", { x: w - 19, y: 23, class: "count-text", fill: color }, data.papers.filter(p => p.topics.includes(n.id)).length));
   }
   g.addEventListener("pointerdown", e => {
     if (e.button !== 0) return;
@@ -133,41 +145,36 @@ function drawGraph() {
   const cl = $("clusters"), edgeLayer = $("links"), nl = $("nodes");
   cl.replaceChildren(); edgeLayer.replaceChildren(); nl.replaceChildren();
   data.questions.forEach((q, i) => {
-    const cluster = svg("rect", { x: 10, y: 17 + i * 212, width: 686, height: 172, rx: 13, class: "stage-cluster" });
+    const cluster = svg("rect", { x: 244, y: 3 + i * 177, width: 620, height: 163, rx: 11, class: "stage-cluster" });
     cl.append(cluster);
     clusters[q.group] = cluster;
   });
   const edges = [
+    ...data.questions.map(q => ({ a: data.centralQuestion.id, b: q.id, kind: "branch" })),
     ...data.questions.flatMap(q => q.topics.map(id => ({ a: q.id, b: id, kind: "membership" }))),
     ...data.edges.map(e => ({ ...e, kind: "theme" })),
     ...handoffs().map(e => ({ ...e, kind: "handoff" }))
   ];
   edges.forEach(e => {
     const path = svg("path", { class: "edge " + e.kind, "marker-end": e.kind === "handoff" ? "url(#handoff-arrow)" : e.kind === "theme" ? "url(#arrow)" : "" });
+    if (e.kind === "branch") path.style.stroke = groups[questions[e.b].group].color;
     if (e.zh) path.append(svg("title", {}, tr(e.zh, e.en)));
     edgeLayer.append(path);
-    let label = null;
-    if (e.kind === "handoff") {
-      label = svg("text", { class: "handoff-label" }, tr(e.zh, e.en));
-      edgeLayer.append(label);
-    }
-    links.push({ e, path, label });
+    links.push({ e, path });
   });
-  for (const n of [...data.topics, ...data.questions]) { const g = graphNode(n); nl.append(g); nodes[n.id] = g; }
+  for (const n of [data.centralQuestion, ...data.questions, ...data.topics]) { const g = graphNode(n); nl.append(g); nodes[n.id] = g; }
   updateGeometry();
 }
 function updateGeometry() {
   for (const [id, g] of Object.entries(nodes)) g.setAttribute("transform", "translate(" + positions[id].x + " " + positions[id].y + ")");
-  for (const { e, path, label } of links) {
+  for (const { e, path } of links) {
     const a = positions[e.a], b = positions[e.b];
     const [aw, ah] = nodeSize(e.a), [bw, bh] = nodeSize(e.b);
     let d;
     if (e.kind === "handoff") {
       const x = a.x + 23, endX = b.x + 23, y = a.y + ah + 2, endY = b.y - 4, middle = (y + endY) / 2;
       d = 'M' + x + ',' + y + ' C' + x + ',' + middle + ' ' + endX + ',' + middle + ' ' + endX + ',' + endY;
-      label.setAttribute("x", (x + endX) / 2 + 12);
-      label.setAttribute("y", middle + 4);
-    } else if (e.kind === "membership") {
+    } else if (e.kind === "membership" || e.kind === "branch") {
       const sx = a.x + aw, sy = a.y + ah / 2, tx = b.x, ty = b.y + bh / 2, middle = (sx + tx) / 2;
       d = 'M' + sx + ',' + sy + ' C' + middle + ',' + sy + ' ' + middle + ',' + ty + ' ' + tx + ',' + ty;
     } else if (topics[e.a].group === topics[e.b].group || Math.abs(a.y - b.y) < 130) {
@@ -231,12 +238,14 @@ $("graph").addEventListener("wheel", e => {
 }, { passive: false });
 function highlight(matches, visible) {
   const related = new Set();
-  links.forEach(({ e, path, label }) => {
+  links.forEach(({ e, path }) => {
     const incident = e.a === state.selected || e.b === state.selected;
+    const show = e.kind === "handoff" ? $("show-handoffs").checked : e.kind !== "theme" || incident;
+    path.style.display = show ? "" : "none";
+    if (!show) return;
     if (incident) { related.add(e.a); related.add(e.b); }
     const dim = !visible.has(e.a) || !visible.has(e.b) || (state.selected && !incident);
     path.classList.toggle("highlight", incident); path.classList.toggle("dim", Boolean(dim));
-    if (label) label.classList.toggle("dim", Boolean(dim));
   });
   Object.entries(nodes).forEach(([id, n]) => {
     n.classList.toggle("dim", !visible.has(id) || Boolean(state.selected && state.selected !== id && !related.has(id)));
@@ -292,6 +301,11 @@ function paperList(root, ids) {
 }
 function renderMobile(visible) {
   const root = $("mobile-graph"); root.replaceChildren();
+  if (visible.has(data.centralQuestion.id)) {
+    const core = button("", "mobile-core", () => selectNode(data.centralQuestion.id));
+    core.append(el("span", "detail-kicker", tr("总问题", "Overarching question")), el("strong", "", primary(data.centralQuestion)));
+    core.setAttribute("aria-pressed", String(isCore(state.selected))); root.append(core);
+  }
   data.questions.forEach(q => {
     if (!visible.has(q.id)) return;
     const stage = el("section", "mobile-stage");
@@ -303,8 +317,6 @@ function renderMobile(visible) {
       choice.append(el("span", "n", count)); stage.append(choice);
     });
     root.append(stage);
-    const edge = handoffs().find(e => e.a === q.id && visible.has(e.b));
-    if (edge) root.append(el("p", "mobile-handoff", "↓ " + primary(edge)));
   });
   if (!root.childElementCount) root.append(el("p", "empty", tr("没有匹配节点。", "No matching nodes.")));
 }
@@ -331,20 +343,29 @@ function renderDetail(matches) {
   }
   const n = topics[state.selected] || questions[state.selected];
   if (!n) {
-    root.append(el("h2", "", tr("沿研究问题阅读", "Read by research question")));
     const visible = visibleNodes(matches);
+    if (!visible.size) {
+      root.append(el("p", "empty", tr("当前筛选条件下没有研究问题。", "No questions match these filters.")));
+      return;
+    }
+    if (isCore(state.selected)) {
+      root.append(el("p", "detail-kicker", tr("总问题", "Overarching question")), el("h2", "", primary(data.centralQuestion)),
+        el("p", "bodycopy", tField(data.centralQuestion, "desc")));
+    } else {
+      root.append(el("h2", "", tr("以枝果抓取为例", "A canopy grasping example")));
+    }
     for (const q of data.questions.filter(q => visible.has(q.id))) {
       const card = el("div", "guide-question");
       card.style.setProperty("--branch", groups[q.group].color);
       card.append(el("p", "detail-kicker", questionLabel(q.id)), button(primary(q), "title-link", () => selectNode(q.id)), el("p", "bodycopy", tField(q, "title")));
       root.append(card);
     }
-    if (!visible.size) root.append(el("p", "empty", tr("当前筛选条件下没有研究问题。", "No questions match these filters.")));
     return;
   }
   const isQ = Boolean(questions[n.id]);
   root.append(el("p", "detail-kicker", isQ ? questionLabel(n.id) : primary(groups[n.group])), el("h2", "", primary(n)), el("p", "alt", secondary(n)));
   if (isQ) {
+    root.append(button(tr("← 返回总问题", "← Overarching question"), "text-button", () => selectNode(data.centralQuestion.id)));
     root.append(el("p", "question-statement", tField(n, "title")));
     section(root, tr("工作假设", "Working hypothesis"), tField(n, "desc"));
     section(root, tr("研究范围", "Scope"), tField(n, "scope"));
@@ -403,7 +424,7 @@ function renderLists(matches, visible) {
 }
 function renderFilters() {
   const routes = $("routes"); routes.replaceChildren();
-  const all = { id: "all", zh: "全部阶段", en: "All stages", color: "#7a8d98" };
+  const all = { id: "all", zh: "全部分支", en: "All branches", color: "#7a8d98" };
   for (const g of [all, ...data.groups]) {
     const active = state.group === g.id;
     const btn = button("", "route" + (active ? " active" : ""), () => {
@@ -423,13 +444,13 @@ function renderFilters() {
   fill("type", Object.entries(typeNames).filter(([type]) => data.papers.some(p => p.type === type)).map(([type, name]) => [type, tr(...name)]));
 }
 const labels = {
-  language: ["English", "中文"], readlink: ["文献索引", "Literature index"], "intro-title": ["从空中寻找目标到协同抓取", "From aerial target search to coordinated grasping"],
-  "intro-desc": ["在接近中辨认操作部位，选择给后续动作留有余量的机位，协调机体与机械臂完成抓取和纠偏。", "Localize the grasp region during approach, choose a base pose with room for the next motion, and coordinate the base and arm to grasp and correct errors."],
+  language: ["English", "中文"], readlink: ["文献索引", "Literature index"],
   "tab-graph": ["研究图谱", "Knowledge graph"], "tab-papers": ["文献库", "Literature"], "tab-questions": ["科学问题", "Research questions"],
   "filter-title": ["探索图谱", "Explore atlas"], "search-label": ["关键词", "Keywords"], "year-label": ["年份", "Year"], "type-label": ["类型", "Type"],
-  "route-label": ["研究阶段", "Research stage"], clear: ["清除", "Clear"], "legend-title": ["图例", "Legend"],
-  "legend-1": ["传给下一问题的研究输出", "Output used by the next question"], "legend-2": ["研究主题之间的关联", "Relation between topics"], "legend-3": ["主题的文献数", "Papers on the topic"],
-  "graph-title": ["科学问题与研究主题", "Questions and research topics"], "graph-help": ["选择节点查看证据。可拖动节点或平移、缩放画布。", "Select a node for evidence. Drag to move nodes or pan, and scroll to zoom."],
+  "route-label": ["研究分支", "Research branches"], clear: ["清除", "Clear"], "legend-title": ["图例", "Legend"],
+  "legend-1": ["总问题的三个分支", "Branches of the overarching question"], "legend-2": ["分支下的研究主题", "Topics within a branch"], "legend-3": ["主题的文献数", "Papers on the topic"],
+  "graph-title": ["总问题与三个研究分支", "Overarching question and three branches"], "graph-help": ["选择科学问题或主题，查看实验和文献。", "Select a question or topic to explore its experiments and sources."],
+  "handoff-toggle-label": ["显示问题之间的衔接", "Show links between questions"],
   fit: ["适应", "Fit"], reset: ["重置", "Reset"], "papers-title": ["双语文献库", "Bilingual literature library"],
   "papers-help": ["选择论文查看研究方法、证据及实验边界。", "Select a paper for its methods, findings and experimental scope."],
   "questions-title": ["三个递进的科学问题", "Three connected research questions"], "questions-help": ["查看各问题的研究假设、验证方式和阶段输出。", "Explore the hypothesis, proposed experiment and output for each stage."],
@@ -440,10 +461,12 @@ function languageUI() {
   document.title = tField(data, "title"); $("title").textContent = document.title;
   $("subtitle").textContent = alt(data.titleZh, data.titleEn);
   for (const [id, pair] of Object.entries(labels)) $(id).textContent = tr(...pair);
+  $("intro-title").textContent = primary(data.centralQuestion);
+  $("intro-desc").textContent = tField(data.centralQuestion, "desc");
   $("updated").textContent = tr("更新 ", "Updated ") + data.updated;
   $("search").placeholder = tr("论文、主题、作者…", "Papers, topics, authors…");
   $("method").textContent = primary(data.methodology);
-  $("graph").setAttribute("aria-label", tr("科学问题与研究主题", "Research questions and topics"));
+  $("graph").setAttribute("aria-label", tr("一个总问题、三个科学问题及各自的研究主题", "An overarching question, three research questions and their topics"));
   $("sort").setAttribute("aria-label", tr("文献排序", "Sort papers"));
   for (const [i, pair] of [["最新优先", "Newest"], ["最早优先", "Oldest"], ["标题", "Title"]].entries()) $("sort").options[i].text = tr(...pair);
   for (const [id, pair] of Object.entries({ "zoom-in": ["放大", "Zoom in"], "zoom-out": ["缩小", "Zoom out"], fit: ["显示完整图谱", "Fit graph"], reset: ["恢复默认布局", "Reset layout"], expand: ["切换宽屏视图", "Toggle wide view"] })) {
@@ -459,9 +482,21 @@ function languageUI() {
 function refresh() {
   const matches = matchedPapers(), visible = visibleNodes(matches);
   highlight(matches, visible); renderMobile(visible); renderLists(matches, visible); renderDetail(matches);
+  const handoffList = $("handoff-list"); handoffList.replaceChildren();
+  const activeHandoffs = handoffs().filter(e => visible.has(e.a) && visible.has(e.b));
+  handoffList.hidden = !$("show-handoffs").checked || !activeHandoffs.length;
+  if (!handoffList.hidden) {
+    activeHandoffs.forEach(e => {
+      const item = el("li");
+      item.append(el("strong", "", "Q" + questionNumber(e.a) + " → Q" + questionNumber(e.b)), document.createTextNode(primary(e)));
+      handoffList.append(item);
+    });
+  }
 }
+$("show-handoffs").addEventListener("change", () => { if (data) refresh(); });
 function goTab(tab) {
   const returnToGraph = state.tab !== tab && tab === "graph"; state.tab = tab;
+  document.querySelector(".workspace").classList.toggle("graph-view", tab === "graph");
   for (const t of ["graph", "papers", "questions"]) {
     $(t + "-panel").hidden = t !== tab;
     $("tab-" + t).classList.toggle("active", t === tab);

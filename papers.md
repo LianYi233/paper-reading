@@ -1,14 +1,14 @@
 # 文献索引 / Literature index
 
-从同一次枝果取样中的三个判断组织文献：先从冠层找到具体夹持部位，再选可完成夹持与提离的机臂位姿，最后根据误差和剩余余量纠偏。问题间的箭头写明传递的量，主题连线表示编者归纳的关联。各问题的假设和试验设计供验证，论文卡片列出文献已演示的条件。
+总问题以一次低空抓取为例，引出三个可检验的问题。飞近时怎样认准夹持部位？机身与机械臂放在哪里才能完成夹持和提离？抓取各阶段应怎样分配机身与机械臂的动作？问题之间传递部位定位误差和作业位姿的方向余量。论文卡片列出已验证的条件，各问题另列研究假设与对照实验。
 
-The sources follow three decisions in one canopy-sampling sequence. Localize the grasp site, choose a base and arm pose for grasp and withdrawal, then correct errors using the remaining margins. Arrows between questions name the quantities carried forward. Topic links express editorial associations. Each question proposes a hypothesis and test. Paper records describe the conditions demonstrated in the source.
+The central question follows one aerial grasp. How can the robot localize the grasp site on approach? Which base and arm poses permit grasp and lift? How should base and arm motion be allocated in each phase? Localization uncertainty and the directional margins of a working pose link the three questions. Paper records specify the conditions tested. Each question sets out its hypotheses and comparisons.
 
 ## 按阶段查找 / Find papers by stage
 
 - [Q1](questions.md#question-q1) · 飞行接近中操作部位的逐级定位 / Coarse-to-fine localization of the grasp site during aerial approach
 - [Q2](questions.md#question-q2) · 抓取动作约束下的作业位姿选择 / Choosing working poses for a constrained grasp sequence
-- [Q3](questions.md#question-q3) · 连续操作中的机臂协同与在线纠偏 / Base–arm coordination and online correction during sequential manipulation
+- [Q3](questions.md#question-q3) · 抓取过程中的机臂协同与动作分配 / Base–arm coordination and motion allocation during grasping
 
 阶段包括主题归属与问题直接引用。直接引用另列，便于追溯问题中的论断。
 
@@ -148,7 +148,7 @@ Yuanzhu Zhan et al. · 2026 · arXiv:2609.30521
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `zhanwild`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 用室内示范学习末端轨迹，结合全身预测控制；部署到户外时用机载激光惯导，作者报告室内五次、户外三次插入试验均完成。
 
@@ -172,7 +172,7 @@ Zhan et al. · 2026 · IEEE ICRA
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `contactvio`
 
-主题 / Topics · 连续动作中的相对偏差 / Relative error across the grasp sequence
+主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
 
 接触一致性因子增强 VIO，视觉伺服与力—运动控制结合。
 
@@ -220,7 +220,7 @@ Rui Huang, Yanlin Mu, Lidong Li, Yucong Wang, Zichen Yan, Lin Zhao · 2026 · ar
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `aeromanipvla`
 
-主题 / Topics · 机身停位与整机净空 / Base placement and whole-body clearance · 连续动作中的相对偏差 / Relative error across the grasp sequence · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 机身停位与整机净空 / Base placement and whole-body clearance · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 并行仿真包含下置单自由度夹爪与前伸三自由度机械臂两种构型。强化学习策略和专家规则生成示范，覆盖开柜、抓取、飞行转运、放置等连续阶段。逐段标注物体脱落、意外接触和净空等事件，可定位多步任务从哪一环开始失败。
 
@@ -244,7 +244,7 @@ Jiacheng Liang, Hang Zhong, Yaonan Wang, Ge Chen, Zhixing Zhang, Bocheng Tian, H
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `q3-liang-2026`
 
-主题 / Topics · 连续动作中的相对偏差 / Relative error across the grasp sequence · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 全驱动平台搭载可调刚度的刚柔一体臂，用结构顺应性吸收接触扰动，复合控制器跟踪末端轨迹。作者报告实物导线抓取、风机叶片接触、轴孔插装和旋拧实验。
 
@@ -268,7 +268,7 @@ Jianli Sun et al. · 2026 · arXiv · Jun
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `airvlaplus`
 
-主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 连续动作中的相对偏差 / Relative error across the grasp sequence · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 在 AIR-VLA 仿真基准上，操作解码器先表征机械臂动作，飞行解码器再利用这一信息和夹爪与物体的视觉关系生成基座动作。模型联合预测机体、机械臂和夹爪的 12 维动作，综合平均得分为 48.0。
 
@@ -316,7 +316,7 @@ Wang et al. · 2026 · CoRL
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `ambench`
 
-主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 连续动作中的相对偏差 / Relative error across the grasp sequence · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 12类任务与独立可配的本体、控制、策略、扰动；用于系统级诊断。
 
@@ -364,7 +364,7 @@ Darwin Liu, Tamas Keviczky, Sihao Sun · 2026 · IEEE Robotics and Automation Le
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `incmpc`
 
-主题 / Topics · 连续动作中的相对偏差 / Relative error across the grasp sequence · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 四旋翼配单关节刚性臂，以非线性模型预测控制跟踪末端与法向力，用全身增量非线性动态逆补偿摩擦和气动扰动。真机在竖直与倾斜表面书写，改变参考力、摩擦与风扰，同时跟踪五个末端位姿分量与接触力。
 
@@ -388,7 +388,7 @@ Tariel Simonyan, Oleg Gasparyan · 2026 · Journal of Automation, Mobile Robotic
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `q3-simonyan-2026`
 
-主题 / Topics · 偏差方向与剩余调整能力 / Error direction and remaining correction capacity · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 对四旋翼两关节臂的构型、载荷质量与尺寸做离线聚类，各区间整定鲁棒 PD 增益，再在线插值。在数值仿真中检验了快速摆臂和载荷切换时的轨迹跟踪。
 
@@ -412,7 +412,7 @@ Jaewoo Lee et al. · 2026 · arXiv:2610.12549
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `flybycode`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 连续动作中的相对偏差 / Relative error across the grasp sequence
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
 
 在仿真中生成额外的观察或物理探测程序，检查执行结果和失败原因。将改进后的任务程序部署到真机，演示多阶段操作。
 
@@ -436,7 +436,7 @@ Ye et al. · 2026 · IEEE RA-L
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `flyaware`
 
-主题 / Topics · 偏差方向与剩余调整能力 / Error direction and remaining correction capacity · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 用抓前视觉先验和抓后传感反馈更新载荷相关惯性参数，按惯量调节控制增益；实机比较悬停、抓取与运输。
 
@@ -460,7 +460,7 @@ Weixiang Guo, Rui Jin et al. · 2026 · arXiv · Sep
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `wholebodyvla2026`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 机身停位与整机净空 / Base placement and whole-body clearance · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 机身停位与整机净空 / Base placement and whole-body clearance · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 场景图将语言指令对应到目标实例和可操作区域。局部 π₀.₅ 策略根据机身与腕部图像、本体状态和指令，同步输出机体三维位移、偏航偏移、三个臂关节目标与夹爪指令。轨迹优化器把预测转换为可执行运动，跨作业点取瓶浇花的真机试验成功 2/5 次。
 
@@ -484,7 +484,7 @@ Shlok Deshmukh, Javier Alonso-Mora, Sihao Sun · 2026 · IEEE ICRA
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `q3-deshmukh-2026`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 偏差方向与剩余调整能力 / Error direction and remaining correction capacity · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 学习策略协调四旋翼与差动两自由度臂。分别携带 50 g 与 140 g 时，两组各达到七个目标中的七个，末端平均位置误差分别约 10.0 cm 和 9.5 cm。另一实飞试验将 590 g 箱子水平推移 30 cm。
 
@@ -580,7 +580,7 @@ Zhichao Liu, Jingzong Zhou, Caio Mucchiani, Konstantinos Karydis · 2026 · Adva
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `avocado`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 可夹持部位与定位误差 / Grasp-site geometry and localization error · 抓取方向与后续动作 / Grasp direction and subsequent motion · 连续动作中的相对偏差 / Relative error across the grasp sequence
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 可夹持部位与定位误差 / Grasp-site geometry and localization error · 抓取方向与后续动作 / Grasp direction and subsequent motion · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
 
 由视觉估计牛油果位姿，以固定偏移推算果梗抓取点，一臂固定果梗、另一臂抓住并旋转果实。作者分别测试子系统和整机。
 
@@ -652,7 +652,7 @@ Tucker et al. · 2026 · arXiv · Mar
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `pifly`
 
-主题 / Topics · 偏差方向与剩余调整能力 / Error direction and remaining correction capacity · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 作者发现视觉表征可迁移但控制动力学不同；载荷约束引导流匹配采样。
 
@@ -748,7 +748,7 @@ Antonio González-Morgado et al. · 2025 · IEEE/ASME Transactions on Mechatroni
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `shaking`
 
-主题 / Topics · 连续动作中的相对偏差 / Relative error across the grasp sequence
+主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
 
 抓住树体后施加自激振动，研究抓点和控制增益怎样改变振幅和频率，并与单自由度近似模型比较。
 
@@ -772,7 +772,7 @@ Sato et al. · 2025 · Sensors
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `proximity`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 连续动作中的相对偏差 / Relative error across the grasp sequence
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
 
 跟踪/深度相机和接近觉支持目标接近、抓取。
 
@@ -796,7 +796,7 @@ He et al. · 2025 · RSS
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `flyinghand`
 
-主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 末端中心接口与全身 MPC 分离任务策略和本体控制。
 
@@ -820,7 +820,7 @@ Rishabh Dev Yadav, Swati Dantu, Wei Pan, Sihao Sun, Spandan Roy, Simone Baldi ·
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `q3-yadav-2025`
 
-主题 / Topics · 连续动作中的相对偏差 / Relative error across the grasp sequence · 偏差方向与剩余调整能力 / Error direction and remaining correction capacity · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 约 2.2 kg 的四旋翼和两关节臂拾取约 0.2 kg 物体，运输中把臂摆向另一侧，释放后返回。全过程高度跟踪 RMS 误差为 0.09 m，两种自适应滑模基线为 0.22 m 和 0.31 m。
 
@@ -844,7 +844,7 @@ Huang et al. · 2025 · arXiv · Jul
 
 预印本 / Preprint · 可迁移方法 / Transfer method · ID `tactilevla`
 
-主题 / Topics · 连续动作中的相对偏差 / Relative error across the grasp sequence
+主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
 
 融合触觉推理与位置—力混合控制。
 
@@ -892,7 +892,7 @@ Daniel R. McArthur, Jonathon E. Slightam, Steven J. Spencer, Stephen P. Buerger 
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `q3-mcarthur-2024`
 
-主题 / Topics · 连续动作中的相对偏差 / Relative error across the grasp sequence · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 四旋翼采用导纳控制，可反驱的两关节臂采用阻抗控制，二者共享力激励。真机连续五次接触并离开白板，还能持续滑动完成画框和擦拭。臂根和末端均装有力/力矩传感器。
 
@@ -988,7 +988,7 @@ Ollero et al. · 2022 · IEEE Transactions on Robotics
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `am-survey`
 
-主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 综述飞行操作本体、感知、规划和控制演进。
 
@@ -1036,7 +1036,7 @@ Hyeonbeom Lee, Uikyum Kim · 2021 · Sensors
 
 期刊 / Journal · 相关领域 / Adjacent work · ID `q3-lee-kim-2021`
 
-主题 / Topics · 偏差方向与剩余调整能力 / Error direction and remaining correction capacity
+主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase
 
 多个带两自由度臂的飞行器协同搬运同一非均匀物体，估计末端之间的相对位置、共同载荷质量及其质心偏移。作者在含噪仿真中报告，质量估计误差比一阶动量基线低 60%。
 
@@ -1060,7 +1060,7 @@ Gabriel Baraban, Matthew Sheckells, Soowon Kim, Marin Kobilarov · 2020 · Ameri
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `q3-baraban-2020`
 
-主题 / Topics · 偏差方向与剩余调整能力 / Error direction and remaining correction capacity · 动臂、动机、联动与重新观测 / Arm, base, coordinated motion and re-observation
+主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
 
 四旋翼配两自由度磁吸臂，在动捕环境分别抓取 146 g 和 173 g 箱体，各四次。抓后模型参考自适应参数平均上升时间为 10.04 s 和 10.30 s，滤波基线为 4.44 s 和 5.96 s。作者观察到自适应估计更平滑。
 
@@ -1108,7 +1108,7 @@ Karen Bodie, Maximilian Brunner, Michael Pantic, Stefan Walser, Patrick Pfändle
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `bodie2019inspection`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 连续动作中的相对偏差 / Relative error across the grasp sequence
+主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
 
 机载深度相机在候选接触点附近拟合平面，据此使刚性工具轴与表面法线对齐并沿切线移动。全向倾转旋翼平台完成了推滑与混凝土接触式检测实验。
 
@@ -1156,7 +1156,7 @@ Hyeonbeom Lee, Suseong Kim, H. Jin Kim · 2015 · IEEE CASE
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `q3-lee-2015`
 
-主题 / Topics · 偏差方向与剩余调整能力 / Error direction and remaining correction capacity
+主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase
 
 六旋翼配两关节臂，将末端附加载荷近似为质点。实飞时两关节保持近侧伸姿态，估得末节连同载荷的质量约 0.238 kg，合成质心沿末节的位置约为 0.09 m。
 
