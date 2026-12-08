@@ -6,8 +6,8 @@
     "id": "core",
     "zh": "低空作业机器人的机臂协同抓取",
     "en": "Coordinated aerial grasping",
-    "descZh": "从空中发现目标到近处抓取，机器人怎样找准夹持部位、选好作业位姿，并协调机身与机械臂完成夹持和提离？",
-    "descEn": "As an aerial robot approaches a target seen from above, how can it locate the grasp site, choose a working pose, and coordinate its base and arm to grasp and lift the target?"
+    "descZh": "从空中发现目标到把它稳稳提起，机器人怎样认准夹持部位、选好抓取位置和方向，并在目标重量转由飞机承担时既稳住机身又抓牢目标？",
+    "descEn": "From sighting a target overhead to lifting it clear, how can an aerial robot locate the grasp site, choose where and from which direction to grasp, and keep both the aircraft stable and the object secure as its weight transfers to the robot?"
   },
   "groups": [
     {
@@ -18,14 +18,14 @@
     },
     {
       "id": "reach",
-      "zh": "选择机身与机械臂作业位姿",
-      "en": "Choosing base and arm poses",
+      "zh": "选择抓取位置与方向",
+      "en": "Choosing the grasp position and direction",
       "color": "#3b7960"
     },
     {
       "id": "interaction",
-      "zh": "分配机身与机械臂动作",
-      "en": "Allocating motion between base and arm",
+      "zh": "载荷变化下稳飞与持物",
+      "en": "Stable flight and grip under changing loads",
       "color": "#9b6038"
     }
   ],
@@ -63,62 +63,62 @@
     {
       "id": "direction",
       "group": "reach",
-      "zh": "抓取方向与后续动作",
-      "en": "Grasp direction and subsequent motion",
-      "descZh": "同一枝果从不同方向都可能伸手够到。由夹爪开合方式和取样动作确定入射方向、夹持位置与提离方向，规定各自的容许偏差。",
-      "descEn": "A branch or fruit may be reachable from several directions. Gripper geometry and the sampling motion determine admissible approach angles, grasp positions and withdrawal directions. Specify tolerances for each.",
-      "metricZh": "方向约束满足率、抓取与提离的位置和角度误差",
-      "metricEn": "Directional constraint satisfaction and pose errors at grasp and withdrawal"
+      "zh": "从哪一侧伸手抓取",
+      "en": "Direction of approach",
+      "descZh": "根据夹持部位和夹爪形状，比较从不同方向靠近时，手指能否进入目标两侧并完成闭合。事先给定提取方向，检查离开枝叶所需的空间。",
+      "descEn": "Compare approach directions for the selected grasp site and finger shape. Check that the fingers can enter on either side, close, and clear the foliage along a prescribed extraction direction.",
+      "metricZh": "可行接近方向、手指顺利进入和闭合的比例",
+      "metricEn": "Admissible approach directions and rate of unobstructed finger entry and closure"
     },
     {
       "id": "clearance",
       "group": "reach",
-      "zh": "机身停位与整机净空",
-      "en": "Base placement and whole-body clearance",
-      "descZh": "对同一抓取部位比较多组机身位置、朝向和关节构型。沿伸手、合爪和提离轨迹检查旋翼盘、机体及连杆与邻近枝叶或支架的最小距离。",
-      "descEn": "Compare alternative base poses and joint configurations for the same site. Measure the closest approach of rotors, body and arm links to neighbouring branches or supports throughout reach, closure and withdrawal.",
-      "metricZh": "各部件最小净空、全程无碰撞完成率",
-      "metricEn": "Minimum clearance by component and collision-free completion rate"
+      "zh": "机体停位与避碰空间",
+      "en": "Aircraft placement and room to avoid obstacles",
+      "descZh": "模拟从接近到提取的一小段路径，逐一检查螺旋桨、机身、臂杆和夹爪与旁侧树枝或支架最近会相隔多远。夹指与指定夹持部位的预期接触单独处理。",
+      "descEn": "Along a short candidate approach and extraction path, measure how close the rotors, body, arm links and gripper come to nearby branches or supports. Treat intended finger contact with the selected grasp site separately.",
+      "metricZh": "旋翼、机身和机械臂与周围障碍物的最小距离，意外碰撞率",
+      "metricEn": "Minimum distance from rotors, body and arm to nearby obstacles, and unintended collision rate"
     },
     {
       "id": "margin",
       "group": "reach",
-      "zh": "沿后续动作方向的调整余量",
-      "en": "Adjustment range along the next motion",
-      "descZh": "保持末端初始位姿相同，比较机械臂微屈与接近伸直时，沿提离或回撤方向还能移动多少。分别记录可用行程、净空及推力余量，判断目标误差能否被容纳。",
-      "descEn": "With the same initial tool pose, compare a bent arm and a nearly extended arm. Measure the remaining travel along withdrawal, the clearance and the available thrust separately to test how much target error each pose can accommodate.",
-      "metricZh": "方向剩余行程、可用推力、余量预测与实测偏差",
-      "metricEn": "Remaining directional travel, available thrust and margin prediction error"
+      "zh": "夹持与取出方向的可用行程",
+      "en": "Available reach for grasp and extraction",
+      "descZh": "在多个可到达同一抓点的机身位置和手臂姿态中，测量沿夹持或取出方向还可以移动多远。把第一问给出的定位误差纳入检查，筛去手臂几乎伸直、碰到关节限位或被枝叶挡住的方案。",
+      "descEn": "For base and arm poses that reach the same grasp site, measure how much travel remains along the grasp and extraction directions. Include site uncertainty when rejecting poses that reach a joint limit or are blocked by foliage.",
+      "metricZh": "方向可用行程、误判为可行的比例、无碰撞取出通道是否存在",
+      "metricEn": "Available directional travel, false-feasibility rate and existence of a collision-free extraction path"
     },
     {
       "id": "event",
       "group": "interaction",
-      "zh": "对准、夹持与提离的阶段判断",
-      "en": "Identifying alignment, closure and lift",
-      "descZh": "依据夹爪相对目标的位置、闭合与接触信息，判定当前是继续对准、可以合爪，还是可以提离。分别记录目标偏移、机身漂移和目标被遮挡时，阶段判断是否仍然可靠。",
-      "descEn": "Use relative gripper pose, jaw closure and contact observations to decide whether to continue alignment, close the jaws or begin lifting. Test phase decisions under target displacement, base drift and occlusion.",
-      "metricZh": "阶段判断准确率、提前合爪或提离的比例、阶段切换延迟",
-      "metricEn": "Phase accuracy, premature closure or lift rate, and phase-transition delay"
+      "zh": "目标重量何时转由飞机承担",
+      "en": "When the aircraft starts bearing the load",
+      "descZh": "夹爪闭合时，枝条、托架或桌面仍可能承受部分重量。以支撑力下降或经独立标注的脱离时刻为参照，结合机身和夹爪观测识别承重的开始与完成。固定表面接触的研究仅提供力变化的观测方法。",
+      "descEn": "After finger closure, a branch, support or table may still carry part of the weight. Use the measured loss of support or an independently marked release to identify the start and completion of transfer from aircraft and gripper observations. Fixed-surface contact studies supply sensing comparators.",
+      "metricZh": "承重起止判断误差、过早判为已承重的比例",
+      "metricEn": "Timing error at load-transfer onset and completion, and premature full-support decisions"
     },
     {
       "id": "inertia",
       "group": "interaction",
-      "zh": "各阶段可用的机臂运动范围",
-      "en": "Available base and arm motion by phase",
-      "descZh": "同一起始夹爪位置，可以对应微屈或近乎伸直的机械臂。根据当前阶段检查各方向的关节行程、整机净空和推力余量；夹持后还需考虑载荷和重心变化。",
-      "descEn": "The same initial gripper position can be reached with a bent or nearly extended arm. Check directional joint travel, whole-body clearance and thrust margins in each phase. After closure, account for the payload and its centre of mass.",
-      "metricZh": "分方向可用行程、最小净空、关节或推力饱和时长",
-      "metricEn": "Available travel by direction, minimum clearance, and time at joint or thrust limits"
+      "zh": "重量与重心偏移引起的机身响应",
+      "en": "Aircraft response to weight and centre-of-mass offset",
+      "descZh": "比较外形相同但质量或内部配重位置不同的目标。在相同臂姿下，增加质量会增加所需承重；相同质量沿水平方向离机身更远，会增大载荷产生的重力矩。分别检验二者对高度和姿态瞬态的影响。",
+      "descEn": "Compare objects with the same outward shape but different mass or internal ballast position. At a fixed arm pose, greater mass increases the weight to be carried; at equal mass, a larger horizontal lever arm increases the gravitational moment about the aircraft. Test their effects on altitude and attitude separately.",
+      "metricZh": "提离后高度和姿态的最大偏差、恢复时间、等效载荷力或力矩的估计误差",
+      "metricEn": "Peak post-lift altitude and attitude deviations, settling time and estimation error for the effective load force or moment"
     },
     {
       "id": "recovery",
       "group": "interaction",
-      "zh": "动臂、移机与机臂联动",
-      "en": "Arm motion, base repositioning and combined motion",
-      "descZh": "在相同目标与初始夹爪位姿下，分别测试只动臂、移动机身或机臂联动能否完成当前动作。目标身份或夹持部位难以确认时，增加重新取景的对照，检验移动机身获得的新观测能否帮助选取后续动作。",
-      "descEn": "For a matched target and initial gripper pose, test whether arm-only motion, base repositioning or combined motion completes the current action. When the target or the intended grasp site is ambiguous, test whether acquiring a new view from the base improves the subsequent choice.",
-      "metricZh": "分阶段完成率、动作耗时、最小净空、不必要的换位或重试次数",
-      "metricEn": "Completion by phase, execution time, minimum clearance, and unnecessary repositioning or retries"
+      "zh": "稳住机身并抓牢目标",
+      "en": "Keeping the aircraft steady and the grasp secure",
+      "descZh": "在相同抓点和起始姿态下，改变飞控对额外载荷的补偿以及机械臂提起或收臂的时序。检验缩短载荷力臂所带来的收益是否会被过快收臂产生的晃动抵消，同时观测机身和目标相对夹爪的位移。",
+      "descEn": "With a matched grasp site and initial pose, vary load compensation in flight control and the timing of lift or arm retraction. Test whether rapid retraction erodes the benefit of shortening the load lever arm. Measure both aircraft motion and displacement of the object relative to the gripper.",
+      "metricZh": "机身稳定且持续持物的提离率、相对滑移量、掉落率、恢复时间",
+      "metricEn": "Fraction of lifts with both stable flight and object retention, relative slip, drop rate and settling time"
     }
   ],
   "edges": [
@@ -146,36 +146,36 @@
     {
       "a": "direction",
       "b": "clearance",
-      "zh": "抓取与提离方向限定通道",
-      "en": "Grasp and withdrawal directions constrain the corridor",
+      "zh": "接近方向决定哪些部件会靠近障碍物",
+      "en": "Approach direction determines which parts approach obstacles",
       "kind": "editorial thematic link"
     },
     {
       "a": "clearance",
       "b": "margin",
-      "zh": "整机净空限制剩余行程",
-      "en": "Whole-body clearance limits available travel",
+      "zh": "障碍物限制夹持与取出的可用行程",
+      "en": "Nearby obstacles limit travel for grasp and extraction",
       "kind": "editorial thematic link"
     },
     {
       "a": "margin",
-      "b": "event",
-      "zh": "初始作业余量影响各阶段动作",
-      "en": "Initial margins constrain actions in each phase",
+      "b": "inertia",
+      "zh": "选定的起始臂姿影响载荷相对机身的距离",
+      "en": "The selected starting arm pose affects the load lever arm",
       "kind": "editorial thematic link"
     },
     {
       "a": "event",
       "b": "inertia",
-      "zh": "当前阶段确定需检查的运动方向",
-      "en": "The task phase identifies relevant motion directions",
+      "zh": "按承重时刻比较机身响应",
+      "en": "Align aircraft responses to load transfer",
       "kind": "editorial thematic link"
     },
     {
       "a": "inertia",
       "b": "recovery",
-      "zh": "可用运动范围约束机臂分工",
-      "en": "Available ranges constrain base and arm motion allocation",
+      "zh": "额外重量与偏心力矩影响稳飞和持物",
+      "en": "Additional weight and offset moments affect flight and grasp stability",
       "kind": "editorial thematic link"
     }
   ],
@@ -189,8 +189,8 @@
     {
       "a": "q2",
       "b": "q3",
-      "zh": "机身与机械臂作业位姿、沿后续动作方向的调整余量",
-      "en": "Base and arm working poses and adjustment range along the next motion"
+      "zh": "接近方向、机身和手臂的抓取起始姿态，以及可供取出的空间",
+      "en": "Approach direction, initial base and arm pose, and space available for extraction"
     }
   ],
   "papers": [
@@ -345,8 +345,7 @@
       "topics": [
         "anchor",
         "forecast",
-        "direction",
-        "event"
+        "direction"
       ]
     },
     {
@@ -471,8 +470,8 @@
       "authors": "Antonio González-Morgado et al.",
       "summaryZh": "抓住树体后施加自激振动，研究抓点和控制增益怎样改变振幅和频率，并与单自由度近似模型比较。",
       "summaryEn": "After grasping the tree, an oscillatory controller excites it. Experiments examine how grasp point and controller gain affect amplitude and frequency against a one-degree-of-freedom model.",
-      "boundaryZh": "属于工具已经施力的阶段。用于检验枝体力学先验；它没有测量自由飞行接近时单由气流引起的目标位置变化。",
-      "boundaryEn": "The tool is in contact. Results inform a compliant-branch model but do not measure target displacement induced by airflow alone during free flight.",
+      "boundaryZh": "该试验测量已抓住、仍与地面相连的树体受力后的振动。可用于区分枝体振动和抓后承重，未测量已脱离物体的重量向飞机转移。",
+      "boundaryEn": "The robot grasps a tree still connected to the ground. Its measured response provides a comparator for branch vibration. Transfer of a detached object’s weight to the aircraft was not measured.",
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "evidenceUrl": "https://ieeexplore.ieee.org/abstract/document/10558713",
@@ -497,8 +496,7 @@
       "boundaryKind": "author-reported",
       "checked": "2026-12-07",
       "topics": [
-        "direction",
-        "recovery"
+        "direction"
       ]
     },
     {
@@ -519,8 +517,7 @@
       "checked": "2026-12-07",
       "evidenceUrl": "https://fly-by-code.github.io/",
       "topics": [
-        "anchor",
-        "event"
+        "anchor"
       ]
     },
     {
@@ -681,7 +678,7 @@
       "zh": "空中操作的全身运动规划与安全约束控制",
       "url": "https://arxiv.org/abs/2511.02342v3",
       "authors": "Lin Yang, Jinwoo Lee, Domenico Campolo, H. Jin Kim, Jeonghyun Byun",
-      "summaryZh": "基于超二次曲面和代理几何体规划具有较大净空的路径，控制器同时约束整机避碰和各桨推力。真机末端穿入目标环后将其提起，实验记录了全程碰撞约束值和各桨推力。",
+      "summaryZh": "基于超二次曲面和代理几何体规划与障碍物保持较大间距的路径，控制器同时约束整机避碰和各桨推力。真机末端穿入目标环后将其提起，实验记录了全程碰撞约束值和各桨推力。",
       "summaryEn": "A planner using superquadric and proxy geometry seeks high-clearance paths. The controller enforces obstacle clearance and individual propeller thrust bounds. In a hardware pickup experiment, the tool passed through the target ring and lifted it, with the safety constraint and rotor thrusts recorded throughout.",
       "boundaryZh": "实验通过光学动捕获取障碍物和目标位姿。作者将规划与控制向三维环境的扩展及在目标附近狭缝的验证列为后续工作。",
       "boundaryEn": "Obstacle and target poses were measured with motion capture. The authors leave extension of the planning and control methods to 3D environments and validation with narrow gaps near the target to future work.",
@@ -752,8 +749,8 @@
       "boundaryKind": "author-reported",
       "checked": "2026-12-07",
       "topics": [
-        "inertia",
-        "recovery"
+        "event",
+        "inertia"
       ]
     },
     {
@@ -793,8 +790,7 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "event",
-        "recovery"
+        "event"
       ]
     },
     {
@@ -879,8 +875,7 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "event",
-        "recovery"
+        "event"
       ]
     },
     {
@@ -900,8 +895,7 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "event",
-        "recovery"
+        "event"
       ]
     },
     {
@@ -929,7 +923,7 @@
       "id": "proximity",
       "topics": [
         "anchor",
-        "event"
+        "forecast"
       ],
       "year": 2025,
       "venue": "Sensors",
@@ -1003,8 +997,8 @@
       "authors": "Zhan et al.",
       "summaryZh": "接触一致性因子增强 VIO，视觉伺服与力—运动控制结合。",
       "summaryEn": "Contact consistency augments VIO; visual servoing and hybrid force-motion control.",
-      "boundaryZh": "实机力保持使用刚性固定探杆。其接触状态估计可作基线；验证有源关节臂的机臂动作分配需更换本体或对照实验。",
-      "boundaryEn": "Hardware force holding uses a fixed rigid probe. It provides a contact-estimation baseline. Testing active-joint base–arm allocation requires another embodiment or a controlled comparison.",
+      "boundaryZh": "实机力保持使用刚性固定探杆。固定表面的接触力观测可作传感对照；机身开始承担物体重量的时刻与目标在夹爪中的滑移需在拾取试验中独立测量。",
+      "boundaryEn": "The hardware force-holding tests use a rigidly attached probe on a fixed surface. The observations provide a surface-contact sensing comparator. Load-transfer timing and in-gripper slip require separate pickup measurements.",
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "scope": "aerial",
@@ -1025,7 +1019,7 @@
       "authors": "Sun et al.",
       "summaryZh": "物理仿真与3000条遥操作示范，涵盖空间、语义与长程规划。",
       "summaryEn": "Physics simulation and 3,000 teleoperated demos spanning spatial, semantic and long-horizon tasks.",
-      "boundaryZh": "适合评估指令、空间理解和策略执行。预测区间校准、旋翼净空和载荷转移时刻需要独立标注或测量。",
+      "boundaryZh": "适合评估指令、空间理解和策略执行。预测区间校准、旋翼与周围障碍物的间距和载荷转移时刻需要独立标注或测量。",
       "boundaryEn": "Supports instruction, spatial and policy evaluation. Calibrated forecasts, rotor clearance and load-transfer times need independent annotations or measurements.",
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
@@ -1046,8 +1040,8 @@
       "authors": "Tucker et al.",
       "summaryZh": "作者发现视觉表征可迁移但控制动力学不同；载荷约束引导流匹配采样。",
       "summaryEn": "Authors report transferable vision but a dynamics gap; payload-guided flow sampling.",
-      "boundaryZh": "物理引导采样提供VLA载荷条件对照。检验机臂协同还需观察机体与关节对相同末端任务分别做了什么。",
-      "boundaryEn": "Payload-guided sampling is a policy comparator. Assess coordination by measuring how the base and joints contribute to the same end-effector task.",
+      "boundaryZh": "载荷引导采样可作学习策略对照。机腹固定夹爪与多关节臂结构不同；需在带臂平台上单独检验载荷位置、臂运动与稳定提离的关系。",
+      "boundaryEn": "Payload-guided sampling provides a learned-policy comparator. The body-mounted gripper differs from an articulated arm. The links between load position, arm motion and stable lifting require a test on an articulated platform.",
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "scope": "aerial"
@@ -1135,8 +1129,7 @@
       "topics": [
         "anchor",
         "clearance",
-        "margin",
-        "recovery"
+        "margin"
       ]
     },
     {
@@ -1156,9 +1149,7 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "margin",
-        "event",
-        "recovery"
+        "margin"
       ]
     },
     {
@@ -1172,7 +1163,7 @@
       "url": "https://arxiv.org/abs/2609.36915",
       "evidenceUrl": "https://ruihuangnus.github.io/AeroManip-VLA-page/",
       "authors": "Rui Huang, Yanlin Mu, Lidong Li, Yucong Wang, Zichen Yan, Lin Zhao",
-      "summaryZh": "并行仿真包含下置单自由度夹爪与前伸三自由度机械臂两种构型。强化学习策略和专家规则生成示范，覆盖开柜、抓取、飞行转运、放置等连续阶段。逐段标注物体脱落、意外接触和净空等事件，可定位多步任务从哪一环开始失败。",
+      "summaryZh": "并行仿真包含下置单自由度夹爪与前伸三自由度机械臂两种构型。强化学习策略和专家规则生成示范，覆盖开柜、抓取、飞行转运、放置等连续阶段。逐段标注物体脱落、意外接触等事件，并记录与障碍物的间距，可定位多步任务从哪一环开始失败。",
       "summaryEn": "The parallel simulator models a downward-facing one-degree-of-freedom gripper and a forward-reaching three-degree-of-freedom arm. Reinforcement learning and expert rules generate demonstrations that connect cabinet opening, picking, flight and placement. Event labels identify payload loss, unintended contact and clearance violations during each rollout.",
       "boundaryZh": "策略评测在仿真中进行。公开的模型对比分数来自 PrepareGroceries 抓取与放置任务；三自由度臂的长任务示范另行展示。失效标签可用于诊断，真实飞行中发生失效后的恢复能力仍需单独测量。",
       "boundaryEn": "Policy evaluation uses simulation. The reported model comparison covers PrepareGroceries picking and placing. Separate demonstrations show long-horizon tasks with the three-joint arm. Failure labels support diagnosis. Recovery after failure in flight still requires hardware measurement.",
@@ -1180,7 +1171,6 @@
       "checked": "2026-12-07",
       "topics": [
         "clearance",
-        "event",
         "recovery"
       ]
     },
@@ -1268,18 +1258,18 @@
     {
       "id": "q2",
       "group": "reach",
-      "zh": "抓取动作约束下的作业位姿选择",
-      "en": "Choosing working poses for a constrained grasp sequence",
-      "titleZh": "同一个部位都够得着，飞机该停在哪儿、机械臂该怎样伸，才有空间夹住并把目标取出来？",
-      "titleEn": "When several poses reach the same site, where should the aircraft stop and how should the arm extend to close the jaws and withdraw the target?",
-      "outputZh": "机身与机械臂作业位姿、沿后续动作方向的调整余量",
-      "outputEn": "Base and arm working poses and adjustment range along the next motion",
-      "descZh": "机身停得远可以避开枝叶，机械臂却可能在抓住前就接近伸展极限。停得近能留下臂展，旋翼和连杆的净空又可能变小。拟检验在满足夹持方向后，沿下一步动作还剩多少行程、净空和推力，能否预测完整抓取的成败。",
-      "descEn": "Standing off from foliage can leave the arm near full extension, whereas moving closer can reduce clearance around rotors and links. After satisfying the grasp orientation, test whether travel, clearance and thrust available along the next motion predict completion of the entire grasp.",
-      "scopeZh": "采用第一问的实例、部位和误差区间，固定机型、夹具和一段对准、合爪、提离动作。作业位姿同时包含机身位姿和机械臂关节构型。方向行程以距离或角度计，推力余量单独计量。",
-      "scopeEn": "Use the instance, site and error interval from Q1. Fix the aircraft, gripper and an align–close–withdraw sequence. A working pose includes both the aircraft pose and arm configuration. Express directional travel as distance or angle and record thrust margin separately.",
-      "testZh": "在末端初始位姿、抓取部位和提离轨迹相同的条件下，改变机身停位和臂的伸展程度。比较只检查抓点逆解、检查整机无碰撞轨迹、再加入目标误差及方向余量的选姿方法。用实测可调整距离、错误放行率和完整提离率检验；以真值部位重跑，区分定位与构型选择的影响。",
-      "testEn": "Hold initial tool pose, grasp site and withdrawal trajectory fixed while varying base pose and arm extension. Compare endpoint inverse kinematics, whole-body collision-checked plans, and selection using target uncertainty and directional margins. Measure available travel, false admission and successful withdrawal. Repeat with the ground-truth grasp site to isolate the effect of pose selection.",
+      "zh": "面向抓取的接近方向与作业位姿选择",
+      "en": "Choosing the approach direction and working pose for a grasp",
+      "titleZh": "在抓住目标以前，飞机该从哪一侧靠近、停在哪里，手臂才够得着，夹爪才有空间合拢并把目标取出？",
+      "titleEn": "Before contact, from which side should the aircraft approach and where should it stop so the arm can reach, the fingers can close and the object has room to come out?",
+      "outputZh": "接近方向、机身和手臂的抓取起始姿态，以及可供取出的空间",
+      "outputEn": "Approach direction, initial base and arm pose, and space available for extraction",
+      "descZh": "两个停位都能让夹爪碰到同一颗果实，却可能只有一个允许手指闭合并沿指定方向取出。拟检验把部位定位误差、臂的剩余行程和各部件与枝叶的间距一起纳入抓前选位，能否减少“够得着却取不出”的误判。",
+      "descEn": "Two aircraft positions may both bring the gripper to a fruit but only one may leave room to close and extract it. Test whether selecting a pre-contact pose using grasp-site uncertainty, remaining arm travel and part-to-obstacle distances reduces false predictions of feasible extraction.",
+      "scopeZh": "在接触前作出选择。给定第一问的部位和误差区间、机型、夹具与指定取出方向。完整提取动作在此只用于检查几何可行性，验证时固定载荷条件。作业位姿指机身的位置、朝向及手臂的关节姿态。",
+      "scopeEn": "Choose the pose before contact, given the site and uncertainty from Q1, robot, gripper and a prescribed extraction direction. Check the geometry of the intended extraction and hold the load condition fixed in validation. A working pose specifies the aircraft position and orientation and the arm configuration.",
+      "testZh": "固定目标形状、夹持部位与预期取出方向，改变枝条分布、飞机从哪一侧接近及手臂的伸展程度。比较只检查末端能否到达、沿路径检查各部件是否会碰撞、再纳入定位误差和可移动距离的三种选位方式。分别报告意外碰撞率、将受阻路线误判为可行的比例，以及沿预定路径无碰撞取出的比例，并用真实抓点复核定位误差的影响。",
+      "testEn": "Fix target shape, grasp site and intended extraction direction while varying nearby branches, approach side and arm extension. Compare endpoint reachability, pathwise collision checks and checks that also account for localization uncertainty and available travel. Report unintended collision, false feasibility and passage through a clear extraction path. Repeat with the true grasp site to isolate localization error.",
       "topics": [
         "direction",
         "clearance",
@@ -1305,10 +1295,10 @@
           ]
         },
         {
-          "zh": "Lee 等在特定推力分配的侧向悬停中观察到个别旋翼接近饱和。Tognon 等在管道检测仿真中把动力学跟踪加入路径评价。拟在同一抓点实测初始余量与后续动作的可调整范围的关系，并记录限制来自关节、整机净空还是推力。",
-          "en": "Lee et al. report near-saturation of individual rotors in sideways hover under a particular allocation. Tognon et al. include dynamic tracking in simulated pipe-inspection planning. Paired trials at one grasp site can test how initial margins predict later correction and identify the limiting joint, clearance or thrust constraint.",
+          "zh": "Yang 等通过整机各部件与障碍物的几何模型选择路径，在真机穿环提起实验中记录避碰约束。Tognon 等在管道检测仿真中把碰撞和跟踪可行性一起用于筛除路径。两者为计算抓前可通过空间提供对照，各自的评价对象和验证条件见文献卡片。",
+          "en": "Yang et al. use whole-body and obstacle geometry to plan paths and record collision constraints during a hardware ring-lift test. Tognon et al. screen paths for collisions and trackability in simulated pipe inspection. These studies provide comparators for assessing geometric access before grasping under their respective conditions.",
           "papers": [
-            "se3",
+            "yang2025safety",
             "tognon2018control"
           ]
         }
@@ -1319,25 +1309,25 @@
         "singh2026aerograb",
         "deng2025integrated",
         "wholebodyvla2026",
-        "se3",
+        "yang2025safety",
         "tognon2018control"
       ]
     },
     {
       "id": "q3",
       "group": "interaction",
-      "zh": "抓取过程中的机臂协同与动作分配",
-      "en": "Base–arm coordination and motion allocation during grasping",
-      "titleZh": "从对准、合爪到提离，什么时候只需动臂，什么时候要移动机身，什么时候两者要一起动？",
-      "titleEn": "From alignment and closure to lift, when should the arm move alone, the aircraft reposition, or both move together?",
-      "outputZh": "各抓取阶段的机身与机械臂动作，以及切换分工的条件",
-      "outputEn": "Base and arm actions for each grasp phase and conditions for switching between them",
-      "descZh": "机械臂微屈和接近伸直时，夹爪可能位于同一点，但向目标方向可再伸出的距离不同。移动机身可以改变臂的工作空间，也会改变视角与净空。拟检验操作阶段、目标定位可信度与沿动作方向的剩余余量，能否预测哪种机臂分工可以完成对准、夹持或提离。",
-      "descEn": "A bent and a nearly extended arm can place the gripper at the same point yet have different ranges of further motion toward the target. Repositioning the aircraft changes the arm workspace, the view and the clearance. Test whether the task phase, localization confidence and remaining directional margins predict which allocation of base and arm motion can complete alignment, grasp or lift.",
-      "scopeZh": "从第二问给出的作业位姿出发，研究同一次抓取从对准到提离的机臂分工。用目标偏移、短时遮挡和抓后载荷变化分别改变观测条件或可用动作范围。保持飞控内环、关节伺服和任务公差一致。",
-      "scopeEn": "Start from the working pose chosen in Q2 and study motion allocation from alignment to lift within a single grasp. Use target displacement, temporary occlusion and payload changes after pickup to vary observations or the available motion range. Keep flight and joint controllers and task tolerances fixed.",
-      "testZh": "在相同夹爪初始位姿下改变机身位置和机械臂伸展程度，按阶段配对比较只动臂、移动机身和机臂联动。改变目标偏移方向和大小，另设遮挡后的重新观测对照。比较固定分工、仅按偏差大小分工和依据阶段及方向余量分工的任务完成率、执行时间与约束越界次数。",
-      "testEn": "Match the initial gripper pose while varying base placement and arm extension. Compare arm-only motion, base repositioning and combined motion within each phase. Vary target displacement direction and magnitude, and test re-observation separately after occlusion. Compare fixed allocation, allocation by error magnitude, and allocation by phase and directional margin using task completion, execution time and constraint violations.",
+      "zh": "载荷变化下的机臂协同与稳定提离",
+      "en": "Base–arm coordination for stable lifting under changing loads",
+      "titleZh": "夹爪合拢以后，当目标的重量从支撑物转到飞机上，机身与机械臂怎样配合，才能既稳住飞行又不让目标滑脱？",
+      "titleEn": "After the jaws close and the object’s weight transfers from its support to the aircraft, how can the base and arm keep the aircraft stable and the object from slipping?",
+      "outputZh": "载荷变化与机身晃动、目标滑移的关系，以及同时维持机身平稳和夹持牢靠的机臂协同条件",
+      "outputEn": "How load transfer affects aircraft motion and object slip, and conditions for maintaining both flight and grasp stability",
+      "descZh": "外形相同的两个目标可能重量不同，重量相同的目标也可能因重心到机身的水平距离不同而产生不同的倾覆力矩。载荷从支撑物转到夹爪时，机身可能高度下降或倾斜；手臂提起或收回又会改变载荷位置和加速度。拟检验飞控补偿与手臂运动的时序，如何共同影响机身稳定和物体在夹爪中的相对滑移。",
+      "descEn": "Objects with the same appearance may differ in weight. Equal weights can also produce different tipping moments at different horizontal distances from the aircraft. As the gripper takes the load, the aircraft may lose altitude or tilt; lift and retraction also change the load position and acceleration. Test how the timing of flight compensation and arm motion affects both aircraft stability and object slip in the jaws.",
+      "scopeZh": "研究从已经夹住且可确认初始接触开始，到目标脱离支撑并稳定提起为止。沿用第二问给定的一组抓取姿态。用可重复释放的支撑装置固定释放条件，先隔离质量和重心的影响；枝条回弹或脱离阻力可另设对照。主要观测量为承重变化、机身姿态与高度、物体相对夹爪的运动。",
+      "scopeEn": "Study the period from verified initial grasp through release from support and a stable lift. Use a grasp pose supplied by Q2. A repeatable support release isolates mass and centre-of-mass effects. Branch recoil and detachment resistance can be varied separately. Observe load transfer, aircraft attitude and altitude, and object motion relative to the fingers.",
+      "testZh": "从同一机臂姿态夹住相同外形和表面材料的目标，固定夹持位置、初始夹持力和解除支撑的时刻，独立改变质量和重心的水平偏移。交叉比较飞控按固定载荷或按测得载荷补偿、手臂按固定时序或随承重过程提起。对齐支撑解除时刻，同时记录高度下降、倾角、恢复时间、目标相对夹爪的滑移及掉落。预先设定机身高度、倾角及物体滑移的允许范围，统计同时满足两者的试验比例。",
+      "testEn": "Begin from the same base–arm pose with objects of matched shape and surface material. Hold grasp location, gripping force and support-release timing fixed while independently varying mass and horizontal centre-of-mass offset. Cross nominal versus load-informed flight compensation with fixed versus load-transfer-aware arm timing. Align measurements to support release. Record altitude loss, tilt, settling time, relative slip and drops, and the fraction of trials satisfying prespecified flight and retention criteria together.",
       "topics": [
         "event",
         "inertia",
@@ -1346,44 +1336,42 @@
       "status": "hypothesis",
       "evidenceBlocks": [
         {
-          "zh": "Flying Hand 以末端任务指令和全身预测控制完成多类操作。Guo 等用实测执行进度对齐异步生成的机臂动作，在仿真和真机开展验证。可以据此设置两类基线，比较不同阶段、不同运动余量下机臂分工与抓取结果的关系。",
-          "en": "Flying Hand pairs end-effector commands with whole-body predictive control. Guo et al. align asynchronously generated base and arm actions with measured execution progress and test them in simulation and on hardware. These approaches provide baselines for comparing how motion allocation affects grasp success as the phase and available motion range change.",
+          "zh": "Lee 等以六旋翼双关节臂进行质量及末节与载荷合成质心的估计。Baraban 等用两种质量的磁吸箱体测量抓后参数响应。两者说明载荷信息可由抓后观测补充；参数估计的响应时间与飞机恢复稳定所需的时间应分别统计。",
+          "en": "Lee et al. estimated mass and a combined distal-link and payload centre of mass on a hexarotor with a two-joint arm. Baraban et al. measured the post-pickup response of parameter estimates for two box masses with magnetic attachment. These studies support using post-grasp information about load. Estimator response and aircraft settling require separate measurements.",
           "papers": [
-            "flyinghand",
-            "wholebodyvla2026"
+            "q3-lee-2015",
+            "q3-baraban-2020"
           ]
         },
         {
-          "zh": "AIR-VLA+ 在 AIR-VLA 仿真基准上分别解码机身与机械臂动作，并使机身动作随任务阶段调整。Fly-by-Code 通过补充观测或物理探测诊断执行失败。前者可比较机臂分工，后者可比较重观测的作用，两者的评价条件应分别保留。",
-          "en": "AIR-VLA+ uses separate arm and base decoders and stage-adaptive base actions on the AIR-VLA simulation benchmark. Fly-by-Code introduces extra observations or physical probes to diagnose execution failures. They inform comparisons of motion allocation and re-observation under their respective evaluation conditions.",
+          "zh": "Yadav 等在拾取约 0.2 kg、带载摆臂并释放的实飞中报告全过程高度跟踪误差。FlyAware 用抓前视觉和抓后反馈调整载荷相关估计并测试抓取与运输。可在这些载荷适应基线之外，同步记录承重过渡时目标相对夹爪是否滑动；全过程平均飞行误差不足以给出这项量。",
+          "en": "Yadav et al. reported flight-height tracking over hardware pickup of an approximately 0.2 kg object, loaded arm motion and release. FlyAware combined visual information before grasping with load feedback after pickup and tested grasping and transport. These are load-adaptive comparators. Synchronized object-in-gripper displacement during transfer adds information that a trajectory-wide flight error cannot provide.",
           "papers": [
-            "airvlaplus",
-            "flybycode"
+            "q3-yadav-2025",
+            "flyaware"
           ]
         },
         {
-          "zh": "持续接触控制和载荷适应提供两类扰动对照。Liu 等在接触书写中同时跟踪末端运动和法向力；FlyAware 利用抓后反馈调整惯性参数；Tucker 等以载荷引导改进空中拾放。在相同低层控制下，可分别测量接触前目标偏移和抓后负载变化对机身与手臂所需动作的影响。",
-          "en": "Liu et al. track tool motion and normal force during surface writing. FlyAware adapts to inertia using post-grasp feedback, and Tucker et al. use payload guidance for aerial pick-and-place. With matched low-level controllers, one can measure how pre-contact target displacement and post-grasp load changes affect the base and arm motions required.",
+          "zh": "AeroManip-VLA 对模拟任务中的物体脱落等事件作标注。AM-Bench 提供可更换控制接口和扰动条件的空中操作仿真任务。可以据此设计脱落与提离的观测指标，并为质量、重心及支撑解除时刻另设独立干预与真值。",
+          "en": "AeroManip-VLA labels events such as object loss in simulated tasks. AM-Bench provides simulated aerial manipulation with configurable control interfaces and disturbances. They inform measurements of retention and lift; the proposed tests additionally require independent interventions and reference measurements for mass, centre of mass and support release.",
           "papers": [
-            "incmpc",
-            "flyaware",
-            "pifly"
+            "aeromanipvla",
+            "ambench"
           ]
         }
       ],
       "papers": [
-        "flyinghand",
-        "wholebodyvla2026",
-        "airvlaplus",
-        "flybycode",
-        "incmpc",
+        "q3-lee-2015",
+        "q3-baraban-2020",
+        "q3-yadav-2025",
         "flyaware",
-        "pifly"
+        "aeromanipvla",
+        "ambench"
       ]
     }
   ],
   "methodology": {
-    "zh": "总问题以一次低空抓取为例，引出三个可检验的问题。飞近时怎样认准夹持部位？机身与机械臂放在哪里才能完成夹持和提离？抓取各阶段应怎样分配机身与机械臂的动作？问题之间传递部位定位误差和作业位姿的方向余量。论文卡片列出已验证的条件，各问题另列研究假设与对照实验。",
-    "en": "The central question follows one aerial grasp. How can the robot localize the grasp site on approach? Which base and arm poses permit grasp and lift? How should base and arm motion be allocated in each phase? Localization uncertainty and the directional margins of a working pose link the three questions. Paper records specify the conditions tested. Each question sets out its hypotheses and comparisons."
+    "zh": "用同一次低空抓取衔接三个问题：飞近时认准夹持部位，接触前选择够得着且有空间取出的作业姿态，夹住后研究目标重量转由飞机承担时如何稳飞并持物。论文卡片记录装置与实验条件，研究问题另列待检验的假设。",
+    "en": "The atlas follows one aerial grasp: localize the grasp site during approach, select a pose with room for extraction before contact, then examine flight stability and object retention as the aircraft takes the load. Paper records document experimental conditions, and each research question states hypotheses to test."
   }
 }

@@ -1,14 +1,14 @@
 # 文献索引 / Literature index
 
-总问题以一次低空抓取为例，引出三个可检验的问题。飞近时怎样认准夹持部位？机身与机械臂放在哪里才能完成夹持和提离？抓取各阶段应怎样分配机身与机械臂的动作？问题之间传递部位定位误差和作业位姿的方向余量。论文卡片列出已验证的条件，各问题另列研究假设与对照实验。
+用同一次低空抓取衔接三个问题：飞近时认准夹持部位，接触前选择够得着且有空间取出的作业姿态，夹住后研究目标重量转由飞机承担时如何稳飞并持物。论文卡片记录装置与实验条件，研究问题另列待检验的假设。
 
-The central question follows one aerial grasp. How can the robot localize the grasp site on approach? Which base and arm poses permit grasp and lift? How should base and arm motion be allocated in each phase? Localization uncertainty and the directional margins of a working pose link the three questions. Paper records specify the conditions tested. Each question sets out its hypotheses and comparisons.
+The atlas follows one aerial grasp: localize the grasp site during approach, select a pose with room for extraction before contact, then examine flight stability and object retention as the aircraft takes the load. Paper records document experimental conditions, and each research question states hypotheses to test.
 
 ## 按阶段查找 / Find papers by stage
 
 - [Q1](questions.md#question-q1) · 飞行接近中操作部位的逐级定位 / Coarse-to-fine localization of the grasp site during aerial approach
-- [Q2](questions.md#question-q2) · 抓取动作约束下的作业位姿选择 / Choosing working poses for a constrained grasp sequence
-- [Q3](questions.md#question-q3) · 抓取过程中的机臂协同与动作分配 / Base–arm coordination and motion allocation during grasping
+- [Q2](questions.md#question-q2) · 面向抓取的接近方向与作业位姿选择 / Choosing the approach direction and working pose for a grasp
+- [Q3](questions.md#question-q3) · 载荷变化下的机臂协同与稳定提离 / Base–arm coordination for stable lifting under changing loads
 
 阶段包括主题归属与问题直接引用。直接引用另列，便于追溯问题中的论断。
 
@@ -19,35 +19,35 @@ Stage membership includes topic assignments and explicit question citations. The
 | [A hybrid bio-inspired visual servoing strategy for aerial grasping of static and moving targets](#paper-carvajal2026hybrid) | 2026 | [Q1](questions.md#question-q1) | — |
 | [ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation](#paper-activevla) | 2026 | [Q1](questions.md#question-q1) | — |
 | [ADAPT-Tracker: Adaptive dynamic perception and trajectory-consistent network for aerial multi-object tracking](#paper-zou2026adapt) | 2026 | [Q1](questions.md#question-q1) | — |
-| [Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#paper-zhanwild) | 2026 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | — |
+| [Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#paper-zhanwild) | 2026 | [Q2](questions.md#question-q2) | — |
 | [Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](#paper-contactvio) | 2026 | [Q3](questions.md#question-q3) | — |
 | [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#paper-singh2026aerograb) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) |
-| [AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#paper-aeromanipvla) | 2026 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | — |
+| [AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#paper-aeromanipvla) | 2026 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
 | [AeRSoM: An Aerial Rigid-Soft Integrated Manipulator for Contact-Rich Manipulation](#paper-q3-liang-2026) | 2026 | [Q3](questions.md#question-q3) | — |
-| [AIR-VLA+: Decoupling Movement and Manipulation via Cascaded Dual-Action Decoders with Asymmetric MoE for Aerial Robots](#paper-airvlaplus) | 2026 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
+| [AIR-VLA+: Decoupling Movement and Manipulation via Cascaded Dual-Action Decoders with Asymmetric MoE for Aerial Robots](#paper-airvlaplus) | 2026 | [Q2](questions.md#question-q2) | — |
 | [AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#paper-airvla) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
-| [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#paper-ambench) | 2026 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | — |
-| [Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning](#paper-se3) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
-| [Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](#paper-incmpc) | 2026 | [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
+| [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#paper-ambench) | 2026 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
+| [Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning](#paper-se3) | 2026 | [Q2](questions.md#question-q2) | — |
+| [Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](#paper-incmpc) | 2026 | [Q3](questions.md#question-q3) | — |
 | [Fast Aerial Manipulation of a Varying Payload](#paper-q3-simonyan-2026) | 2026 | [Q3](questions.md#question-q3) | — |
-| [Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#paper-flybycode) | 2026 | [Q1](questions.md#question-q1), [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
+| [Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#paper-flybycode) | 2026 | [Q1](questions.md#question-q1) | — |
 | [FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](#paper-flyaware) | 2026 | [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
-| [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#paper-wholebodyvla2026) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) |
+| [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#paper-wholebodyvla2026) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](#paper-q3-deshmukh-2026) | 2026 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | — |
 | [HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#paper-huge2026) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Mapping canopy foliar functional traits in a mixed temperate forest using imaging spectroscopy](#paper-gravel2026) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Strain-Parameterized Coupled Dynamics and Dual-Camera Visual Servoing for Aerial Continuum Manipulators](#paper-amiri2026) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
-| [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#paper-avocado) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | [Q1](questions.md#question-q1) |
-| [Whole-body motion planning and safety-critical control for aerial manipulation](#paper-yang2025safety) | 2026 | [Q2](questions.md#question-q2) | — |
+| [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#paper-avocado) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1) |
+| [Whole-body motion planning and safety-critical control for aerial manipulation](#paper-yang2025safety) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Wind-Induced Response Characteristics of Cotton Seedlings Under Multi-Rotor Plant-Protection UAV Downwash Airflow](#paper-yang2026cotton) | 2026 | [Q1](questions.md#question-q1) | — |
-| [π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#paper-pifly) | 2026 | [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
+| [π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#paper-pifly) | 2026 | [Q3](questions.md#question-q3) | — |
 | [A dexterous and compliant aerial continuum manipulator for cluttered and constrained environments](#paper-peng2025continuum) | 2025 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments](#paper-zhang2025endeffector) | 2025 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [An Open-Source Soft Robotic Platform for Autonomous Aerial Manipulation in the Wild](#paper-softplatform) | 2025 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Controlled Shaking of Trees With an Aerial Manipulator](#paper-shaking) | 2025 | [Q3](questions.md#question-q3) | — |
-| [Development of an Aerial Manipulation System Using Onboard Cameras and a Multi-Fingered Robotic Hand with Proximity Sensors](#paper-proximity) | 2025 | [Q1](questions.md#question-q1), [Q3](questions.md#question-q3) | — |
-| [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#paper-flyinghand) | 2025 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
-| [Modular Adaptive Aerial Manipulation Under Unknown Dynamic Coupling Forces](#paper-q3-yadav-2025) | 2025 | [Q3](questions.md#question-q3) | — |
+| [Development of an Aerial Manipulation System Using Onboard Cameras and a Multi-Fingered Robotic Hand with Proximity Sensors](#paper-proximity) | 2025 | [Q1](questions.md#question-q1) | — |
+| [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#paper-flyinghand) | 2025 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | — |
+| [Modular Adaptive Aerial Manipulation Under Unknown Dynamic Coupling Forces](#paper-q3-yadav-2025) | 2025 | [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
 | [Tactile-VLA: Unlocking Vision-Language-Action Model's Physical Knowledge for Tactile Generalization](#paper-tactilevla) | 2025 | [Q3](questions.md#question-q3) | — |
 | [Whole-Body Integrated Motion Planning for Aerial Manipulators](#paper-deng2025integrated) | 2025 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Coordinated Admittance-Impedance Control with Force Excitation for Compliant, Underactuated Aerial Manipulation](#paper-q3-mcarthur-2024) | 2024 | [Q3](questions.md#question-q3) | — |
@@ -57,11 +57,11 @@ Stage membership includes topic assignments and explicit question citations. The
 | [Past, Present, and Future of Aerial Robotic Manipulators](#paper-am-survey) | 2022 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | — |
 | [Dynamically Feasible Task Space Planning for Underactuated Aerial Manipulators](#paper-welde2021dynamically) | 2021 | [Q2](questions.md#question-q2) | — |
 | [Estimation and Control of Cooperative Aerial Manipulators for a Payload with an Arbitrary Center-of-Mass](#paper-q3-lee-kim-2021) | 2021 | [Q3](questions.md#question-q3) | — |
-| [Adaptive Parameter Estimation for Aerial Manipulation](#paper-q3-baraban-2020) | 2020 | [Q3](questions.md#question-q3) | — |
+| [Adaptive Parameter Estimation for Aerial Manipulation](#paper-q3-baraban-2020) | 2020 | [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
 | [The DeLeaves: a UAV device for efficient tree canopy sampling](#paper-deleaves) | 2020 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1) |
 | [An Omnidirectional Aerial Manipulation Platform for Contact-Based Inspection](#paper-bodie2019inspection) | 2019 | [Q2](questions.md#question-q2), [Q3](questions.md#question-q3) | — |
 | [Control-Aware Motion Planning for Task-Constrained Aerial Manipulation](#paper-tognon2018control) | 2018 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
-| [Control of an aerial manipulator using on-line parameter estimator for an unknown payload](#paper-q3-lee-2015) | 2015 | [Q3](questions.md#question-q3) | — |
+| [Control of an aerial manipulator using on-line parameter estimator for an unknown payload](#paper-q3-lee-2015) | 2015 | [Q3](questions.md#question-q3) | [Q3](questions.md#question-q3) |
 | [Toward Image Based Visual Servoing for Aerial Grasping and Perching](#paper-thomas2014ibvs) | 2014 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
 
 ## 逐篇证据与边界 / Evidence and boundaries by paper
@@ -148,7 +148,7 @@ Yuanzhu Zhan et al. · 2026 · arXiv:2609.30521
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `zhanwild`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 从哪一侧伸手抓取 / Direction of approach
 
 用室内示范学习末端轨迹，结合全身预测控制；部署到户外时用机载激光惯导，作者报告室内五次、户外三次插入试验均完成。
 
@@ -172,7 +172,7 @@ Zhan et al. · 2026 · IEEE ICRA
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `contactvio`
 
-主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
+主题 / Topics · 目标重量何时转由飞机承担 / When the aircraft starts bearing the load
 
 接触一致性因子增强 VIO，视觉伺服与力—运动控制结合。
 
@@ -180,9 +180,9 @@ Contact consistency augments VIO; visual servoing and hybrid force-motion contro
 
 **编者界定的适用范围 / Editorial reading boundary**
 
-实机力保持使用刚性固定探杆。其接触状态估计可作基线；验证有源关节臂的机臂动作分配需更换本体或对照实验。
+实机力保持使用刚性固定探杆。固定表面的接触力观测可作传感对照；机身开始承担物体重量的时刻与目标在夹爪中的滑移需在拾取试验中独立测量。
 
-Hardware force holding uses a fixed rigid probe. It provides a contact-estimation baseline. Testing active-joint base–arm allocation requires another embodiment or a controlled comparison.
+The hardware force-holding tests use a rigidly attached probe on a fixed surface. The observations provide a surface-contact sensing comparator. Load-transfer timing and in-gripper slip require separate pickup measurements.
 
 [原始记录 / Publication record](https://doi.org/10.1109/ICRA57385.2026.11696434) · [补充来源 / Supporting source](https://arxiv.org/html/2602.08251v2)
 
@@ -196,7 +196,7 @@ Shivansh Pratap Singh, Naveen Sudheer Nair, Samaksh Ujjawal, Sarthak Mishra, Soh
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `singh2026aerograb`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 抓取方向与后续动作 / Grasp direction and subsequent motion · 机身停位与整机净空 / Base placement and whole-body clearance
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 从哪一侧伸手抓取 / Direction of approach · 机体停位与避碰空间 / Aircraft placement and room to avoid obstacles
 
 将语言指令拆为场景上下文和目标。系统在目标被遮挡或抓取不可行时继续环绕，利用 RGB-D 多视角观测、逆运动学和全机碰撞检查选择可执行抓取。
 
@@ -220,9 +220,9 @@ Rui Huang, Yanlin Mu, Lidong Li, Yucong Wang, Zichen Yan, Lin Zhao · 2026 · ar
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `aeromanipvla`
 
-主题 / Topics · 机身停位与整机净空 / Base placement and whole-body clearance · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 机体停位与避碰空间 / Aircraft placement and room to avoid obstacles · 稳住机身并抓牢目标 / Keeping the aircraft steady and the grasp secure
 
-并行仿真包含下置单自由度夹爪与前伸三自由度机械臂两种构型。强化学习策略和专家规则生成示范，覆盖开柜、抓取、飞行转运、放置等连续阶段。逐段标注物体脱落、意外接触和净空等事件，可定位多步任务从哪一环开始失败。
+并行仿真包含下置单自由度夹爪与前伸三自由度机械臂两种构型。强化学习策略和专家规则生成示范，覆盖开柜、抓取、飞行转运、放置等连续阶段。逐段标注物体脱落、意外接触等事件，并记录与障碍物的间距，可定位多步任务从哪一环开始失败。
 
 The parallel simulator models a downward-facing one-degree-of-freedom gripper and a forward-reaching three-degree-of-freedom arm. Reinforcement learning and expert rules generate demonstrations that connect cabinet opening, picking, flight and placement. Event labels identify payload loss, unintended contact and clearance violations during each rollout.
 
@@ -244,7 +244,7 @@ Jiacheng Liang, Hang Zhong, Yaonan Wang, Ge Chen, Zhixing Zhang, Bocheng Tian, H
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `q3-liang-2026`
 
-主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 目标重量何时转由飞机承担 / When the aircraft starts bearing the load
 
 全驱动平台搭载可调刚度的刚柔一体臂，用结构顺应性吸收接触扰动，复合控制器跟踪末端轨迹。作者报告实物导线抓取、风机叶片接触、轴孔插装和旋拧实验。
 
@@ -268,7 +268,7 @@ Jianli Sun et al. · 2026 · arXiv · Jun
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `airvlaplus`
 
-主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 夹持与取出方向的可用行程 / Available reach for grasp and extraction
 
 在 AIR-VLA 仿真基准上，操作解码器先表征机械臂动作，飞行解码器再利用这一信息和夹爪与物体的视觉关系生成基座动作。模型联合预测机体、机械臂和夹爪的 12 维动作，综合平均得分为 48.0。
 
@@ -292,7 +292,7 @@ Sun et al. · 2026 · ICML
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `airvla`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 沿后续动作方向的调整余量 / Adjustment range along the next motion
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 夹持与取出方向的可用行程 / Available reach for grasp and extraction
 
 物理仿真与3000条遥操作示范，涵盖空间、语义与长程规划。
 
@@ -300,7 +300,7 @@ Physics simulation and 3,000 teleoperated demos spanning spatial, semantic and l
 
 **编者界定的适用范围 / Editorial reading boundary**
 
-适合评估指令、空间理解和策略执行。预测区间校准、旋翼净空和载荷转移时刻需要独立标注或测量。
+适合评估指令、空间理解和策略执行。预测区间校准、旋翼与周围障碍物的间距和载荷转移时刻需要独立标注或测量。
 
 Supports instruction, spatial and policy evaluation. Calibrated forecasts, rotor clearance and load-transfer times need independent annotations or measurements.
 
@@ -316,7 +316,7 @@ Wang et al. · 2026 · CoRL
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `ambench`
 
-主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 夹持与取出方向的可用行程 / Available reach for grasp and extraction · 目标重量何时转由飞机承担 / When the aircraft starts bearing the load · 稳住机身并抓牢目标 / Keeping the aircraft steady and the grasp secure
 
 12类任务与独立可配的本体、控制、策略、扰动；用于系统级诊断。
 
@@ -340,7 +340,7 @@ Dongjae Lee, Byeongjun Kim, Hyoun Jin Kim · 2026 · The International Journal o
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `se3`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 沿后续动作方向的调整余量 / Adjustment range along the next motion
+主题 / Topics · 从哪一侧伸手抓取 / Direction of approach · 夹持与取出方向的可用行程 / Available reach for grasp and extraction
 
 全向多旋翼与机械臂的两阶段规划联合选择基座位姿和关节角，并用椭球包络约束碰撞。真机在接近 90° 和 180° 俯仰角时从地面和桌面抓拉目标。2025 年在线，2026 年编入第 45 卷。
 
@@ -364,7 +364,7 @@ Darwin Liu, Tamas Keviczky, Sihao Sun · 2026 · IEEE Robotics and Automation Le
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `incmpc`
 
-主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 目标重量何时转由飞机承担 / When the aircraft starts bearing the load
 
 四旋翼配单关节刚性臂，以非线性模型预测控制跟踪末端与法向力，用全身增量非线性动态逆补偿摩擦和气动扰动。真机在竖直与倾斜表面书写，改变参考力、摩擦与风扰，同时跟踪五个末端位姿分量与接触力。
 
@@ -388,7 +388,7 @@ Tariel Simonyan, Oleg Gasparyan · 2026 · Journal of Automation, Mobile Robotic
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `q3-simonyan-2026`
 
-主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 重量与重心偏移引起的机身响应 / Aircraft response to weight and centre-of-mass offset · 稳住机身并抓牢目标 / Keeping the aircraft steady and the grasp secure
 
 对四旋翼两关节臂的构型、载荷质量与尺寸做离线聚类，各区间整定鲁棒 PD 增益，再在线插值。在数值仿真中检验了快速摆臂和载荷切换时的轨迹跟踪。
 
@@ -412,7 +412,7 @@ Jaewoo Lee et al. · 2026 · arXiv:2610.12549
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `flybycode`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy
 
 在仿真中生成额外的观察或物理探测程序，检查执行结果和失败原因。将改进后的任务程序部署到真机，演示多阶段操作。
 
@@ -436,7 +436,7 @@ Ye et al. · 2026 · IEEE RA-L
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `flyaware`
 
-主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 重量与重心偏移引起的机身响应 / Aircraft response to weight and centre-of-mass offset · 稳住机身并抓牢目标 / Keeping the aircraft steady and the grasp secure
 
 用抓前视觉先验和抓后传感反馈更新载荷相关惯性参数，按惯量调节控制增益；实机比较悬停、抓取与运输。
 
@@ -460,7 +460,7 @@ Weixiang Guo, Rui Jin et al. · 2026 · arXiv · Sep
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `wholebodyvla2026`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 机身停位与整机净空 / Base placement and whole-body clearance · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 机体停位与避碰空间 / Aircraft placement and room to avoid obstacles · 夹持与取出方向的可用行程 / Available reach for grasp and extraction
 
 场景图将语言指令对应到目标实例和可操作区域。局部 π₀.₅ 策略根据机身与腕部图像、本体状态和指令，同步输出机体三维位移、偏航偏移、三个臂关节目标与夹爪指令。轨迹优化器把预测转换为可执行运动，跨作业点取瓶浇花的真机试验成功 2/5 次。
 
@@ -484,7 +484,7 @@ Shlok Deshmukh, Javier Alonso-Mora, Sihao Sun · 2026 · IEEE ICRA
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `q3-deshmukh-2026`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 从哪一侧伸手抓取 / Direction of approach · 重量与重心偏移引起的机身响应 / Aircraft response to weight and centre-of-mass offset · 稳住机身并抓牢目标 / Keeping the aircraft steady and the grasp secure
 
 学习策略协调四旋翼与差动两自由度臂。分别携带 50 g 与 140 g 时，两组各达到七个目标中的七个，末端平均位置误差分别约 10.0 cm 和 9.5 cm。另一实飞试验将 590 g 箱子水平推移 30 cm。
 
@@ -556,7 +556,7 @@ Niloufar Amiri and Farrokh Janabi-Sharifi · 2026 · IEEE/ASME Transactions on M
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `amiri2026`
 
-主题 / Topics · 换视角时辨认同一枝果 / Matching the same branch or fruit across views · 沿后续动作方向的调整余量 / Adjustment range along the next motion
+主题 / Topics · 换视角时辨认同一枝果 / Matching the same branch or fruit across views · 夹持与取出方向的可用行程 / Available reach for grasp and extraction
 
 用全局与局部相机引导视觉伺服，并对基座和连续体臂的动力学耦合建模。实验 A、B 保持基座固定，C 使机体与臂同时运动。
 
@@ -580,7 +580,7 @@ Zhichao Liu, Jingzong Zhou, Caio Mucchiani, Konstantinos Karydis · 2026 · Adva
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `avocado`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 可夹持部位与定位误差 / Grasp-site geometry and localization error · 抓取方向与后续动作 / Grasp direction and subsequent motion · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 可夹持部位与定位误差 / Grasp-site geometry and localization error · 从哪一侧伸手抓取 / Direction of approach
 
 由视觉估计牛油果位姿，以固定偏移推算果梗抓取点，一臂固定果梗、另一臂抓住并旋转果实。作者分别测试子系统和整机。
 
@@ -604,9 +604,9 @@ Lin Yang, Jinwoo Lee, Domenico Campolo, H. Jin Kim, Jeonghyun Byun · 2026 · 23
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `yang2025safety`
 
-主题 / Topics · 机身停位与整机净空 / Base placement and whole-body clearance · 沿后续动作方向的调整余量 / Adjustment range along the next motion
+主题 / Topics · 机体停位与避碰空间 / Aircraft placement and room to avoid obstacles · 夹持与取出方向的可用行程 / Available reach for grasp and extraction
 
-基于超二次曲面和代理几何体规划具有较大净空的路径，控制器同时约束整机避碰和各桨推力。真机末端穿入目标环后将其提起，实验记录了全程碰撞约束值和各桨推力。
+基于超二次曲面和代理几何体规划与障碍物保持较大间距的路径，控制器同时约束整机避碰和各桨推力。真机末端穿入目标环后将其提起，实验记录了全程碰撞约束值和各桨推力。
 
 A planner using superquadric and proxy geometry seeks high-clearance paths. The controller enforces obstacle clearance and individual propeller thrust bounds. In a hardware pickup experiment, the tool passed through the target ring and lifted it, with the safety constraint and rotor thrusts recorded throughout.
 
@@ -652,7 +652,7 @@ Tucker et al. · 2026 · arXiv · Mar
 
 预印本 / Preprint · 空中操作 / Aerial manipulation · ID `pifly`
 
-主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 重量与重心偏移引起的机身响应 / Aircraft response to weight and centre-of-mass offset · 稳住机身并抓牢目标 / Keeping the aircraft steady and the grasp secure
 
 作者发现视觉表征可迁移但控制动力学不同；载荷约束引导流匹配采样。
 
@@ -660,9 +660,9 @@ Authors report transferable vision but a dynamics gap; payload-guided flow sampl
 
 **编者界定的适用范围 / Editorial reading boundary**
 
-物理引导采样提供VLA载荷条件对照。检验机臂协同还需观察机体与关节对相同末端任务分别做了什么。
+载荷引导采样可作学习策略对照。机腹固定夹爪与多关节臂结构不同；需在带臂平台上单独检验载荷位置、臂运动与稳定提离的关系。
 
-Payload-guided sampling is a policy comparator. Assess coordination by measuring how the base and joints contribute to the same end-effector task.
+Payload-guided sampling provides a learned-policy comparator. The body-mounted gripper differs from an articulated arm. The links between load position, arm motion and stable lifting require a test on an articulated platform.
 
 [原始记录 / Publication record](https://arxiv.org/abs/2603.25038)
 
@@ -676,7 +676,7 @@ Rui Peng, Yu Wang, Minghao Lu, Peng Lu · 2025 · Nature Communications
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `peng2025continuum`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 机身停位与整机净空 / Base placement and whole-body clearance
+主题 / Topics · 从哪一侧伸手抓取 / Direction of approach · 机体停位与避碰空间 / Aircraft placement and room to avoid obstacles
 
 作者按末端在同一位置可取的方向计算连续体臂的灵巧度，三个示例位置分别为 37.8%、64.3% 和 85.4%。给定航点后，真机通过全身规划引导机械臂穿过直径 0.24 m 的环。
 
@@ -700,7 +700,7 @@ Zhaopeng Zhang, Hai Yu, Yi Chai, Zhichao Yang, Xiao Liang, Yongchun Fang, Jianda
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `zhang2025endeffector`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 机身停位与整机净空 / Base placement and whole-body clearance
+主题 / Topics · 从哪一侧伸手抓取 / Direction of approach · 机体停位与避碰空间 / Aircraft placement and room to avoid obstacles
 
 用随构型变化的凸多面体包络整机，并约束末端位置和工具轴方向。真机对照中，第一次指定的方向使末端撞到待抓物，调整允许方向范围后顺利抓取。
 
@@ -748,7 +748,7 @@ Antonio González-Morgado et al. · 2025 · IEEE/ASME Transactions on Mechatroni
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `shaking`
 
-主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
+主题 / Topics · 目标重量何时转由飞机承担 / When the aircraft starts bearing the load
 
 抓住树体后施加自激振动，研究抓点和控制增益怎样改变振幅和频率，并与单自由度近似模型比较。
 
@@ -756,9 +756,9 @@ After grasping the tree, an oscillatory controller excites it. Experiments exami
 
 **编者界定的适用范围 / Editorial reading boundary**
 
-属于工具已经施力的阶段。用于检验枝体力学先验；它没有测量自由飞行接近时单由气流引起的目标位置变化。
+该试验测量已抓住、仍与地面相连的树体受力后的振动。可用于区分枝体振动和抓后承重，未测量已脱离物体的重量向飞机转移。
 
-The tool is in contact. Results inform a compliant-branch model but do not measure target displacement induced by airflow alone during free flight.
+The robot grasps a tree still connected to the ground. Its measured response provides a comparator for branch vibration. Transfer of a detached object’s weight to the aircraft was not measured.
 
 [原始记录 / Publication record](https://doi.org/10.1109/TMECH.2024.3410167) · [补充来源 / Supporting source](https://ieeexplore.ieee.org/abstract/document/10558713)
 
@@ -772,7 +772,7 @@ Sato et al. · 2025 · Sensors
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `proximity`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 可夹持部位与定位误差 / Grasp-site geometry and localization error
 
 跟踪/深度相机和接近觉支持目标接近、抓取。
 
@@ -796,7 +796,7 @@ He et al. · 2025 · RSS
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `flyinghand`
 
-主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 夹持与取出方向的可用行程 / Available reach for grasp and extraction · 稳住机身并抓牢目标 / Keeping the aircraft steady and the grasp secure
 
 末端中心接口与全身 MPC 分离任务策略和本体控制。
 
@@ -820,7 +820,7 @@ Rishabh Dev Yadav, Swati Dantu, Wei Pan, Sihao Sun, Spandan Roy, Simone Baldi ·
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `q3-yadav-2025`
 
-主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 目标重量何时转由飞机承担 / When the aircraft starts bearing the load · 重量与重心偏移引起的机身响应 / Aircraft response to weight and centre-of-mass offset · 稳住机身并抓牢目标 / Keeping the aircraft steady and the grasp secure
 
 约 2.2 kg 的四旋翼和两关节臂拾取约 0.2 kg 物体，运输中把臂摆向另一侧，释放后返回。全过程高度跟踪 RMS 误差为 0.09 m，两种自适应滑模基线为 0.22 m 和 0.31 m。
 
@@ -844,7 +844,7 @@ Huang et al. · 2025 · arXiv · Jul
 
 预印本 / Preprint · 可迁移方法 / Transfer method · ID `tactilevla`
 
-主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
+主题 / Topics · 目标重量何时转由飞机承担 / When the aircraft starts bearing the load
 
 融合触觉推理与位置—力混合控制。
 
@@ -868,7 +868,7 @@ Weiliang Deng, Hongming Chen, Biyu Ye, Haoran Chen, Ziliang Li, Ximin Lyu · 202
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `deng2025integrated`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 机身停位与整机净空 / Base placement and whole-body clearance · 沿后续动作方向的调整余量 / Adjustment range along the next motion
+主题 / Topics · 从哪一侧伸手抓取 / Direction of approach · 机体停位与避碰空间 / Aircraft placement and room to avoid obstacles · 夹持与取出方向的可用行程 / Available reach for grasp and extraction
 
 规划器可在航点指定机身或末端的位置以及附加的速度、姿态条件，同时检查随构型变化的碰撞约束与运动可行性。九类实机演示包括按压、抓取和拉动。
 
@@ -892,7 +892,7 @@ Daniel R. McArthur, Jonathon E. Slightam, Steven J. Spencer, Stephen P. Buerger 
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `q3-mcarthur-2024`
 
-主题 / Topics · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 目标重量何时转由飞机承担 / When the aircraft starts bearing the load
 
 四旋翼采用导纳控制，可反驱的两关节臂采用阻抗控制，二者共享力激励。真机连续五次接触并离开白板，还能持续滑动完成画框和擦拭。臂根和末端均装有力/力矩传感器。
 
@@ -964,7 +964,7 @@ Tong Hui, Matteo Fumagalli · 2023 · IEEE/ASME International Conference on Adva
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `hui2023equilibrium`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 沿后续动作方向的调整余量 / Adjustment range along the next motion
+主题 / Topics · 从哪一侧伸手抓取 / Direction of approach · 夹持与取出方向的可用行程 / Available reach for grasp and extraction
 
 对于四旋翼与单关节臂在倾斜平面上的单点接触，作者从力与力矩平衡推导出机身姿态、臂构型和表面倾角如何限制指定方向上的作用力，并分析奇异工作点。
 
@@ -988,7 +988,7 @@ Ollero et al. · 2022 · IEEE Transactions on Robotics
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `am-survey`
 
-主题 / Topics · 沿后续动作方向的调整余量 / Adjustment range along the next motion · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 夹持与取出方向的可用行程 / Available reach for grasp and extraction · 稳住机身并抓牢目标 / Keeping the aircraft steady and the grasp secure
 
 综述飞行操作本体、感知、规划和控制演进。
 
@@ -1012,7 +1012,7 @@ Jake Welde, James Paulos, Vijay Kumar · 2021 · IEEE Robotics and Automation Le
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `welde2021dynamically`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 沿后续动作方向的调整余量 / Adjustment range along the next motion
+主题 / Topics · 从哪一侧伸手抓取 / Direction of approach · 夹持与取出方向的可用行程 / Available reach for grasp and extraction
 
 对四旋翼与多关节臂联合建模，从给定的末端任务轨迹求相应的微分平坦输出轨迹族。一个四旋翼携两关节臂的仿真展示了在满足欠驱动约束时跟踪六自由度任务。
 
@@ -1036,7 +1036,7 @@ Hyeonbeom Lee, Uikyum Kim · 2021 · Sensors
 
 期刊 / Journal · 相关领域 / Adjacent work · ID `q3-lee-kim-2021`
 
-主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase
+主题 / Topics · 重量与重心偏移引起的机身响应 / Aircraft response to weight and centre-of-mass offset
 
 多个带两自由度臂的飞行器协同搬运同一非均匀物体，估计末端之间的相对位置、共同载荷质量及其质心偏移。作者在含噪仿真中报告，质量估计误差比一阶动量基线低 60%。
 
@@ -1060,7 +1060,7 @@ Gabriel Baraban, Matthew Sheckells, Soowon Kim, Marin Kobilarov · 2020 · Ameri
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `q3-baraban-2020`
 
-主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase · 动臂、移机与机臂联动 / Arm motion, base repositioning and combined motion
+主题 / Topics · 目标重量何时转由飞机承担 / When the aircraft starts bearing the load · 重量与重心偏移引起的机身响应 / Aircraft response to weight and centre-of-mass offset
 
 四旋翼配两自由度磁吸臂，在动捕环境分别抓取 146 g 和 173 g 箱体，各四次。抓后模型参考自适应参数平均上升时间为 10.04 s 和 10.30 s，滤波基线为 4.44 s 和 5.96 s。作者观察到自适应估计更平滑。
 
@@ -1084,7 +1084,7 @@ Guillaume Charron et al. · 2020 · Journal of Unmanned Vehicle Systems
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `deleaves`
 
-主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 换视角时辨认同一枝果 / Matching the same branch or fruit across views · 机身停位与整机净空 / Base placement and whole-body clearance
+主题 / Topics · 从冠层选定候选区域 / Selecting a region within the canopy · 换视角时辨认同一枝果 / Matching the same branch or fruit across views · 机体停位与避碰空间 / Aircraft placement and room to avoid obstacles
 
 报告野外冠层取样。向下伸出的取样杆使飞行器能悬停在冠层上方；作者记录杆长与桨流引起的枝条运动、摆动频率及可及深度的关系。
 
@@ -1108,7 +1108,7 @@ Karen Bodie, Maximilian Brunner, Michael Pantic, Stefan Walser, Patrick Pfändle
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `bodie2019inspection`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 对准、夹持与提离的阶段判断 / Identifying alignment, closure and lift
+主题 / Topics · 从哪一侧伸手抓取 / Direction of approach · 目标重量何时转由飞机承担 / When the aircraft starts bearing the load
 
 机载深度相机在候选接触点附近拟合平面，据此使刚性工具轴与表面法线对齐并沿切线移动。全向倾转旋翼平台完成了推滑与混凝土接触式检测实验。
 
@@ -1132,7 +1132,7 @@ Marco Tognon, Elisabetta Cataldi, Hermes Amadeus Tello Chavez, Gianluca Antonell
 
 期刊 / Journal · 空中操作 / Aerial manipulation · ID `tognon2018control`
 
-主题 / Topics · 抓取方向与后续动作 / Grasp direction and subsequent motion · 机身停位与整机净空 / Base placement and whole-body clearance · 沿后续动作方向的调整余量 / Adjustment range along the next motion
+主题 / Topics · 从哪一侧伸手抓取 / Direction of approach · 机体停位与避碰空间 / Aircraft placement and room to avoid obstacles · 夹持与取出方向的可用行程 / Available reach for grasp and extraction
 
 在管道外表面检测仿真中，探头沿管壁移动并保持垂直。规划器在低维任务空间采样，以二阶逆运动学和动力学跟踪器预测各段全身运动，筛除会碰撞或产生过大跟踪误差的路径。
 
@@ -1156,7 +1156,7 @@ Hyeonbeom Lee, Suseong Kim, H. Jin Kim · 2015 · IEEE CASE
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `q3-lee-2015`
 
-主题 / Topics · 各阶段可用的机臂运动范围 / Available base and arm motion by phase
+主题 / Topics · 重量与重心偏移引起的机身响应 / Aircraft response to weight and centre-of-mass offset
 
 六旋翼配两关节臂，将末端附加载荷近似为质点。实飞时两关节保持近侧伸姿态，估得末节连同载荷的质量约 0.238 kg，合成质心沿末节的位置约为 0.09 m。
 
@@ -1180,7 +1180,7 @@ Justin Thomas, Giuseppe Loianno, Koushil Sreenath, Vijay Kumar · 2014 · IEEE I
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `thomas2014ibvs`
 
-主题 / Topics · 换视角时辨认同一枝果 / Matching the same branch or fruit across views · 抓取方向与后续动作 / Grasp direction and subsequent motion
+主题 / Topics · 换视角时辨认同一枝果 / Matching the same branch or fruit across views · 从哪一侧伸手抓取 / Direction of approach
 
 利用机载单目相机观测圆柱特征，在图像空间建立含飞行二阶动力学的控制律，研究接近过程中可执行的视觉轨迹。
 
