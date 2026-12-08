@@ -1,333 +1,391 @@
 "use strict";
 
 const $ = id => document.getElementById(id);
-const ui = {
-  title:["低空作业机械臂方法图谱","Aerial Manipulation Method Atlas"], other:["科学问题图谱","Research questions"], docs:["文档版","Markdown edition"],
-  graph:["方法图谱","Method map"], papers:["论文索引","Publication index"], search:["检索","Search"], placeholder:["方法、论文、作者…","Methods, papers, authors…"],
-  clear:["清除","Clear"], skip:["跳到图谱","Skip to atlas"], resourceNav:["相关资源","Related resources"], viewNav:["浏览视图","Browse views"],
-  allMethods:["方法全景","Method landscape"], root:["低空作业机械臂","Aerial manipulation"], browse:["从方法家族进入具体技术，再沿原始论文查看采用的方案与验证条件。","Follow each family to its methods, primary publications and experimental evidence."],
-  familyN:["方法家族","Families"], methodN:["具体方法","Methods"], paperN:["论文","Publications"], byFamily:["方法家族","Method families"],
-  methodList:["该家族的方法","Methods in this family"], how:["方法原理","How it works"], read:["阅读要点","What to examine"], evidence:["实验与证据范围","Validation and evidence"], used:["论文采用的方法","Method in this work"],
-  sources:["代表论文","Representative publications"], routes:["在图谱中的方法归属","Method connections in this atlas"], related:["跨分支联系","Cross-branch connections"], original:["阅读原文 ↗","Read the source ↗"],
-  loc:["当前位置","Breadcrumb"], updated:["更新","Updated"], allSet:["全部实验条件","All settings"], setting:["实验条件","Evidence setting"], nfound:["没有符合条件的条目。","No entries match."],
-  results:["搜索结果","Search results"], resultsInfo:["匹配方法名称、方法原理、论文标题、作者及论文中的方法摘要。","Matches method names and explanations, publication titles, authors and method summaries."], methods:["具体方法","Methods"], helpIndex:["按年份浏览原始论文，选择一篇查看其方法、验证条件和关联分支。","Browse sources by year. Select a publication to review its method, validation and links to the map."],
-  sorted:["按年份由近及远","Newest first"], missing:["未找到此节点","Atlas node not found"], recover:["返回方法全景","Return to the method landscape"], loadError:["图谱数据暂时无法读取。","Atlas data could not be loaded."], searchFor:["检索词","Search term"],
-  journal:["期刊","Journal"],conference:["会议","Conference"],preprint:["预印本","Preprint"],hardware:["真机实验","Hardware"], simulation:["仿真","Simulation"], mixed:["仿真与真机","Simulation and hardware"], fielddata:["实采数据","Field data"],
-  methodsMatched:["匹配的方法","Matching methods"], papersMatched:["匹配的论文","Matching publications"], nodeFamily:["方法家族","Method family"], nodeMethod:["具体方法","Method"], nodePaper:["论文","Publication"], familyReturn:["所属家族","Method family"], counts:["图谱规模","Atlas coverage"], paperCount:["篇论文","papers"]
+const words = {
+  title: ["低空作业机械臂方法图谱", "Aerial Manipulation Method Atlas"],
+  other: ["科学问题图谱", "Research questions"], docs: ["文档版", "Markdown edition"],
+  filters: ["探索图谱", "Explore the map"], search: ["搜索方法或论文", "Find a method or paper"],
+  placeholder: ["名称、作者、关键词…", "Name, author, keyword…"], clear: ["清除筛选", "Clear filters"],
+  settings: ["实验条件", "Evidence setting"], all: ["全部实验条件", "All settings"],
+  hardware: ["真机实验", "Hardware"], mixed: ["仿真与真机", "Simulation and hardware"],
+  simulation: ["仿真", "Simulation"], fielddata: ["实采数据", "Field data"],
+  journal: ["期刊", "Journal"], conference: ["会议", "Conference"], preprint: ["预印本", "Preprint"],
+  families: ["方法分支", "Method families"], methods: ["具体方法", "Methods"], publications: ["论文", "Papers"],
+  map: ["方法图谱", "Method map"], index: ["论文索引", "Paper index"],
+  cross: ["显示方法之间的联系", "Show related methods"], detail: ["节点详情", "Node details"],
+  mapTitle: ["低空作业机械臂", "Aerial manipulation"],
+  help: ["选择分支可展开方法，点击方法或论文可查看详情。", "Open a branch to see its methods. Select a method or paper to read its details."],
+  jump: ["查看所选节点详情 ↓", "Read selected node ↓"], back: ["↑ 返回图谱", "↑ Back to map"],
+  skip: ["跳到图谱", "Skip to map"], out: ["缩小", "Zoom out"], zoom: ["放大", "Zoom in"],
+  fit: ["适应", "Fit"], full: ["全屏", "Full screen"], exit: ["退出全屏", "Exit full screen"],
+  family: ["方法分支", "Method family"], method: ["研究方法", "Method"], paper: ["研究论文", "Publication"],
+  how: ["方法原理", "How it works"], read: ["比较这些工作时看什么", "What to compare"],
+  approach: ["论文采用的方法", "Method in this work"], evidence: ["实验与证据范围", "Experiments and evidence"],
+  sources: ["代表论文", "Representative papers"], original: ["阅读原文 ↗", "Read the source ↗"],
+  related: ["关联方法", "Related methods"], routes: ["本文涉及的方法", "Methods in this paper"],
+  path: ["图中位置", "Map location"], updated: ["更新", "Updated"], match: ["检索结果", "Search results"],
+  none: ["没有符合条件的结果。", "No results match these filters."],
+  matched: ["匹配", "Matches"], overview: ["全图", "Overview"],
+  summary: ["图谱收录主动关节臂、连续体臂、专用夹爪和接触工具的空中操作研究。每篇论文可从它实际使用的方法进入。", "Browse aerial manipulation with articulated arms, continuum arms, dedicated grippers and contact tools. Each paper links to the methods it actually uses."],
+  start: ["按方法阅读", "Explore by method"], popular: ["按论文阅读", "Browse publications"],
+  chosen: ["当前阅读路径", "Current reading path"], missing: ["未找到这个节点。", "This node was not found."],
+  failed: ["图谱暂时无法载入。", "The map could not be loaded."], roots: ["全部方法分支", "All method families"],
+  linkCount:["方法间联系","Method connections"], resource:["相关资源","Related resources"]
 };
 let english = false;
 try { english = localStorage.getItem("uam-methods-locale") === "en"; } catch {}
-let data;
-let families, methods, papers, byFamily, byPaper;
-let query = "";
-let activeSetting = "";
-const main = $("content");
-const palette = ["#39725a","#748640","#336b78","#7b6851","#6c5f88","#386e64","#977546","#496f87","#805d5a"];
-const activeIndex = () => english ? 1 : 0;
-const t = key => ui[key]?.[activeIndex()] || key;
-const txt = (obj, key) => obj[key + (english ? "En" : "Zh")] || obj[key + (english ? "Zh" : "En")] || "";
-const label = obj => english ? (obj.en || obj.zh) : (obj.zh || obj.en);
-const altLabel = obj => english ? obj.zh : obj.en;
-const paperTitle = p => english ? p.title : (p.zh || p.title);
-const authorText = p => Array.isArray(p.authors) ? p.authors.join(", ") : (p.authors || "");
-const nodeHash = (kind, id) => "#" + kind + "-" + encodeURIComponent(id);
-const familyHash = obj => nodeHash("f", obj.id);
-const methodHash = obj => nodeHash("m", obj.id);
-const paperHash = obj => nodeHash("p", obj.id);
-function el(tag, cls, value) {
+const t = key => words[key]?.[english ? 1 : 0] ?? key;
+const label = obj => english ? obj.en : obj.zh;
+const translated = (obj, stem) => obj[stem + (english ? "En" : "Zh")];
+const paperTitle = p => english ? p.title : p.zh;
+const author = p => Array.isArray(p.authors) ? p.authors.join(", ") : p.authors;
+const prefixes = {family:"f", method:"m", paper:"p"};
+const collatePapers = (a,b) => b.year - a.year || a.title.localeCompare(b.title);
+let data, families, methods, papers, familyMethods, paperMethods, graph;
+let current = {kind:"root", id:"", familyId:"", methodId:""};
+let page = "map";
+let filtered = null;
+let expandedFallback = false;
+const docsUrl = "https://github.com/LianYi233/paper-reading/blob/main/methods/README.md";
+
+function element(tag, cls, value) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
-  if (value !== undefined && value !== "") e.textContent = value;
+  if (value !== undefined) e.textContent = value;
   return e;
 }
-function anchor(href, value, cls) {
-  const a = el("a", cls, value);
+function urlFor(kind, id = "", via = "") {
+  if (kind === "root") return "#overview";
+  if (kind === "index") return "#papers";
+  const hash = "#" + prefixes[kind] + "-" + encodeURIComponent(id);
+  if (kind === "paper" && via && paperMethods.get(id)?.some(m => m.id === via) && paperMethods.get(id)[0]?.id !== via) {
+    return hash + "?via=" + encodeURIComponent(via);
+  }
+  return hash;
+}
+function link(href, value, cls) {
+  const a = element("a", cls, value);
   a.href = href;
   return a;
 }
-function sectionTitle(title, level = "h2") { return el(level, "", title); }
-function section(title) {
-  const box = el("section", "block");
-  box.append(sectionTitle(title));
-  return box;
+function itemLink(kind, obj, via, cls) {
+  return link(urlFor(kind, obj.id, via), kind === "paper" ? paperTitle(obj) : label(obj), cls || "detail-link");
 }
-function subName(node, text) {
-  if (!text) return;
-  const sub = el("small", "", text);
-  sub.lang = english ? "zh-CN" : "en";
-  node.append(sub);
-}
-function makeIndexes() {
-  const index = values => new Map(values.map(x => [x.id, x]));
+function indexes() {
+  const index = arr => new Map(arr.map(v => [v.id,v]));
   families = index(data.families);
   methods = index(data.methods);
   papers = index(data.papers);
-  byFamily = new Map(data.families.map(f => [f.id, []]));
-  byPaper = new Map(data.papers.map(p => [p.id, []]));
+  familyMethods = new Map(data.families.map(f => [f.id,[]]));
+  paperMethods = new Map(data.papers.map(p => [p.id,[]]));
   for (const m of data.methods) {
-    byFamily.get(m.family)?.push(m);
-    for (const id of m.papers) byPaper.get(id)?.push(m);
+    familyMethods.get(m.family).push(m);
+    for (const id of m.papers) paperMethods.get(id).push(m);
   }
 }
-function localize() {
-  document.documentElement.lang = english ? "en" : "zh-CN";
-  $("site-title").textContent = t("title");
-  $("site-subtitle").textContent = ui.title[1 - activeIndex()];
+function readRoute() {
+  const raw = location.hash.slice(1);
+  const cut = raw.indexOf("?");
+  const path = cut < 0 ? raw : raw.slice(0,cut);
+  const params = new URLSearchParams(cut < 0 ? "" : raw.slice(cut+1));
+  const root = {kind:"root",id:"",familyId:"",methodId:""};
+  if (path === "papers") return {page:"index", state:root};
+  if (!path || path === "overview" || path === "content") return {page:"map",state:root};
+  const prefix = path.slice(0,2);
+  let id = "";
+  try { id = decodeURIComponent(path.slice(2)); } catch { return {page:"missing", state:root}; }
+  if (prefix === "f-" && families.has(id)) return {page:"map",state:{kind:"family",id,familyId:id,methodId:""}};
+  if (prefix === "m-" && methods.has(id)) return {page:"map",state:{kind:"method",id,familyId:methods.get(id).family,methodId:id}};
+  if (prefix === "p-" && papers.has(id)) {
+    const parents = paperMethods.get(id);
+    const m = parents.find(p => p.id === params.get("via")) || parents[0];
+    return {page:"map",state:{kind:"paper",id,familyId:m.family,methodId:m.id}};
+  }
+  return {page:"missing",state:root};
+}
+function fullscreenTarget() {return $("workspace") || $("content");}
+function isFull() {return !!(document.fullscreenElement || document.webkitFullscreenElement || expandedFallback);}
+function translateShell() {
+  const stringIds = {
+    "site-title":"title",other:"other",markdown:"docs","filter-title":"filters","search-label":"search",clear:"clear",
+    "setting-label":"settings","families-label":"families","links-label":"cross",overview:"map",papers:"index",
+    "graph-title":"mapTitle","graph-description":"help","inspector-label":"detail","jump-details":"jump",
+    "back-to-map":"back",fit:"fit",skip:"skip"
+  };
+  for (const [id,key] of Object.entries(stringIds)) if ($(id)) $(id).textContent = t(key);
+  $("site-subtitle").textContent = words.title[english ? 0 : 1];
   $("site-subtitle").lang = english ? "zh-CN" : "en";
   $("language").textContent = english ? "中文" : "English";
   $("language").lang = english ? "zh-CN" : "en";
-  for (const [id,key] of [["skip","skip"],["other","other"],["markdown","docs"],["nav-graph","graph"],["nav-papers","papers"],["search-label","search"],["clear","clear"]]) $(id).textContent = t(key);
-  $("views").setAttribute("aria-label", t("viewNav"));
-  $("resources").setAttribute("aria-label", t("resourceNav"));
   $("search").placeholder = t("placeholder");
+  for (const option of $("setting").options) option.textContent = t(option.value || "all");
+  for (const [id,key] of [["zoom-out","out"],["zoom-in","zoom"],["fit","fit"],["fullscreen",isFull()?"exit":"full"]]) {
+    $(id).title = t(key);
+    $(id).setAttribute("aria-label", t(key));
+  }
+  $("fullscreen").setAttribute("aria-pressed",String(isFull()));
+  $("resources").setAttribute("aria-label",t("resource"));
+  $("views").setAttribute("aria-label",t("map"));
+  $("graph-tools").setAttribute("aria-label",t("map"));
+  document.documentElement.lang = english ? "en" : "zh-CN";
   if (data) $("foot-date").textContent = t("updated") + " · " + data.updated;
 }
-function title(name, subtitle) {
-  const h = sectionTitle(name, "h1");
-  const p = el("p", "subtitle", subtitle || "");
-  p.lang = english ? "zh-CN" : "en";
-  return [h,p];
+function getMatches() {
+  const normalize = s => String(s).normalize("NFKC").toLocaleLowerCase();
+  const tokens = normalize($("search").value).trim().split(/\s+/).filter(Boolean);
+  const setting = $("setting").value;
+  if (!tokens.length && !setting) return null;
+  const matches = values => {
+    const s = normalize(values.join(" "));
+    return tokens.every(v => s.includes(v));
+  };
+  const settingPapers = data.papers.filter(p => !setting || p.setting === setting);
+  const allowed = new Set(settingPapers.map(p => p.id));
+  const exactFamilies = data.families.filter(f => tokens.length && matches([f.id,f.en,f.zh]));
+  const selectedMethods = data.methods.filter(m => {
+    const f = families.get(m.family);
+    return m.papers.some(id => allowed.has(id)) && matches([m.id,m.zh,m.en,m.howZh,m.howEn,m.readZh,m.readEn,f.en,f.zh]);
+  });
+  const selectedPapers = settingPapers.filter(p => matches([
+    p.id,p.year,p.title,p.zh,p.authors,p.venue,p.type,p.setting,p.methodZh,p.methodEn,p.evidenceZh,p.evidenceEn,
+    ...paperMethods.get(p.id).flatMap(m => [m.en,m.zh,families.get(m.family).en,families.get(m.family).zh])
+  ]));
+  const ids = new Set([...selectedMethods,...selectedPapers].map(row => row.id));
+  for (const p of selectedPapers) for (const m of paperMethods.get(p.id)) {ids.add(m.id);ids.add(m.family);}
+  for (const m of selectedMethods) ids.add(m.family);
+  const selectedFamilies = exactFamilies.filter(f => familyMethods.get(f.id).some(m => m.papers.some(id => allowed.has(id))));
+  for (const f of selectedFamilies) ids.add(f.id);
+  return {families:selectedFamilies, methods:selectedMethods, papers:selectedPapers, ids};
 }
-function metrics(items) {
-  const dl = el("dl", "metrics");
-  dl.setAttribute("aria-label", t("counts"));
-  for (const [key,count] of items) {
-    const box = el("div"); box.append(el("dt","",t(key)),el("dd","",count)); dl.append(box);
-  }
-  return dl;
-}
-function crumbs(items) {
-  const nav = el("nav","crumbs");
-  nav.setAttribute("aria-label",t("loc"));
-  for (const [i,[href,name]] of items.entries()) {
-    if (i) { const s = el("span","","›"); s.setAttribute("aria-hidden","true"); nav.append(s); }
-    const item = href ? anchor(href, name) : el("span","",name);
-    if (!href) item.setAttribute("aria-current","page");
-    nav.append(item);
-  }
-  return nav;
-}
-function readingLayout(family) {
-  const layout = el("div","reading");
-  const article = el("article");
-  const nav = el("nav","reading-nav");
-  nav.setAttribute("aria-label",t("byFamily"));
-  nav.append(sectionTitle(t("byFamily")));
+function sidebar() {
+  const fragments = document.createDocumentFragment();
   for (const f of data.families) {
-    const a = anchor(familyHash(f), label(f));
-    if (family && f.id === family.id) a.setAttribute("aria-current","true");
-    nav.append(a);
+    const a = itemLink("family",f,null,"family-item");
+    if (current.familyId === f.id) a.setAttribute("aria-current","true");
+    a.append(element("small","family-count",familyMethods.get(f.id).length));
+    fragments.append(a);
   }
-  layout.append(article,nav);
-  main.append(layout);
-  return article;
-}
-function overview() {
-  const top = el("div","titleline");
-  const intro = el("div");
-  intro.append(sectionTitle(t("allMethods"),"h1"),el("p","lead",t("browse")));
-  top.append(intro,metrics([["familyN",families.size],["methodN",methods.size],["paperN",papers.size]]));
-  const root = el("div","root",t("root"));
-  subName(root,ui.root[1-activeIndex()]);
-  const forest = el("div","forest");
-  const columns = Math.min(3, data.families.length);
-  const size = Math.ceil(data.families.length / columns);
-  for (let column = 0; column < columns; column++) {
-    const list = el("ul","limb");
-    for (const [offset,f] of data.families.slice(column*size,(column+1)*size).entries()) {
-      const item = el("li");
-      const card = el("section","family-card");
-      card.style.setProperty("--accent",palette[(column*size+offset)%palette.length]);
-      const h = el("h2");
-      const a = anchor(familyHash(f),label(f),"family-name");
-      subName(a,altLabel(f)); h.append(a); card.append(h);
-      const twigs = el("ul","method-twigs");
-      for (const m of byFamily.get(f.id)) {
-        const li = el("li","method-twig"); const link = anchor(methodHash(m));
-        link.append(el("span","",label(m)));
-        const count = el("span","count",m.papers.length);
-        count.setAttribute("aria-label",m.papers.length+" "+t("paperCount"));
-        link.append(count); li.append(link); twigs.append(li);
-      }
-      card.append(twigs); item.append(card); list.append(item);
-    }
-    forest.append(list);
+  $("family-list").replaceChildren(fragments);
+  const results = $("search-results");
+  results.replaceChildren();
+  results.hidden = !filtered;
+  $("clear").disabled = !filtered;
+  $("clear").hidden = !filtered;
+  if (!filtered) return;
+  results.append(element("h3","",t("match")));
+  if (!filtered.families.length && !filtered.methods.length && !filtered.papers.length) {
+    results.append(element("p","muted",t("none")));
+    return;
   }
-  main.append(top,root,forest);
-}
-function methodList(items, details) {
-  const list = el("ul","method-list");
-  for (const m of items) {
-    const li = el("li"); const a = anchor(methodHash(m),label(m),"heading-link dual-title");
-    subName(a, altLabel(m)); li.append(a);
-    if (details) li.append(el("p","long",txt(m,"how")));
-    list.append(li);
+  for (const [kind,key,items] of [["family","families",filtered.families],["method","methods",filtered.methods],["paper","publications",filtered.papers]]) {
+    if (!items.length) continue;
+    results.append(element("h4","",t(key)+" · "+items.length));
+    for (const obj of items) results.append(itemLink(kind,obj,current.methodId,"sidebar-result"));
   }
-  return list;
 }
-function sorted(items) {
-  return [...items].sort((a,b) => b.year - a.year || a.title.localeCompare(b.title));
+function detailHeader(parent, key, name, subtitle) {
+  const type = element("p","detail-kicker",t(key));
+  const heading = element("h2","detail-title",name);
+  parent.append(type,heading);
+  if (subtitle && subtitle !== name) {
+    const second = element("p","detail-subtitle",subtitle);
+    second.lang = english ? "zh-CN" : "en";
+    parent.append(second);
+  }
 }
-function evidenceLabel(key) {return ui[key] ? t(key) : key;}
-function byline(p) {
-  const row = el("div","eyeline");
-  row.append(el("span","",p.year));
-  if (p.venue) row.append(el("span","",p.venue));
-  if (p.setting) row.append(el("span","tag",evidenceLabel(p.setting)));
-  return row;
+function addSection(parent, title, content) {
+  const section = element("section","detail-section");
+  section.append(element("h3","",title), typeof content === "string" ? element("p","",content) : content);
+  parent.append(section);
 }
-function paperList(items) {
-  const ul = el("ul","paper-list");
-  for (const p of sorted(items)) {
-    const li = el("li"); const a = anchor(paperHash(p),paperTitle(p),"heading-link");
-    li.append(byline(p),a);
-    if (!english && p.zh && p.zh !== p.title) {const en = el("p","",p.title); en.lang="en"; li.append(en);}
-    ul.append(li);
+function listing(items, make) {
+  const ul = element("ul","detail-list");
+  for (const item of items) {
+    const li = element("li");
+    li.append(...make(item)); ul.append(li);
   }
   return ul;
 }
-function familyView(f) {
-  main.append(crumbs([["#overview",t("graph")],[null,t("nodeFamily")]]));
-  const article = readingLayout(f);
-  article.append(...title(label(f),altLabel(f)),el("p","lead",txt(f,"desc")));
-  const children = byFamily.get(f.id);
-  const list = section(t("methodList")+" · "+children.length);
-  list.append(methodList(children,true));
-  article.append(list);
+function pMeta(p) {
+  return element("small","meta",[p.year,p.venue,t(p.setting)].filter(Boolean).join(" · "));
 }
-function methodView(m) {
-  const f = families.get(m.family);
-  main.append(crumbs([["#overview",t("graph")],[familyHash(f),label(f)],[null,t("nodeMethod")]]));
-  const article = readingLayout(f);
-  article.append(...title(label(m),altLabel(m)));
-  for (const key of ["how","read"]) {
-    const box = section(t(key)); box.append(el("p","long",txt(m,key))); article.append(box);
+function allPapers(items,via) {
+  return listing([...items].sort(collatePapers),p => [itemLink("paper",p,via),pMeta(p)]);
+}
+function otherLabel(row) {return english ? row.zh : row.en;}
+function breadcrumbs() {
+  const nav = element("nav","breadcrumbs");
+  nav.setAttribute("aria-label",t("path"));
+  nav.append(link("#overview",t("overview")));
+  const levels = [];
+  if (current.familyId) levels.push(itemLink("family",families.get(current.familyId)));
+  if (current.methodId) levels.push(itemLink("method",methods.get(current.methodId)));
+  for (const a of levels) {
+    const divider = element("span","", "›");
+    divider.setAttribute("aria-hidden","true");
+    nav.append(divider,a);
   }
-  const items = m.papers.map(id=>papers.get(id)).filter(Boolean);
-  const list = section(t("sources")+" · "+items.length);
-  list.append(paperList(items)); article.append(list);
-  const linked = data.links.filter(conn=>conn.a===m.id || conn.b===m.id);
-  if (!linked.length) return;
-  const box = section(t("related"));
-  const ul = el("ul","connection-list");
-  for (const row of linked) {
+  return nav;
+}
+function overviewCard(parent) {
+  detailHeader(parent,"overview",t("mapTitle"),words.mapTitle[english?0:1]);
+  parent.append(element("p","",t("summary")));
+  const numbers = element("dl","atlas-counts");
+  for (const [key,n] of [["families",families.size],["methods",methods.size],["publications",papers.size],["linkCount",data.links.length]]) {
+    const group=element("div"); group.append(element("dt","",t(key)),element("dd","",n)); numbers.append(group);
+  }
+  parent.append(numbers);
+  addSection(parent,t("popular"),link("#papers",t("index")+" →","detail-link"));
+}
+function familyCard(parent,f) {
+  detailHeader(parent,"family",label(f),otherLabel(f));
+  parent.append(element("p","",translated(f,"desc")));
+  const children=familyMethods.get(f.id);
+  addSection(parent,t("methods")+" · "+children.length,listing(children,m=>[itemLink("method",m),element("small","meta",m.papers.length+" "+t("publications"))]));
+}
+function methodCard(parent,m) {
+  detailHeader(parent,"method",label(m),otherLabel(m));
+  addSection(parent,t("how"),translated(m,"how"));
+  addSection(parent,t("read"),translated(m,"read"));
+  addSection(parent,t("sources")+" · "+m.papers.length,allPapers(m.papers.map(id=>papers.get(id)),m.id));
+  const related = data.links.filter(row=>row.a===m.id || row.b===m.id);
+  if (related.length) addSection(parent,t("related"),listing(related,row=>{
     const next = methods.get(row.a===m.id ? row.b : row.a);
-    if (!next) continue;
-    const li = el("li"); const family = families.get(next.family);
-    li.append(el("div","eyeline",label(family)),anchor(methodHash(next),label(next)),el("p","long",label(row)));
-    ul.append(li);
-  }
-  box.append(ul); article.append(box);
+    return [itemLink("method",next),element("p","muted",label(row))];
+  }));
 }
-function paperView(p) {
-  main.append(crumbs([["#overview",t("graph")],["#papers",t("papers")],[null,t("nodePaper")]]));
-  const article = readingLayout();
-  const names = title(paperTitle(p), english ? p.zh : p.title);
-  article.append(byline(p),...names);
-  if (p.type || p.authors) {
-    const row = el("div","paper-byline");
-    if (p.type) row.append(el("span","tag",t(p.type)));
-    if (p.authors) row.append(el("span","",authorText(p)));
-    article.append(row);
-  }
-  if (/^https?:\/\//i.test(p.url)) {
-    const a = anchor(p.url,t("original"),"source-link"); a.target="_blank"; a.rel="noopener noreferrer"; article.append(a);
-  }
-  for (const [key,body] of [["used",txt(p,"method")],["evidence",txt(p,"evidence")]]) {
-    const box = section(t(key)); box.append(el("p","long",body)); article.append(box);
-  }
-  const box = section(t("routes"));
-  const list = el("ul","connection-list");
-  for (const m of byPaper.get(p.id)) {
-    const f = families.get(m.family);
-    const li = el("li"); const route = el("div","eyeline"); route.append(anchor(familyHash(f),label(f)));
-    li.append(route,anchor(methodHash(m),label(m))); list.append(li);
-  }
-  box.append(list); article.append(box);
+function paperCard(parent,p) {
+  detailHeader(parent,"paper",paperTitle(p),english?p.zh:p.title);
+  parent.append(pMeta(p),element("p","muted",author(p)+" · "+t(p.type)));
+  const source = link(p.url,t("original"),"source-link");source.target="_blank";source.rel="noopener noreferrer";
+  parent.append(source);
+  addSection(parent,t("approach"),translated(p,"method"));
+  addSection(parent,t("evidence"),translated(p,"evidence"));
+  addSection(parent,t("routes"),listing(paperMethods.get(p.id),m=>[itemLink("method",m),element("small","meta",label(families.get(m.family)))]));
 }
-function indexPage() {
-  main.append(sectionTitle(t("papers"),"h1"),el("p","lead",t("helpIndex")));
-  const opts = el("div","tools");
-  const lab = el("label","",t("setting")); lab.htmlFor="setting";
-  const select = el("select"); select.id="setting";
-  const add = (value,name) => { const o = el("option","",name); o.value=value; select.append(o); };
-  add("",t("allSet"));
-  for (const s of [...new Set(data.papers.map(x=>x.setting).filter(Boolean))]) add(s,evidenceLabel(s));
-  select.value = activeSetting;
-  const list = el("div");
-  const count = el("span","eyeline");
-  const refresh = () => {
-    const items = data.papers.filter(p=>!activeSetting || p.setting===activeSetting);
-    count.textContent = items.length+" "+t("paperCount")+" · "+t("sorted");
-    list.replaceChildren(paperList(items));
-  };
-  select.addEventListener("change",() => { activeSetting=select.value; refresh(); });
-  opts.append(lab,select,count); main.append(opts,list); refresh();
-}
-function searchPage() {
-  main.append(sectionTitle(t("results"),"h1"),el("p","lead",t("resultsInfo")));
-  const words=query.normalize("NFKC").toLocaleLowerCase().trim().split(/\s+/);
-  const matches = values => {
-    const joined=values.join(" ").normalize("NFKC").toLocaleLowerCase();
-    return words.every(w=>joined.includes(w));
-  };
-  const ms=data.methods.filter(m=>{
-    const f=families.get(m.family);
-    return matches([m.zh,m.en,m.howZh,m.howEn,m.readZh,m.readEn,f.zh,f.en]);
-  });
-  const ps=data.papers.filter(p=>matches([p.title,p.zh,authorText(p),p.year,p.venue,p.methodZh,p.methodEn,p.evidenceZh,p.evidenceEn,evidenceLabel(p.setting)]));
-  if (!ms.length && !ps.length) {main.append(el("p","notice",t("nfound")));return;}
-  if (ms.length) {
-    const box=section(t("methodsMatched")+" · "+ms.length); box.append(methodList(ms,false)); main.append(box);
+function drawInspector(resetScroll) {
+  const panel=$("detail-content");
+  const fragment=document.createDocumentFragment();
+  if (page==="index") {
+    detailHeader(fragment,"index",t("index"),"");
+    const subset=filtered?.papers || data.papers;
+    addSection(fragment,t("publications")+" · "+subset.length,subset.length ? allPapers(subset,null) : t("none"));
+  } else if (page==="missing") {
+    fragment.append(element("p","",t("missing")),link("#overview",t("map")));
+  } else {
+    if (current.kind!=="root") fragment.append(breadcrumbs());
+    if (current.kind==="paper") paperCard(fragment,papers.get(current.id));
+    else if (current.kind==="method") methodCard(fragment,methods.get(current.id));
+    else if (current.kind==="family") familyCard(fragment,families.get(current.id));
+    else overviewCard(fragment);
   }
-  if (ps.length) {
-    const box=section(t("papersMatched")+" · "+ps.length); box.append(paperList(ps)); main.append(box);
-  }
+  panel.replaceChildren(fragment);
+  if (resetScroll) {panel.scrollTop=0; $("inspector").scrollTop=0;}
+  const h=panel.querySelector(".detail-title");
+  document.title=(h && current.kind!=="root" ? h.textContent+" · " : "")+t("title");
 }
-function getRoute() {
-  try {return decodeURIComponent(location.hash.slice(1));} catch {return "";}
-}
-function draw() {
+function draw(resetScroll = false) {
   if (!data) return;
-  main.replaceChildren();
-  $("clear").hidden=!query;
-  const route=getRoute();
-  const inIndex=route==="papers" || route.startsWith("p-");
-  for (const [id,current] of [["nav-papers",inIndex],["nav-graph",!inIndex]]) {
-    const a=$(id);
-    if (!query && current) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
-  }
-  if (query) searchPage();
-  else if (!route || route==="overview" || route==="content") overview();
-  else if (route==="papers") indexPage();
-  else if (route.startsWith("f-") && families.has(route.slice(2))) familyView(families.get(route.slice(2)));
-  else if (route.startsWith("m-") && methods.has(route.slice(2))) methodView(methods.get(route.slice(2)));
-  else if (route.startsWith("p-") && papers.has(route.slice(2))) paperView(papers.get(route.slice(2)));
-  else {main.append(sectionTitle(t("missing"),"h1"),anchor("#overview",t("recover")));}
-  const name=main.querySelector("h1")?.textContent;
-  document.title=name ? name+" · "+t("title") : t("title");
+  const route=readRoute();
+  current=route.state;page=route.page;
+  filtered=getMatches();
+  sidebar(); drawInspector(resetScroll);
+  graph.render(data,{...current,english,showLinks:$("show-links").checked,matches:filtered?.ids || null});
+  $("overview").setAttribute("aria-pressed",String(page!=="index"));
+  $("papers").setAttribute("aria-pressed",String(page==="index"));
+  const family = families.get(current.familyId);
+  const method = methods.get(current.methodId);
+  const trail=[t("overview"),family && label(family),method && label(method)].filter(Boolean);
+  $("graph-foot").textContent = filtered ? t("matched")+" · "+t("methods")+" "+filtered.methods.length+" · "+t("publications")+" "+filtered.papers.length
+    : (trail.length>1 ? trail.join(" › ") : data.families.length+" "+t("families")+" · "+data.methods.length+" "+t("methods")+" · "+data.papers.length+" "+t("publications"));
 }
-function clearQuery() {query="";$("search").value="";}
-function onInput() {query=$("search").value.trim(); draw();}
-$("search").addEventListener("input",e=>{if(!e.isComposing)onInput();});
-$("search").addEventListener("compositionend",onInput);
-$("search").addEventListener("keydown",e=>{if(e.key==="Escape"){clearQuery();draw();}});
-$("clear").addEventListener("click",()=>{clearQuery();draw();$("search").focus();});
+function scrollToPanel(id) {
+  const target=$(id);
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:"start",behavior:"auto"});
+}
+function mobileDetails() {
+  if (window.matchMedia("(max-width: 734px)").matches) scrollToPanel("inspector");
+}
+function go(href,userSelected=true) {
+  const active = document.activeElement;
+  const fromDetails = $("detail-content").contains(active);
+  const fromList = $("family-list").contains(active) || $("search-results").contains(active);
+  if (href!==location.hash) history.pushState(null,"",href);
+  draw(true);
+  if (fromDetails) $("inspector").focus({preventScroll:true});
+  else if (fromList) {
+    const replacement = [...document.querySelectorAll("#family-list a, #search-results a")].find(a => a.hash === href);
+    replacement?.focus({preventScroll:true});
+  }
+  if (userSelected) mobileDetails();
+}
+function setFull(active) {
+  expandedFallback = active;
+  fullscreenTarget().classList.toggle("is-expanded",active);
+  document.body.classList.toggle("has-expanded-map",active);
+}
+async function fullscreen() {
+  const target=fullscreenTarget();
+  if (expandedFallback) setFull(false);
+  else if (document.fullscreenElement || document.webkitFullscreenElement) {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (exit) await Promise.resolve(exit.call(document)).catch(()=>{});
+  } else {
+    const request=target.requestFullscreen || target.webkitRequestFullscreen;
+    if (request) {try {await Promise.resolve(request.call(target));} catch {setFull(true);}}
+    else setFull(true);
+  }
+  onFull();
+}
+function onFull() {
+  translateShell();
+  window.requestAnimationFrame(()=>graph?.refresh?.());
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest?.('a[href^="#"]');
+  if (!data || !a || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  if (!/^#(?:[fmp]-|overview$|papers$)/.test(a.hash)) return;
+  e.preventDefault();go(a.hash,a.hash!=="#overview");
+});
+for (const id of ["zoom-in","zoom-out","fit","fullscreen","overview","papers","jump-details","back-to-map","skip"]) {
+  $(id).addEventListener("click",e=>{
+    e.preventDefault();
+    if (id==="jump-details") return scrollToPanel("inspector");
+    if (id==="back-to-map" || id==="skip") return scrollToPanel("map-panel");
+    if (!graph) return;
+    if (id==="zoom-in" || id==="zoom-out") graph.zoom(id==="zoom-in"?1.25:0.8);
+    else if (id==="fit") graph.fit();
+    else if (id==="fullscreen") fullscreen();
+    else go(id==="overview"?"#overview":"#papers",id==="papers");
+  });
+}
+function changeSearch(){draw();}
+$("search").addEventListener("compositionend",changeSearch);
+$("search").addEventListener("input",e=>{if(!e.isComposing)changeSearch();});
+$("search").addEventListener("keydown",e=>{if(e.key==="Escape"){$("search").value="";draw();}});
+$("clear").addEventListener("click",()=>{$("search").value="";$("setting").value="";draw();$("search").focus();});
+$("setting").addEventListener("change",changeSearch);
+$("show-links").addEventListener("change",()=>draw());
 $("language").addEventListener("click",()=>{
   english=!english;
   try {localStorage.setItem("uam-methods-locale",english?"en":"zh");} catch {}
-  localize(); draw();
+  translateShell();draw();
 });
-$("skip").addEventListener("click",e=>{e.preventDefault();main.focus();});
-document.addEventListener("click",e=>{
-  const a=e.target.closest('a[href^="#"]');
-  if(!query || !a || a.id==="skip" || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
-  clearQuery(); if(a.hash===location.hash) draw();
-});
-window.addEventListener("hashchange",()=>{clearQuery();draw();window.scrollTo(0,0);main.focus({preventScroll:true});});
-localize();
-fetch("field.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json();}).then(value=>{
-  data=value;makeIndexes();localize();draw();
+document.addEventListener("fullscreenchange",onFull);
+document.addEventListener("webkitfullscreenchange",onFull);
+document.addEventListener("keydown",e=>{if(e.key==="Escape" && expandedFallback){setFull(false);onFull();}});
+window.addEventListener("hashchange",()=>draw(true));
+translateShell();
+fetch("field.json").then(response=>{
+  if (!response.ok) throw Error("HTTP "+response.status);
+  return response.json();
+}).then(value=>{
+  data=value;indexes();
+  graph=new MethodGraph.Graph($("graph"),(kind,id)=>go(urlFor(kind,id,current.methodId),kind!=="root"));
+  translateShell();draw();
+  if (current.kind!=="root" || page==="index") mobileDetails();
 }).catch(()=>{
-  main.replaceChildren(el("p","notice",t("loadError")),anchor("https://github.com/LianYi233/paper-reading/blob/main/methods/README.md",t("docs")));
+  $("detail-content").replaceChildren(element("p","",t("failed")),link(docsUrl,t("docs")));
+  $("graph-foot").textContent=t("failed");
 });

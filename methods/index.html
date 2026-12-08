@@ -3,23 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A bilingual method atlas of aerial manipulation. Explore method families, representative publications, experiments and links between approaches.">
-  <meta name="theme-color" content="#143831">
+  <meta name="description" content="Interactive bilingual method map for aerial manipulation. Explore mechanisms, perception, planning, control and learning alongside the original publications.">
+  <meta name="theme-color" content="#183c4a">
   <title>低空作业机械臂方法图谱 · Aerial Manipulation Method Atlas</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="graph.css">
+  <script src="graph.js" defer></script>
   <script src="atlas.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#content" id="skip">跳到图谱</a>
-  <header class="mast">
-    <div class="mast-inner">
-      <div class="brand"><a href="#overview" id="home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span id="site-title">低空作业机械臂方法图谱</span></a><p id="site-subtitle" lang="en">Aerial Manipulation Method Atlas</p></div>
-      <nav class="toplinks" aria-label="相关资源" id="resources"><a href="../" id="other">科学问题图谱</a><a href="https://github.com/LianYi233/paper-reading/blob/main/methods/README.md" id="markdown">文档版</a><button type="button" id="language" lang="en">English</button></nav>
+  <button type="button" class="skip" id="skip">跳到图谱</button>
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">UA<span>M</span></div>
+      <div><h1 id="site-title">低空作业机械臂方法图谱</h1><p id="site-subtitle" lang="en">Aerial Manipulation Method Atlas</p></div>
     </div>
+    <nav id="resources" class="resource-nav" aria-label="相关资源">
+      <a id="other" href="../">科学问题图谱</a>
+      <a id="markdown" href="https://github.com/LianYi233/paper-reading/blob/main/methods/README.md">文档版</a>
+      <button id="language" type="button" lang="en">English</button>
+    </nav>
   </header>
-  <div class="controls"><div class="controls-inner"><nav class="tabs" aria-label="浏览视图" id="views"><a href="#overview" id="nav-graph">方法图谱</a><a href="#papers" id="nav-papers">论文索引</a></nav><div class="searchbox"><label id="search-label" for="search">检索</label><input type="search" id="search" placeholder="方法、论文、作者…" autocomplete="off"><button type="button" id="clear" hidden>清除</button></div></div></div>
-  <main id="content" tabindex="-1"><p id="loading" role="status">正在读取图谱… / Loading the atlas…</p></main>
-  <footer><span id="foot-date"></span><a href="https://github.com/LianYi233/paper-reading/tree/main/methods">GitHub ↗</a></footer>
-  <noscript><p><a href="https://github.com/LianYi233/paper-reading/blob/main/methods/README.md">打开文档版 / Read the Markdown atlas</a></p></noscript>
+  <nav id="views" class="viewbar" aria-label="浏览方式">
+    <button id="overview" class="tab" aria-pressed="true" type="button">方法图谱</button>
+    <button id="papers" class="tab" aria-pressed="false" type="button">论文索引</button>
+  </nav>
+  <main id="content" class="workspace">
+    <aside id="sidebar" class="sidebar panel" aria-labelledby="filter-title">
+      <h2 id="filter-title">浏览图谱</h2>
+      <div class="query-box">
+        <div class="label-row"><label for="search" id="search-label">搜索</label><button id="clear" class="text-button" type="button" hidden>清除</button></div>
+        <input id="search" type="search" autocomplete="off" placeholder="方法、论文、作者…">
+      </div>
+      <div class="evidence-filter">
+        <label for="setting" id="setting-label">实验条件</label>
+        <select id="setting">
+          <option value="">全部实验条件</option>
+          <option value="hardware">真机实验</option>
+          <option value="simulation">仿真</option>
+          <option value="mixed">仿真与真机</option>
+        </select>
+      </div>
+      <div id="search-results" hidden></div>
+      <div class="family-browser">
+        <h3 id="families-label">方法分支</h3>
+        <nav id="family-list" aria-labelledby="families-label"></nav>
+      </div>
+      <label class="toggle-row" for="show-links">
+        <input type="checkbox" id="show-links" aria-controls="graph"><span id="links-label">显示方法间联系</span>
+      </label>
+    </aside>
+    <section id="map-panel" class="map-panel panel" tabindex="-1" aria-labelledby="graph-title">
+      <header class="map-head">
+        <div class="map-heading"><h2 id="graph-title">领域方法图谱</h2><p id="graph-description">选择节点展开分支，查看研究方法和代表论文。</p></div>
+        <div class="toolbar" aria-label="图谱视图" id="graph-tools">
+          <button id="zoom-out" type="button" aria-label="缩小" title="缩小">−</button>
+          <button id="zoom-in" type="button" aria-label="放大" title="放大">+</button>
+          <button id="fit" type="button" title="适应画布">适应</button>
+          <button id="fullscreen" type="button" aria-label="全屏" title="全屏">⛶</button>
+        </div>
+      </header>
+      <div id="graph-view" class="graph-view">
+        <svg id="graph" role="group" aria-labelledby="graph-title" aria-describedby="graph-description" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="map-foot"><span id="graph-foot" role="status"></span><button type="button" id="jump-details" class="text-button">查看详情 ↓</button></div>
+    </section>
+    <aside id="inspector" class="inspector panel" aria-labelledby="inspector-label" tabindex="-1">
+      <header class="inspector-head"><h2 id="inspector-label">节点详情</h2><button type="button" id="back-to-map" class="text-button">↑ 返回图谱</button></header>
+      <div id="detail-content"><p class="muted" role="status">正在读取图谱… / Loading the atlas…</p></div>
+    </aside>
+  </main>
+  <footer class="site-foot"><span id="foot-date"></span><a href="https://github.com/LianYi233/paper-reading/tree/main/methods">GitHub ↗</a></footer>
+  <noscript><p class="noscript"><a href="https://github.com/LianYi233/paper-reading/blob/main/methods/README.md">阅读完整中英文文档 / Read the bilingual atlas</a></p></noscript>
 </body>
 </html>
