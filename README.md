@@ -1,5 +1,12 @@
 # 低空作业机械臂研究图谱 · Low-Altitude Aerial Manipulator Research Atlas
 
+本仓库有两张可独立浏览的中英双语图谱。
+
+| 阅读入口 / Atlas | 内容 / Scope |
+| --- | --- |
+| [领域方法图谱 / Field methods atlas](https://lianyi233.github.io/paper-reading/methods/) · [文档版 / Markdown](methods/README.md) | 按技术原理浏览机构、感知、估计、规划、控制、物理接触、遥操作、策略学习与评测。 / Browse aerial manipulation literature by method, then follow each publication to its experimental setting. |
+| [科学问题图谱 / Research questions](https://lianyi233.github.io/paper-reading/) | 机臂协同、抓取技能泛化与面向抓取的无人机视觉理解。 / Explore base–arm coordination, grasp skill generalization and aerial perception for manipulation. |
+
 **核心问题 · 低空作业机械臂的机臂协同**  
 搭载多关节机械臂与夹爪的无人机在飞行时，观察目标的角度和手臂能触及的范围都在变化。伸臂又会改变机身受力。面对指定的陌生目标，飞机怎样选到一个既看得清、又够得着的位置，机械臂怎样依据机体运动调整抓取动作？
 
