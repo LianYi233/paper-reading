@@ -1,198 +1,319 @@
 {
-  "titleZh": "低空作业机器人研究图谱",
-  "titleEn": "Aerial Manipulator Research Atlas",
+  "titleZh": "低空作业机械臂研究图谱",
+  "titleEn": "Low-Altitude Aerial Manipulator Research Atlas",
   "updated": "2026-12-08",
   "centralQuestion": {
     "id": "core",
-    "zh": "低空作业机器人的机臂协同抓取",
-    "en": "Coordinated aerial grasping",
-    "descZh": "从空中发现目标到把它稳稳提起，机器人怎样认准夹持部位、选好抓取位置和方向，并在目标重量转由飞机承担时既稳住机身又抓牢目标？",
-    "descEn": "From sighting a target overhead to lifting it clear, how can an aerial robot locate the grasp site, choose where and from which direction to grasp, and keep both the aircraft stable and the object secure as its weight transfers to the robot?"
+    "zh": "低空作业机械臂的机臂协同",
+    "en": "Base–arm coordination in low-altitude aerial manipulation",
+    "descZh": "无人机移动既改变观察目标的视角，也改变机械臂能伸到哪里。机械臂伸出又会改变机身受力。面对陌生目标，怎样让无人机为手臂看清并到达抓点，让手臂根据机体运动调整动作，完成指定抓取？",
+    "descEn": "Flying changes both the view of the object and the arm’s reachable workspace. Extending the arm changes the forces on the aircraft. How can the aircraft obtain a usable view and put a grasp site within reach while the arm adapts its motion to the moving base?",
+    "scopeZh": "这里的低空作业机械臂指搭载多关节机械臂和夹爪的无人机系统。以指定目标的接近、对准和抓取为共同任务。恒定载荷是基本工况，质量或重心变化是扩展工况。",
+    "scopeEn": "The system is a UAV carrying an articulated arm and gripper. Both branches address the same instructed approach, alignment and grasp. A constant load is the reference condition. Mass and center-of-mass changes are additional tests.",
+    "testZh": "先保持外加载荷不变，让夹爪对准两个依次指定、仍固定在支架上的标记，改变初始机位或伸臂方向。再在同一抓取任务上交叉比较两项干预：观测采用固定或按需要选择的视角，执行采用串行停机伸臂或允许机身和手臂协调跟踪。保持任务、飞控、动作与时间预算一致。分别报告认对目标率、末端相对目标误差、抓取成功率及机身姿态偏差；另行改变载荷，检验协同关系是否延续。",
+    "testEn": "Hold the external load constant and align the gripper with two successive fixed markers from different base poses or arm directions. On a shared grasp task cross fixed versus task-selected views with sequential fly-then-reach versus coordinated base–arm tracking. Match tasks, low-level flight control, action limits and time budgets. Measure target identification, target-relative tool error, grasp success and base attitude separately. Vary payload in a separate test.",
+    "papers": [
+      "deng2025integrated",
+      "flyinghand",
+      "singh2026aerograb",
+      "wholebodyvla2026",
+      "aircrab24",
+      "scissor25",
+      "umionair",
+      "capturer26",
+      "partialgrasp26"
+    ]
   },
   "groups": [
     {
-      "id": "approach",
-      "zh": "逐级定位操作部位",
-      "en": "Locating the grasp site",
-      "color": "#337993"
+      "id": "arm",
+      "color": "#337993",
+      "zh": "机械臂的操作泛化",
+      "en": "Arm skill generalization"
     },
     {
-      "id": "reach",
-      "zh": "选择抓取位置与方向",
-      "en": "Choosing the grasp position and direction",
-      "color": "#3b7960"
-    },
-    {
-      "id": "interaction",
-      "zh": "载荷变化下稳飞与持物",
-      "en": "Stable flight and grip under changing loads",
-      "color": "#9b6038"
+      "id": "vision",
+      "color": "#3b7960",
+      "zh": "无人机的视觉理解",
+      "en": "UAV visual understanding"
     }
   ],
   "topics": [
     {
-      "id": "anchor",
-      "group": "approach",
-      "zh": "从冠层选定候选区域",
-      "en": "Selecting a region within the canopy",
-      "descZh": "俯视光谱或彩色影像先圈定符合取样要求的树冠或区域。记录候选范围和地理配准误差，作为飞近后查找具体枝果的起点。",
-      "descEn": "Overhead spectral or colour imagery identifies a crown or region that meets the sampling criterion. Its extent and registration error define where to search for individual branches or fruit during approach.",
-      "metricZh": "候选区域召回率、区域配准误差",
-      "metricEn": "Candidate-region recall and registration error"
+      "id": "skills",
+      "group": "arm",
+      "zh": "跨目标的抓取技能",
+      "en": "Grasp skills across objects",
+      "descZh": "同一抓取意图遇到不同形状、尺寸或摆放位置时，研究哪些接近和闭合动作可复用。按物体实例和摆放组合留出测试，分开统计认错目标与执行失败。",
+      "descEn": "Test which approach and closure motions transfer across shapes, sizes and placements under the same grasp goal. Hold out object identities and configurations, separating selection errors from execution failures.",
+      "metricZh": "新物体成功率、抓点对准误差",
+      "metricEn": "Held-out object success and grasp-site alignment error"
     },
     {
-      "id": "motion",
-      "group": "approach",
-      "zh": "换视角时辨认同一枝果",
-      "en": "Matching the same branch or fruit across views",
-      "descZh": "飞近会同时改变视角、尺度和可见的枝叶。结合相机位姿、枝条连接关系和连续观测，判断侧面所见的枝果与先前候选是否相同。相似邻果和短时遮挡是关键对照。",
-      "descEn": "Approach changes viewpoint, object scale and the foliage in view. Combine camera pose, branch connectivity and successive observations to match a side-view target to an earlier candidate. Include similar neighbours and temporary occlusion.",
-      "metricZh": "错认相邻枝果的比例、遮挡后重认时间",
-      "metricEn": "Neighbour-confusion rate and time to re-identify after occlusion"
+      "id": "transfer",
+      "group": "arm",
+      "zh": "固定基座到飞行基座的迁移",
+      "en": "Transfer from fixed to flying bases",
+      "descZh": "在目标可见、任务相同的情况下，把相对目标的末端动作交给飞行平台执行。比较直接迁移、少量适配与全身控制分配在不同机位下的效果。",
+      "descEn": "With a visible target and matched task, execute target-relative tool actions on a flying base. Compare direct transfer, limited adaptation and whole-body allocation across base configurations.",
+      "metricZh": "跨基座成功率差、所需示范数、末端跟踪误差",
+      "metricEn": "Cross-base success gap, adaptation demonstrations and tool tracking error"
     },
     {
-      "id": "forecast",
-      "group": "approach",
-      "zh": "可夹持部位与定位误差",
-      "en": "Grasp-site geometry and localization error",
-      "descZh": "近景给出夹爪能落在的局部区域及其相对位置。将位置误差区间与夹爪开口、部位尺寸对照。枝果摆动时还要估计观测到合爪之间的位移。",
-      "descEn": "Close views resolve a local grasp region and its position relative to the gripper. Compare the uncertainty interval with jaw opening and part size. For moving targets, also estimate displacement before closure.",
-      "metricZh": "部位定位误差、误差区间覆盖率及宽度、合爪时刻命中率",
-      "metricEn": "Site localization error, interval coverage and width, grasp-site hit rate at closure"
+      "id": "robustness",
+      "group": "arm",
+      "zh": "基座运动与载荷扰动",
+      "en": "Base motion and payload disturbances",
+      "descZh": "先保持载荷不变，改变悬停姿态、伸臂方向或飞行扰动，检验同一技能对机身运动的适应性。再独立改变目标质量或重心，检验带载时的稳定性。",
+      "descEn": "Hold load constant while varying base pose, arm extension or flight disturbances. Separately vary object mass or center of mass to test stability after pickup.",
+      "metricZh": "恒载对准误差、姿态偏差、带载持物率",
+      "metricEn": "Constant-load alignment error, attitude deviation and grasp retention under load"
     },
     {
-      "id": "direction",
-      "group": "reach",
-      "zh": "从哪一侧伸手抓取",
-      "en": "Direction of approach",
-      "descZh": "根据夹持部位和夹爪形状，比较从不同方向靠近时，手指能否进入目标两侧并完成闭合。事先给定提取方向，检查离开枝叶所需的空间。",
-      "descEn": "Compare approach directions for the selected grasp site and finger shape. Check that the fingers can enter on either side, close, and clear the foliage along a prescribed extraction direction.",
-      "metricZh": "可行接近方向、手指顺利进入和闭合的比例",
-      "metricEn": "Admissible approach directions and rate of unobstructed finger entry and closure"
+      "id": "identity",
+      "group": "vision",
+      "zh": "从俯视场景认准指定目标",
+      "en": "Target identity from overhead to close views",
+      "descZh": "俯视遥感影像给出目标所在区域；飞近后，利用指令、相邻地物或枝条的空间关系，将近景中的多个相似目标对应到原目标。",
+      "descEn": "An overhead observation bounds the target region. Use the instruction and spatial relations between landmarks or branches to disambiguate similar objects on approach.",
+      "metricZh": "目标身份保持率、相邻目标误选率",
+      "metricEn": "Instance retention and neighboring-object confusion"
     },
     {
-      "id": "clearance",
-      "group": "reach",
-      "zh": "机体停位与避碰空间",
-      "en": "Aircraft placement and room to avoid obstacles",
-      "descZh": "模拟从接近到提取的一小段路径，逐一检查螺旋桨、机身、臂杆和夹爪与旁侧树枝或支架最近会相隔多远。夹指与指定夹持部位的预期接触单独处理。",
-      "descEn": "Along a short candidate approach and extraction path, measure how close the rotors, body, arm links and gripper come to nearby branches or supports. Treat intended finger contact with the selected grasp site separately.",
-      "metricZh": "旋翼、机身和机械臂与周围障碍物的最小距离，意外碰撞率",
-      "metricEn": "Minimum distance from rotors, body and arm to nearby obstacles, and unintended collision rate"
+      "id": "viewpoint",
+      "group": "vision",
+      "zh": "为看清操作部位选择视角",
+      "en": "Selecting a view of the grasp site",
+      "descZh": "依据手臂准备从哪一侧伸入，判断当前视角是否同时看得见夹持部位与夹爪。必要时短距离换位，测量视觉信息收益及对手臂可达范围的影响。",
+      "descEn": "Use the intended approach side to check whether the site and gripper are jointly visible. Reposition for another view when needed, recording visibility gain and the change in arm reach.",
+      "metricZh": "共同可见率、每次换位带来的定位改善、额外飞行距离",
+      "metricEn": "Joint visibility, localization gain per view change and extra flight distance"
     },
     {
-      "id": "margin",
-      "group": "reach",
-      "zh": "夹持与取出方向的可用行程",
-      "en": "Available reach for grasp and extraction",
-      "descZh": "在多个可到达同一抓点的机身位置和手臂姿态中，测量沿夹持或取出方向还可以移动多远。把第一问给出的定位误差纳入检查，筛去手臂几乎伸直、碰到关节限位或被枝叶挡住的方案。",
-      "descEn": "For base and arm poses that reach the same grasp site, measure how much travel remains along the grasp and extraction directions. Include site uncertainty when rejecting poses that reach a joint limit or are blocked by foliage.",
-      "metricZh": "方向可用行程、误判为可行的比例、无碰撞取出通道是否存在",
-      "metricEn": "Available directional travel, false-feasibility rate and existence of a collision-free extraction path"
-    },
-    {
-      "id": "event",
-      "group": "interaction",
-      "zh": "目标重量何时转由飞机承担",
-      "en": "When the aircraft starts bearing the load",
-      "descZh": "夹爪闭合时，枝条、托架或桌面仍可能承受部分重量。以支撑力下降或经独立标注的脱离时刻为参照，结合机身和夹爪观测识别承重的开始与完成。固定表面接触的研究仅提供力变化的观测方法。",
-      "descEn": "After finger closure, a branch, support or table may still carry part of the weight. Use the measured loss of support or an independently marked release to identify the start and completion of transfer from aircraft and gripper observations. Fixed-surface contact studies supply sensing comparators.",
-      "metricZh": "承重起止判断误差、过早判为已承重的比例",
-      "metricEn": "Timing error at load-transfer onset and completion, and premature full-support decisions"
-    },
-    {
-      "id": "inertia",
-      "group": "interaction",
-      "zh": "重量与重心偏移引起的机身响应",
-      "en": "Aircraft response to weight and centre-of-mass offset",
-      "descZh": "比较外形相同但质量或内部配重位置不同的目标。在相同臂姿下，增加质量会增加所需承重；相同质量沿水平方向离机身更远，会增大载荷产生的重力矩。分别检验二者对高度和姿态瞬态的影响。",
-      "descEn": "Compare objects with the same outward shape but different mass or internal ballast position. At a fixed arm pose, greater mass increases the weight to be carried; at equal mass, a larger horizontal lever arm increases the gravitational moment about the aircraft. Test their effects on altitude and attitude separately.",
-      "metricZh": "提离后高度和姿态的最大偏差、恢复时间、等效载荷力或力矩的估计误差",
-      "metricEn": "Peak post-lift altitude and attitude deviations, settling time and estimation error for the effective load force or moment"
-    },
-    {
-      "id": "recovery",
-      "group": "interaction",
-      "zh": "稳住机身并抓牢目标",
-      "en": "Keeping the aircraft steady and the grasp secure",
-      "descZh": "在相同抓点和起始姿态下，改变飞控对额外载荷的补偿以及机械臂提起或收臂的时序。检验缩短载荷力臂所带来的收益是否会被过快收臂产生的晃动抵消，同时观测机身和目标相对夹爪的位移。",
-      "descEn": "With a matched grasp site and initial pose, vary load compensation in flight control and the timing of lift or arm retraction. Test whether rapid retraction erodes the benefit of shortening the load lever arm. Measure both aircraft motion and displacement of the object relative to the gripper.",
-      "metricZh": "机身稳定且持续持物的提离率、相对滑移量、掉落率、恢复时间",
-      "metricEn": "Fraction of lifts with both stable flight and object retention, relative slip, drop rate and settling time"
+      "id": "geometry",
+      "group": "vision",
+      "zh": "从视觉判断哪里可以伸手",
+      "en": "Visual evidence for a reachable grasp",
+      "descZh": "输出部位相对夹爪的位置、候选接近方向和定位不确定性。结合臂的运动范围与周围障碍，筛出夹爪能伸入、闭合的候选姿态。",
+      "descEn": "Estimate site location relative to the gripper, candidate approach directions and uncertainty. Combine these with arm reach and obstacles to screen feasible grasps.",
+      "metricZh": "选对目标后的部位定位误差、错误判为可抓的比例",
+      "metricEn": "Conditional site error and false feasible-grasp rate"
     }
   ],
   "edges": [
     {
-      "a": "anchor",
-      "b": "motion",
-      "zh": "候选区域缩小跨视角匹配范围",
-      "en": "Candidate regions narrow the search across views",
-      "kind": "editorial thematic link"
+      "a": "identity",
+      "b": "geometry",
+      "zh": "目标身份决定应估计哪个部位",
+      "en": "Identity selects the site to localize"
     },
     {
-      "a": "motion",
-      "b": "forecast",
-      "zh": "实例匹配确定该定位的部位",
-      "en": "Instance matching identifies the part to localize",
-      "kind": "editorial thematic link"
+      "a": "viewpoint",
+      "b": "geometry",
+      "zh": "换视角可消除夹持部位的遮挡",
+      "en": "A new view can reveal an occluded grasp site"
     },
     {
-      "a": "forecast",
-      "b": "margin",
-      "zh": "定位误差占用方向调整余量",
-      "en": "Localization uncertainty consumes directional travel",
-      "kind": "editorial thematic link"
+      "a": "geometry",
+      "b": "skills",
+      "zh": "部位与方向限定可复用动作",
+      "en": "Site and approach constrain reusable motions"
     },
     {
-      "a": "direction",
-      "b": "clearance",
-      "zh": "接近方向决定哪些部件会靠近障碍物",
-      "en": "Approach direction determines which parts approach obstacles",
-      "kind": "editorial thematic link"
+      "a": "skills",
+      "b": "transfer",
+      "zh": "用相对目标动作比较基座变化",
+      "en": "Target-relative motions expose cross-base differences"
     },
     {
-      "a": "clearance",
-      "b": "margin",
-      "zh": "障碍物限制夹持与取出的可用行程",
-      "en": "Nearby obstacles limit travel for grasp and extraction",
-      "kind": "editorial thematic link"
+      "a": "transfer",
+      "b": "robustness",
+      "zh": "恒载和变载分开测试",
+      "en": "Separate constant- and variable-load trials"
     },
     {
-      "a": "margin",
-      "b": "inertia",
-      "zh": "选定的起始臂姿影响载荷相对机身的距离",
-      "en": "The selected starting arm pose affects the load lever arm",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "event",
-      "b": "inertia",
-      "zh": "按承重时刻比较机身响应",
-      "en": "Align aircraft responses to load transfer",
-      "kind": "editorial thematic link"
-    },
-    {
-      "a": "inertia",
-      "b": "recovery",
-      "zh": "额外重量与偏心力矩影响稳飞和持物",
-      "en": "Additional weight and offset moments affect flight and grasp stability",
-      "kind": "editorial thematic link"
+      "a": "robustness",
+      "b": "viewpoint",
+      "zh": "机身位移会改变目标的可见性",
+      "en": "Base displacement changes target visibility"
     }
   ],
   "handoffs": [
     {
-      "a": "q1",
-      "b": "q2",
-      "zh": "目标实例、可夹持部位及其定位误差",
-      "en": "Target instance, grasp region and localization uncertainty"
+      "a": "q2",
+      "b": "q1",
+      "zh": "目标身份、部位相对位置、可接近方向及定位不确定性",
+      "en": "Object identity, relative site pose, approach directions and uncertainty"
     },
     {
-      "a": "q2",
-      "b": "q3",
-      "zh": "接近方向、机身和手臂的抓取起始姿态，以及可供取出的空间",
-      "en": "Approach direction, initial base and arm pose, and space available for extraction"
+      "a": "q1",
+      "b": "q2",
+      "zh": "伸臂方向、可达范围、所需定位精度及可能遮挡夹爪的位置",
+      "en": "Approach side, reach, required accuracy and expected gripper occlusion"
     }
   ],
+  "questions": [
+    {
+      "id": "q1",
+      "group": "arm",
+      "zh": "飞行基座下机械臂抓取技能的泛化",
+      "en": "Generalizing arm grasping skills on a flying base",
+      "titleZh": "换一颗果实、换一个机位，已学会的抓取动作哪些还能用，哪些必须根据飞机运动调整？",
+      "titleEn": "When the object or base pose changes, which components of a learned grasp transfer and which must adapt to aircraft motion?",
+      "descZh": "在任务物体坐标系中表达夹爪的接近、对准和闭合，可能保留跨目标可复用的动作规律。剩余误差取决于基座运动、可用臂展和实际跟踪能力。拟检验在相同示范预算下，引入这些量能否提高留出对象和机位上的抓取成功率。",
+      "descEn": "Expressing approach, alignment and closure relative to the object may preserve reusable skill structure. Residual execution error depends on base motion, available reach and tracking limits. Test whether conditioning on these quantities improves held-out grasp success at the same demonstration budget.",
+      "scopeZh": "先研究一个夹爪、同一抓取任务上的新物体和未见机位，再单独检验固定基座到飞行基座的适配。载荷不变时测移动基座带来的执行差异；抓后质量和重心变化单列为扰动。",
+      "scopeEn": "Start with one gripper and task, holding out objects and base poses. Test fixed-to-flying transfer separately. Isolate base motion at constant load and assess payload change as an additional disturbance.",
+      "outputZh": "可复用的末端动作及其适用范围；需要移动机体或重新观察的执行条件。",
+      "outputEn": "Reusable tool actions, their operating range, and conditions that require base motion or a new view.",
+      "testZh": "先通过仿真真值或独立标注提供同等质量的目标位置，让视觉误认退出比较。在训练对象与未见对象、训练机位与未见机位的交叉条件下，比较视觉伺服与全身控制、末端策略加逆运动学、直接联合动作、加入基座状态的适配策略。学习组采用相同示范和更新预算，按对象而非视频帧划分训练和测试；报告条件成功率及其区间。",
+      "testEn": "Supply equal-quality target estimates from simulation truth or independent labels. Cross seen/unseen objects and base poses. Compare visual servoing with whole-body control, a tool policy plus inverse kinematics, joint base–arm prediction and base-conditioned adaptation. Match learning budgets and split by object rather than video frame. Report conditional success rates and intervals.",
+      "topics": [
+        "skills",
+        "transfer",
+        "robustness"
+      ],
+      "status": "hypothesis",
+      "evidenceBlocks": [
+        {
+          "zh": "Flying Hand 把上层末端指令交给全身控制器执行。AM-Bench 可以对照末端与机体／关节接口。两者提供了检验动作表达到底能迁移多少的起点。",
+          "en": "Flying Hand executes tool commands through whole-body control. AM-Bench compares tool and base/joint interfaces. They provide baselines for testing which action representations transfer.",
+          "papers": [
+            "flyinghand",
+            "ambench"
+          ]
+        },
+        {
+          "zh": "AIR-VLA 和 AIR-VLA+ 在空中操作仿真中评估联合动作；Guo 等还在带多关节臂的真机上执行局部全身策略。要归因于泛化，还需明确留出哪些物体、机位和飞行条件。",
+          "en": "AIR-VLA and AIR-VLA+ evaluate action policies in simulated aerial manipulation. Guo and colleagues also execute local whole-body behaviors on articulated hardware. Generalization requires specifying which objects, poses and flight conditions are held out.",
+          "papers": [
+            "airvla",
+            "airvlaplus",
+            "wholebodyvla2026"
+          ]
+        },
+        {
+          "zh": "未知载荷控制和 FlyAware 为变载对照提供依据。固定目标对准、伸臂和带载提离对应不同的误差来源，可以分开统计。",
+          "en": "Adaptive payload control and FlyAware supply variable-load baselines. Alignment with a fixed target, arm extension and loaded lifting expose different error sources.",
+          "papers": [
+            "q3-yadav-2025",
+            "flyaware"
+          ]
+        },
+        {
+          "zh": "AirCrab 用同一只臂比较支撑条件，Jeong 等用机构补偿横向伸臂的力矩。这两类实验把基座支撑与伸臂效应独立于新增载荷。UMI-on-Air 将手持示范迁移到飞行机械臂，示范来源与执行平台可作为独立的泛化变量。",
+          "en": "AirCrab varies the support available to the same arm. Jeong and colleagues compensate the moment caused by lateral arm extension. Both isolate effects beyond payload pickup. UMI-on-Air transfers handheld demonstrations to an aerial manipulator, separating demonstration source from execution platform.",
+          "papers": [
+            "aircrab24",
+            "scissor25",
+            "umionair"
+          ]
+        },
+        {
+          "zh": "LIBERO-Plus 独立改变视角和机械臂初始状态，RoboTwin 2.0 提供多种双臂构型与场景变化。Octo 和 OpenVLA 展示跨平台适配方法；这些地面结果可借用训练预算与留出规则，飞行基座上的泛化仍应单独测量。",
+          "en": "LIBERO-Plus varies the viewpoint and initial robot state. RoboTwin 2.0 adds multiple bimanual embodiments and scene variation. Octo and OpenVLA illustrate cross-platform adaptation. Reuse their evaluation ideas, then measure transfer to flight separately.",
+          "papers": [
+            "liberoplus",
+            "robotwin2",
+            "octo",
+            "openvla"
+          ]
+        }
+      ],
+      "papers": [
+        "flyinghand",
+        "ambench",
+        "airvla",
+        "airvlaplus",
+        "wholebodyvla2026",
+        "q3-yadav-2025",
+        "flyaware",
+        "aircrab24",
+        "scissor25",
+        "umionair",
+        "liberoplus",
+        "robotwin2",
+        "octo",
+        "openvla"
+      ]
+    },
+    {
+      "id": "q2",
+      "group": "vision",
+      "zh": "面向抓取的无人机跨视角视觉理解",
+      "en": "Cross-view UAV visual understanding for grasping",
+      "titleZh": "从高处看到树冠，到近处只能看到几颗果实，无人机怎样认准同一目标、找到夹持部位，并判断手臂能否从当前方向伸入？",
+      "titleEn": "From an overhead crown to a close view containing only a few fruits, how can the UAV retain target identity, localize the grasp site and judge whether the arm can enter from the current side?",
+      "descZh": "远景提供目标与环境的空间关系，近景揭示可夹持部位。更近的视角可能同时丢失用于辨认的邻近物体。拟检验把远景关系、连续近景和拟采取的伸臂方向一起用于换视角决策，能否在相同观测预算下减少认错和抓点误差。",
+      "descEn": "Overhead context supports identity while close views reveal grasp geometry and may exclude distinguishing landmarks. Test whether using context, successive close views and intended approach direction reduces identity and site errors within a fixed viewing budget.",
+      "scopeZh": "研究围绕一个指定目标的有限范围接近与换视角。大尺度遥感用于缩小搜索范围，最终接触点由近景验证。分别评估目标身份、部位位置及姿态可行性。",
+      "scopeEn": "Use local approach and viewpoint changes around a designated target. Overhead sensing narrows the search region and close views resolve the site. Evaluate identity, site localization and feasibility separately.",
+      "outputZh": "指定目标与可夹持部位、相对位置及可信度，以及需补充观测的方向。",
+      "outputEn": "Target and grasp site, relative location and confidence, and the direction of any additional observation.",
+      "testZh": "保持抓取控制器和可用观测帧数一致，比较仅近景、远近景固定融合、由机械臂的伸入方向和可见性引导观测三组。改变相似果实的密度、遮挡及未见视角。分别统计选错比例、选对后的三维抓点误差、首次可用观测的时间和最终抓取率。另用真值抓点复测，区分视觉和执行两类误差。",
+      "testEn": "Hold the grasp controller and frame budget fixed. Compare close views alone, fixed far/near fusion, and views chosen for the intended arm approach and visibility. Vary distractors, occlusion and held-out views. Measure wrong-instance rate, conditional 3D site error, time to a usable observation and final grasp success. Repeat with ground-truth sites to isolate execution error.",
+      "topics": [
+        "identity",
+        "viewpoint",
+        "geometry"
+      ],
+      "status": "hypothesis",
+      "evidenceBlocks": [
+        {
+          "zh": "冠层光谱研究把空中影像与无人机叶片取样对应，HUGE-Bench 可评估按指令飞到目标附近。两类证据能支持远景候选区域的选择；腕部相对抓点仍需近景真值。",
+          "en": "Canopy spectroscopy links aerial imagery to drone-sampled foliage. HUGE-Bench evaluates language-directed approach. Both inform coarse localization. Gripper-relative sites require close-range labels.",
+          "papers": [
+            "gravel2026",
+            "deleaves",
+            "huge2026"
+          ]
+        },
+        {
+          "zh": "AeroGrab 把语言指代、多视角观测、抓取候选与整机可达性相连。连续体机械臂上的双相机伺服也给出了从视觉到末端动作的对照。",
+          "en": "AeroGrab connects referring expressions, multiple views, grasp candidates and whole-body feasibility. Dual-camera visual servoing on an aerial continuum manipulator provides another perception-to-action comparison.",
+          "papers": [
+            "singh2026aerograb",
+            "amiri2026"
+          ]
+        },
+        {
+          "zh": "MoRe-UAV 提供运动视角下的语言目标定位基准，SearchWorld 和 CityNav 评估主动搜索或导航。它们可以检验是否找对指定对象或区域；接触前的夹持部位、可见度与实际可达性需要另行标注。",
+          "en": "MoRe-UAV evaluates referring-expression grounding under motion. SearchWorld and CityNav address active search or navigation. They test target or region selection; a grasp-site study also needs labels for visibility, site position and reach.",
+          "papers": [
+            "moreuav26",
+            "searchworld26",
+            "citynav25"
+          ]
+        },
+        {
+          "zh": "ETH 的抓取系统在物体离开前视图时引入机腹测距。CAPTURER 在多关节臂真机上用目标相对状态协调接近与抓取。Jin 等的预印本用双视角视觉学生策略进行全身抓取，其主要结果来自仿真并使用条件锁定。三种装置的评价终点须分别记录。",
+          "en": "ETH combines a front view with downward range sensing when the object leaves view. CAPTURER coordinates approach and acquisition on articulated hardware using relative target state. Jin et al. use a dual-view whole-body student; their main evaluation is simulated and uses conditional attachment. Keep their endpoints distinct.",
+          "papers": [
+            "reliablegrasp25",
+            "capturer26",
+            "partialgrasp26"
+          ]
+        }
+      ],
+      "papers": [
+        "gravel2026",
+        "deleaves",
+        "huge2026",
+        "singh2026aerograb",
+        "amiri2026",
+        "moreuav26",
+        "searchworld26",
+        "citynav25",
+        "reliablegrasp25",
+        "capturer26",
+        "partialgrasp26"
+      ]
+    }
+  ],
+  "methodology": {
+    "zh": "围绕机臂协同组织机械臂泛化、无人机视觉理解两个并列子问题。区分带臂真机、专用夹具、仿真和可迁移的地面或导航证据。",
+    "en": "Two complementary questions support base–arm coordination: arm skill generalization and UAV visual understanding. Distinguish articulated hardware, specialized grippers, simulation and transferable ground or navigation evidence."
+  },
   "papers": [
     {
       "id": "gravel2026",
@@ -211,7 +332,7 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "anchor"
+        "identity"
       ]
     },
     {
@@ -232,9 +353,8 @@
       "checked": "2026-12-07",
       "evidenceUrl": "https://r-libre.teluq.ca/2194/1/Charron%20et%20al%202020.pdf",
       "topics": [
-        "anchor",
-        "motion",
-        "clearance"
+        "identity",
+        "geometry"
       ]
     },
     {
@@ -255,8 +375,8 @@
       "evidenceUrl": "https://hybrid-robotics.berkeley.edu/publications/ICRA2014.pdf",
       "checked": "2026-12-07",
       "topics": [
-        "motion",
-        "direction"
+        "viewpoint",
+        "geometry"
       ]
     },
     {
@@ -276,8 +396,8 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "motion",
-        "forecast"
+        "geometry",
+        "robustness"
       ]
     },
     {
@@ -298,8 +418,8 @@
       "evidenceUrl": "https://www.nature.com/articles/s44182-024-00012-1",
       "checked": "2026-12-07",
       "topics": [
-        "motion",
-        "forecast"
+        "geometry",
+        "robustness"
       ]
     },
     {
@@ -320,9 +440,8 @@
       "evidenceUrl": "https://arxiv.org/html/2409.07662v2",
       "checked": "2026-12-07",
       "topics": [
-        "anchor",
-        "motion",
-        "forecast"
+        "identity",
+        "geometry"
       ]
     },
     {
@@ -343,9 +462,8 @@
       "evidenceUrl": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adrr.202500003",
       "checked": "2026-12-07",
       "topics": [
-        "anchor",
-        "forecast",
-        "direction"
+        "identity",
+        "geometry"
       ]
     },
     {
@@ -366,8 +484,8 @@
       "evidenceUrl": "https://www.sciencedirect.com/science/article/pii/S096706612600211X",
       "checked": "2026-12-07",
       "topics": [
-        "motion",
-        "forecast"
+        "viewpoint",
+        "geometry"
       ]
     },
     {
@@ -388,9 +506,9 @@
       "evidenceUrl": "https://arxiv.org/html/2603.15097v1",
       "checked": "2026-12-07",
       "topics": [
-        "anchor",
-        "direction",
-        "clearance"
+        "identity",
+        "viewpoint",
+        "geometry"
       ]
     },
     {
@@ -411,7 +529,7 @@
       "evidenceUrl": "https://www.sciencedirect.com/science/article/pii/S0924271626003576",
       "checked": "2026-12-07",
       "topics": [
-        "motion"
+        "identity"
       ]
     },
     {
@@ -432,8 +550,7 @@
       "evidenceUrl": "https://www.mdpi.com/2077-0472/16/22/2513",
       "checked": "2026-12-07",
       "topics": [
-        "motion",
-        "forecast"
+        "geometry"
       ]
     },
     {
@@ -454,8 +571,9 @@
       "checked": "2026-12-07",
       "evidenceUrl": "https://arxiv.org/html/2603.23333v1",
       "topics": [
-        "motion",
-        "margin"
+        "viewpoint",
+        "geometry",
+        "transfer"
       ]
     },
     {
@@ -476,7 +594,7 @@
       "checked": "2026-12-07",
       "evidenceUrl": "https://ieeexplore.ieee.org/abstract/document/10558713",
       "topics": [
-        "event"
+        "robustness"
       ]
     },
     {
@@ -496,7 +614,8 @@
       "boundaryKind": "author-reported",
       "checked": "2026-12-07",
       "topics": [
-        "direction"
+        "transfer",
+        "robustness"
       ]
     },
     {
@@ -517,7 +636,9 @@
       "checked": "2026-12-07",
       "evidenceUrl": "https://fly-by-code.github.io/",
       "topics": [
-        "anchor"
+        "identity",
+        "viewpoint",
+        "skills"
       ]
     },
     {
@@ -537,9 +658,8 @@
       "scope": "aerial",
       "checked": "2026-12-07",
       "topics": [
-        "direction",
-        "clearance",
-        "margin"
+        "transfer",
+        "geometry"
       ]
     },
     {
@@ -559,8 +679,7 @@
       "scope": "aerial",
       "checked": "2026-12-07",
       "topics": [
-        "direction",
-        "event"
+        "robustness"
       ]
     },
     {
@@ -580,8 +699,8 @@
       "scope": "aerial",
       "checked": "2026-12-07",
       "topics": [
-        "direction",
-        "margin"
+        "geometry",
+        "transfer"
       ]
     },
     {
@@ -601,8 +720,7 @@
       "scope": "aerial",
       "checked": "2026-12-07",
       "topics": [
-        "direction",
-        "margin"
+        "robustness"
       ]
     },
     {
@@ -622,8 +740,7 @@
       "scope": "aerial",
       "checked": "2026-12-07",
       "topics": [
-        "direction",
-        "clearance"
+        "geometry"
       ]
     },
     {
@@ -643,8 +760,8 @@
       "scope": "aerial",
       "checked": "2026-12-07",
       "topics": [
-        "direction",
-        "clearance"
+        "geometry",
+        "transfer"
       ]
     },
     {
@@ -664,9 +781,8 @@
       "scope": "aerial",
       "checked": "2026-12-07",
       "topics": [
-        "direction",
-        "clearance",
-        "margin"
+        "transfer",
+        "geometry"
       ]
     },
     {
@@ -687,8 +803,7 @@
       "evidenceUrl": "https://skoge.folk.ntnu.no/prost/proceedings/ifac2026_IFACWC26_preprints/IFAC26_ContentListMedia_5.html",
       "checked": "2026-12-07",
       "topics": [
-        "clearance",
-        "margin"
+        "geometry"
       ]
     },
     {
@@ -708,8 +823,8 @@
       "scope": "aerial",
       "checked": "2026-12-07",
       "topics": [
-        "direction",
-        "margin"
+        "geometry",
+        "transfer"
       ]
     },
     {
@@ -729,7 +844,7 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "inertia"
+        "robustness"
       ]
     },
     {
@@ -749,8 +864,7 @@
       "boundaryKind": "author-reported",
       "checked": "2026-12-07",
       "topics": [
-        "event",
-        "inertia"
+        "robustness"
       ]
     },
     {
@@ -770,7 +884,7 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "inertia"
+        "robustness"
       ]
     },
     {
@@ -790,7 +904,7 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "event"
+        "robustness"
       ]
     },
     {
@@ -810,9 +924,7 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "event",
-        "inertia",
-        "recovery"
+        "robustness"
       ]
     },
     {
@@ -832,9 +944,8 @@
       "boundaryKind": "author-reported",
       "checked": "2026-12-07",
       "topics": [
-        "direction",
-        "inertia",
-        "recovery"
+        "transfer",
+        "robustness"
       ]
     },
     {
@@ -854,8 +965,7 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "inertia",
-        "recovery"
+        "robustness"
       ]
     },
     {
@@ -875,7 +985,8 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "event"
+        "robustness",
+        "skills"
       ]
     },
     {
@@ -895,14 +1006,14 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "event"
+        "robustness"
       ]
     },
     {
       "id": "am-survey",
       "topics": [
-        "margin",
-        "recovery"
+        "transfer",
+        "robustness"
       ],
       "year": 2022,
       "venue": "IEEE Transactions on Robotics",
@@ -922,8 +1033,8 @@
     {
       "id": "proximity",
       "topics": [
-        "anchor",
-        "forecast"
+        "viewpoint",
+        "geometry"
       ],
       "year": 2025,
       "venue": "Sensors",
@@ -943,8 +1054,8 @@
     {
       "id": "flyinghand",
       "topics": [
-        "margin",
-        "recovery"
+        "transfer",
+        "skills"
       ],
       "year": 2025,
       "venue": "RSS",
@@ -964,8 +1075,7 @@
     {
       "id": "flyaware",
       "topics": [
-        "inertia",
-        "recovery"
+        "robustness"
       ],
       "year": 2026,
       "venue": "IEEE RA-L",
@@ -986,7 +1096,8 @@
     {
       "id": "contactvio",
       "topics": [
-        "event"
+        "robustness",
+        "geometry"
       ],
       "year": 2026,
       "venue": "IEEE ICRA",
@@ -1007,8 +1118,9 @@
     {
       "id": "airvla",
       "topics": [
-        "anchor",
-        "margin"
+        "skills",
+        "transfer",
+        "identity"
       ],
       "year": 2026,
       "venue": "ICML",
@@ -1028,8 +1140,8 @@
     {
       "id": "pifly",
       "topics": [
-        "inertia",
-        "recovery"
+        "transfer",
+        "robustness"
       ],
       "year": 2026,
       "venue": "arXiv · Mar",
@@ -1049,9 +1161,9 @@
     {
       "id": "ambench",
       "topics": [
-        "margin",
-        "event",
-        "recovery"
+        "skills",
+        "transfer",
+        "robustness"
       ],
       "year": 2026,
       "venue": "CoRL",
@@ -1072,7 +1184,8 @@
     {
       "id": "activevla",
       "topics": [
-        "anchor"
+        "viewpoint",
+        "geometry"
       ],
       "year": 2026,
       "venue": "CVPR",
@@ -1092,7 +1205,8 @@
     {
       "id": "tactilevla",
       "topics": [
-        "event"
+        "skills",
+        "robustness"
       ],
       "year": 2025,
       "venue": "arXiv · Jul",
@@ -1127,9 +1241,9 @@
       "boundaryKind": "author-reported",
       "checked": "2026-12-07",
       "topics": [
-        "anchor",
-        "clearance",
-        "margin"
+        "skills",
+        "identity",
+        "geometry"
       ]
     },
     {
@@ -1149,7 +1263,8 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "margin"
+        "skills",
+        "transfer"
       ]
     },
     {
@@ -1170,8 +1285,9 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "clearance",
-        "recovery"
+        "skills",
+        "transfer",
+        "robustness"
       ]
     },
     {
@@ -1192,186 +1308,483 @@
       "boundaryKind": "editorial",
       "checked": "2026-12-07",
       "topics": [
-        "anchor"
-      ]
-    }
-  ],
-  "questions": [
-    {
-      "id": "q1",
-      "group": "approach",
-      "zh": "飞行接近中操作部位的逐级定位",
-      "en": "Coarse-to-fine localization of the grasp site during aerial approach",
-      "titleZh": "从空中圈出一片树冠后，飞机越飞越近，怎么认准同一个枝果，并找到夹爪应落在哪里？",
-      "titleEn": "Starting from a crown seen overhead, how can a flying robot keep track of the same branch or fruit and locate where the jaws should close?",
-      "outputZh": "目标实例、可夹持部位及其定位误差",
-      "outputEn": "Target instance, grasp region and localization uncertainty",
-      "descZh": "远景能辨出目标区域，近景能看清夹持细节。视角从俯视转为侧视时，局部外观可能更清楚，相邻枝果却更容易混淆。拟检验枝条连接关系、机体位姿和连续近景能否降低错认率，并估出可夹持部位相对夹爪的位置和误差。",
-      "descEn": "Overhead views resolve a region, while close views reveal grasp geometry. As the camera moves from above to the side, the part can become clearer even as neighbouring fruit become harder to distinguish. Test whether branch connectivity, base pose and successive close views improve instance matching and estimates of grasp-site position and uncertainty.",
-      "scopeZh": "以指定树冠内的一个枝果为例。若远景分辨率只够识别树冠，就从首次能区分具体枝果的视角开始核验身份。光谱可用于选区；枝果摆动作为延迟定位的一个实验条件。",
-      "scopeEn": "Study one branch or fruit within a designated crown. If overhead resolution only distinguishes crowns, verify instance identity from the first view in which individual targets are distinguishable. Spectra can guide region selection. Target motion is a test condition for localization under delay.",
-      "testZh": "分别标注冠层、实例和可夹持部位，以独立近景或动捕记录部位真值。在同一接近轨迹上比较单帧近景、只用外观的跨视角匹配和加入结构与机体位姿的方法。交叉改变邻果密度、遮挡及固定或摆动条件，分开报告选错枝果的比例、选对后的定位误差及区间覆盖率。",
-      "testEn": "Independently label crowns, instances and grasp sites, with close-range ground truth or motion capture for site position. Replay the same approach for single-frame localization, appearance-only matching and matching with structure and base pose. Vary neighbour density, occlusion and support motion. Report wrong-instance rate separately from localization error on correctly identified instances, with uncertainty coverage.",
-      "topics": [
-        "anchor",
-        "motion",
-        "forecast"
-      ],
-      "status": "hypothesis",
-      "evidenceBlocks": [
-        {
-          "zh": "Gravel 等把树冠尺度的航空光谱与冠顶叶样配对。DeLeaves 的野外取样记录了工具与冠层距离如何影响接近和枝条运动。两者给出了区域选择与局部取样两种尺度，可分别标注。",
-          "en": "Gravel et al. paired crown-scale airborne spectra with leaf samples. DeLeaves field trials document how the tool’s stand-off affects access and branch motion. Together they motivate separate annotations at regional and sampling-site scales.",
-          "papers": [
-            "gravel2026",
-            "deleaves"
-          ]
-        },
-        {
-          "zh": "AeroGrab 在杂乱场景中通过多视角观测关联目标，Bauer 等在操作者点选后随接近更新抓点。牛油果采摘试验以果实位姿和固定偏移推算果梗位置。它们可用于比较在邻近枝果间保持实例身份、在已认准实例上定位夹持部位这两项能力。",
-          "en": "AeroGrab associates targets across views in clutter. Bauer et al. update the grasp point during approach after an operator selects an object. An avocado-harvesting study infers the stem from fruit pose and a fixed offset. These offer comparators for matching instances and then locating a part on the matched instance.",
-          "papers": [
-            "singh2026aerograb",
-            "softplatform",
-            "avocado"
-          ]
-        },
-        {
-          "zh": "Ubellacker 等给出了短时目标运动外推对照，移动目标试验使用动捕。HUGE-Bench 可参考其从高层指令查找目标的仿真任务；验证实际枝果身份和可夹持部位仍需近距真值。",
-          "en": "Ubellacker et al. provide a baseline for short-term motion extrapolation. Their moving-target trials use motion capture. HUGE-Bench provides simulated search from high-level UAV instructions. Local ground truth is needed to evaluate real branch or fruit identity and grasp-site geometry.",
-          "papers": [
-            "softdrone",
-            "huge2026"
-          ]
-        }
-      ],
-      "papers": [
-        "gravel2026",
-        "deleaves",
-        "singh2026aerograb",
-        "softplatform",
-        "avocado",
-        "softdrone",
-        "huge2026"
+        "identity",
+        "viewpoint"
       ]
     },
     {
-      "id": "q2",
-      "group": "reach",
-      "zh": "面向抓取的接近方向与作业位姿选择",
-      "en": "Choosing the approach direction and working pose for a grasp",
-      "titleZh": "在抓住目标以前，飞机该从哪一侧靠近、停在哪里，手臂才够得着，夹爪才有空间合拢并把目标取出？",
-      "titleEn": "Before contact, from which side should the aircraft approach and where should it stop so the arm can reach, the fingers can close and the object has room to come out?",
-      "outputZh": "接近方向、机身和手臂的抓取起始姿态，以及可供取出的空间",
-      "outputEn": "Approach direction, initial base and arm pose, and space available for extraction",
-      "descZh": "两个停位都能让夹爪碰到同一颗果实，却可能只有一个允许手指闭合并沿指定方向取出。拟检验把部位定位误差、臂的剩余行程和各部件与枝叶的间距一起纳入抓前选位，能否减少“够得着却取不出”的误判。",
-      "descEn": "Two aircraft positions may both bring the gripper to a fruit but only one may leave room to close and extract it. Test whether selecting a pre-contact pose using grasp-site uncertainty, remaining arm travel and part-to-obstacle distances reduces false predictions of feasible extraction.",
-      "scopeZh": "在接触前作出选择。给定第一问的部位和误差区间、机型、夹具与指定取出方向。完整提取动作在此只用于检查几何可行性，验证时固定载荷条件。作业位姿指机身的位置、朝向及手臂的关节姿态。",
-      "scopeEn": "Choose the pose before contact, given the site and uncertainty from Q1, robot, gripper and a prescribed extraction direction. Check the geometry of the intended extraction and hold the load condition fixed in validation. A working pose specifies the aircraft position and orientation and the arm configuration.",
-      "testZh": "固定目标形状、夹持部位与预期取出方向，改变枝条分布、飞机从哪一侧接近及手臂的伸展程度。比较只检查末端能否到达、沿路径检查各部件是否会碰撞、再纳入定位误差和可移动距离的三种选位方式。分别报告意外碰撞率、将受阻路线误判为可行的比例，以及沿预定路径无碰撞取出的比例，并用真实抓点复核定位误差的影响。",
-      "testEn": "Fix target shape, grasp site and intended extraction direction while varying nearby branches, approach side and arm extension. Compare endpoint reachability, pathwise collision checks and checks that also account for localization uncertainty and available travel. Report unintended collision, false feasibility and passage through a clear extraction path. Repeat with the true grasp site to isolate localization error.",
+      "id": "umionair",
+      "year": 2026,
+      "venue": "ICRA 2026",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies",
+      "zh": "UMI-on-Air：将手持示教技能迁移到空中机械臂",
+      "url": "https://umi-on-air.github.io/",
+      "authors": "Harsh Gupta et al.",
+      "evidenceUrl": "https://arxiv.org/abs/2510.02614",
+      "summaryZh": "卡内基梅隆大学、斯坦福大学团队用手持夹爪采集示范，推理时利用控制器的轨迹跟踪代价引导扩散策略生成可执行的末端运动。全驱六旋翼搭载四自由度臂，在随机位置采摘柠檬并放入篮筐的真机试验中成功 4/5 次，另一次选中未熟的绿柠檬。",
+      "summaryEn": "A Carnegie Mellon–Stanford team transfers handheld gripper demonstrations to a fully actuated hexarotor with a four-DOF arm. The deployment controller guides diffusion sampling with its tracking cost. The real robot harvested and placed a lemon in four of five trials with randomized locations. In the remaining trial it chose an unripe green lemon.",
+      "boundaryZh": "实飞使用动捕获得飞行器状态。作者指出，引导依赖模型控制器提供的解析梯度。柠檬试验给出任务与失误实例，小样本不足以估计不同果树环境下的成功率。",
+      "boundaryEn": "The aircraft state came from motion capture, and the authors identify reliance on analytical gradients from a model-based controller. Five lemon trials document an example and a failure mode. Estimating performance across orchard environments requires a larger independent sample.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
       "topics": [
-        "direction",
-        "clearance",
-        "margin"
-      ],
-      "status": "hypothesis",
-      "evidenceBlocks": [
-        {
-          "zh": "Zhang 等的实机抓取对照表明，夹具朝向和接近速度方向不匹配可能引起碰撞。Peng 等在同一末端位置测量可用方向。两类结果支持把抓点、工具方向和后续动作分别纳入选姿。",
-          "en": "Zhang et al. report a hardware collision when tool and approach-velocity directions were misaligned. Peng et al. quantify available orientations at a fixed tip position. These studies support separate checks for grasp location, tool direction and subsequent motion.",
-          "papers": [
-            "zhang2025endeffector",
-            "peng2025continuum"
-          ]
-        },
-        {
-          "zh": "AeroGrab 已用多视角抓取候选、逆运动学和整机碰撞检查筛选可执行抓取。Deng 等展示了抓取和拉动等多类全身轨迹规划。Guo 等还将语言指定的实例关联到可交互区域，并生成满足运动与动力学约束的轨迹。这些工作可直接作为选姿基线。",
-          "en": "AeroGrab filters multiview grasps using inverse kinematics and whole-body collision checks. Deng et al. plan whole-body trajectories for grasping and pulling. Guo et al. ground language goals in instances and feasible interaction regions and generate kinodynamically feasible trajectories. These are baselines for pose selection.",
-          "papers": [
-            "singh2026aerograb",
-            "deng2025integrated",
-            "wholebodyvla2026"
-          ]
-        },
-        {
-          "zh": "Yang 等通过整机各部件与障碍物的几何模型选择路径，在真机穿环提起实验中记录避碰约束。Tognon 等在管道检测仿真中把碰撞和跟踪可行性一起用于筛除路径。两者为计算抓前可通过空间提供对照，各自的评价对象和验证条件见文献卡片。",
-          "en": "Yang et al. use whole-body and obstacle geometry to plan paths and record collision constraints during a hardware ring-lift test. Tognon et al. screen paths for collisions and trackability in simulated pipe inspection. These studies provide comparators for assessing geometric access before grasping under their respective conditions.",
-          "papers": [
-            "yang2025safety",
-            "tognon2018control"
-          ]
-        }
-      ],
-      "papers": [
-        "zhang2025endeffector",
-        "peng2025continuum",
-        "singh2026aerograb",
-        "deng2025integrated",
-        "wholebodyvla2026",
-        "yang2025safety",
-        "tognon2018control"
+        "skills",
+        "transfer",
+        "robustness"
       ]
     },
     {
-      "id": "q3",
-      "group": "interaction",
-      "zh": "载荷变化下的机臂协同与稳定提离",
-      "en": "Base–arm coordination for stable lifting under changing loads",
-      "titleZh": "夹爪合拢以后，当目标的重量从支撑物转到飞机上，机身与机械臂怎样配合，才能既稳住飞行又不让目标滑脱？",
-      "titleEn": "After the jaws close and the object’s weight transfers from its support to the aircraft, how can the base and arm keep the aircraft stable and the object from slipping?",
-      "outputZh": "载荷变化与机身晃动、目标滑移的关系，以及同时维持机身平稳和夹持牢靠的机臂协同条件",
-      "outputEn": "How load transfer affects aircraft motion and object slip, and conditions for maintaining both flight and grasp stability",
-      "descZh": "外形相同的两个目标可能重量不同，重量相同的目标也可能因重心到机身的水平距离不同而产生不同的倾覆力矩。载荷从支撑物转到夹爪时，机身可能高度下降或倾斜；手臂提起或收回又会改变载荷位置和加速度。拟检验飞控补偿与手臂运动的时序，如何共同影响机身稳定和物体在夹爪中的相对滑移。",
-      "descEn": "Objects with the same appearance may differ in weight. Equal weights can also produce different tipping moments at different horizontal distances from the aircraft. As the gripper takes the load, the aircraft may lose altitude or tilt; lift and retraction also change the load position and acceleration. Test how the timing of flight compensation and arm motion affects both aircraft stability and object slip in the jaws.",
-      "scopeZh": "研究从已经夹住且可确认初始接触开始，到目标脱离支撑并稳定提起为止。沿用第二问给定的一组抓取姿态。用可重复释放的支撑装置固定释放条件，先隔离质量和重心的影响；枝条回弹或脱离阻力可另设对照。主要观测量为承重变化、机身姿态与高度、物体相对夹爪的运动。",
-      "scopeEn": "Study the period from verified initial grasp through release from support and a stable lift. Use a grasp pose supplied by Q2. A repeatable support release isolates mass and centre-of-mass effects. Branch recoil and detachment resistance can be varied separately. Observe load transfer, aircraft attitude and altitude, and object motion relative to the fingers.",
-      "testZh": "从同一机臂姿态夹住相同外形和表面材料的目标，固定夹持位置、初始夹持力和解除支撑的时刻，独立改变质量和重心的水平偏移。交叉比较飞控按固定载荷或按测得载荷补偿、手臂按固定时序或随承重过程提起。对齐支撑解除时刻，同时记录高度下降、倾角、恢复时间、目标相对夹爪的滑移及掉落。预先设定机身高度、倾角及物体滑移的允许范围，统计同时满足两者的试验比例。",
-      "testEn": "Begin from the same base–arm pose with objects of matched shape and surface material. Hold grasp location, gripping force and support-release timing fixed while independently varying mass and horizontal centre-of-mass offset. Cross nominal versus load-informed flight compensation with fixed versus load-transfer-aware arm timing. Align measurements to support release. Record altitude loss, tilt, settling time, relative slip and drops, and the fraction of trials satisfying prespecified flight and retention criteria together.",
+      "id": "liberoplus",
+      "year": 2026,
+      "venue": "CVPR 2026",
+      "type": "conference",
+      "scope": "transfer",
+      "title": "LIBERO-Plus: A Progressive Robustness Benchmark for Visual-Language-Action Models",
+      "zh": "LIBERO-Plus：分维度检验操作策略的泛化与鲁棒性",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.html",
+      "authors": "Senyu Fei et al.",
+      "evidenceUrl": "https://sylvestf.github.io/LIBERO-plus/",
+      "summaryZh": "复旦大学、同济大学等团队在 LIBERO 中控制相机视角、机械臂初始状态、目标布置等七类变化，并分别统计操作策略的成功率。相机视角和机器人初始状态变化会暴露标准测试中难以发现的失败。",
+      "summaryEn": "A Fudan–Tongji collaboration varies seven conditions in LIBERO, including camera viewpoint, arm initialization and object layout. Measuring completion separately under each variation exposes failures hidden by scores on the standard scenes.",
+      "boundaryZh": "地面机械臂仿真中的换视角可以借用来设计对照。相机视角变化与机身实际运动造成的工作空间变化需要在空中平台分别操纵。",
+      "boundaryEn": "The benchmark perturbs a simulated ground-based arm. An aerial study would have to vary viewpoint separately from the workspace changes induced by actual base motion.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
       "topics": [
-        "event",
-        "inertia",
-        "recovery"
+        "robustness"
+      ]
+    },
+    {
+      "id": "robotwin2",
+      "year": 2026,
+      "venue": "ICML 2026",
+      "type": "conference",
+      "scope": "transfer",
+      "title": "RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation",
+      "zh": "RoboTwin 2.0：以多种平台和环境变化评测双臂操作泛化",
+      "url": "https://proceedings.mlr.press/v306/chen26j.html",
+      "authors": "Tianxing Chen et al.",
+      "evidenceUrl": "https://robotwin-platform.github.io/",
+      "summaryZh": "上海交通大学、香港大学等团队在五种双臂本体、50 项任务上构建仿真数据生成流程，控制杂物、光照、背景、桌面高度和语言指令，并报告真实双臂任务上的迁移实验。",
+      "summaryEn": "Shanghai Jiao Tong University, the University of Hong Kong and collaborators generated manipulation data for 50 tasks across five bimanual embodiments. Their experiments vary clutter, lighting, background, tabletop height and instructions, and include transfer to physical bimanual tasks.",
+      "boundaryZh": "五种双臂平台提供跨本体评测设计。验证空中机械臂需要再加入由飞行基座引起的可达范围变化、扰动和机臂运动约束。",
+      "boundaryEn": "The five bimanual platforms provide a design for cross-embodiment evaluation. An aerial manipulator adds workspace changes, disturbances and constraints caused by its flying base.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "transfer",
+        "robustness"
+      ]
+    },
+    {
+      "id": "pi05openworld",
+      "year": 2025,
+      "venue": "CoRL 2025",
+      "type": "conference",
+      "scope": "transfer",
+      "title": "π0.5: a Vision-Language-Action Model with Open-World Generalization",
+      "zh": "π0.5：在未见过的家庭环境中执行操作任务",
+      "url": "https://proceedings.mlr.press/v305/black25a.html",
+      "authors": "Kevin Black et al. (Physical Intelligence)",
+      "evidenceUrl": "https://www.pi.website/blog/pi05",
+      "summaryZh": "Physical Intelligence 用多机器人数据、网络数据及语义子任务预测联合训练 π0.5，在训练时未出现的家庭中展示清理厨房和卧室等长时序操作。它为“换环境后能否复用动作”提供可复现的策略基线。",
+      "summaryEn": "Physical Intelligence co-trains π0.5 on multiple robots, web data and semantic subtask prediction. The system demonstrated long-horizon cleanup in unseen homes. It provides a policy baseline for testing how well actions transfer across environments.",
+      "boundaryZh": "论文的未见环境测试来自家居场景。应用于低空平台时还须报告相同技能在不同机位、臂展和观测条件下的闭环成功率。",
+      "boundaryEn": "The unseen-environment demonstrations are household tasks. A low-altitude evaluation must measure closed-loop performance over new base poses, arm configurations and observations.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "skills",
+        "robustness"
+      ]
+    },
+    {
+      "id": "agibotworld",
+      "year": 2025,
+      "venue": "IROS 2025",
+      "type": "conference",
+      "scope": "transfer",
+      "title": "AgiBot World Colosseo: A Large-Scale Manipulation Platform for Scalable and Intelligent Embodied Systems",
+      "zh": "AgiBot World：多任务真机示范与操作策略泛化",
+      "url": "https://doi.org/10.1109/IROS60139.2025.11247088",
+      "authors": "AgiBot World Contributors et al.",
+      "evidenceUrl": "https://arxiv.org/abs/2503.06669",
+      "summaryZh": "智元等团队报告覆盖五类场景、217 项任务、逾百万条轨迹的采集平台。GO-1 在五项真机任务中分别评估已见布置和加入变化的布置，以分辨任务学习与条件变化下的执行能力。",
+      "summaryEn": "AgiBot and collaborators report more than a million trajectories across 217 tasks and five deployment scenarios. Five real-world GO-1 evaluations include seen setups and setups with variations or distractions.",
+      "boundaryZh": "数据集的规模与五项策略评测的覆盖面应分别解读。论文的多个评测使用任务微调，迁移到飞行机械臂需另设留出条件及适配预算。",
+      "boundaryEn": "The dataset and the five policy evaluations have different coverage. Several tests use task-specific fine-tuning. Transfer to a flying base needs its own held-out conditions and adaptation budget.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "skills",
+        "robustness"
+      ]
+    },
+    {
+      "id": "openvla",
+      "year": 2025,
+      "venue": "CoRL 2024 · PMLR 2025",
+      "type": "conference",
+      "scope": "transfer",
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "zh": "OpenVLA：用多机器人示范预训练并适配新任务",
+      "url": "https://proceedings.mlr.press/v270/kim25c.html",
+      "authors": "Moo Jin Kim et al.",
+      "evidenceUrl": "https://openvla.github.io/",
+      "summaryZh": "OpenVLA 以约 97 万条真实机器人示范训练 70 亿参数策略，并在多任务、多物体场景中评估适配效果，报告低秩适配实验。可据此建立相同示范量下比较空中抓取策略的适配基线。",
+      "summaryEn": "OpenVLA trains a seven-billion-parameter policy on 970,000 real robot demonstrations. Its experiments evaluate adaptation to multi-object tasks and low-rank fine-tuning. These results motivate an adaptation baseline with a matched demonstration budget.",
+      "boundaryZh": "所报告的低秩微调结果度量训练适配能力。机上推理时延、飞行基座运动和机臂耦合均需独立测量。",
+      "boundaryEn": "The low-rank experiments evaluate training adaptation. Onboard inference latency, motion of the flying base and base–arm coupling require separate measurements.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "skills",
+        "transfer"
+      ]
+    },
+    {
+      "id": "droid",
+      "year": 2024,
+      "venue": "RSS 2024",
+      "type": "conference",
+      "scope": "transfer",
+      "title": "DROID: A Large-Scale In-the-Wild Robot Manipulation Dataset",
+      "zh": "DROID：跨真实场景的机械臂操作示范",
+      "url": "https://www.roboticsproceedings.org/rss20/p120.html",
+      "authors": "Alexander Khazatsky et al.",
+      "evidenceUrl": "https://droid-dataset.github.io/",
+      "summaryZh": "跨北美、亚洲和欧洲的团队采集约 7.6 万条示范，覆盖 564 个场景与 86 项任务。不同采集场地和摆位拓宽了夹爪发生交互的工作空间范围，可作为按场景而非按视频帧留出测试数据的参照。",
+      "summaryEn": "Teams across North America, Asia and Europe collected roughly 76,000 demonstrations spanning 564 scenes and 86 tasks. Repositioning the robot between sessions widened the workspace in which its gripper interacted with objects. This motivates holding out scenes rather than adjacent frames.",
+      "boundaryZh": "更换采集场地与在一次抓取中持续移动飞行基座对应不同条件。后者需要带机体状态和同步机臂动作的数据。",
+      "boundaryEn": "Moving a setup between sessions differs from moving a flying base within a grasp. The latter requires synchronized base states and base–arm actions.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "skills",
+        "robustness"
+      ]
+    },
+    {
+      "id": "octo",
+      "year": 2024,
+      "venue": "RSS 2024",
+      "type": "conference",
+      "scope": "transfer",
+      "title": "Octo: An Open-Source Generalist Robot Policy",
+      "zh": "Octo：面向新观察与动作空间的通用机器人策略适配",
+      "url": "https://www.roboticsproceedings.org/rss20/p090.html",
+      "authors": "Dibya Ghosh et al. (Octo Model Team)",
+      "evidenceUrl": "https://arxiv.org/abs/2405.12213",
+      "summaryZh": "Octo 从 Open X-Embodiment 的约 80 万条轨迹学习策略，在九种机器人平台上检验用语言或目标图像指定任务，以及针对新传感输入和动作空间的微调。",
+      "summaryEn": "Octo pretrains on about 800,000 Open X-Embodiment trajectories. Across nine robot platforms, the authors study language- or goal-image conditioning and adaptation to new observations and action spaces.",
+      "boundaryZh": "这里的跨平台适配包含目标平台微调。将其用于飞行机械臂时，宜分别报告直接迁移和给定示范量后的适配效果。",
+      "boundaryEn": "Cross-platform adaptation includes fine-tuning on the target setup. For an aerial arm, zero-shot transfer and adaptation with a specified demonstration budget should be reported separately.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "skills",
+        "transfer"
+      ]
+    },
+    {
+      "id": "geckeler24",
+      "year": 2024,
+      "venue": "IEEE Robotics and Automation Letters",
+      "type": "journal",
+      "scope": "adjacent",
+      "title": "Learning Occluded Branch Depth Maps in Forest Environments Using RGB-D Images",
+      "zh": "从 RGB-D 图像估计被叶片遮挡的树枝深度",
+      "url": "https://doi.org/10.1109/LRA.2024.3355632",
+      "authors": "Christian Geckeler et al.",
+      "summaryZh": "从部分遮挡的树冠 RGB-D 图像估计木质枝条的像素深度。作者用九种树、约 4.4 万幅模拟图像训练和比较模型，并在温带及热带的真实树木图像上展示结果。可用于检验机器人选择伸臂方向时能否识别藏在叶片后方的障碍。",
+      "summaryEn": "Estimates depth at pixels belonging to branches partly hidden behind leaves. The authors compare models on a simulated dataset of about 44,000 images from nine tree species and demonstrate transfer on real temperate and tropical trees. This provides a way to test whether branch geometry can inform a pre-grasp approach.",
+      "boundaryZh": "主要证据是逐帧枝条深度。抓取需要另测定位误差是否会让旋翼或臂杆进入枝条占据的空间。",
+      "boundaryEn": "The reported evidence concerns frame-level branch depth. The effect of depth errors on rotor or arm clearance requires a separate physical evaluation.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "geometry"
       ],
-      "status": "hypothesis",
-      "evidenceBlocks": [
-        {
-          "zh": "Lee 等以六旋翼双关节臂进行质量及末节与载荷合成质心的估计。Baraban 等用两种质量的磁吸箱体测量抓后参数响应。两者说明载荷信息可由抓后观测补充；参数估计的响应时间与飞机恢复稳定所需的时间应分别统计。",
-          "en": "Lee et al. estimated mass and a combined distal-link and payload centre of mass on a hexarotor with a two-joint arm. Baraban et al. measured the post-pickup response of parameter estimates for two box masses with magnetic attachment. These studies support using post-grasp information about load. Estimator response and aircraft settling require separate measurements.",
-          "papers": [
-            "q3-lee-2015",
-            "q3-baraban-2020"
-          ]
-        },
-        {
-          "zh": "Yadav 等在拾取约 0.2 kg、带载摆臂并释放的实飞中报告全过程高度跟踪误差。FlyAware 用抓前视觉和抓后反馈调整载荷相关估计并测试抓取与运输。可在这些载荷适应基线之外，同步记录承重过渡时目标相对夹爪是否滑动；全过程平均飞行误差不足以给出这项量。",
-          "en": "Yadav et al. reported flight-height tracking over hardware pickup of an approximately 0.2 kg object, loaded arm motion and release. FlyAware combined visual information before grasping with load feedback after pickup and tested grasping and transport. These are load-adaptive comparators. Synchronized object-in-gripper displacement during transfer adds information that a trajectory-wide flight error cannot provide.",
-          "papers": [
-            "q3-yadav-2025",
-            "flyaware"
-          ]
-        },
-        {
-          "zh": "AeroManip-VLA 对模拟任务中的物体脱落等事件作标注。AM-Bench 提供可更换控制接口和扰动条件的空中操作仿真任务。可以据此设计脱落与提离的观测指标，并为质量、重心及支撑解除时刻另设独立干预与真值。",
-          "en": "AeroManip-VLA labels events such as object loss in simulated tasks. AM-Bench provides simulated aerial manipulation with configurable control interfaces and disturbances. They inform measurements of retention and lift; the proposed tests additionally require independent interventions and reference measurements for mass, centre of mass and support release.",
-          "papers": [
-            "aeromanipvla",
-            "ambench"
-          ]
-        }
+      "evidenceUrl": "https://www.research-collection.ethz.ch/entities/publication/01908d29-7c3d-419e-b04c-a88af3f3ca99"
+    },
+    {
+      "id": "citynav25",
+      "year": 2025,
+      "venue": "ICCV",
+      "type": "conference",
+      "scope": "transfer",
+      "title": "CityNav: A Large-Scale Dataset for Real-World Aerial Navigation",
+      "zh": "CityNav：语言指引的城市空中导航数据集",
+      "url": "https://doi.org/10.1109/ICCV51701.2025.00559",
+      "authors": "Jungdae Lee et al.",
+      "summaryZh": "在剑桥、伯明翰实景点云构建的模拟器中，参与者依据地标及物体之间的空间关系飞往指定目标，共提供 32,637 条语言描述与示范航迹。可借鉴其目标实例和参照物的配对方式设计远景目标选择试验。",
+      "summaryEn": "Operators navigate reconstructions of Cambridge and Birmingham by following descriptions that relate a target to landmarks, yielding 32,637 paired descriptions and demonstration trajectories. The reference-object annotations can inform tests of distant target selection.",
+      "boundaryZh": "正式论文把在目标三维坐标 20 米半径内停止记为成功。近景下的同一枝果确认和夹持部位定位都需要更细的标注与独立评价。",
+      "boundaryEn": "The published success criterion is stopping within 20 m of the goal. Matching the designated fruit in a close view and locating its grasp region require finer annotations and separate metrics.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "identity"
       ],
-      "papers": [
-        "q3-lee-2015",
-        "q3-baraban-2020",
-        "q3-yadav-2025",
-        "flyaware",
-        "aeromanipvla",
-        "ambench"
+      "evidenceUrl": "https://water-cookie.github.io/city-nav-proj/"
+    },
+    {
+      "id": "uavneedhelp25",
+      "year": 2025,
+      "venue": "ICLR",
+      "type": "conference",
+      "scope": "transfer",
+      "title": "Towards Realistic UAV Vision-Language Navigation: Platform, Benchmark, and Methodology",
+      "zh": "OpenUAV 与 UAV-Need-Help：多视角视觉语言导航与辅助目标搜索",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/15ce8e7afe5ee95bad56e3b9be28d3d1-Abstract-Conference.html",
+      "authors": "Xiangyu Wang et al.",
+      "summaryZh": "在 OpenUAV 仿真中构建约 1.2 万条面向目标的飞行轨迹；UAV-Need-Help 为目标搜索提供不同程度的辅助提示。模型结合多视角图像和语言生成分层飞行轨迹。可据此设计有无提示及不同观察方位下的目标消歧对照。",
+      "summaryEn": "OpenUAV provides roughly 12,000 simulated goal-directed trajectories. UAV-Need-Help varies assistance during target search; the navigation model uses multi-view imagery and language to generate hierarchical trajectories. This motivates paired tests that vary visual direction and guidance.",
+      "boundaryZh": "论文评测辅助导航与搜索。将其用于抓取前观察，还要确认相邻实例中哪一个是目标、末端需要操作的部位是否可见。",
+      "boundaryEn": "The benchmark evaluates assisted search and navigation. In a grasping task one must additionally verify the chosen instance and whether its interaction part is visible.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "identity",
+        "viewpoint"
+      ],
+      "evidenceUrl": "https://arxiv.org/abs/2410.07087"
+    },
+    {
+      "id": "moreuav26",
+      "year": 2026,
+      "venue": "ACM Multimedia",
+      "type": "conference",
+      "scope": "transfer",
+      "title": "MoRe-UAV: A Large-Scale Benchmark for Motion-Aware Visual Grounding in UAV Videos",
+      "zh": "MoRe-UAV：在无人机和目标同时移动时定位语言所指的实例",
+      "url": "https://doi.org/10.1145/3767308.3838660",
+      "authors": "Zhipeng Zhang et al.",
+      "summaryZh": "西北工业大学团队发布 22,225 对视频与指代表达，考查无人机和目标同时移动、观察视角变化时，系统能否利用运动与外观线索持续定位指定实例。可用于设计相似枝果和明显视角变化下的身份保持评价。",
+      "summaryEn": "The Northwestern Polytechnical University benchmark pairs 22,225 videos and expressions to test language grounding when both the target and observer move. It motivates explicit identity-retention metrics under viewpoint changes and distractors.",
+      "boundaryZh": "视频评测提供给定航拍序列。验证主动观察对抓取的价值还需让策略选择下一视角，并测量更换视角对夹持部位误差的影响。",
+      "boundaryEn": "The benchmark supplies recorded views. Evaluating active perception for manipulation requires choosing the next view and measuring its effect on grasp-site error.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "identity"
+      ],
+      "evidenceUrl": "https://more-uav.github.io/"
+    },
+    {
+      "id": "searchworld26",
+      "year": 2026,
+      "venue": "arXiv",
+      "type": "preprint",
+      "scope": "transfer",
+      "title": "SearchWorld: Spatial Value-Grounded Imagination for UAV Object Search via World Models",
+      "zh": "SearchWorld：利用空间记忆与预测进行无人机目标搜索",
+      "url": "https://arxiv.org/abs/2610.09335",
+      "authors": "Yatai Ji et al.",
+      "summaryZh": "在局部可见的城市搜索任务中，维护俯视探索图与障碍物记忆，预测后续动作的搜索价值。在 UAV-ON 上报告任务成功率 23.8%，未见场景上为 19.9%。可用作“从当前信息选择下一观察位置”的导航层对照。",
+      "summaryEn": "The model maintains bird’s-eye exploration and obstacle memory and predicts the search value of subsequent actions. On UAV-ON it reports 23.8% task success and 19.9% on unseen scenes, providing a comparator for choosing the next place to observe.",
+      "boundaryZh": "价值预测以找到指令目标为目标。面向伸臂时，观察位还应使夹持部位清晰，并让机体与机械臂能实际到达作业姿态。",
+      "boundaryEn": "Search value is defined around finding the requested object. Observation poses for manipulation also need to reveal the grasp site and admit a reachable base–arm configuration.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "identity",
+        "viewpoint"
+      ]
+    },
+    {
+      "id": "reliablegrasp25",
+      "year": 2025,
+      "venue": "ICRA",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "Reliable Aerial Manipulation: Combining Visual Tracking with Range Sensing for Robust Grasping",
+      "zh": "目标离开前视相机后，融合机腹测距进行空中抓取",
+      "url": "https://doi.org/10.1109/ICRA55743.2025.11128682",
+      "authors": "Marc Blöchlinger, Yasunori Toshimitsu, Robert K. Katzschmann",
+      "summaryZh": "飞到物体正上方时，目标会离开前视相机。苏黎世联邦理工团队结合视觉跟踪和机腹一维飞行时间测距，利用无人机运动积累机腹下方的局部点云，128 次试验报告 96% 抓取成功率。",
+      "summaryEn": "A target leaves the forward-facing camera as the aircraft moves overhead. The ETH Zurich team combines visual tracking with a downward-facing time-of-flight sensor to accumulate a local point cloud during motion and reports 96% grasp success over 128 trials.",
+      "boundaryZh": "这组试验验证了目标已定位后，补充测距可在近距离维持定位。语言指定相似实例、多关节臂选择哪一侧接近，需要另外验证。",
+      "boundaryEn": "The experiments support maintaining near-field localization with supplementary ranging. Language-based disambiguation and selection of an approach for an articulated arm require separate tests.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "viewpoint",
+        "geometry"
+      ],
+      "evidenceUrl": "https://www.research-collection.ethz.ch/entities/publication/0f64ad6f-5ed2-4289-a365-6bb7c48ae182"
+    },
+    {
+      "id": "pipecontact25",
+      "year": 2025,
+      "venue": "ICUAS",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "Semi-Autonomous Interaction Framework for Contact-Based Operations with Commercial UAVs IN GNSS-Denied Environments",
+      "zh": "无卫星导航条件下，商业无人机对管道目标的视觉引导接触",
+      "url": "https://doi.org/10.1109/ICUAS65942.2025.11007825",
+      "authors": "A. González-Morgado et al.",
+      "summaryZh": "在户外飞行中，无人机以机载视觉里程计估计自身运动，滤波估计竖直管道上目标的位置与朝向，再用视觉伺服接近并接触目标。实验把看见目标位置推进到按目标表面方向实施物理接触。",
+      "summaryEn": "In outdoor flights, camera odometry estimates vehicle motion while filtered target detections recover the position and orientation of a location on a vertical pipe. Visual servoing uses this geometry to approach and make physical contact.",
+      "boundaryZh": "系统包含人工监督指令，验证的作业是管道表面接触。把相同视觉量用于多关节夹取，还需要加入夹爪的进入方向、张开空间与抓持结果。",
+      "boundaryEn": "The system uses human supervisory commands and tests contact with a pipe. Applying the geometry to articulated grasping adds finger approach, opening space and grasp retention.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "geometry"
+      ],
+      "evidenceUrl": "https://researchportal.tuni.fi/en/publications/semi-autonomous-interaction-framework-for-contact-based-operation/"
+    },
+    {
+      "id": "capturer26",
+      "year": 2026,
+      "venue": "arXiv",
+      "type": "preprint",
+      "scope": "aerial",
+      "title": "CAPTURER: A Dexterous Aerial Manipulator for Dynamic and Precise Grasping across Diverse Environments",
+      "zh": "CAPTURER：利用机载观测与机臂协同规划进行精细空中抓取",
+      "url": "https://arxiv.org/abs/2610.39119",
+      "authors": "Meng Wang et al.",
+      "summaryZh": "北京航空航天大学团队把目标观测转换到公共坐标系，在飞行中估计相对运动并更新机臂轨迹。开阔草地场景中，机器人从约三米处起始接近，先保持收臂，进入作业范围后在飞行中调节关节完成夹取。",
+      "summaryEn": "The Beihang team expresses target observations in a common frame and updates base and arm trajectories as relative motion changes. In an open-lawn experiment the robot approaches from about three metres away with the arm retracted, then regulates its joints while the aircraft keeps moving to complete the grasp.",
+      "boundaryZh": "实验体现了观测、相对距离与机臂分工之间的联系。基于已知目标的局部定位和抓取仍需区别于根据语言在相似物体间持续确认身份；后一能力需独立评估。",
+      "boundaryEn": "The experiments link observations and relative range to the division of base and arm motion. Localizing and grasping the test target is distinct from maintaining language-specified identity among similar objects, which needs separate evaluation.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "viewpoint",
+        "geometry"
+      ]
+    },
+    {
+      "id": "aerom24",
+      "year": 2024,
+      "venue": "Journal of Intelligent & Robotic Systems",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "A Compact Aerial Manipulator: Design and Control for Dexterous Operations",
+      "zh": "AEROM 空中机械臂的结构设计与抗扰控制",
+      "url": "https://doi.org/10.1007/s10846-024-02090-7",
+      "authors": "Qianyuan Liu et al.",
+      "summaryZh": "北航等团队把六自由度机械臂装到飞行平台上，以腕部关节调节工具朝向，并对多源扰动实施补偿。实物试验检验了系统完成空中操作的能力。",
+      "summaryEn": "The compact AEROM platform carries a six-DOF arm whose wrist adjusts tool orientation independently of airframe attitude. The authors compensate multiple disturbance sources and test dexterous operations on hardware.",
+      "boundaryZh": "系统设计与跟踪控制的结果可作基线。跨目标、跨场景的学习策略迁移还需要配对测试。",
+      "boundaryEn": "The hardware and tracking controller provide a baseline. Transfer of a learned policy to new targets or scenes would require matched tests.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "skills",
+        "robustness"
+      ]
+    },
+    {
+      "id": "aircrab24",
+      "year": 2024,
+      "venue": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+      "type": "conference",
+      "scope": "aerial",
+      "title": "AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel",
+      "zh": "AirCrab 单轮支撑与悬空时的机械臂跟踪对照",
+      "url": "https://doi.org/10.1109/IROS58592.2024.10802472",
+      "authors": "Muqing Cao et al.",
+      "summaryZh": "同一三关节臂依次到达并保持两个末端目标。平台静置、单轮与地面接触和悬空时，末端位置均方根误差分别为 0.90、1.02、2.00 厘米，说明相同臂指令在不同基座条件下产生不同的执行误差。",
+      "summaryEn": "A three-joint arm moves between the same two setpoints and holds each. End-effector position RMSE is 0.90 cm with the platform static, 1.02 cm with wheel support and 2.00 cm in flight.",
+      "boundaryZh": "这组对照测量实际系统的跟踪误差。悬空定位、基座运动和支撑条件同时变化，不能把全部差异单独归因于伸臂产生的反作用。",
+      "boundaryEn": "The result compares system-level tracking across support modes. Airborne localization, base motion and support conditions change together, so the difference does not isolate the reaction to arm motion.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "skills",
+        "robustness"
+      ]
+    },
+    {
+      "id": "scissor25",
+      "year": 2025,
+      "venue": "International Journal of Control, Automation and Systems",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "Aerial Manipulator With a Laterally Extendable Scissor Mechanism for Both Extension and Automatic Moment Compensation Using a Single Actuator",
+      "zh": "侧向伸臂与配重联动的单驱动剪式空中机械臂",
+      "url": "https://doi.org/10.1007/s12555-024-0483-2",
+      "authors": "Gowoon Jeong et al.",
+      "summaryZh": "韩国全南大学团队将剪式臂横向伸出与配重移动联动。机构试验中，补偿使力矩由 0.4198 N·m 降至最低 0.0127 N·m，给出了伸臂构型会影响平台力矩的定量例子。",
+      "summaryEn": "Chonnam National University researchers mechanically couple lateral arm extension and counterweight motion. The measured moment fell from 0.4198 N·m to as low as 0.0127 N·m with compensation.",
+      "boundaryZh": "数值描述该机构的力矩补偿；跨目标的自主抓取成功率、自由飞行中的视觉识别表现需另行评价。",
+      "boundaryEn": "The numbers quantify mechanical moment compensation. They do not measure autonomous grasp success across objects or visual recognition in free flight.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "robustness"
+      ]
+    },
+    {
+      "id": "slidevision25",
+      "year": 2025,
+      "venue": "Robotics and Autonomous Systems",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "Semi-autonomous unmanned aerial manipulator teleoperation for push-and-slide inspection using parallel force/vision control",
+      "zh": "用于推压滑动检测的空中机械臂力觉与视觉共享控制",
+      "url": "https://doi.org/10.1016/j.robot.2024.104912",
+      "authors": "Simone D’Angelo et al.",
+      "summaryZh": "意大利那不勒斯费德里科二世大学团队在带六关节臂的飞行平台模型上，结合机载相机与末端力反馈维持目标可见并沿表面滑动。20 名参与者在物理仿真环境中参与共享控制试验。",
+      "summaryEn": "A modeled tilting aerial base and six-joint arm use onboard visual and tool-force feedback for push-and-slide inspection. A study with 20 participants compares shared-control options in a physics simulator.",
+      "boundaryZh": "论文中的参与者操作仿真机器人。结果可用于设计可见性与接触之间的对照；实机飞行接触精度仍需其他证据。",
+      "boundaryEn": "Participants operate a simulated robot. The experiment informs visibility–contact comparisons, while physical flight contact accuracy requires separate measurements.",
+      "boundaryKind": "author-reported",
+      "checked": "2026-12-08",
+      "topics": [
+        "viewpoint",
+        "geometry",
+        "skills"
+      ]
+    },
+    {
+      "id": "robustimage26",
+      "year": 2026,
+      "venue": "ISA Transactions",
+      "type": "journal",
+      "scope": "aerial",
+      "title": "Robust image-based control for aerial interaction under external disturbances",
+      "zh": "外界扰动下空中交互的图像反馈与接触力控制",
+      "url": "https://doi.org/10.1016/j.isatra.2026.04.009",
+      "authors": "Junhao Zeng et al.",
+      "summaryZh": "湖南大学等团队用图像反馈规划受约束的运动指令，同时维持可见性并跟踪接触力；作者以仿真和重复实物接触检测试验比较控制性能。",
+      "summaryEn": "The image-feedback controller imposes visibility and physical limits while regulating contact force for aerial inspection. The authors compare it with baselines in simulation and repeated physical interaction trials.",
+      "boundaryZh": "试验在指定检视目标上测控制与力跟踪性能。杂乱场景中辨认语言所指对象以及跨物体抓取，还需单独检验。",
+      "boundaryEn": "These experiments concern physical interaction and tracking of specified visual features. Language-guided target identification in clutter and grasp transfer across objects require separate tests.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-08",
+      "topics": [
+        "viewpoint",
+        "robustness"
+      ]
+    },
+    {
+      "id": "partialgrasp26",
+      "year": 2026,
+      "venue": "arXiv:2610.00404",
+      "type": "preprint",
+      "scope": "aerial",
+      "title": "Whole-Body Aerial Grasping and Lifting via Partial Visual Observations",
+      "zh": "部分可见条件下全身协同的空中抓取与提离",
+      "url": "https://arxiv.org/abs/2610.00404",
+      "authors": "Jiaye Jin et al.",
+      "summaryZh": "视觉学生策略整合机身和腕部双视角点云、观测历史及本体状态，联合指挥飞行、三关节臂和夹爪。作者分别在标称条件及包含物理、控制和相机随机化的条件下评估抓取与提离。",
+      "summaryEn": "A recurrent student combines body- and wrist-view point clouds, observation history and proprioception to command the aerial base, three-joint arm and gripper. Perturbation tests include physics, control and camera variations.",
+      "boundaryZh": "主要结果来自条件触发的仿真锁定、虚拟连接与载荷力/力矩模型；另有三种物体的跨仿真器试验，部分采用原生接触。实机照片用于说明装置，真机抓取保持尚待验证。",
+      "boundaryEn": "Primary results use condition-triggered latching, virtual attachment and applied payload wrenches. Additional sim-to-sim trials cover three objects and include native contact. Physical-platform photos are illustrative; real grasp retention remains unvalidated.",
+      "boundaryKind": "author-reported",
+      "checked": "2026-12-08",
+      "topics": [
+        "skills",
+        "robustness",
+        "viewpoint",
+        "geometry"
       ]
     }
-  ],
-  "methodology": {
-    "zh": "用同一次低空抓取衔接三个问题：飞近时认准夹持部位，接触前选择够得着且有空间取出的作业姿态，夹住后研究目标重量转由飞机承担时如何稳飞并持物。论文卡片记录装置与实验条件，研究问题另列待检验的假设。",
-    "en": "The atlas follows one aerial grasp: localize the grasp site during approach, select a pose with room for extraction before contact, then examine flight stability and object retention as the aircraft takes the load. Paper records document experimental conditions, and each research question states hypotheses to test."
-  }
+  ]
 }

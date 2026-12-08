@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
-QUESTION_ORDER = ('q1', 'q2', 'q3')
+QUESTION_ORDER = ('q1', 'q2')
 COLUMNS = (
     'id', 'year', 'venue', 'type', 'scope', 'title', 'zh', 'authors', 'url',
     'topics', 'summaryZh', 'summaryEn', 'boundaryZh', 'boundaryEn',
@@ -81,10 +81,11 @@ def validate(data):
         by_id(data[name], name) for name in ('groups', 'topics', 'questions', 'papers')
     )
     core = data['centralQuestion']
-    require_text(core, 'id zh en descZh descEn', 'overarching question')
+    require_text(core, 'id zh en descZh descEn testZh testEn scopeZh scopeEn', 'overarching question')
+    check_refs(core, 'papers', papers, 'overarching question')
     require(core['id'] == 'core' and core['id'] not in questions and core['id'] not in topics,
             'Use a unique root node for the overarching question')
-    require(tuple(questions) == QUESTION_ORDER, 'Expected the progression q1, q2, q3 in order')
+    require(tuple(questions) == QUESTION_ORDER, 'Expected two complementary questions, q1 and q2')
     require(len(groups) == len(questions), 'Each question needs its own stage')
     for group in groups.values():
         require_text(group, 'zh en', group['id'])
@@ -132,7 +133,7 @@ def validate(data):
             context = f'{key} evidence block {i}'
             require_text(block, 'zh en', context)
             check_refs(block, 'papers', question['papers'], context)
-    require(group_order == list(groups), 'Question order must match the three distinct stage groups')
+    require(group_order == list(groups), 'Question order must match the two distinct research branches')
     require(question_topics == set(topics), f'Topics without questions: {sorted(set(topics) - question_topics)}')
 
     edge_pairs = set()
@@ -143,7 +144,7 @@ def validate(data):
         require_text(edge, 'zh en', f'{a} → {b}')
         edge_pairs.add((a, b))
     links = [(link['a'], link['b']) for link in data['handoffs']]
-    require(links == list(zip(QUESTION_ORDER, QUESTION_ORDER[1:])), 'Expected handoffs q1 → q2 and q2 → q3')
+    require(len(links) == 2 and set(links) == {('q1', 'q2'), ('q2', 'q1')}, 'Expected an information link in each direction')
     for link in data['handoffs']:
         require_text(link, 'zh en', f'{link["a"]} → {link["b"]}')
     return groups, topics, questions, papers
@@ -184,12 +185,15 @@ def question_membership(questions, topics, papers):
 def render_questions(data, questions, topics, papers):
     core = data['centralQuestion']
     lines = [f'# {core["zh"]} / {core["en"]}', '', core['descZh'], '', core['descEn'], '',
-             '## 三个研究分支 / Three research branches', '']
+             core['scopeZh'], '', core['scopeEn'], '', '## 协同验证 / Testing coordination', '',
+             core['testZh'], '', core['testEn'], '',
+             ' · '.join(link(papers[i]['title'], papers[i]['url']) for i in core['papers']), '',
+             '## 两个子问题 / Two complementary questions', '']
     for key, q in questions.items():
         lines.append(f'- {link(q["zh"] + " / " + q["en"], "#question-" + key)}')
     lines.extend(['',
-             '## 阶段之间传递的信息 / Information passed between stages', '',
-             '| 上游 / From | 下游 / To | 传递内容 / Handoff |', '| --- | --- | --- |'])
+             '## 视觉与动作之间的双向信息 / Information exchanged between vision and action', '',
+             '| 提供方 / From | 使用方 / To | 传递内容 / Information |', '| --- | --- | --- |'])
     for handoff in data['handoffs']:
         a, b = questions[handoff['a']], questions[handoff['b']]
         value = table_text(f'{handoff["zh"]} / {handoff["en"]}')
@@ -223,12 +227,12 @@ def render_questions(data, questions, topics, papers):
 
 def render_papers(data, questions, topics, papers, stages, cited_by):
     lines = ['# 文献索引 / Literature index', '', data['methodology']['zh'], '', data['methodology']['en'], '',
-             '## 按阶段查找 / Find papers by stage', '']
+             '## 按研究分支查找 / Find papers by branch', '']
     for key, question in questions.items():
         lines.append(f'- {stage_link(question)} · {question["zh"]} / {question["en"]}')
-    lines.extend(['', '阶段包括主题归属与问题直接引用。直接引用另列，便于追溯问题中的论断。', '',
-                  'Stage membership includes topic assignments and explicit question citations. The direct-citation column identifies papers listed under each question.', '',
-                  '| 文献 / Paper | 年份 / Year | 关联阶段 / Stages | 问题直接引用 / Cited by |',
+    lines.extend(['', '分支关联包括主题归属与子问题直接引用。直接引用另列，便于追溯问题中的论断。', '',
+                  'Branch membership includes topic assignments and explicit question citations. The direct-citation column identifies papers listed under each question.', '',
+                  '| 文献 / Paper | 年份 / Year | 关联分支 / Branches | 问题直接引用 / Cited by |',
                   '| --- | --- | --- | --- |'])
     ordered = sorted(papers.values(), key=lambda p: (-p['year'], p['title'].casefold(), p['id']))
     for p in ordered:

@@ -22,8 +22,9 @@ const secondary = n => alt(n.zh, n.en);
 const tField = (n, field) => tr(n[field + "Zh"], n[field + "En"]);
 const typeNames = { journal: ["期刊", "Journal"], conference: ["会议", "Conference"], preprint: ["预印本", "Preprint"], perspective: ["观点", "Perspective"] };
 const scopeNames = { aerial: ["空中操作", "Aerial manipulation"], transfer: ["迁移对照", "Transfer comparator"], adjacent: ["邻域对照", "Adjacent work"] };
-const W = 876, H = 522, NW = 292, NH = 47, QW = 241, QH = 104, RW = 187, RH = 128;
-const layoutKey = "uam-root-and-branches-v1";
+const W = 876, H = 386, NW = 292, NH = 47, QW = 241, QH = 104, RW = 187, RH = 128;
+const branchSpacing = 209;
+const layoutKey = "aerial-manipulator-coordination-v1";
 let data, topics, groups, papers, questions;
 let positions = {}, defaults = {}, nodes = {}, links = [], clusters = {}, drag = null;
 const byId = items => Object.fromEntries(items.map(item => [item.id, item]));
@@ -66,14 +67,14 @@ function visibleNodes(matches) {
 function questionNumber(id) { return data.questions.findIndex(q => q.id === id) + 1; }
 function questionLabel(id) {
   const number = questionNumber(id);
-  return tr("科学问题 " + number, "Research question " + number);
+  return tr("子问题 " + number, "Research question " + number);
 }
 function buildLayout() {
   let old = {};
   try { old = JSON.parse(localStorage.getItem(layoutKey) || "{}") || {}; } catch {}
   defaults[data.centralQuestion.id] = { x: 10, y: (H - RH) / 2 };
   data.questions.forEach((q, index) => {
-    const top = 8 + index * 177;
+    const top = 13 + index * branchSpacing;
     defaults[q.id] = { x: 253, y: top + (152 - QH) / 2 };
     q.topics.forEach((id, j) => { defaults[id] = { x: 562, y: top + j * 53 }; });
   });
@@ -145,7 +146,7 @@ function drawGraph() {
   const cl = $("clusters"), edgeLayer = $("links"), nl = $("nodes");
   cl.replaceChildren(); edgeLayer.replaceChildren(); nl.replaceChildren();
   data.questions.forEach((q, i) => {
-    const cluster = svg("rect", { x: 244, y: 3 + i * 177, width: 620, height: 163, rx: 11, class: "stage-cluster" });
+    const cluster = svg("rect", { x: 244, y: 8 + i * branchSpacing, width: 620, height: 163, rx: 11, class: "stage-cluster" });
     cl.append(cluster);
     clusters[q.group] = cluster;
   });
@@ -172,7 +173,9 @@ function updateGeometry() {
     const [aw, ah] = nodeSize(e.a), [bw, bh] = nodeSize(e.b);
     let d;
     if (e.kind === "handoff") {
-      const x = a.x + 23, endX = b.x + 23, y = a.y + ah + 2, endY = b.y - 4, middle = (y + endY) / 2;
+      const down = b.y >= a.y, port = e.a === "q1" ? .38 : .64;
+      const x = a.x + aw * port, endX = b.x + bw * port;
+      const y = down ? a.y + ah + 2 : a.y - 2, endY = down ? b.y - 4 : b.y + bh + 4, middle = (y + endY) / 2;
       d = 'M' + x + ',' + y + ' C' + x + ',' + middle + ' ' + endX + ',' + middle + ' ' + endX + ',' + endY;
     } else if (e.kind === "membership" || e.kind === "branch") {
       const sx = a.x + aw, sy = a.y + ah / 2, tx = b.x, ty = b.y + bh / 2, middle = (sx + tx) / 2;
@@ -343,7 +346,12 @@ function renderDetail(matches) {
     root.append(el("h3", "", tr("关联主题", "Related topics")));
     p.topics.forEach(id => root.append(chip(id)));
     const qs = data.questions.filter(q => q.papers.includes(p.id));
-    if (qs.length) { root.append(el("h3", "", tr("关联问题", "Related questions"))); qs.forEach(q => root.append(chip(q.id))); }
+    const citedByCore = data.centralQuestion.papers.includes(p.id);
+    if (qs.length || citedByCore) {
+      root.append(el("h3", "", tr("关联问题", "Related questions")));
+      if (citedByCore) root.append(button(primary(data.centralQuestion), "chip", () => selectNode(data.centralQuestion.id)));
+      qs.forEach(q => root.append(chip(q.id)));
+    }
     return;
   }
   const n = topics[state.selected] || questions[state.selected];
@@ -356,6 +364,8 @@ function renderDetail(matches) {
     if (isCore(state.selected)) {
       root.append(el("p", "detail-kicker", tr("总问题", "Overarching question")), el("h2", "", primary(data.centralQuestion)),
         el("p", "bodycopy", tField(data.centralQuestion, "desc")));
+      section(root, tr("研究对象与范围", "System and scope"), tField(data.centralQuestion, "scope"));
+      section(root, tr("协同验证", "Testing coordination"), tField(data.centralQuestion, "test"));
     } else {
       root.append(el("h2", "", tr("以枝果抓取为例", "A canopy grasping example")));
     }
@@ -364,6 +374,10 @@ function renderDetail(matches) {
       card.style.setProperty("--branch", groups[q.group].color);
       card.append(el("p", "detail-kicker", questionLabel(q.id)), button(primary(q), "title-link", () => selectNode(q.id)), el("p", "bodycopy", tField(q, "title")));
       root.append(card);
+    }
+    if (isCore(state.selected)) {
+      root.append(el("h3", "", tr("机臂协同的代表研究", "Research on base–arm coordination")));
+      paperList(root, data.centralQuestion.papers.filter(id => matches.some(p => p.id === id)));
     }
     return;
   }
@@ -387,7 +401,7 @@ function renderDetail(matches) {
       });
     }
     section(root, tr("验证实验", "Diagnostic experiment"), tField(n, "test"));
-    section(root, tr("阶段输出", "Stage output"), tField(n, "output"), "stage-output");
+    section(root, tr("研究输出", "Research output"), tField(n, "output"), "stage-output");
     const next = handoffs().find(e => e.a === n.id);
     if (next) root.append(chip(next.b));
     root.append(el("h3", "", tr("研究主题", "Research topics")));
@@ -421,7 +435,7 @@ function renderLists(matches, visible) {
   for (const q of data.questions.filter(q => visible.has(q.id))) {
     const card = el("article", "result-card question-card"); card.style.setProperty("--branch", groups[q.group].color);
     card.append(el("p", "detail-kicker", questionLabel(q.id)), el("h3", "", primary(q)), el("p", "alt", secondary(q)), el("p", "question-statement", tField(q, "title")),
-      el("p", "", tField(q, "desc")), el("p", "stage-output", tr("阶段输出 · ", "Stage output · ") + tField(q, "output")),
+      el("p", "", tField(q, "desc")), el("p", "stage-output", tr("研究输出 · ", "Research output · ") + tField(q, "output")),
       button(tr("查看研究边界、实验与文献", "Inspect scope, experiment and literature"), "", () => selectNode(q.id)));
     rq.append(card);
   }
@@ -453,12 +467,12 @@ const labels = {
   "tab-graph": ["研究图谱", "Knowledge graph"], "tab-papers": ["文献库", "Literature"], "tab-questions": ["科学问题", "Research questions"],
   "filter-title": ["探索图谱", "Explore atlas"], "search-label": ["关键词", "Keywords"], "year-label": ["年份", "Year"], "type-label": ["类型", "Type"],
   "route-label": ["研究分支", "Research branches"], clear: ["清除", "Clear"], "legend-title": ["图例", "Legend"],
-  "legend-1": ["总问题的三个分支", "Branches of the overarching question"], "legend-2": ["分支下的研究主题", "Topics within a branch"], "legend-3": ["主题的文献数", "Papers on the topic"],
-  "graph-title": ["总问题与三个研究分支", "Overarching question and three branches"], "graph-help": ["选择科学问题或主题，查看实验和文献。", "Select a question or topic to explore its experiments and sources."],
-  "handoff-toggle-label": ["显示问题之间的衔接", "Show links between questions"], "return-graph": ["↑ 返回图谱", "↑ Back to graph"],
+  "legend-1": ["核心问题的两个分支", "Branches of the overarching question"], "legend-2": ["分支下的研究主题", "Topics within a branch"], "legend-3": ["主题的文献数", "Papers on the topic"],
+  "graph-title": ["机臂协同与两个研究分支", "Coordination and two research branches"], "graph-help": ["选择科学问题或主题，查看实验和文献。", "Select a question or topic to explore its experiments and sources."],
+  "handoff-toggle-label": ["显示视觉与动作的双向联系", "Show vision–action feedback"], "return-graph": ["↑ 返回图谱", "↑ Back to graph"],
   fit: ["适应", "Fit"], reset: ["重置", "Reset"], "papers-title": ["双语文献库", "Bilingual literature library"],
   "papers-help": ["选择论文查看研究方法、证据及实验边界。", "Select a paper for its methods, findings and experimental scope."],
-  "questions-title": ["三个递进的科学问题", "Three connected research questions"], "questions-help": ["查看各问题的研究假设、验证方式和阶段输出。", "Explore the hypothesis, proposed experiment and output for each stage."],
+  "questions-title": ["机臂协同的两个子问题", "Two questions about base–arm coordination"], "questions-help": ["查看两项研究假设、对照实验及视觉与动作交换的信息。", "Explore each hypothesis, comparison and exchange between vision and action."],
   "footer-text": ["公开文献、研究假设与诊断实验", "Public literature, research hypotheses and diagnostic experiments"]
 };
 function languageUI() {
@@ -471,7 +485,7 @@ function languageUI() {
   $("updated").textContent = tr("更新 ", "Updated ") + data.updated;
   $("search").placeholder = tr("论文、主题、作者…", "Papers, topics, authors…");
   $("method").textContent = primary(data.methodology);
-  $("graph").setAttribute("aria-label", tr("一个总问题、三个科学问题及各自的研究主题", "An overarching question, three research questions and their topics"));
+  $("graph").setAttribute("aria-label", tr("一个核心问题、两个子问题及其研究主题", "An overarching question, two research questions and their topics"));
   $("sort").setAttribute("aria-label", tr("文献排序", "Sort papers"));
   for (const [i, pair] of [["最新优先", "Newest"], ["最早优先", "Oldest"], ["标题", "Title"]].entries()) $("sort").options[i].text = tr(...pair);
   for (const [id, pair] of Object.entries({ "zoom-in": ["放大", "Zoom in"], "zoom-out": ["缩小", "Zoom out"], fit: ["显示完整图谱", "Fit graph"], reset: ["恢复默认布局", "Reset layout"], expand: ["切换宽屏视图", "Toggle wide view"] })) {

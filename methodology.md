@@ -1,44 +1,66 @@
-# 检索与证据判读 · Search and interpretation of evidence
+# 检索方法与证据范围 · Literature search and evidence scope
 
-**文献检索截至 2026 年 12 月 7 日。图谱结构于 12 月 8 日更新。** 总问题是低空作业机器人的机臂协同抓取。图谱用三个分支组织研究证据，分别对应接近中的操作部位定位、抓取前的作业位姿选择，以及物体离开支撑时的机臂协同与稳定提离。文献覆盖范围由各条记录的来源、装置与实际评价指标界定。
+**研究对象是低空作业机械臂，即搭载多关节机械臂与夹爪的无人机。** 核心问题是机体与机械臂如何协同完成指定抓取。两个并列分支分别考察飞行基座下机械臂抓取技能的泛化、面向抓取的无人机跨视角视觉理解。前者研究机器人能否在新的作业条件下完成动作，后者研究飞行获得的观测能否为动作提供正确的目标和抓点。二者在同一次抓取中接受联合检验。
 
-**The literature search closed on 7 December 2026. The graph structure was revised on 8 December.** The central question concerns coordinated grasping by a multirotor and an articulated arm. Its three branches organize evidence on grasp-site localization on approach, working-pose selection before contact, and coordinated flight and grasp stabilization as support transfers to the arm. The source, embodiment and evaluation measures determine the scope of each paper record.
+**The platform is a UAV carrying an articulated arm and a gripper.** The overarching question is how the aircraft and arm cooperate on an instructed grasp. The two branches examine generalization of grasping skills on a flying base and cross-view visual understanding for grasping. The first concerns execution under new conditions. The second concerns whether observations gathered in flight supply the correct target and grasp site. Their interaction is tested on the same task.
 
-[打开交互图谱 / Explore the atlas](https://lianyi233.github.io/paper-reading/) · [本版说明 / Overview](README.md) · [三问与对照实验 / Questions and experiments](questions.md) · [文献索引 / Paper index](papers.md) · [结构化证据 / Evidence CSV](evidence.csv)
+[交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/) · [总问题与两个分支 / Questions and experiments](questions.md) · [双语论文索引 / Bilingual paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv)
 
-## 检索与纳入 · Search and selection
+## 收录与核对 · Selection and verification
 
-本表列出用于按新版三问查找文献的中英文术语。图谱收录文献时核对原文引用、后续版本和作者项目页。每条记录须有可核验的题名与来源，并能指向具体观测、决策、实验条件或评价指标。期刊和会议优先使用正式版本；仅有预印本的条目标记其发表阶段，同一研究的多种版本合并为一条。 / The table gives terms for finding papers under the revised questions. Records were checked against primary citations, later versions and author project pages. Each record links an identifiable primary source to a specific observation, decision, experimental condition or measure. Archival journal or conference versions take precedence where available. Preprints are identified by publication stage. Multiple versions of one study share a record.
+截至 **2026 年 12 月 8 日**，本轮围绕两个分支与核心问题补入 22 篇 2024—2026 年的研究。图谱现有 69 条独立记录，其中 58 条的目录年份在该窗口内（2024 年 7 条、2025 年 18 条、2026 年 33 条），另有 11 篇较早研究用于追溯相关方法。全部记录中有 28 篇期刊论文、30 篇会议论文和 11 篇预印本。这些数量描述本图谱按科学问题检索、筛选得到的样本。
 
-| 科学问题 · Question | 中文检索词 | English search terms |
-|---|---|---|
-| Q1 飞行接近中操作部位的逐级定位 / Part localization during approach | 单木树冠、冠层取样、目标与部位关联、尺度变化、多视角定位、遮挡重观测、末端视觉伺服 | individual crown, canopy sampling, object-to-part association, scale change, multiview localization, occlusion, visual servoing |
-| Q2 面向抓取的接近方向与作业位姿选择 / Choosing an approach direction and working pose for grasping | 抓取方向、抓前位姿、夹爪进退路径、机体停位、旋翼和手臂与障碍物的距离、关节活动范围 | pregrasp pose, approach direction, finger closure, withdrawal path, base placement, obstacle distance, swept volume |
-| Q3 载荷变化下的机臂协同与稳定提离 / Base–arm coordination for stable lifting under changing loads | 载荷转移、偏心载荷、带载提离、机臂耦合、姿态恢复、抓取保持、夹持滑移 | load transfer, off-center payload, lift-off, coupled base–arm dynamics, attitude recovery, grasp retention, object slip |
+The update of **8 December 2026** adds 22 studies from 2024–2026. The atlas contains 69 distinct records, of which 58 fall within this window by indexed year (7 in 2024, 18 in 2025, 33 in 2026). Eleven earlier papers provide methodological context. Across the collection there are 28 journal articles, 30 conference papers and 11 preprints. These counts describe a question-driven selection.
 
-## 证据适用到哪一步 · Reading the experimental evidence
-
-| 实验对象 · Setting | 核对的条件与可回答的问题 · What to establish |
+| 阅读方向 · Focus | 查找的技术与实验条件 · Concepts and evaluation conditions |
 |---|---|
-| 遥感与野外取样 / Remote sensing and field sampling | 记录空间单位为树冠、物体或具体部位，如何与样本配准，谁操作工具。树冠尺度配准支持选树；枝段级定位需要同一枝段的参照位置和身份记录。 / Record the spatial unit, image-to-sample registration and who operates the tool. Crown registration supports tree selection. Branch-level localization requires a reference position and identity for the particular segment. |
-| 飞行数字孪生 / Flight in digital twins | 区分场景实采、训练轨迹来源与策略测试地点。HUGE-Bench 另采集 500 条真实建筑巡检轨迹作训练对照，两组策略都在数字孪生内测试。 / Distinguish scene capture, training trajectories and the test environment. HUGE-Bench also collected 500 real building-inspection trajectories for a training comparison. Both conditions were evaluated in simulation. [Guo et al., Appendix B](https://arxiv.org/html/2603.19822v4) |
-| 空中操作仿真 / Simulated aerial manipulation | 记录机体和主动臂关节数、策略输出、控制器观测，以及目标位置或阶段标签是否由仿真器给定。AIR-VLA 分开评价计划与动作。AeroManip-VLA 同时建模固定夹爪和三关节臂加夹爪。 / Record the base and arm actuation, policy output, controller inputs and any simulator-supplied targets or phase labels. AIR-VLA evaluates plans and actions separately. AeroManip-VLA models both a fixed gripper and a three-joint arm with a gripper. [AIR-VLA, Appendices B–C](https://arxiv.org/html/2601.21602v2) · [AeroManip-VLA](https://arxiv.org/abs/2609.36915) |
-| 机体固定工具或夹爪实飞 / Flight with a body-mounted tool or gripper | 记录工具相对机体能怎样运动，分别由机体、夹爪及底层控制器完成哪些动作。Tucker 等的飞行末端输出三维平移、偏航增量及夹爪命令。 / Check which tool motions are independently actuated and how each command is realized. Tucker and colleagues command relative translation, yaw and gripper motion on a physical quadrotor. [Tucker et al., III-B](https://arxiv.org/html/2603.25038v1) |
-| 带主动关节臂的实飞 / Flight with an actuated arm | 记录哪些关节活动、外部动捕与机载观测各承担什么、任务起止条件、分母及人工干预。Weixiang Guo 等的 21/50 是五类跨点仿真任务合计，2/5 是真机取瓶浇花试验；各自保留原分母。 / Check the active joints, onboard and external sensing, start and completion conditions, trial counts and interventions. Weixiang Guo and colleagues report 21/50 across five simulated multisite task types and 2/5 for physical bottle-to-plant watering. Keep each result with its denominator. [Weixiang Guo et al.](https://arxiv.org/abs/2609.39670) |
+| 核心：机臂协同 / Base–arm coordination | 飞行与伸臂联合规划、浮动基座、可见性、末端跟踪、负载转移；whole-body aerial manipulation, floating base, arm–base coupling, visual servoing, grasp and lift |
+| 分支一：机械臂泛化 / Arm-policy generalization | 未见物体与机位、跨平台适配、示范规模、域随机化、摄像机扰动；object-held-out evaluation, visuomotor policies, embodiment transfer, parameter-efficient adaptation, camera and initial-state perturbations |
+| 分支二：无人机视觉理解 / UAV visual understanding | 语言指定目标、多视角身份关联、主动观察、枝叶遮挡、抓取点三维定位；aerial referring expressions, active viewpoint selection, tracking under occlusion, branch depth, grasp-site localization |
 
-## 从论文结果到可检验的问题 · From findings to testable questions
+按研究题名、关键词、作者项目页及文献引用交叉查找，核对原文任务、机器人构型、感知输入及其评价终点。优先链接正式期刊或会议记录，预印本保留其状态。同一研究的预印本与正式版本合并。目录采用所引出版记录的年份，会议届次与论文集出版年可以不同。例如 OpenVLA 参加 CoRL 2024，PMLR 论文集于 2025 年出版。每条记录的 `checked` 表示该条目的核对日期。
 
-1. **Q1 的评价单位是操作部位。** 候选物体识别、同一部位跨视角关联和近距三维定位可分别记录；按接近距离和遮挡程度统计误关联、定位误差、重新找到正确部位所需时间。若部位会摆动，还应记录采样时刻和参照坐标系。Gravel 与 Charron 的研究可用于核对树冠与实际样本间的对应关系。 / **Q1 uses the interaction part as the unit of evaluation.** Score object selection, cross-view part association and near-field 3D localization separately. Report identity errors, position error and time to reacquire the correct part by distance and occlusion. Timestamp moving targets and specify the reference frame. Crown-sampling studies illustrate how the image and physical sample are paired. [Gravel et al.](https://doi.org/10.1080/07038992.2025.2608440) · [Charron et al.](https://doi.org/10.1139/juvs-2020-0005)
-2. **Q2 检验接触前选的位置和方向能否留出抓取空间。** 固定目标、夹具和规定的取出方向，比较仅检查夹爪能否碰到目标的选姿方法，以及同时检查进入路径、双指闭合和撤出路径的选姿方法。允许的目标定位误差由第一问提供。记录预测能通过却发生干涉的比例、旋翼或连杆到最近枝条的距离，并核对夹爪是否留有闭合空间。可用已知轻载验证给定路径，另行标注碰撞和滑落的发生时刻。 / **Q2 tests whether a precontact pose and approach leave enough room for grasping.** Fix the target, gripper and withdrawal direction. Compare a tool-reachability check with checks on entry, finger closure and withdrawal while allowing for Q1 localization uncertainty. Record false predictions of a clear path, rotor or link distance to the closest branch, and space for finger closure. A known light object can validate the path. Distinguish the times of collision and slip. [Zhang et al.](https://doi.org/10.1109/TMECH.2025.3550562) · [AeroGrab](https://aerograb.github.io/)
-3. **Q3 检验物体重量转移到机臂时，飞行和夹持能否同时保持稳定。** 从同一作业位姿和夹持状态开始，固定物体外形、夹持部位、接触材料和提离目标，设置两组独立对照：重心相同而质量不同、质量相同而重心位置不同。先用可解除支撑的物体，使支撑撤去的时刻可重复，减少枝梗拉脱力的干扰。在相同初始控制器和推力限制下，对照固定补偿、仅飞控补偿、飞控与手臂共同补偿。同步记录承重前后机身高度和倾角、物体相对夹爪的位移，以及提至指定高度并保持既定时间的成功率。预先设定允许偏差和保持时长，并区分夹持未建立与提离中滑落。 / **Q3 tests whether the aircraft can stay stable and retain its grasp as the arm takes the weight.** Match the starting pose, grip, object shape, contact materials and lift goal. Vary mass at a fixed center of mass, then vary center-of-mass position at a fixed mass. Start with an object on a releasable support so that the transfer time is reproducible and stem-detachment forces do not confound the comparison. Under the same nominal controllers and thrust limits, compare fixed compensation, flight-only compensation and coordinated flight–arm compensation. Synchronize aircraft height and attitude, object motion relative to the fingers, and success in reaching and maintaining a specified lift height. Set error bounds and hold duration before testing. Distinguish an unestablished grasp from loss during lift. [Yadav et al.](https://doi.org/10.1109/TMECH.2024.3457806) · [FlyAware](https://doi.org/10.1109/LRA.2026.3662562) · [Baraban et al.](https://doi.org/10.23919/ACC45564.2020.9147517)
+Searches followed titles, keywords, project pages and citations, checking the task, embodiment, observations and evaluation endpoint in the original source. An archival publication takes precedence when available. A preprint and its later archival version share one record. The index uses the cited publication year. A conference edition may differ from its proceedings year. For example, OpenVLA appeared at CoRL 2024 and in the 2025 PMLR proceedings. Each record has its own verification date.
 
-这些对照与指标是图谱提出的实验设计。论文条目中的实测结果保留原论文的比较条件、单位及场景。第一问给出夹持部位和定位误差，第二问据此选出接近方向、机身停位及手臂姿态，第三问以该构型且夹持已经建立为初始条件，研究载荷转移到机臂时的响应。 / These are proposed experiments. Reported findings retain their original conditions, units and settings. Q1 supplies the grasp site and its localization uncertainty. Q2 selects the approach, base pose and arm posture. Q3 starts from that configuration with an established grasp and follows the response to load transfer.
+## 本轮补入的 22 篇原始研究 · The 22 additions
 
-## 数据与版本 · Data and versions
+以下按实验贡献列出主要归属。一篇论文支持多个问题时，具体关联记在图谱节点和论文卡片中。 / Each paper is listed once below by its main contribution. Links to additional questions and topics appear in the graph and paper records.
 
-`type` 标明发表阶段，`scope` 标记直接空中操作、邻域证据或可迁移方法。`boundaryKind` 区分作者明确报告的限制与编辑从装置、观测或评价范围作出的判断。`checked` 记录核对日期。12 月 7 日收录的四条新增记录为 HUGE-Bench、AIR-VLA+、AeroManip-VLA 和 Weixiang Guo 等的跨点空中操作研究。 / The fields `type`, `scope`, `boundaryKind` and `checked` identify publication category, relevance, attribution of the stated limit and verification date. The 7 December literature update added HUGE-Bench, AIR-VLA+, AeroManip-VLA and the scene-scale aerial manipulation study by Weixiang Guo and colleagues. [主数据 / Primary data](data.json) · [12 月 7 日文献快照 / 7 December edition](https://github.com/LianYi233/paper-reading/tree/7af236b712f6a401b9fc7b9b04e924230099811d)
+| 归属与用途 · Primary use | 论文原文 · Primary publications |
+|---|---|
+| 核心 · 同一载荷下的伸臂、支撑与机身响应 / Arm extension, support and base response | [AEROM (2024)](https://doi.org/10.1007/s10846-024-02090-7) · [AirCrab (2024)](https://doi.org/10.1109/IROS58592.2024.10802472) · [Laterally extendable scissor arm (2025)](https://doi.org/10.1007/s12555-024-0483-2) |
+| 核心 · 视觉、接触与全身控制的结合 / Coordinating observation, contact and whole-body motion | [Push-and-slide inspection (2025)](https://doi.org/10.1016/j.robot.2024.104912) · [Robust image-based control (2026)](https://doi.org/10.1016/j.isatra.2026.04.009) · [Whole-body grasping from partial views (2026)](https://arxiv.org/abs/2610.00404) |
+| 分支一 · 操作示范的场景覆盖 / Scene diversity in manipulation data | [DROID (2024)](https://www.roboticsproceedings.org/rss20/p120.html) · [AgiBot World Colosseo (2025)](https://doi.org/10.1109/IROS60139.2025.11247088) |
+| 分支一 · 跨物体、环境和设备的策略适配 / Adapting policies across objects, sites and platforms | [Octo (2024)](https://www.roboticsproceedings.org/rss20/p090.html) · [OpenVLA (2025)](https://proceedings.mlr.press/v270/kim25c.html) · [π0.5 (2025)](https://proceedings.mlr.press/v305/black25a.html) |
+| 分支一 · 可控变化及空中平台的实测 / Controlled variation and aerial hardware transfer | [LIBERO-Plus (2026)](https://openaccess.thecvf.com/content/CVPR2026/html/Fei_LIBERO-Plus_A_Progressive_Robustness_Benchmark_for_Visual-Language-Action_Models_CVPR_2026_paper.html) · [RoboTwin 2.0 (2026)](https://proceedings.mlr.press/v306/chen26j.html) · [UMI-on-Air (2026)](https://umi-on-air.github.io/) |
+| 分支二 · 跨视角实例辨认与主动搜索 / Referring to, tracking and searching for a target | [CityNav (2025)](https://doi.org/10.1109/ICCV51701.2025.00559) · [MoRe-UAV (2026)](https://doi.org/10.1145/3767308.3838660) · [UAV-Need-Help (2025)](https://proceedings.iclr.cc/paper_files/paper/2025/hash/15ce8e7afe5ee95bad56e3b9be28d3d1-Abstract-Conference.html) · [SearchWorld (2026)](https://arxiv.org/abs/2610.09335) |
+| 分支二 · 遮挡几何与可执行的接近观测 / Geometry under occlusion and observations for interaction | [Occluded branch depth (2024)](https://doi.org/10.1109/LRA.2024.3355632) · [Reliable Aerial Manipulation (2025)](https://doi.org/10.1109/ICRA55743.2025.11128682) · [Contact on a vertical pipe (2025)](https://doi.org/10.1109/ICUAS65942.2025.11007825) · [CAPTURER (2026)](https://arxiv.org/abs/2610.39119) |
 
-修改记录时，核对原始出处、实验装置、结果与边界，并使中英文保留相同的实验条件与单位。修改主数据后，在仓库根目录重建导出并校验。 / When revising a record, check the primary source, apparatus, findings and limits. Preserve the same conditions and units in both languages. Rebuild and validate the exports from the repository root.
+## 科学问题怎样验证 · Experiments and attribution
+
+**机臂协同。** 先让夹爪依次对准两个固定标记，期间外加载荷保持不变。改变飞机起始位置或伸臂方向，记录夹爪相对标记的位置误差与机身姿态。再用同一套抓取任务交叉比较两种观察方式（固定视角、由任务选择视角）和两种执行方式（飞到位后伸臂、飞行与伸臂协同跟踪）。统一目标、飞控、动作约束与时间预算，分别报告目标选对率、末端误差与整次抓取成功率。载荷变化作为扩展：从同一已建立的抓持开始，改变质量或重心，再测倾角、下沉与物体滑移。
+
+**Coordination.** First align the gripper with two fixed markers in succession while holding external load constant. Vary the initial aircraft pose or direction of arm extension and measure target-relative tool error and aircraft attitude. On a shared grasping task, cross two observation schemes (fixed or task-selected view) with two control schemes (reach after settling or coordinated tracking). Match goals, flight controller, action limits and time budget. Report identity accuracy, tool error and full-task success separately. A secondary test begins from the same established grasp and varies payload mass or center of mass, measuring tilt, height loss and object slip.
+
+**分支一。** 用仿真真值或独立标注给各策略相同质量的目标与抓点信息，检验执行的泛化。按独立物体和初始机位划分训练与测试，分别报告新物体、未见机位及二者同时变化的结果。区分直接迁移和给定示范量后的适配，比较学习策略时记录训练数据和更新预算。地面机械臂公开基准可提供留出规则和对照策略；飞行基座实验另外报告机身运动、可达方向及其与执行误差的关系。
+
+**Arm generalization.** Give each policy target and grasp-site observations of matched quality from simulator truth or independent labels. Hold out entire objects and initial base poses. Report novel-object, novel-pose and joint-shift outcomes separately. Distinguish direct transfer from adaptation with a stated number of demonstrations and match training budgets. Ground-arm benchmarks can supply reference policies and split designs. Flying-base trials additionally relate execution error to base motion and available reach.
+
+**分支二。** 保持抓取控制器和观测预算相同，对比仅近景、固定远近景组合和按机械臂需要主动选视角。交叉改变相似果实数量、遮挡与观察方向。远景评价是否指定了正确目标，近景只在认对目标的回合测抓点误差，同时保留所有回合的抓取成功率。用同一控制器和真值抓点复测，区分视觉误认与目标正确时的动作失败。
+
+**UAV visual understanding.** Keep the grasp controller and observation budget fixed. Compare close views alone, a fixed overhead/close-view pair, and active views selected for arm access and visibility. Vary distractor density, occlusion and view direction. Score target identity and report conditional grasp-site error on correct-instance trials, alongside full-task success over all trials. Rerun the same controller using reference grasp sites to distinguish mistaken identity from execution failure on the correct object.
+
+## 证据的实验范围 · What each setting establishes
+
+| 证据类型 · Setting | 应记录的边界 · Measurement to retain |
+|---|---|
+| 航拍视频或三维城市仿真 / Aerial video or reconstructed city | 离线逐帧指代定位衡量能否持续认准实例。城市导航记录终点容差，例如 CityNav 采用 20 米半径。夹持部位需要近距三维标注。 / Recorded videos test instance grounding. Keep the terminal tolerance in city navigation (20 m in CityNav). Grasp-site evaluation requires close-range 3D labels. |
+| 地面臂与手持示范 / Ground arms and hand-held demonstrations | 写明本体、训练域、动作接口和目标平台适配量。地面成功率支持操作策略的迁移方法。飞行中的抓取与跟踪需另有空中记录。 / Record embodiment, training domain, control interface and target-platform data. Aerial tracking and grasping need trials on a flying base. |
+| 空中操作仿真 / Simulated aerial manipulation | 记录物理引擎、接触模型、主动关节、相机及是否提供真值或辅助连接。虚拟锁定的提离和接触物理下的提离分别统计。 / Record contact model, actuated joints, cameras, privileged state and any grasp attachment. Report virtual attachment separately from unconstrained physical contact. |
+| 机腹夹爪、固定工具与主动臂实飞 / Mounted grippers, fixed tools and articulated-arm flight | 记录相机或附加测距、人工监督、外部动捕，以及机体和手臂各自能动的自由度。接触竖直管道、用机腹夹爪抓物、多关节臂抓取分别保留其任务终点。 / Identify sensing, human supervision, external tracking and independent degrees of freedom. Retain the separate endpoints of pipe contact, gripper-only pickup and articulated-arm grasping. |
+| 真机与数字孪生 / Hardware and digital twins | 记录示范来源与测试平台。Weixiang Guo 等报告的 21/50 是仿真跨点任务合计，2/5 是真机取瓶浇花，两者分开呈现。 / Identify the demonstration source and test platform. Guo et al. report 21/50 across simulated cross-site missions and 2/5 on physical cross-site watering trials. [原文 / Paper](https://arxiv.org/abs/2609.39670) |
+
+数据中 `type` 和 `scope` 分别说明发表状态与证据类型，`boundaryKind` 区分作者说明的限制和编者依据实验条件作出的判断。图谱提出的对照试验尚待实施，文献卡片保留作者报告的条件与指标。修改 `data.json` 后可在仓库根目录重建文献索引并检查引用。 / The fields `type`, `scope` and `boundaryKind` record publication status, evidence scope and attribution of limitations. The paired experiments above are proposed tests. Paper cards describe the original observations and outcomes. Rebuild the exports and check links after changing the source data.
 
 ```bash
 python3 validate.py --export
