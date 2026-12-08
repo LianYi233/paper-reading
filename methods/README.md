@@ -2,28 +2,33 @@
 
 [交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/methods/) · [仓库首页 / Repository home](../) · [方法目录 / Browse families](#families) · [论文索引 / Paper index](#studies)
 
-本图谱按研究者怎样解决问题组织文献。每种方法都说明输入、求解或控制机制，并列出代表论文、所用平台和实际验证的任务。范围涵盖飞行平台搭载的多关节臂、柔性臂、专用夹爪和接触工具。
+本图谱按研究者怎样解决问题组织文献。每种方法都说明输入、求解或控制机制，并列出代表论文、所用平台和实际验证的任务。范围涵盖飞行平台搭载的多关节臂、柔性臂、专用夹爪和接触工具。与低空作业相关的视觉语言动作（VLA）论文也单独注明控制对象。可比较仅输出飞行动作的非接触任务、直接预测操作动作的策略，以及用视觉语言模型选择技能或生成几何目标，再由控制器执行的系统。
 
-This atlas organizes aerial manipulation studies by how a method works. Each entry describes the sensing, reasoning or control involved, with links to representative papers and their tested tasks. Platforms include articulated and continuum arms, dedicated aerial grippers and contact tools.
+This atlas organizes aerial manipulation studies by how a method works. Each entry describes the sensing, reasoning or control involved, with links to representative papers and their tested tasks. Platforms include articulated and continuum arms, dedicated aerial grippers and contact tools. Entries on low-altitude vision–language–action (VLA) systems identify the body each model controls. Compare flight-only actions in non-contact tasks, policies that predict manipulation commands, and systems where vision–language models select skills or geometric targets for a separate controller.
 
-**2026-12-08** · 9 个方法领域 / families · 42 种方法 / methods · 67 篇独立论文 / distinct papers · 23 条方法关联 / method connections
+**2026-12-08** · 10 个方法领域 / families · 47 种方法 / methods · 77 篇独立论文 / distinct papers · 67 条方法关联 / method connections
 
-文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。一篇研究可以在多个环节提供证据，29 篇归入多种方法，共形成 104 条方法与论文的对应关系。
+文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。一篇研究可以在多个环节提供证据，34 篇归入多种方法，共形成 122 条方法与论文的对应关系。
 
-Sources are original publications and author project pages. Years follow the cited records. Each paper card identifies publication type and experimental setting. 29 studies contribute to more than one method, giving 104 method–paper assignments.
+Sources are original publications and author project pages. Years follow the cited records. Each paper card identifies publication type and experimental setting. 34 studies contribute to more than one method, giving 122 method–paper assignments.
+
+图谱有 34 条同分支方法连线和 33 条跨分支方法连线。“组合使用”表示论文把两种做法用在同一系统或流程中。“方法对照”指出两种做法在输入、输出或求解方式上的区别。每条线都附有说明和论文卡片，可据此核对原文是否做过直接实验比较。
+
+The graph contains 34 within-family and 33 cross-family method links. “Used together” connects approaches combined in a reported system or workflow. “Method comparison” identifies a difference in inputs, outputs or procedure. Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.
 
 <a id="families"></a>
 
 ## 方法目录 / Browse by family
 
 - [机构构型与驱动 / Mechanisms and actuation](#f-embodiment) · 6 种方法 / methods · 14 篇论文 / papers
-- [作业感知与视觉伺服 / Perception and visual servoing](#f-perception) · 5 种方法 / methods · 13 篇论文 / papers
+- [作业感知与视觉伺服 / Perception and visual servoing](#f-perception) · 6 种方法 / methods · 16 篇论文 / papers
 - [状态与参数估计 / State and parameter estimation](#f-estimation) · 4 种方法 / methods · 11 篇论文 / papers
-- [全身运动规划 / Whole-body motion planning](#f-planning) · 4 种方法 / methods · 9 篇论文 / papers
+- [全身运动规划 / Whole-body motion planning](#f-planning) · 4 种方法 / methods · 10 篇论文 / papers
 - [机臂运动协调控制 / Coordinated motion control](#f-control) · 6 种方法 / methods · 14 篇论文 / papers
 - [接触与力控制 / Contact and force control](#f-contact) · 4 种方法 / methods · 10 篇论文 / papers
 - [遥操作与模仿学习 / Teleoperation and imitation learning](#f-demonstration) · 4 种方法 / methods · 6 篇论文 / papers
-- [强化学习与语言条件策略 / Reinforcement learning and language-conditioned policies](#f-learning) · 5 种方法 / methods · 9 篇论文 / papers
+- [强化学习、生成策略与任务分解 / Reinforcement learning, generative policies and task decomposition](#f-learning) · 4 种方法 / methods · 8 篇论文 / papers
+- [低空作业与空中操作 VLA / VLAs for low-altitude work and aerial manipulation](#f-aerial-vla) · 5 种方法 / methods · 13 篇论文 / papers
 - [数据生成与实验评测 / Data generation and evaluation](#f-evaluation) · 4 种方法 / methods · 6 篇论文 / papers
 
 ### 对照阅读 / Comparative reading
@@ -76,7 +81,13 @@ Compare tool degrees of freedom, reach and payload, and check how the base was s
 
 **关联方法 / Related methods**
 
-- [全身模型预测跟踪 / Whole-body model predictive tracking](#m-predictive) — 同是末端指令，并联短臂的局部补偿与全身预测控制可选择不同的执行自由度。 A common tool reference can be realized by local parallel-arm compensation or by whole-body predictive control.
+- [全身模型预测跟踪 / Whole-body model predictive tracking](#m-predictive) · **方法对照 / Method comparison**. 同是末端指令，并联短臂的局部补偿与全身预测控制可选择不同的执行自由度。 A common tool reference can be realized by local parallel-arm compensation or by whole-body predictive control.
+  - 2021 · [全向并联空中机械臂的动态末端跟踪 / Dynamic End Effector Tracking With an Omnidirectional Parallel Aerial Manipulator](#p-parallel21)
+  - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
+- [推力矢量与全向作业姿态 / Thrust vectoring and omnidirectional work](#m-thrust) · **组合使用 / Used together**. 并联臂提供局部工具位移，倾转旋翼基座负责大范围位姿变化，两者在同一套实机上分别控制。 The parallel arm supplies local tool displacement while the tilt-rotor base changes the global pose on the same platform.
+  - 2021 · [全向并联空中机械臂的动态末端跟踪 / Dynamic End Effector Tracking With an Omnidirectional Parallel Aerial Manipulator](#p-parallel21)
+- [软体夹持与连续体机械臂 / Soft grasping and continuum arms](#m-compliance) · **组合使用 / Used together**. AEROM 以伸缩与腕部关节定位工具，再由软指贴合物体。臂的运动范围与夹爪的容错能力来自不同机构。 AEROM positions its tool with telescopic and wrist joints, then uses soft fingers for object conformity.
+  - 2024 · [AEROM 空中机械臂的结构设计与抗扰控制 / A Compact Aerial Manipulator: Design and Control for Dexterous Operations](#p-aerom24)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-kinematics) · [返回目录 / Families](#families)
 
@@ -102,7 +113,16 @@ Identify what deforms, and which of curvature, stiffness and tool pose the robot
 
 **关联方法 / Related methods**
 
-- [阻抗、导纳与无源交互 / Impedance, admittance and passive interaction](#m-impedance) — 材料和关节产生的顺应性与控制器规定的力位关系能够并存，阅读时需辨别二者的作用。 Material and joint compliance can coexist with a controlled force–motion relation. Trace their separate roles.
+- [阻抗、导纳与无源交互 / Impedance, admittance and passive interaction](#m-impedance) · **方法对照 / Method comparison**. 材料和关节产生的顺应性与控制器规定的力位关系能够并存，阅读时需辨别二者的作用。 Material and joint compliance can coexist with a controlled force–motion relation. Trace their separate roles.
+  - 2025 · [面向杂乱与受限环境的灵巧柔顺空中连续体机械臂 / A dexterous and compliant aerial continuum manipulator for cluttered and constrained environments](#p-peng2025continuum)
+  - 2024 · [利用共享力激励协调欠驱动空中机械臂的导纳与阻抗控制 / Coordinated Admittance-Impedance Control with Force Excitation for Compliant, Underactuated Aerial Manipulation](#p-q3-mcarthur-2024)
+- [串联臂与并联臂布局 / Serial and parallel arm layouts](#m-kinematics) · **组合使用 / Used together**. AEROM 以伸缩与腕部关节定位工具，再由软指贴合物体。臂的运动范围与夹爪的容错能力来自不同机构。 AEROM positions its tool with telescopic and wrist joints, then uses soft fingers for object conformity.
+  - 2024 · [AEROM 空中机械臂的结构设计与抗扰控制 / A Compact Aerial Manipulator: Design and Control for Dexterous Operations](#p-aerom24)
+- [变构机身与包络抓取 / Morphing bodies and enveloping grasps](#m-morph) · **方法对照 / Method comparison**. 一种构型通过变形机身包围物体，另一种保留刚性飞行器，只让软夹爪顺应接触。比较时可追踪抓取动作是否同时改变旋翼布局。 One design encloses objects with its morphing airframe. Another confines deformation to the soft gripper. The rotor layout changes only in the former design.
+  - 2018 · [二维多连杆变形多旋翼的建模、控制与全身空中操作 / Transformable multirotor with two-dimensional multilinks: Modeling, control, and whole-body aerial manipulation](#p-morph18)
+  - 2024 · [基于机载感知的软体无人机高速抓取 / High-speed aerial grasping using a soft drone with onboard perception](#p-softdrone)
+- [长臂与远距取样机构 / Long-reach arms and sampling tools](#m-remote-tool) · **组合使用 / Used together**. 长距摆挂双臂借助关节顺应性与伺服反馈施力。悬挂长度和关节弹性分别影响作业距离与接触响应。 The long-reach pendulum-mounted dual arm uses compliant joints and servo feedback during interaction. Suspension length and joint elasticity play distinct roles.
+  - 2020 · [常规与长臂构型下的顺应双臂空中操作 / Compliant Bimanual Aerial Manipulation: Standard and Long Reach Configurations](#p-bimanual20)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-compliance) · [返回目录 / Families](#families)
 
@@ -128,7 +148,11 @@ Check rotor geometry and individual limits, including remaining thrust during co
 
 **关联方法 / Related methods**
 
-- [接触静力平衡与可施力方向 / Contact equilibrium and attainable force directions](#m-force-balance) — 同一表面法向力在单向推力与可改变推力方向的机体上，满足平衡所需的姿态不同。 The attitude needed to balance a surface-normal force changes when thrust can be redirected.
+- [接触静力平衡与可施力方向 / Contact equilibrium and attainable force directions](#m-force-balance) · **方法对照 / Method comparison**. 同一表面法向力在单向推力与可改变推力方向的机体上，满足平衡所需的姿态不同。 The attitude needed to balance a surface-normal force changes when thrust can be redirected.
+  - 2019 · [面向接触式检测的全向空中操作平台 / An Omnidirectional Aerial Manipulation Platform for Contact-Based Inspection](#p-bodie2019inspection)
+  - 2023 · [单向推力多旋翼空中操作的静力平衡交互力建模与控制 / Static-Equilibrium Oriented Interaction Force Modeling and Control of Aerial Manipulation with Uni-Directional Thrust Multirotors](#p-hui2023equilibrium)
+- [串联臂与并联臂布局 / Serial and parallel arm layouts](#m-kinematics) · **组合使用 / Used together**. 并联臂提供局部工具位移，倾转旋翼基座负责大范围位姿变化，两者在同一套实机上分别控制。 The parallel arm supplies local tool displacement while the tilt-rotor base changes the global pose on the same platform.
+  - 2021 · [全向并联空中机械臂的动态末端跟踪 / Dynamic End Effector Tracking With an Omnidirectional Parallel Aerial Manipulator](#p-parallel21)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-thrust) · [返回目录 / Families](#families)
 
@@ -153,7 +177,11 @@ Separate a reduction in measured mechanism torque from a reduction in tool error
 
 **关联方法 / Related methods**
 
-- [台架与实飞分项评测 / Bench-to-flight measurement protocols](#m-bench-hardware) — AirCrab 的单轮支撑与悬空对照在相同工具任务下揭示了基座支撑条件的影响。 AirCrab compares wheel support and flight on the same tool task to expose the effect of base support.
+- [台架与实飞分项评测 / Bench-to-flight measurement protocols](#m-bench-hardware) · **组合使用 / Used together**. AirCrab 的单轮支撑与悬空对照在相同工具任务下揭示了基座支撑条件的影响。 AirCrab compares wheel support and flight on the same tool task to expose the effect of base support.
+  - 2024 · [AirCrab 单轮支撑与悬空时的机械臂跟踪对照 / AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel](#p-aircrab24)
+- [接触静力平衡与可施力方向 / Contact equilibrium and attainable force directions](#m-force-balance) · **方法对照 / Method comparison**. 单轮支撑改变了可提供的外部反力；给定表面上的接触静力模型则求解该反力与机身姿态、推力之间的平衡。 A wheel introduces an external support reaction. An equilibrium model relates a contact reaction to attitude and thrust for a specified surface.
+  - 2024 · [AirCrab 单轮支撑与悬空时的机械臂跟踪对照 / AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel](#p-aircrab24)
+  - 2023 · [单向推力多旋翼空中操作的静力平衡交互力建模与控制 / Static-Equilibrium Oriented Interaction Force Modeling and Control of Aerial Manipulation with Uni-Directional Thrust Multirotors](#p-hui2023equilibrium)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-support) · [返回目录 / Families](#families)
 
@@ -175,6 +203,12 @@ Changing the grasp changes the geometry on which thrust allocation depends.
 
 - 2018 · [二维多连杆变形多旋翼的建模、控制与全身空中操作 / Transformable multirotor with two-dimensional multilinks: Modeling, control, and whole-body aerial manipulation](#p-morph18)
 - 2026 · [用于空中抓取与交互的仿手形自主飞行机器人 / Hand-like autonomous flying robot for airborne grasping and interaction](#p-hiarm26)
+
+**关联方法 / Related methods**
+
+- [软体夹持与连续体机械臂 / Soft grasping and continuum arms](#m-compliance) · **方法对照 / Method comparison**. 一种构型通过变形机身包围物体，另一种保留刚性飞行器，只让软夹爪顺应接触。比较时可追踪抓取动作是否同时改变旋翼布局。 One design encloses objects with its morphing airframe. Another confines deformation to the soft gripper. The rotor layout changes only in the former design.
+  - 2018 · [二维多连杆变形多旋翼的建模、控制与全身空中操作 / Transformable multirotor with two-dimensional multilinks: Modeling, control, and whole-body aerial manipulation](#p-morph18)
+  - 2024 · [基于机载感知的软体无人机高速抓取 / High-speed aerial grasping using a soft drone with onboard perception](#p-softdrone)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-morph) · [返回目录 / Families](#families)
 
@@ -200,7 +234,10 @@ Check tip swing, aerodynamic effects and whether distal orientation can be comma
 
 **关联方法 / Related methods**
 
-- [气动影响感知规划 / Aerodynamics-aware planning](#m-airflow) — 长臂使机体能远离作业面，Caballero 等同时检查飞近地面与天花板时的气动误差。 Long reach separates the base from the worksite. Caballero and colleagues also model the influence of ground and ceiling proximity.
+- [气动影响感知规划 / Aerodynamics-aware planning](#m-airflow) · **组合使用 / Used together**. 长臂使机体能远离作业面，Caballero 等同时检查飞近地面与天花板时的气动误差。 Long reach separates the base from the worksite. Caballero and colleagues also model the influence of ground and ceiling proximity.
+  - 2020 · [考虑近表面气动效应的空中长臂动力学运动规划 / An Aerodynamic Extension for Motion Planning with Dynamics Awareness in Aerial Long-Reach Manipulators](#p-longreach20)
+- [软体夹持与连续体机械臂 / Soft grasping and continuum arms](#m-compliance) · **组合使用 / Used together**. 长距摆挂双臂借助关节顺应性与伺服反馈施力。悬挂长度和关节弹性分别影响作业距离与接触响应。 The long-reach pendulum-mounted dual arm uses compliant joints and servo feedback during interaction. Suspension length and joint elasticity play distinct roles.
+  - 2020 · [常规与长臂构型下的顺应双臂空中操作 / Compliant Bimanual Aerial Manipulation: Standard and Long Reach Configurations](#p-bimanual20)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-remote-tool) · [返回目录 / Families](#families)
 
@@ -221,6 +258,7 @@ Which image, depth or proximity cues guide grasp selection, viewpoint choice and
 - [主动变换视角与可行抓取筛选 / Active viewpoints and feasible-grasp selection](#m-active)
 - [近场测距与接近觉引导 / Near-field ranging and proximity sensing](#m-proximity)
 - [触觉成像与离散接触检测 / Optical tactile sensing and discrete contact detection](#m-tactile)
+- [从语言目标图像恢复三维放置位置 / Grounding language-conditioned goal images for placement](#m-vlm-placement)
 
 <a id="m-servo"></a>
 
@@ -247,7 +285,17 @@ Identify the feedback variable, visibility constraint and assumed geometry near 
 
 **关联方法 / Related methods**
 
-- [任务优先级与冗余运动分配 / Task priorities and redundancy resolution](#m-priority) — 腕端相机要保持目标可见，任务优先级决定它与避碰、关节限位同时出现时如何分配动作。 For a wrist camera, priorities govern how image alignment competes with obstacle avoidance and joint limits.
+- [任务优先级与冗余运动分配 / Task priorities and redundancy resolution](#m-priority) · **组合使用 / Used together**. 腕端相机要保持目标可见，任务优先级决定它与避碰、关节限位同时出现时如何分配动作。 For a wrist camera, priorities govern how image alignment competes with obstacle avoidance and joint limits.
+  - 2014 · [空中操作的多任务优先级控制 / Task Priority Control for Aerial Manipulation](#p-priority14)
+  - 2017 · [无人机空中操作的无标定视觉伺服 / Uncalibrated Visual Servo for Unmanned Aerial Manipulation](#p-uncalib17)
+- [目标分割与操作部位定位 / Segmentation and interaction-site localization](#m-site) · **组合使用 / Used together**. 视觉先给出枝条抓点或管道表面的作业位姿，再由伺服控制持续减小图像或相对位姿误差。 The observer supplies a branch grasp site or a pipe interaction pose. Visual servoing then reduces image or relative-pose error during approach.
+  - 2024 · [面向空中植被取样的视觉伺服 / Visual Servoing for Aerial Vegetation Sampling Systems](#p-vegsample24)
+  - 2025 · [无卫星导航条件下，商业无人机对管道目标的视觉引导接触 / Semi-Autonomous Interaction Framework for Contact-Based Operations with Commercial UAVs IN GNSS-Denied Environments](#p-pipecontact25)
+- [近场测距与接近觉引导 / Near-field ranging and proximity sensing](#m-proximity) · **组合使用 / Used together**. 多指手接近物体时，机载相机先引导飞行，近场传感器在最后阶段修正手指与物体的距离。 Camera guidance brings the aircraft near the object. Proximity sensing closes the remaining gap between the fingers and the target.
+  - 2025 · [机载相机与接近觉多指手的空中操作系统 / Development of an Aerial Manipulation System Using Onboard Cameras and a Multi-Fingered Robotic Hand with Proximity Sensors](#p-proximity)
+- [方向力控制与力位混合控制 / Directional force and hybrid force–motion control](#m-force) · **组合使用 / Used together**. 同一作业同时使用图像反馈保持可见和对准，并利用力反馈跟踪与表面的接触。 Image feedback maintains visibility or alignment while an interaction loop tracks surface contact in the same task.
+  - 2026 · [外界扰动下空中交互的图像反馈与接触力控制 / Robust image-based control for aerial interaction under external disturbances](#p-robustimage26)
+  - 2026 · [接触感知机载估计与混合控制的空中操作 / Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](#p-contactvio)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-servo) · [返回目录 / Families](#families)
 
@@ -271,10 +319,22 @@ Check who selects the target, whether it is updated after occlusion, and how the
 - 2026 · [视觉辅助的空中双臂牛油果采摘 / Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#p-avocado)
 - 2024 · [面向空中植被取样的视觉伺服 / Visual Servoing for Aerial Vegetation Sampling Systems](#p-vegsample24)
 - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
 
 **关联方法 / Related methods**
 
-- [主动变换视角与可行抓取筛选 / Active viewpoints and feasible-grasp selection](#m-active) — AeroGrab 用候选抓点的可达性决定当前观测是否足够，反馈可触发再观察。 AeroGrab uses grasp feasibility to decide whether the current view suffices or another observation is needed.
+- [主动变换视角与可行抓取筛选 / Active viewpoints and feasible-grasp selection](#m-active) · **组合使用 / Used together**. AeroGrab 用候选抓点的可达性决定当前观测是否足够，反馈可触发再观察。 AeroGrab uses grasp feasibility to decide whether the current view suffices or another observation is needed.
+  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- [图像与位姿视觉伺服 / Image- and pose-based visual servoing](#m-servo) · **组合使用 / Used together**. 视觉先给出枝条抓点或管道表面的作业位姿，再由伺服控制持续减小图像或相对位姿误差。 The observer supplies a branch grasp site or a pipe interaction pose. Visual servoing then reduces image or relative-pose error during approach.
+  - 2024 · [面向空中植被取样的视觉伺服 / Visual Servoing for Aerial Vegetation Sampling Systems](#p-vegsample24)
+  - 2025 · [无卫星导航条件下，商业无人机对管道目标的视觉引导接触 / Semi-Autonomous Interaction Framework for Contact-Based Operations with Commercial UAVs IN GNSS-Denied Environments](#p-pipecontact25)
+- [双臂分工与约束操作 / Bimanual role allocation and constrained interaction](#m-cooperative) · **组合使用 / Used together**. 果实位姿以及据此推算的果梗位置，分别给双臂的固定与旋拧动作提供参照。 Fruit pose and the inferred stem location supply distinct spatial references for stabilization and twisting by the two arms.
+  - 2026 · [视觉辅助的空中双臂牛油果采摘 / Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#p-avocado)
+- [从语言目标图像恢复三维放置位置 / Grounding language-conditioned goal images for placement](#m-vlm-placement) · **方法对照 / Method comparison**. 语言和深度既可用于寻找物体上的抓点，也可落到环境中的放置点。两种空间参照和评价误差不同。 Language and depth can localize a site on an object for grasping or a site in the scene for release. The spatial references and errors differ.
+  - 2026 · [AERMANI-PLACE：由图像标记生成空中放置点 / AERMANI-PLACE: Language Guided Object Placement with Aerial Manipulators](#p-aermaniplace26)
+  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- [场景图分解、技能调用与程序执行 / Scene graphs, skill calls and programmatic execution](#m-task-program) · **组合使用 / Used together**. AERMANI-VLM 先选下一项离散技能，再用掩膜与深度给出抓取或放置位置，控制器据此执行。 AERMANI-VLM selects a discrete skill, then grounds a grasp or placement in segmentation and depth for the controller.
+  - 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-site) · [返回目录 / Families](#families)
 
@@ -298,7 +358,14 @@ Identify what triggers a new view and which parts of the vehicle enter collision
 
 **关联方法 / Related methods**
 
-- [目标分割与操作部位定位 / Segmentation and interaction-site localization](#m-site) — AeroGrab 用候选抓点的可达性决定当前观测是否足够，反馈可触发再观察。 AeroGrab uses grasp feasibility to decide whether the current view suffices or another observation is needed.
+- [目标分割与操作部位定位 / Segmentation and interaction-site localization](#m-site) · **组合使用 / Used together**. AeroGrab 用候选抓点的可达性决定当前观测是否足够，反馈可触发再观察。 AeroGrab uses grasp feasibility to decide whether the current view suffices or another observation is needed.
+  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- [机臂联合轨迹优化与避碰 / Whole-body trajectory optimization and collision avoidance](#m-trajectory) · **方法对照 / Method comparison**. 主动换视角得到候选抓姿后，还须检查机身、旋翼和手臂进入该位置所需的空间。两篇研究分别从候选筛选与轨迹优化处理这个约束。 Once a new view exposes a candidate grasp, access still depends on whole-body clearance. The studies address it through candidate filtering and trajectory optimization.
+  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2025 · [受限环境下面向空中机械臂末端的耦合运动规划 / An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments](#p-zhang2025endeffector)
+- [面向主动观察的机体与云台联合动作 / Joint vehicle and gimbal actions for active viewing](#m-vla-view) · **方法对照 / Method comparison**. ActiveFly 为回答问题获取视角，AeroGrab 为露出可抓部位改变视角。两者都主动移动相机，选择下一次观察的依据不同。 ActiveFly seeks views that support an answer. AeroGrab seeks views that expose a reachable grasp site. Their criteria for moving the camera differ.
+  - 2026 · [ActiveFly-Bench：为回答问题而规划观察视角及机体与云台动作 / ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](#p-activefly26)
+  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-active) · [返回目录 / Families](#families)
 
@@ -323,7 +390,14 @@ Check whether the sensor measures distance or force, its useful range and mounti
 
 **关联方法 / Related methods**
 
-- [目标相对运动估计与失视预测 / Relative motion estimation through visibility loss](#m-relative) — 目标离开前视相机后，短时运动预测与机腹测距代表两种不同的信息来源。 Once a target leaves the front view, motion prediction and downward ranging provide different sources of information.
+- [目标相对运动估计与失视预测 / Relative motion estimation through visibility loss](#m-relative) · **方法对照 / Method comparison**. 目标离开前视相机后，短时运动预测与机腹测距代表两种不同的信息来源。 Once a target leaves the front view, motion prediction and downward ranging provide different sources of information.
+  - 2025 · [目标离开前视相机后，融合机腹测距进行空中抓取 / Reliable Aerial Manipulation: Combining Visual Tracking with Range Sensing for Robust Grasping](#p-reliablegrasp25)
+  - 2024 · [基于机载感知的软体无人机高速抓取 / High-speed aerial grasping using a soft drone with onboard perception](#p-softdrone)
+- [图像与位姿视觉伺服 / Image- and pose-based visual servoing](#m-servo) · **组合使用 / Used together**. 多指手接近物体时，机载相机先引导飞行，近场传感器在最后阶段修正手指与物体的距离。 Camera guidance brings the aircraft near the object. Proximity sensing closes the remaining gap between the fingers and the target.
+  - 2025 · [机载相机与接近觉多指手的空中操作系统 / Development of an Aerial Manipulation System Using Onboard Cameras and a Multi-Fingered Robotic Hand with Proximity Sensors](#p-proximity)
+- [触觉成像与离散接触检测 / Optical tactile sensing and discrete contact detection](#m-tactile) · **方法对照 / Method comparison**. 接近觉提供接触前的间距信息，指节二值触觉在触碰后报告哪些位置已经接触。二者会在不同时间触发动作。 Proximity feedback measures a gap before contact. Binary sensors on finger segments identify where contact has already occurred.
+  - 2025 · [机载相机与接近觉多指手的空中操作系统 / Development of an Aerial Manipulation System Using Onboard Cameras and a Multi-Fingered Robotic Hand with Proximity Sensors](#p-proximity)
+  - 2026 · [集成柔性触觉感受器的仿人手空中栖息 / Aerial tactile perching via an anthropomorphic hand with embodied soft tactile receptors](#p-tactileperch26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-proximity) · [返回目录 / Families](#families)
 
@@ -348,9 +422,46 @@ Distinguish image-derived force estimates from binary contacts, then trace how e
 
 **关联方法 / Related methods**
 
-- [方向力控制与力位混合控制 / Directional force and hybrid force–motion control](#m-force) — 触觉信息可以进入力控制闭环；只有二值接触的系统能确认触碰，但不能直接读出力值。 Tactile measurements can close a force loop. Binary contacts establish touch without directly measuring force magnitude.
+- [方向力控制与力位混合控制 / Directional force and hybrid force–motion control](#m-force) · **组合使用 / Used together**. 触觉信息可以进入力控制闭环；只有二值接触的系统能确认触碰，但不能直接读出力值。 Tactile measurements can close a force loop. Binary contacts establish touch without directly measuring force magnitude.
+  - 2024 · [基于触觉反馈的空中交互 / Aerial Interaction with Tactile Sensing](#p-tactileair24)
+  - 2026 · [集成柔性触觉感受器的仿人手空中栖息 / Aerial tactile perching via an anthropomorphic hand with embodied soft tactile receptors](#p-tactileperch26)
+- [近场测距与接近觉引导 / Near-field ranging and proximity sensing](#m-proximity) · **方法对照 / Method comparison**. 接近觉提供接触前的间距信息，指节二值触觉在触碰后报告哪些位置已经接触。二者会在不同时间触发动作。 Proximity feedback measures a gap before contact. Binary sensors on finger segments identify where contact has already occurred.
+  - 2025 · [机载相机与接近觉多指手的空中操作系统 / Development of an Aerial Manipulation System Using Onboard Cameras and a Multi-Fingered Robotic Hand with Proximity Sensors](#p-proximity)
+  - 2026 · [集成柔性触觉感受器的仿人手空中栖息 / Aerial tactile perching via an anthropomorphic hand with embodied soft tactile receptors](#p-tactileperch26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-tactile) · [返回目录 / Families](#families)
+
+<a id="m-vlm-placement"></a>
+
+### 从语言目标图像恢复三维放置位置 / Grounding language-conditioned goal images for placement
+
+由语言和场景图像生成放置标记或完成后的场景，再用深度恢复放置点、物体姿态或可执行轨迹。
+
+An edited image depicts a placement marker or a completed scene. Depth and geometry recover a placement point, object pose or executable path.
+
+**比较时关注 / What to compare**
+
+比较模型输出的几何量、后续规划器和实机释放误差，尤其区分预测落点与直接输出机臂动作。
+
+Compare the predicted geometry, downstream planner and physical release error. A predicted placement point differs from direct arm or vehicle action.
+
+**代表工作 / Representative studies**
+
+- 2026 · [AERMANI-PLACE：由图像标记生成空中放置点 / AERMANI-PLACE: Language Guided Object Placement with Aerial Manipulators](#p-aermaniplace26)
+- 2026 · [AeroPlace-Flow：由语言描述的放置终态恢复三维物体轨迹 / AeroPlace-Flow: Language-Grounded Object Placement for Aerial Manipulators via Visual Foresight and Object Flow](#p-aeroplaceflow26)
+
+**关联方法 / Related methods**
+
+- [目标分割与操作部位定位 / Segmentation and interaction-site localization](#m-site) · **方法对照 / Method comparison**. 语言和深度既可用于寻找物体上的抓点，也可落到环境中的放置点。两种空间参照和评价误差不同。 Language and depth can localize a site on an object for grasping or a site in the scene for release. The spatial references and errors differ.
+  - 2026 · [AERMANI-PLACE：由图像标记生成空中放置点 / AERMANI-PLACE: Language Guided Object Placement with Aerial Manipulators](#p-aermaniplace26)
+  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- [机臂联合轨迹优化与避碰 / Whole-body trajectory optimization and collision avoidance](#m-trajectory) · **组合使用 / Used together**. AeroPlace-Flow 把完成图像恢复成三维放置构型，物体轨迹再转换成已抓物体与末端应走的路径。 AeroPlace-Flow grounds the imagined outcome in a 3D placement configuration and derives the path of the held object and tool from object flow.
+  - 2026 · [AeroPlace-Flow：由语言描述的放置终态恢复三维物体轨迹 / AeroPlace-Flow: Language-Grounded Object Placement for Aerial Manipulators via Visual Foresight and Object Flow](#p-aeroplaceflow26)
+- [语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla) · **方法对照 / Method comparison**. 一种方法让模型给出放置后的视觉目标，再规划三维轨迹；另一种让局部策略直接预测机身、关节和夹爪动作。 One system predicts a visual goal and plans a 3D path. The other directly decodes local base, joint and gripper action chunks.
+  - 2026 · [AeroPlace-Flow：由语言描述的放置终态恢复三维物体轨迹 / AeroPlace-Flow: Language-Grounded Object Placement for Aerial Manipulators via Visual Foresight and Object Flow](#p-aeroplaceflow26)
+  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vlm-placement) · [返回目录 / Families](#families)
 
 <a id="f-estimation"></a>
 
@@ -391,7 +502,12 @@ Check external motion capture on moving targets and the duration of unobserved p
 
 **关联方法 / Related methods**
 
-- [近场测距与接近觉引导 / Near-field ranging and proximity sensing](#m-proximity) — 目标离开前视相机后，短时运动预测与机腹测距代表两种不同的信息来源。 Once a target leaves the front view, motion prediction and downward ranging provide different sources of information.
+- [近场测距与接近觉引导 / Near-field ranging and proximity sensing](#m-proximity) · **方法对照 / Method comparison**. 目标离开前视相机后，短时运动预测与机腹测距代表两种不同的信息来源。 Once a target leaves the front view, motion prediction and downward ranging provide different sources of information.
+  - 2025 · [目标离开前视相机后，融合机腹测距进行空中抓取 / Reliable Aerial Manipulation: Combining Visual Tracking with Range Sensing for Robust Grasping](#p-reliablegrasp25)
+  - 2024 · [基于机载感知的软体无人机高速抓取 / High-speed aerial grasping using a soft drone with onboard perception](#p-softdrone)
+- [面向操作的机体定位与接触约束 / Localization with onboard and contact observations](#m-ego) · **组合使用 / Used together**. 机载目标在画面中的位移同时包含相机自身运动。两篇工作先估计机体运动，再将观测变换或滤波以更新目标状态。 Ego-motion contributes to apparent target motion. Both studies estimate vehicle motion before transforming or filtering observations to update target state.
+  - 2024 · [基于机载感知的软体无人机高速抓取 / High-speed aerial grasping using a soft drone with onboard perception](#p-softdrone)
+  - 2025 · [无卫星导航条件下，商业无人机对管道目标的视觉引导接触 / Semi-Autonomous Interaction Framework for Contact-Based Operations with Commercial UAVs IN GNSS-Denied Environments](#p-pipecontact25)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-relative) · [返回目录 / Families](#families)
 
@@ -416,7 +532,11 @@ Check the contact assumption and distinguish onboard localization from external 
 
 **关联方法 / Related methods**
 
-- [视觉示范与动作轨迹模仿 / Visuomotor imitation from demonstrations](#m-imitation) — Zhan 等将机载定位与室内学得的轨迹策略结合，改变部署环境时仍复用工具动作接口。 Zhan and colleagues combine onboard localization with an indoor-trained policy while retaining the same tool action interface outdoors.
+- [视觉示范与动作轨迹模仿 / Visuomotor imitation from demonstrations](#m-imitation) · **组合使用 / Used together**. Zhan 等将机载定位与室内学得的轨迹策略结合，改变部署环境时仍复用工具动作接口。 Zhan and colleagues combine onboard localization with an indoor-trained policy while retaining the same tool action interface outdoors.
+  - 2026 · [机载感知、策略学习与全身控制的户外空中操作 / Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#p-zhanwild)
+- [目标相对运动估计与失视预测 / Relative motion estimation through visibility loss](#m-relative) · **组合使用 / Used together**. 机载目标在画面中的位移同时包含相机自身运动。两篇工作先估计机体运动，再将观测变换或滤波以更新目标状态。 Ego-motion contributes to apparent target motion. Both studies estimate vehicle motion before transforming or filtering observations to update target state.
+  - 2024 · [基于机载感知的软体无人机高速抓取 / High-speed aerial grasping using a soft drone with onboard perception](#p-softdrone)
+  - 2025 · [无卫星导航条件下，商业无人机对管道目标的视觉引导接触 / Semi-Autonomous Interaction Framework for Contact-Based Operations with Commercial UAVs IN GNSS-Denied Environments](#p-pipecontact25)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-ego) · [返回目录 / Families](#families)
 
@@ -443,8 +563,13 @@ Distinguish composite one-axis offsets from full spatial parameters and report s
 
 **关联方法 / Related methods**
 
-- [自适应补偿与增益调度 / Adaptive compensation and gain scheduling](#m-adaptive) — FlyAware 用抓前视觉估计和抓后反馈更新惯性参数，再调节控制增益。 FlyAware feeds pre-grasp visual estimates and post-grasp updates into gain adaptation.
-- [多机末端协调与共载控制 / Multi-robot tool coordination and shared-load control](#m-multi) — 多机抓住同一物体时，抓点之间的相对几何为质量和质心辨识提供约束。 When aircraft grasp one object, the relative grasp geometry constrains payload mass and center-of-mass estimation.
+- [自适应补偿与增益调度 / Adaptive compensation and gain scheduling](#m-adaptive) · **组合使用 / Used together**. FlyAware 用抓前视觉估计和抓后反馈更新惯性参数，再调节控制增益。 FlyAware feeds pre-grasp visual estimates and post-grasp updates into gain adaptation.
+  - 2026 · [FlyAware 抓前视觉惯性参数估计与抓后适应 / FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](#p-flyaware)
+- [多机末端协调与共载控制 / Multi-robot tool coordination and shared-load control](#m-multi) · **组合使用 / Used together**. 多机抓住同一物体时，抓点之间的相对几何为质量和质心辨识提供约束。 When aircraft grasp one object, the relative grasp geometry constrains payload mass and center-of-mass estimation.
+  - 2021 · [任意质心载荷的多空中机械臂协同估计与控制 / Estimation and Control of Cooperative Aerial Manipulators for a Payload with an Arbitrary Center-of-Mass](#p-q3-lee-kim-2021)
+- [未建模耦合与扰动估计 / Unmodeled coupling and disturbance estimation](#m-residual) · **方法对照 / Method comparison**. 可显式估计载荷惯性并调节增益，也可让内环估计合成动力学误差。比较两个估计量能否区分载荷与其他扰动。 Compare identifiable payload properties used to schedule gains with an aggregate inner-loop dynamics residual that can also absorb other disturbances.
+  - 2026 · [FlyAware 抓前视觉惯性参数估计与抓后适应 / FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](#p-flyaware)
+  - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-payload) · [返回目录 / Families](#families)
 
@@ -469,7 +594,13 @@ Arm motion, airflow and loads can yield similar residuals. Check which sources a
 
 **关联方法 / Related methods**
 
-- [奖励驱动的机臂全身控制 / Reward-trained whole-body control](#m-rl) — Pratap Singh 等的学习外环产生联合动作，内环估计执行期间出现的未知动力学误差。 In Pratap Singh and colleagues’ design, the learned outer loop requests joint action while the inner estimator compensates dynamics errors.
+- [奖励驱动的机臂全身控制 / Reward-trained whole-body control](#m-rl) · **组合使用 / Used together**. Pratap Singh 等的学习外环产生联合动作，内环估计执行期间出现的未知动力学误差。 In Pratap Singh and colleagues’ design, the learned outer loop requests joint action while the inner estimator compensates dynamics errors.
+  - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
+- [质量、质心与惯性参数辨识 / Payload mass, center-of-mass and inertia estimation](#m-payload) · **方法对照 / Method comparison**. 可显式估计载荷惯性并调节增益，也可让内环估计合成动力学误差。比较两个估计量能否区分载荷与其他扰动。 Compare identifiable payload properties used to schedule gains with an aggregate inner-loop dynamics residual that can also absorb other disturbances.
+  - 2026 · [FlyAware 抓前视觉惯性参数估计与抓后适应 / FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](#p-flyaware)
+  - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
+- [全身模型预测跟踪 / Whole-body model predictive tracking](#m-predictive) · **组合使用 / Used together**. 增量动态逆补偿摩擦和气动扰动，预测控制层同时跟踪所需工具位置和接触力。 Incremental dynamic inversion compensates disturbance effects while a predictive layer tracks tool position and contact force.
+  - 2026 · [欠驱动空中机械臂的接触感知增量模型预测控制 / Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](#p-incmpc)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-residual) · [返回目录 / Families](#families)
 
@@ -512,7 +643,11 @@ Compare sampling coordinates, local steering and the dynamics used for feasibili
 
 **关联方法 / Related methods**
 
-- [气动影响感知规划 / Aerodynamics-aware planning](#m-airflow) — 长臂规划器可以同时采用树搜索和近壁气动模型，前者扩展路径，后者检验路径是否可跟踪。 A long-reach planner combines tree expansion with surface aerodynamic models to test candidate trackability.
+- [气动影响感知规划 / Aerodynamics-aware planning](#m-airflow) · **组合使用 / Used together**. 长臂规划器可以同时采用树搜索和近壁气动模型，前者扩展路径，后者检验路径是否可跟踪。 A long-reach planner combines tree expansion with surface aerodynamic models to test candidate trackability.
+  - 2020 · [考虑近表面气动效应的空中长臂动力学运动规划 / An Aerodynamic Extension for Motion Planning with Dynamics Awareness in Aerial Long-Reach Manipulators](#p-longreach20)
+- [机臂联合轨迹优化与避碰 / Whole-body trajectory optimization and collision avoidance](#m-trajectory) · **方法对照 / Method comparison**. 面对同一类避障与末端到达约束，双向树先寻找可连接的构型，联合轨迹优化则直接求解机身与手臂的连续运动。 Both address collision and tool constraints. Bidirectional search connects feasible configurations, while joint optimization solves for continuous base and arm motion.
+  - 2019 · [基于采样的空中取放运动规划 / Sampling-based Motion Planning for Aerial Pick-and-Place](#p-pickrrt19)
+  - 2025 · [空中机械臂的全身一体化运动规划 / Whole-Body Integrated Motion Planning for Aerial Manipulators](#p-deng2025integrated)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-sampling) · [返回目录 / Families](#families)
 
@@ -536,10 +671,23 @@ Check both body clearance and whether the tool can arrive in the required direct
 - 2025 · [空中机械臂的全身一体化运动规划 / Whole-Body Integrated Motion Planning for Aerial Manipulators](#p-deng2025integrated)
 - 2026 · [基于鲁棒控制和全身规划的任意 SE(3) 位姿自主空中操作 / Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning](#p-se3)
 - 2026 · [空中操作的全身运动规划与安全约束控制 / Whole-body motion planning and safety-critical control for aerial manipulation](#p-yang2025safety)
+- 2026 · [AeroPlace-Flow：由语言描述的放置终态恢复三维物体轨迹 / AeroPlace-Flow: Language-Grounded Object Placement for Aerial Manipulators via Visual Foresight and Object Flow](#p-aeroplaceflow26)
 
 **关联方法 / Related methods**
 
-- [控制屏障函数与安全约束 / Control barrier functions and safety constraints](#m-barrier) — 预先优化的无碰路径需要跟踪执行，控制屏障条件可在执行层继续限制危险动作。 An optimized collision-free plan still requires control. Barrier conditions constrain tracking actions during execution.
+- [控制屏障函数与安全约束 / Control barrier functions and safety constraints](#m-barrier) · **组合使用 / Used together**. 预先优化的无碰路径需要跟踪执行，控制屏障条件可在执行层继续限制危险动作。 An optimized collision-free plan still requires control. Barrier conditions constrain tracking actions during execution.
+  - 2026 · [空中操作的全身运动规划与安全约束控制 / Whole-body motion planning and safety-critical control for aerial manipulation](#p-yang2025safety)
+- [约束采样与树搜索 / Constrained sampling and tree search](#m-sampling) · **方法对照 / Method comparison**. 面对同一类避障与末端到达约束，双向树先寻找可连接的构型，联合轨迹优化则直接求解机身与手臂的连续运动。 Both address collision and tool constraints. Bidirectional search connects feasible configurations, while joint optimization solves for continuous base and arm motion.
+  - 2019 · [基于采样的空中取放运动规划 / Sampling-based Motion Planning for Aerial Pick-and-Place](#p-pickrrt19)
+  - 2025 · [空中机械臂的全身一体化运动规划 / Whole-Body Integrated Motion Planning for Aerial Manipulators](#p-deng2025integrated)
+- [微分平坦性与任务轨迹反演 / Differential flatness and task-trajectory inversion](#m-flatness) · **方法对照 / Method comparison**. 给定工具轨迹时可从平坦输出恢复机身运动。给定目标和障碍时也可把机身与关节轨迹一并作为优化变量。 One formulation reconstructs vehicle motion from flat outputs for a specified tool path. The other optimizes base and joints subject to tool and obstacle constraints.
+  - 2021 · [欠驱动空中机械臂的动力学可行任务空间规划 / Dynamically Feasible Task Space Planning for Underactuated Aerial Manipulators](#p-welde2021dynamically)
+  - 2025 · [受限环境下面向空中机械臂末端的耦合运动规划 / An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments](#p-zhang2025endeffector)
+- [主动变换视角与可行抓取筛选 / Active viewpoints and feasible-grasp selection](#m-active) · **方法对照 / Method comparison**. 主动换视角得到候选抓姿后，还须检查机身、旋翼和手臂进入该位置所需的空间。两篇研究分别从候选筛选与轨迹优化处理这个约束。 Once a new view exposes a candidate grasp, access still depends on whole-body clearance. The studies address it through candidate filtering and trajectory optimization.
+  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2025 · [受限环境下面向空中机械臂末端的耦合运动规划 / An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments](#p-zhang2025endeffector)
+- [从语言目标图像恢复三维放置位置 / Grounding language-conditioned goal images for placement](#m-vlm-placement) · **组合使用 / Used together**. AeroPlace-Flow 把完成图像恢复成三维放置构型，物体轨迹再转换成已抓物体与末端应走的路径。 AeroPlace-Flow grounds the imagined outcome in a 3D placement configuration and derives the path of the held object and tool from object flow.
+  - 2026 · [AeroPlace-Flow：由语言描述的放置终态恢复三维物体轨迹 / AeroPlace-Flow: Language-Grounded Object Placement for Aerial Manipulators via Visual Foresight and Object Flow](#p-aeroplaceflow26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-trajectory) · [返回目录 / Families](#families)
 
@@ -560,6 +708,12 @@ Check model assumptions, singular configurations and treatment of external force
 **代表工作 / Representative studies**
 
 - 2021 · [欠驱动空中机械臂的动力学可行任务空间规划 / Dynamically Feasible Task Space Planning for Underactuated Aerial Manipulators](#p-welde2021dynamically)
+
+**关联方法 / Related methods**
+
+- [机臂联合轨迹优化与避碰 / Whole-body trajectory optimization and collision avoidance](#m-trajectory) · **方法对照 / Method comparison**. 给定工具轨迹时可从平坦输出恢复机身运动。给定目标和障碍时也可把机身与关节轨迹一并作为优化变量。 One formulation reconstructs vehicle motion from flat outputs for a specified tool path. The other optimizes base and joints subject to tool and obstacle constraints.
+  - 2021 · [欠驱动空中机械臂的动力学可行任务空间规划 / Dynamically Feasible Task Space Planning for Underactuated Aerial Manipulators](#p-welde2021dynamically)
+  - 2025 · [受限环境下面向空中机械臂末端的耦合运动规划 / An End-Effector-Oriented Coupled Motion Planning Method for Aerial Manipulators in Constrained Environments](#p-zhang2025endeffector)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-flatness) · [返回目录 / Families](#families)
 
@@ -584,8 +738,10 @@ Separate airflow acting on the target from aerodynamic effects acting on the veh
 
 **关联方法 / Related methods**
 
-- [长臂与远距取样机构 / Long-reach arms and sampling tools](#m-remote-tool) — 长臂使机体能远离作业面，Caballero 等同时检查飞近地面与天花板时的气动误差。 Long reach separates the base from the worksite. Caballero and colleagues also model the influence of ground and ceiling proximity.
-- [约束采样与树搜索 / Constrained sampling and tree search](#m-sampling) — 长臂规划器可以同时采用树搜索和近壁气动模型，前者扩展路径，后者检验路径是否可跟踪。 A long-reach planner combines tree expansion with surface aerodynamic models to test candidate trackability.
+- [长臂与远距取样机构 / Long-reach arms and sampling tools](#m-remote-tool) · **组合使用 / Used together**. 长臂使机体能远离作业面，Caballero 等同时检查飞近地面与天花板时的气动误差。 Long reach separates the base from the worksite. Caballero and colleagues also model the influence of ground and ceiling proximity.
+  - 2020 · [考虑近表面气动效应的空中长臂动力学运动规划 / An Aerodynamic Extension for Motion Planning with Dynamics Awareness in Aerial Long-Reach Manipulators](#p-longreach20)
+- [约束采样与树搜索 / Constrained sampling and tree search](#m-sampling) · **组合使用 / Used together**. 长臂规划器可以同时采用树搜索和近壁气动模型，前者扩展路径，后者检验路径是否可跟踪。 A long-reach planner combines tree expansion with surface aerodynamic models to test candidate trackability.
+  - 2020 · [考虑近表面气动效应的空中长臂动力学运动规划 / An Aerodynamic Extension for Motion Planning with Dynamics Awareness in Aerial Long-Reach Manipulators](#p-longreach20)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-airflow) · [返回目录 / Families](#families)
 
@@ -630,7 +786,11 @@ Identify which task yields in conflicts and whether evaluation includes flight d
 
 **关联方法 / Related methods**
 
-- [图像与位姿视觉伺服 / Image- and pose-based visual servoing](#m-servo) — 腕端相机要保持目标可见，任务优先级决定它与避碰、关节限位同时出现时如何分配动作。 For a wrist camera, priorities govern how image alignment competes with obstacle avoidance and joint limits.
+- [图像与位姿视觉伺服 / Image- and pose-based visual servoing](#m-servo) · **组合使用 / Used together**. 腕端相机要保持目标可见，任务优先级决定它与避碰、关节限位同时出现时如何分配动作。 For a wrist camera, priorities govern how image alignment competes with obstacle avoidance and joint limits.
+  - 2014 · [空中操作的多任务优先级控制 / Task Priority Control for Aerial Manipulation](#p-priority14)
+  - 2017 · [无人机空中操作的无标定视觉伺服 / Uncalibrated Visual Servo for Unmanned Aerial Manipulation](#p-uncalib17)
+- [多机末端协调与共载控制 / Multi-robot tool coordination and shared-load control](#m-multi) · **组合使用 / Used together**. 多机上层协调各个末端参考，各机再用零空间优先级把参考分配到本机的机身与手臂。 A central layer coordinates tool references. Each vehicle uses null-space priorities to allocate its reference between its own base and arm.
+  - 2016 · [多台空中机械臂的协调运动实验 / Experiments on coordinated motion of aerial robotic manipulators](#p-multirobot16)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-priority) · [返回目录 / Families](#families)
 
@@ -657,8 +817,16 @@ Compare optimized variables, horizon, update rate and origin of the reference tr
 
 **关联方法 / Related methods**
 
-- [串联臂与并联臂布局 / Serial and parallel arm layouts](#m-kinematics) — 同是末端指令，并联短臂的局部补偿与全身预测控制可选择不同的执行自由度。 A common tool reference can be realized by local parallel-arm compensation or by whole-body predictive control.
-- [跨本体示范与控制引导采样 / Cross-embodiment demonstrations and control-guided sampling](#m-guided) — UMI-on-Air 将模型预测控制的跟踪代价送回扩散采样，使生成的参考随本体性能改变。 UMI-on-Air feeds predictive tracking costs back into diffusion, making references depend on the target robot.
+- [串联臂与并联臂布局 / Serial and parallel arm layouts](#m-kinematics) · **方法对照 / Method comparison**. 同是末端指令，并联短臂的局部补偿与全身预测控制可选择不同的执行自由度。 A common tool reference can be realized by local parallel-arm compensation or by whole-body predictive control.
+  - 2021 · [全向并联空中机械臂的动态末端跟踪 / Dynamic End Effector Tracking With an Omnidirectional Parallel Aerial Manipulator](#p-parallel21)
+  - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
+- [跨本体示范与控制引导采样 / Cross-embodiment demonstrations and control-guided sampling](#m-guided) · **组合使用 / Used together**. UMI-on-Air 将模型预测控制的跟踪代价送回扩散采样，使生成的参考随本体性能改变。 UMI-on-Air feeds predictive tracking costs back into diffusion, making references depend on the target robot.
+  - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
+- [自适应补偿与增益调度 / Adaptive compensation and gain scheduling](#m-adaptive) · **方法对照 / Method comparison**. 模型预测跟踪用滚动时域选择机臂动作，自适应控制随状态误差调整控制增益。两类实验均需区分参考轨迹和实际响应。 Receding-horizon control selects whole-body commands, while adaptive tracking changes gains from tracking errors. Compare both against the prescribed references.
+  - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
+  - 2025 · [未知动态耦合力下空中机械臂的模块化自适应控制 / Modular Adaptive Aerial Manipulation Under Unknown Dynamic Coupling Forces](#p-q3-yadav-2025)
+- [未建模耦合与扰动估计 / Unmodeled coupling and disturbance estimation](#m-residual) · **组合使用 / Used together**. 增量动态逆补偿摩擦和气动扰动，预测控制层同时跟踪所需工具位置和接触力。 Incremental dynamic inversion compensates disturbance effects while a predictive layer tracks tool position and contact force.
+  - 2026 · [欠驱动空中机械臂的接触感知增量模型预测控制 / Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](#p-incmpc)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-predictive) · [返回目录 / Families](#families)
 
@@ -684,7 +852,11 @@ Check how scheduling variables are obtained and distinguish tracking over a flig
 
 **关联方法 / Related methods**
 
-- [质量、质心与惯性参数辨识 / Payload mass, center-of-mass and inertia estimation](#m-payload) — FlyAware 用抓前视觉估计和抓后反馈更新惯性参数，再调节控制增益。 FlyAware feeds pre-grasp visual estimates and post-grasp updates into gain adaptation.
+- [质量、质心与惯性参数辨识 / Payload mass, center-of-mass and inertia estimation](#m-payload) · **组合使用 / Used together**. FlyAware 用抓前视觉估计和抓后反馈更新惯性参数，再调节控制增益。 FlyAware feeds pre-grasp visual estimates and post-grasp updates into gain adaptation.
+  - 2026 · [FlyAware 抓前视觉惯性参数估计与抓后适应 / FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](#p-flyaware)
+- [全身模型预测跟踪 / Whole-body model predictive tracking](#m-predictive) · **方法对照 / Method comparison**. 模型预测跟踪用滚动时域选择机臂动作，自适应控制随状态误差调整控制增益。两类实验均需区分参考轨迹和实际响应。 Receding-horizon control selects whole-body commands, while adaptive tracking changes gains from tracking errors. Compare both against the prescribed references.
+  - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
+  - 2025 · [未知动态耦合力下空中机械臂的模块化自适应控制 / Modular Adaptive Aerial Manipulation Under Unknown Dynamic Coupling Forces](#p-q3-yadav-2025)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-adaptive) · [返回目录 / Families](#families)
 
@@ -706,6 +878,14 @@ Identify the role of each arm, environmental constraints and operator involvemen
 
 - 2026 · [视觉辅助的空中双臂牛油果采摘 / Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#p-avocado)
 - 2020 · [常规与长臂构型下的顺应双臂空中操作 / Compliant Bimanual Aerial Manipulation: Standard and Long Reach Configurations](#p-bimanual20)
+
+**关联方法 / Related methods**
+
+- [多机末端协调与共载控制 / Multi-robot tool coordination and shared-load control](#m-multi) · **方法对照 / Method comparison**. 双臂可在同一机身上分工；两台飞行平台则要协调两套独立运动的基座。抓点之间的位置关系受到不同约束。 Two arms on one base share its motion. Arms on separate vehicles must also coordinate independent bases and their relative tool positions.
+  - 2020 · [常规与长臂构型下的顺应双臂空中操作 / Compliant Bimanual Aerial Manipulation: Standard and Long Reach Configurations](#p-bimanual20)
+  - 2016 · [多台空中机械臂的协调运动实验 / Experiments on coordinated motion of aerial robotic manipulators](#p-multirobot16)
+- [目标分割与操作部位定位 / Segmentation and interaction-site localization](#m-site) · **组合使用 / Used together**. 果实位姿以及据此推算的果梗位置，分别给双臂的固定与旋拧动作提供参照。 Fruit pose and the inferred stem location supply distinct spatial references for stabilization and twisting by the two arms.
+  - 2026 · [视觉辅助的空中双臂牛油果采摘 / Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#p-avocado)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-cooperative) · [返回目录 / Families](#families)
 
@@ -730,7 +910,13 @@ Check actual object sharing, internal-force measurements and the division betwee
 
 **关联方法 / Related methods**
 
-- [质量、质心与惯性参数辨识 / Payload mass, center-of-mass and inertia estimation](#m-payload) — 多机抓住同一物体时，抓点之间的相对几何为质量和质心辨识提供约束。 When aircraft grasp one object, the relative grasp geometry constrains payload mass and center-of-mass estimation.
+- [质量、质心与惯性参数辨识 / Payload mass, center-of-mass and inertia estimation](#m-payload) · **组合使用 / Used together**. 多机抓住同一物体时，抓点之间的相对几何为质量和质心辨识提供约束。 When aircraft grasp one object, the relative grasp geometry constrains payload mass and center-of-mass estimation.
+  - 2021 · [任意质心载荷的多空中机械臂协同估计与控制 / Estimation and Control of Cooperative Aerial Manipulators for a Payload with an Arbitrary Center-of-Mass](#p-q3-lee-kim-2021)
+- [任务优先级与冗余运动分配 / Task priorities and redundancy resolution](#m-priority) · **组合使用 / Used together**. 多机上层协调各个末端参考，各机再用零空间优先级把参考分配到本机的机身与手臂。 A central layer coordinates tool references. Each vehicle uses null-space priorities to allocate its reference between its own base and arm.
+  - 2016 · [多台空中机械臂的协调运动实验 / Experiments on coordinated motion of aerial robotic manipulators](#p-multirobot16)
+- [双臂分工与约束操作 / Bimanual role allocation and constrained interaction](#m-cooperative) · **方法对照 / Method comparison**. 双臂可在同一机身上分工；两台飞行平台则要协调两套独立运动的基座。抓点之间的位置关系受到不同约束。 Two arms on one base share its motion. Arms on separate vehicles must also coordinate independent bases and their relative tool positions.
+  - 2020 · [常规与长臂构型下的顺应双臂空中操作 / Compliant Bimanual Aerial Manipulation: Standard and Long Reach Configurations](#p-bimanual20)
+  - 2016 · [多台空中机械臂的协调运动实验 / Experiments on coordinated motion of aerial robotic manipulators](#p-multirobot16)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-multi) · [返回目录 / Families](#families)
 
@@ -754,7 +940,8 @@ Check how obstacles are observed, the domain of feasibility and any reliance on 
 
 **关联方法 / Related methods**
 
-- [机臂联合轨迹优化与避碰 / Whole-body trajectory optimization and collision avoidance](#m-trajectory) — 预先优化的无碰路径需要跟踪执行，控制屏障条件可在执行层继续限制危险动作。 An optimized collision-free plan still requires control. Barrier conditions constrain tracking actions during execution.
+- [机臂联合轨迹优化与避碰 / Whole-body trajectory optimization and collision avoidance](#m-trajectory) · **组合使用 / Used together**. 预先优化的无碰路径需要跟踪执行，控制屏障条件可在执行层继续限制危险动作。 An optimized collision-free plan still requires control. Barrier conditions constrain tracking actions during execution.
+  - 2026 · [空中操作的全身运动规划与安全约束控制 / Whole-body motion planning and safety-critical control for aerial manipulation](#p-yang2025safety)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-barrier) · [返回目录 / Families](#families)
 
@@ -799,8 +986,19 @@ Distinguish measured and inferred force and check feasibility of the commanded w
 
 **关联方法 / Related methods**
 
-- [触觉成像与离散接触检测 / Optical tactile sensing and discrete contact detection](#m-tactile) — 触觉信息可以进入力控制闭环；只有二值接触的系统能确认触碰，但不能直接读出力值。 Tactile measurements can close a force loop. Binary contacts establish touch without directly measuring force magnitude.
-- [双边遥操作与力觉回传 / Bilateral teleoperation and haptic feedback](#m-haptics) — 双边遥操作将接触反馈送回操作者，本地力控同时维持与表面的接触。 In bilateral teleoperation, local control maintains contact while interaction feedback returns to the operator.
+- [触觉成像与离散接触检测 / Optical tactile sensing and discrete contact detection](#m-tactile) · **组合使用 / Used together**. 触觉信息可以进入力控制闭环；只有二值接触的系统能确认触碰，但不能直接读出力值。 Tactile measurements can close a force loop. Binary contacts establish touch without directly measuring force magnitude.
+  - 2024 · [基于触觉反馈的空中交互 / Aerial Interaction with Tactile Sensing](#p-tactileair24)
+  - 2026 · [集成柔性触觉感受器的仿人手空中栖息 / Aerial tactile perching via an anthropomorphic hand with embodied soft tactile receptors](#p-tactileperch26)
+- [双边遥操作与力觉回传 / Bilateral teleoperation and haptic feedback](#m-haptics) · **组合使用 / Used together**. 双边遥操作将接触反馈送回操作者，本地力控同时维持与表面的接触。 In bilateral teleoperation, local control maintains contact while interaction feedback returns to the operator.
+  - 2021 · [采用被动工具与并联位置／力控制的空中遥操作 / Aerial Tele-Manipulation with Passive Tool via Parallel Position/Force Control](#p-bilateral21)
+- [阻抗、导纳与无源交互 / Impedance, admittance and passive interaction](#m-impedance) · **组合使用 / Used together**. 一个系统可沿选定轴直接闭环控力，同时在其他方向设置顺应性。阻抗／导纳设计还决定机身和手臂如何响应接触扰动。 A selected axis can use direct force feedback while other directions remain compliant. Impedance or admittance determines how the body and arm respond.
+  - 2021 · [全驱动飞行器接触检查的主动交互力控制 / Active Interaction Force Control for Contact-Based Inspection With a Fully Actuated Aerial Vehicle](#p-forceaxis21)
+  - 2024 · [利用共享力激励协调欠驱动空中机械臂的导纳与阻抗控制 / Coordinated Admittance-Impedance Control with Force Excitation for Compliant, Underactuated Aerial Manipulation](#p-q3-mcarthur-2024)
+- [接触静力平衡与可施力方向 / Contact equilibrium and attainable force directions](#m-force-balance) · **组合使用 / Used together**. 给定方向的作用力必须与机身倾角、臂构型及推力方向相容。静力模型给出可实现条件，力反馈用于跟踪参考。 The desired force must agree with thrust direction, body tilt and arm configuration. Static balance supplies a feasibility condition for force tracking.
+  - 2023 · [单向推力多旋翼空中操作的静力平衡交互力建模与控制 / Static-Equilibrium Oriented Interaction Force Modeling and Control of Aerial Manipulation with Uni-Directional Thrust Multirotors](#p-hui2023equilibrium)
+- [图像与位姿视觉伺服 / Image- and pose-based visual servoing](#m-servo) · **组合使用 / Used together**. 同一作业同时使用图像反馈保持可见和对准，并利用力反馈跟踪与表面的接触。 Image feedback maintains visibility or alignment while an interaction loop tracks surface contact in the same task.
+  - 2026 · [外界扰动下空中交互的图像反馈与接触力控制 / Robust image-based control for aerial interaction under external disturbances](#p-robustimage26)
+  - 2026 · [接触感知机载估计与混合控制的空中操作 / Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](#p-contactvio)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-force) · [返回目录 / Families](#families)
 
@@ -827,7 +1025,15 @@ Compare controlled subsystems, sensors, mechanical compliance and stability assu
 
 **关联方法 / Related methods**
 
-- [软体夹持与连续体机械臂 / Soft grasping and continuum arms](#m-compliance) — 材料和关节产生的顺应性与控制器规定的力位关系能够并存，阅读时需辨别二者的作用。 Material and joint compliance can coexist with a controlled force–motion relation. Trace their separate roles.
+- [软体夹持与连续体机械臂 / Soft grasping and continuum arms](#m-compliance) · **方法对照 / Method comparison**. 材料和关节产生的顺应性与控制器规定的力位关系能够并存，阅读时需辨别二者的作用。 Material and joint compliance can coexist with a controlled force–motion relation. Trace their separate roles.
+  - 2025 · [面向杂乱与受限环境的灵巧柔顺空中连续体机械臂 / A dexterous and compliant aerial continuum manipulator for cluttered and constrained environments](#p-peng2025continuum)
+  - 2024 · [利用共享力激励协调欠驱动空中机械臂的导纳与阻抗控制 / Coordinated Admittance-Impedance Control with Force Excitation for Compliant, Underactuated Aerial Manipulation](#p-q3-mcarthur-2024)
+- [方向力控制与力位混合控制 / Directional force and hybrid force–motion control](#m-force) · **组合使用 / Used together**. 一个系统可沿选定轴直接闭环控力，同时在其他方向设置顺应性。阻抗／导纳设计还决定机身和手臂如何响应接触扰动。 A selected axis can use direct force feedback while other directions remain compliant. Impedance or admittance determines how the body and arm respond.
+  - 2021 · [全驱动飞行器接触检查的主动交互力控制 / Active Interaction Force Control for Contact-Based Inspection With a Fully Actuated Aerial Vehicle](#p-forceaxis21)
+  - 2024 · [利用共享力激励协调欠驱动空中机械臂的导纳与阻抗控制 / Coordinated Admittance-Impedance Control with Force Excitation for Compliant, Underactuated Aerial Manipulation](#p-q3-mcarthur-2024)
+- [受控激振与结构响应 / Controlled excitation and structural response](#m-excitation) · **方法对照 / Method comparison**. 一种控制调节接触中的顺应运动，另一种通过反馈激励树体振动。两者的指标分别关注接触响应和结构振幅。 One strategy regulates compliant contact, while another deliberately sustains oscillation in a tree. Compare contact response with structural vibration amplitude.
+  - 2024 · [利用共享力激励协调欠驱动空中机械臂的导纳与阻抗控制 / Coordinated Admittance-Impedance Control with Force Excitation for Compliant, Underactuated Aerial Manipulation](#p-q3-mcarthur-2024)
+  - 2025 · [飞行机械臂对树体的受控振动激励 / Controlled Shaking of Trees With an Aerial Manipulator](#p-shaking)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-impedance) · [返回目录 / Families](#families)
 
@@ -848,6 +1054,12 @@ Record grasp position, environmental anchoring and whether structure vibration o
 **代表工作 / Representative studies**
 
 - 2025 · [飞行机械臂对树体的受控振动激励 / Controlled Shaking of Trees With an Aerial Manipulator](#p-shaking)
+
+**关联方法 / Related methods**
+
+- [阻抗、导纳与无源交互 / Impedance, admittance and passive interaction](#m-impedance) · **方法对照 / Method comparison**. 一种控制调节接触中的顺应运动，另一种通过反馈激励树体振动。两者的指标分别关注接触响应和结构振幅。 One strategy regulates compliant contact, while another deliberately sustains oscillation in a tree. Compare contact response with structural vibration amplitude.
+  - 2024 · [利用共享力激励协调欠驱动空中机械臂的导纳与阻抗控制 / Coordinated Admittance-Impedance Control with Force Excitation for Compliant, Underactuated Aerial Manipulation](#p-q3-mcarthur-2024)
+  - 2025 · [飞行机械臂对树体的受控振动激励 / Controlled Shaking of Trees With an Aerial Manipulator](#p-shaking)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-excitation) · [返回目录 / Families](#families)
 
@@ -871,7 +1083,14 @@ Separate static feasibility from measured tracking under motion, friction and im
 
 **关联方法 / Related methods**
 
-- [推力矢量与全向作业姿态 / Thrust vectoring and omnidirectional work](#m-thrust) — 同一表面法向力在单向推力与可改变推力方向的机体上，满足平衡所需的姿态不同。 The attitude needed to balance a surface-normal force changes when thrust can be redirected.
+- [推力矢量与全向作业姿态 / Thrust vectoring and omnidirectional work](#m-thrust) · **方法对照 / Method comparison**. 同一表面法向力在单向推力与可改变推力方向的机体上，满足平衡所需的姿态不同。 The attitude needed to balance a surface-normal force changes when thrust can be redirected.
+  - 2019 · [面向接触式检测的全向空中操作平台 / An Omnidirectional Aerial Manipulation Platform for Contact-Based Inspection](#p-bodie2019inspection)
+  - 2023 · [单向推力多旋翼空中操作的静力平衡交互力建模与控制 / Static-Equilibrium Oriented Interaction Force Modeling and Control of Aerial Manipulation with Uni-Directional Thrust Multirotors](#p-hui2023equilibrium)
+- [方向力控制与力位混合控制 / Directional force and hybrid force–motion control](#m-force) · **组合使用 / Used together**. 给定方向的作用力必须与机身倾角、臂构型及推力方向相容。静力模型给出可实现条件，力反馈用于跟踪参考。 The desired force must agree with thrust direction, body tilt and arm configuration. Static balance supplies a feasibility condition for force tracking.
+  - 2023 · [单向推力多旋翼空中操作的静力平衡交互力建模与控制 / Static-Equilibrium Oriented Interaction Force Modeling and Control of Aerial Manipulation with Uni-Directional Thrust Multirotors](#p-hui2023equilibrium)
+- [机械配平与外部支撑 / Mechanical balancing and external support](#m-support) · **方法对照 / Method comparison**. 单轮支撑改变了可提供的外部反力；给定表面上的接触静力模型则求解该反力与机身姿态、推力之间的平衡。 A wheel introduces an external support reaction. An equilibrium model relates a contact reaction to attitude and thrust for a specified surface.
+  - 2024 · [AirCrab 单轮支撑与悬空时的机械臂跟踪对照 / AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel](#p-aircrab24)
+  - 2023 · [单向推力多旋翼空中操作的静力平衡交互力建模与控制 / Static-Equilibrium Oriented Interaction Force Modeling and Control of Aerial Manipulation with Uni-Directional Thrust Multirotors](#p-hui2023equilibrium)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-force-balance) · [返回目录 / Families](#families)
 
@@ -914,7 +1133,10 @@ Identify operator-controlled axes and phases versus autonomously executed policy
 
 **关联方法 / Related methods**
 
-- [视觉示范与动作轨迹模仿 / Visuomotor imitation from demonstrations](#m-imitation) — Flying Hand 的遥操作数据和策略执行共用末端动作接口，因此可以逐步检查人机之间的交接。 Flying Hand shares the tool interface between teleoperated data collection and policy execution.
+- [视觉示范与动作轨迹模仿 / Visuomotor imitation from demonstrations](#m-imitation) · **组合使用 / Used together**. Flying Hand 的遥操作数据和策略执行共用末端动作接口，因此可以逐步检查人机之间的交接。 Flying Hand shares the tool interface between teleoperated data collection and policy execution.
+  - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
+- [双边遥操作与力觉回传 / Bilateral teleoperation and haptic feedback](#m-haptics) · **组合使用 / Used together**. 操作者向飞行器发送运动或力参考，平台把自由飞行时的运动反馈或接触时的力反馈回传到主端。 The operator issues motion or force references. Vehicle motion in free flight and force in contact are fed back to the master.
+  - 2021 · [采用被动工具与并联位置／力控制的空中遥操作 / Aerial Tele-Manipulation with Passive Tool via Parallel Position/Force Control](#p-bilateral21)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-teleop) · [返回目录 / Families](#families)
 
@@ -938,7 +1160,10 @@ Check what the return signal encodes in flight and contact and whether the tool 
 
 **关联方法 / Related methods**
 
-- [方向力控制与力位混合控制 / Directional force and hybrid force–motion control](#m-force) — 双边遥操作将接触反馈送回操作者，本地力控同时维持与表面的接触。 In bilateral teleoperation, local control maintains contact while interaction feedback returns to the operator.
+- [方向力控制与力位混合控制 / Directional force and hybrid force–motion control](#m-force) · **组合使用 / Used together**. 双边遥操作将接触反馈送回操作者，本地力控同时维持与表面的接触。 In bilateral teleoperation, local control maintains contact while interaction feedback returns to the operator.
+  - 2021 · [采用被动工具与并联位置／力控制的空中遥操作 / Aerial Tele-Manipulation with Passive Tool via Parallel Position/Force Control](#p-bilateral21)
+- [末端遥操作与共享控制 / Tool-space teleoperation and shared control](#m-teleop) · **组合使用 / Used together**. 操作者向飞行器发送运动或力参考，平台把自由飞行时的运动反馈或接触时的力反馈回传到主端。 The operator issues motion or force references. Vehicle motion in free flight and force in contact are fed back to the master.
+  - 2021 · [采用被动工具与并联位置／力控制的空中遥操作 / Aerial Tele-Manipulation with Passive Tool via Parallel Position/Force Control](#p-bilateral21)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-haptics) · [返回目录 / Families](#families)
 
@@ -964,8 +1189,14 @@ Check demonstration source and distinguish demonstrated tasks from autonomous ro
 
 **关联方法 / Related methods**
 
-- [面向操作的机体定位与接触约束 / Localization with onboard and contact observations](#m-ego) — Zhan 等将机载定位与室内学得的轨迹策略结合，改变部署环境时仍复用工具动作接口。 Zhan and colleagues combine onboard localization with an indoor-trained policy while retaining the same tool action interface outdoors.
-- [末端遥操作与共享控制 / Tool-space teleoperation and shared control](#m-teleop) — Flying Hand 的遥操作数据和策略执行共用末端动作接口，因此可以逐步检查人机之间的交接。 Flying Hand shares the tool interface between teleoperated data collection and policy execution.
+- [面向操作的机体定位与接触约束 / Localization with onboard and contact observations](#m-ego) · **组合使用 / Used together**. Zhan 等将机载定位与室内学得的轨迹策略结合，改变部署环境时仍复用工具动作接口。 Zhan and colleagues combine onboard localization with an indoor-trained policy while retaining the same tool action interface outdoors.
+  - 2026 · [机载感知、策略学习与全身控制的户外空中操作 / Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#p-zhanwild)
+- [末端遥操作与共享控制 / Tool-space teleoperation and shared control](#m-teleop) · **组合使用 / Used together**. Flying Hand 的遥操作数据和策略执行共用末端动作接口，因此可以逐步检查人机之间的交接。 Flying Hand shares the tool interface between teleoperated data collection and policy execution.
+  - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
+- [跨本体示范与控制引导采样 / Cross-embodiment demonstrations and control-guided sampling](#m-guided) · **组合使用 / Used together**. 手持示范训练视觉扩散策略，部署到飞行平台时，控制器给出的跟踪代价进一步调整同一策略的动作样本。 Handheld demonstrations train the diffusion policy. During airborne deployment, controller tracking costs steer that policy’s action samples.
+  - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
+- [物理约束引导的生成策略 / Physics-guided generative policies](#m-physics) · **组合使用 / Used together**. 同一扩散策略先从动作示范拟合，再在推理时利用飞行器可跟踪的运动范围引导采样。 The diffusion policy is learned from demonstrations, and then its action sampling is steered by the trackability of the target aircraft.
+  - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-imitation) · [返回目录 / Families](#families)
 
@@ -989,18 +1220,23 @@ Check the need for a differentiable controller and external localization, and wh
 
 **关联方法 / Related methods**
 
-- [全身模型预测跟踪 / Whole-body model predictive tracking](#m-predictive) — UMI-on-Air 将模型预测控制的跟踪代价送回扩散采样，使生成的参考随本体性能改变。 UMI-on-Air feeds predictive tracking costs back into diffusion, making references depend on the target robot.
-- [物理约束引导的生成策略 / Physics-guided generative policies](#m-physics) — 两者都调节生成动作，UMI-on-Air 指导扩散的量是跟踪代价，机腹夹爪的 π 策略使用载荷约束。 Both adjust generated actions. UMI-on-Air uses tracking cost whereas the body-mounted gripper policy uses payload constraints.
+- [全身模型预测跟踪 / Whole-body model predictive tracking](#m-predictive) · **组合使用 / Used together**. UMI-on-Air 将模型预测控制的跟踪代价送回扩散采样，使生成的参考随本体性能改变。 UMI-on-Air feeds predictive tracking costs back into diffusion, making references depend on the target robot.
+  - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
+- [物理约束引导的生成策略 / Physics-guided generative policies](#m-physics) · **方法对照 / Method comparison**. 两者都调节生成动作，UMI-on-Air 指导扩散的量是跟踪代价，机腹夹爪的 π 策略使用载荷约束。 Both adjust generated actions. UMI-on-Air uses tracking cost whereas the body-mounted gripper policy uses payload constraints.
+  - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
+  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+- [视觉示范与动作轨迹模仿 / Visuomotor imitation from demonstrations](#m-imitation) · **组合使用 / Used together**. 手持示范训练视觉扩散策略，部署到飞行平台时，控制器给出的跟踪代价进一步调整同一策略的动作样本。 Handheld demonstrations train the diffusion policy. During airborne deployment, controller tracking costs steer that policy’s action samples.
+  - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-guided) · [返回目录 / Families](#families)
 
 <a id="f-learning"></a>
 
-## 强化学习与语言条件策略 / Reinforcement learning and language-conditioned policies
+## 强化学习、生成策略与任务分解 / Reinforcement learning, generative policies and task decomposition
 
-策略依靠什么监督信息学习，输出末端目标、机臂联合动作还是多步程序？
+奖励、示范和任务程序如何形成机体与手臂可执行的行为？
 
-What supervision trains a policy, and does it output a tool target, coordinated action or executable program?
+How do rewards, demonstrations and task programs give rise to executable aerial behavior?
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#f-learning)
 
@@ -1008,9 +1244,8 @@ What supervision trains a policy, and does it output a tool target, coordinated 
 
 - [奖励驱动的机臂全身控制 / Reward-trained whole-body control](#m-rl)
 - [特权教师与视觉学生蒸馏 / Privileged teachers and visual student policies](#m-teacher)
-- [语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla)
 - [物理约束引导的生成策略 / Physics-guided generative policies](#m-physics)
-- [场景图分解与程序式任务执行 / Scene-graph decomposition and programmatic execution](#m-task-program)
+- [场景图分解、技能调用与程序执行 / Scene graphs, skill calls and programmatic execution](#m-task-program)
 
 <a id="m-rl"></a>
 
@@ -1034,7 +1269,10 @@ Compare observations, action interface and inner-loop compensation, then check p
 
 **关联方法 / Related methods**
 
-- [未建模耦合与扰动估计 / Unmodeled coupling and disturbance estimation](#m-residual) — Pratap Singh 等的学习外环产生联合动作，内环估计执行期间出现的未知动力学误差。 In Pratap Singh and colleagues’ design, the learned outer loop requests joint action while the inner estimator compensates dynamics errors.
+- [未建模耦合与扰动估计 / Unmodeled coupling and disturbance estimation](#m-residual) · **组合使用 / Used together**. Pratap Singh 等的学习外环产生联合动作，内环估计执行期间出现的未知动力学误差。 In Pratap Singh and colleagues’ design, the learned outer loop requests joint action while the inner estimator compensates dynamics errors.
+  - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
+- [特权教师与视觉学生蒸馏 / Privileged teachers and visual student policies](#m-teacher) · **组合使用 / Used together**. 教师用特权状态和奖励学习抓取，学生再依赖腕部、机身点云和本体反馈复现动作；两阶段共享同一机臂任务。 A teacher learns the grasp from rewards and privileged states. A student reproduces it using body and wrist point clouds and proprioception.
+  - 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-rl) · [返回目录 / Families](#families)
 
@@ -1058,9 +1296,94 @@ Check student inputs and distinguish virtual attachment, native contact and phys
 
 **关联方法 / Related methods**
 
-- [脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) — 策略蒸馏传递的是教师行为；专家轨迹生成管线还能产生带阶段标签、供多种下游策略复用的数据。 Distillation transfers teacher behavior, while expert-data pipelines can also export labeled trajectories for different downstream policies.
+- [脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) · **方法对照 / Method comparison**. 策略蒸馏传递的是教师行为；专家轨迹生成管线还能产生带阶段标签、供多种下游策略复用的数据。 Distillation transfers teacher behavior, while expert-data pipelines can also export labeled trajectories for different downstream policies.
+  - 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+- [奖励驱动的机臂全身控制 / Reward-trained whole-body control](#m-rl) · **组合使用 / Used together**. 教师用特权状态和奖励学习抓取，学生再依赖腕部、机身点云和本体反馈复现动作；两阶段共享同一机臂任务。 A teacher learns the grasp from rewards and privileged states. A student reproduces it using body and wrist point clouds and proprioception.
+  - 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-teacher) · [返回目录 / Families](#families)
+
+<a id="m-physics"></a>
+
+### 物理约束引导的生成策略 / Physics-guided generative policies
+
+在动作生成过程中引入平台跟踪代价或载荷物理约束，调整扩散或流匹配给出的动作样本。
+
+Shape diffusion or flow-based action samples with platform tracking costs or payload constraints during generation.
+
+**比较时关注 / What to compare**
+
+辨别引导来自轨迹可跟踪性还是载荷约束；两种系统采用的操作机构不同。
+
+Identify guidance from trackability versus payload physics, and compare the physical end effectors.
+
+**代表工作 / Representative studies**
+
+- 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+- 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
+
+**关联方法 / Related methods**
+
+- [跨本体示范与控制引导采样 / Cross-embodiment demonstrations and control-guided sampling](#m-guided) · **方法对照 / Method comparison**. 两者都调节生成动作，UMI-on-Air 指导扩散的量是跟踪代价，机腹夹爪的 π 策略使用载荷约束。 Both adjust generated actions. UMI-on-Air uses tracking cost whereas the body-mounted gripper policy uses payload constraints.
+  - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
+  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+- [视觉示范与动作轨迹模仿 / Visuomotor imitation from demonstrations](#m-imitation) · **组合使用 / Used together**. 同一扩散策略先从动作示范拟合，再在推理时利用飞行器可跟踪的运动范围引导采样。 The diffusion policy is learned from demonstrations, and then its action sampling is steered by the trackability of the target aircraft.
+  - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
+- [飞行夹爪的视觉语言动作预测 / Vision–language action prediction for flying grippers](#m-vla-gripper) · **组合使用 / Used together**. π, But Make It Fly 将载荷约束加入动作采样，影响的是抓起物体时给飞控的动作，而语言条件与机腹夹爪接口仍由同一策略使用。 In π, But Make It Fly, payload-aware sampling shapes the actions passed to flight control while the same policy uses language and a body-mounted gripper interface.
+  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-physics) · [返回目录 / Families](#families)
+
+<a id="m-task-program"></a>
+
+### 场景图分解、技能调用与程序执行 / Scene graphs, skill calls and programmatic execution
+
+将语言任务拆成局部作业。系统可从场景图选择地点，依据实时画面调用技能，或生成探查程序并根据执行反馈修改。
+
+Decompose a language task into local operations. Systems select sites from a scene graph, call skills from visual observations or generate and revise probing programs after execution.
+
+**比较时关注 / What to compare**
+
+比较环境地图的来源、失败后的反馈时机，以及真机测试覆盖了哪些子任务。
+
+Check the source of the map, timing of failure feedback and subtasks tested on hardware.
+
+**代表工作 / Representative studies**
+
+- 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+- 2026 · [Fly-by-Code 空中操作的主动查看与物理探测 / Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#p-flybycode)
+- 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
+
+**关联方法 / Related methods**
+
+- [语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla) · **组合使用 / Used together**. 场景图可以先选作业点，然后局部语言策略在该点连续控制机体和关节。 A scene graph can select a worksite, where a local language-conditioned policy issues continuous base and arm actions.
+  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+- [脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) · **方法对照 / Method comparison**. 语言模型在执行时调用离散技能，专家数据生成器也可编排技能，但后者的直接产物是供另一策略学习的轨迹。 A language model can call skills during execution. An expert generator also composes skills, but its immediate output is training trajectories for another policy.
+  - 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+- [目标分割与操作部位定位 / Segmentation and interaction-site localization](#m-site) · **组合使用 / Used together**. AERMANI-VLM 先选下一项离散技能，再用掩膜与深度给出抓取或放置位置，控制器据此执行。 AERMANI-VLM selects a discrete skill, then grounds a grasp or placement in segmentation and depth for the controller.
+  - 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-task-program) · [返回目录 / Families](#families)
+
+<a id="f-aerial-vla"></a>
+
+## 低空作业与空中操作 VLA / VLAs for low-altitude work and aerial manipulation
+
+视觉与指令进入策略后，输出的是飞行位移、云台动作、夹爪开闭，还是机身与关节的联合动作？各论文卡片标明实际控制对象和验证条件。
+
+Given vision and instructions, does a policy produce flight increments, gimbal actions, a gripper command or coordinated base and arm actions? Paper cards identify what was actually controlled and tested.
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#f-aerial-vla)
+
+**分支内导航 / Methods in this family**
+
+- [语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla)
+- [飞行夹爪的视觉语言动作预测 / Vision–language action prediction for flying grippers](#m-vla-gripper)
+- [指令驱动的目标接近与停止 / Instruction-conditioned aerial approach and stopping](#m-vla-flight)
+- [面向主动观察的机体与云台联合动作 / Joint vehicle and gimbal actions for active viewing](#m-vla-view)
+- [空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation)
 
 <a id="m-vla"></a>
 
@@ -1084,59 +1407,163 @@ Check frames, synchronization, low-level execution and which task set supports t
 
 **关联方法 / Related methods**
 
-- [场景图分解与程序式任务执行 / Scene-graph decomposition and programmatic execution](#m-task-program) — 场景图可以先选作业点，然后局部语言策略在该点连续控制机体和关节。 A scene graph can select a worksite, where a local language-conditioned policy issues continuous base and arm actions.
+- [场景图分解、技能调用与程序执行 / Scene graphs, skill calls and programmatic execution](#m-task-program) · **组合使用 / Used together**. 场景图可以先选作业点，然后局部语言策略在该点连续控制机体和关节。 A scene graph can select a worksite, where a local language-conditioned policy issues continuous base and arm actions.
+  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+- [飞行夹爪的视觉语言动作预测 / Vision–language action prediction for flying grippers](#m-vla-gripper) · **方法对照 / Method comparison**. 机腹夹爪可用飞行器运动把夹爪送到目标；带关节臂的策略还要分配机体与手臂动作。三种工作的输出自由度与实机证据不同。 Body-mounted grippers rely on base motion for reach. With an articulated arm, the policy can allocate motion to the joints as well. Compare output dimensions and hardware evidence.
+  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+  - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
+  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+- [空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · **组合使用 / Used together**. AIR-VLA+ 在 AIR-VLA 任务上检验级联动作解码。基准给出比较所用的指令与场景，模型定义怎样分配机臂动作。 AIR-VLA+ tests its cascaded action decoder on AIR-VLA. The benchmark defines instructions and scenarios, while the decoder specifies how actions are allocated.
+  - 2026 · [AIR-VLA+：用级联动作解码器与非对称混合专家协调飞行和机械臂操作 / AIR-VLA+: Decoupling Movement and Manipulation via Cascaded Dual-Action Decoders with Asymmetric MoE for Aerial Robots](#p-airvlaplus)
+  - 2026 · [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
+- [从语言目标图像恢复三维放置位置 / Grounding language-conditioned goal images for placement](#m-vlm-placement) · **方法对照 / Method comparison**. 一种方法让模型给出放置后的视觉目标，再规划三维轨迹；另一种让局部策略直接预测机身、关节和夹爪动作。 One system predicts a visual goal and plans a 3D path. The other directly decodes local base, joint and gripper action chunks.
+  - 2026 · [AeroPlace-Flow：由语言描述的放置终态恢复三维物体轨迹 / AeroPlace-Flow: Language-Grounded Object Placement for Aerial Manipulators via Visual Foresight and Object Flow](#p-aeroplaceflow26)
+  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vla) · [返回目录 / Families](#families)
 
-<a id="m-physics"></a>
+<a id="m-vla-gripper"></a>
 
-### 物理约束引导的生成策略 / Physics-guided generative policies
+### 飞行夹爪的视觉语言动作预测 / Vision–language action prediction for flying grippers
 
-在动作生成过程中引入平台跟踪代价或载荷物理约束，调整扩散或流匹配给出的动作样本。
+用图像和语言确定抓取动作。较小的动作接口只判断夹爪开闭，较大的接口还给出供飞控跟踪的相对位姿及夹爪动作。
 
-Shape diffusion or flow-based action samples with platform tracking costs or payload constraints during generation.
+Images and language specify the grasp. Interfaces range from a binary gripper decision to a relative tool pose plus a gripper command tracked by flight control.
 
 **比较时关注 / What to compare**
 
-辨别引导来自轨迹可跟踪性还是载荷约束；两种系统采用的操作机构不同。
+看夹爪是否固定在机腹，动作是否接入实机闭环；预测对一次开闭与成功完成一次空中取放需要不同证据。
 
-Identify guidance from trackability versus payload physics, and compare the physical end effectors.
+Check how the gripper is mounted and whether its policy was in the physical loop. Command accuracy and complete aerial pick-and-place are different endpoints.
 
 **代表工作 / Representative studies**
 
+- 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
 - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
-- 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
 
 **关联方法 / Related methods**
 
-- [跨本体示范与控制引导采样 / Cross-embodiment demonstrations and control-guided sampling](#m-guided) — 两者都调节生成动作，UMI-on-Air 指导扩散的量是跟踪代价，机腹夹爪的 π 策略使用载荷约束。 Both adjust generated actions. UMI-on-Air uses tracking cost whereas the body-mounted gripper policy uses payload constraints.
+- [语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla) · **方法对照 / Method comparison**. 机腹夹爪可用飞行器运动把夹爪送到目标；带关节臂的策略还要分配机体与手臂动作。三种工作的输出自由度与实机证据不同。 Body-mounted grippers rely on base motion for reach. With an articulated arm, the policy can allocate motion to the joints as well. Compare output dimensions and hardware evidence.
+  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+  - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
+  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+- [物理约束引导的生成策略 / Physics-guided generative policies](#m-physics) · **组合使用 / Used together**. π, But Make It Fly 将载荷约束加入动作采样，影响的是抓起物体时给飞控的动作，而语言条件与机腹夹爪接口仍由同一策略使用。 In π, But Make It Fly, payload-aware sampling shapes the actions passed to flight control while the same policy uses language and a body-mounted gripper interface.
+  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+- [指令驱动的目标接近与停止 / Instruction-conditioned aerial approach and stopping](#m-vla-flight) · **方法对照 / Method comparison**. 飞到目标附近与夹爪在正确时刻闭合需要不同的输出。对照两篇工作的实飞结果时，可查清实际进入飞行闭环的是哪项动作。 Arriving near an object and closing the gripper at the right instant require different outputs. Compare which decisions actually reached the physical flight loop.
+  - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
+  - 2026 · [AeroVLA+：双视角飞行策略的机载推理与实地检验 / AeroVLA+: A Minimalist End-to-End Vision-Language-Action Framework for UAV Navigation with Onboard Deployment](#p-aerovlaplusxu26)
 
-[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-physics) · [返回目录 / Families](#families)
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vla-gripper) · [返回目录 / Families](#families)
 
-<a id="m-task-program"></a>
+<a id="m-vla-flight"></a>
 
-### 场景图分解与程序式任务执行 / Scene-graph decomposition and programmatic execution
+### 指令驱动的目标接近与停止 / Instruction-conditioned aerial approach and stopping
 
-把语言任务拆为局部作业。可从场景图选择地点与技能，也可生成探查程序并根据执行反馈修改。
+用机载或俯视图像、目标指令及历史预测下一段位移、航点或停止动作。有的策略在目标含糊时先发问。
 
-Decompose language tasks into local interactions using scene graphs, or generate probing programs and revise them from execution feedback.
+Images, language goals and history condition the next displacement, waypoint or stop signal. Dialogue policies can request clarification before moving.
 
 **比较时关注 / What to compare**
 
-比较环境地图的来源、失败后的反馈时机，以及真机测试覆盖了哪些子任务。
+核对停止触发后的动作、到达容差和人工确认。下降到目标上方悬停、落地与接触物体是不同的任务终点。
 
-Check the source of the map, timing of failure feedback and subtasks tested on hardware.
+Check the stop action, arrival tolerance and human supervision. A hover above a target, touchdown and object contact are distinct endpoints.
 
 **代表工作 / Representative studies**
 
-- 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-- 2026 · [Fly-by-Code 空中操作的主动查看与物理探测 / Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#p-flybycode)
+- 2026 · [AeroVLA：利用前视与下视图像控制目标接近及停止 / AeroVLA: A Vision-Language-Action Model for UAV Navigation via Minimalist End-to-End Control](#p-aerovlaxu26)
+- 2026 · [AeroVLA+：双视角飞行策略的机载推理与实地检验 / AeroVLA+: A Minimalist End-to-End Vision-Language-Action Framework for UAV Navigation with Onboard Deployment](#p-aerovlaplusxu26)
+- 2026 · [HUGE-Bench：低空巡检、测绘和目标接近的高层指令评测 / HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#p-huge2026)
+- 2026 · [AerialVLA：根据导航进度主动发问的无人机对话导航 / AerialVLA: A Vision-Language-Action Model for Aerial Navigation with Online Dialogue](#p-aerialdialogue26)
 
 **关联方法 / Related methods**
 
-- [语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla) — 场景图可以先选作业点，然后局部语言策略在该点连续控制机体和关节。 A scene graph can select a worksite, where a local language-conditioned policy issues continuous base and arm actions.
+- [面向主动观察的机体与云台联合动作 / Joint vehicle and gimbal actions for active viewing](#m-vla-view) · **方法对照 / Method comparison**. 到达策略输出机体位移与停止信号；主动观察或构图还需要控制相机朝向，同一飞行位置可以产生不同的作业结果。 Arrival policies predict vehicle motion and stopping. Observation and framing also depend on camera orientation at that position.
+  - 2026 · [AeroVLA：利用前视与下视图像控制目标接近及停止 / AeroVLA: A Vision-Language-Action Model for UAV Navigation via Minimalist End-to-End Control](#p-aerovlaxu26)
+  - 2026 · [ActiveFly-Bench：为回答问题而规划观察视角及机体与云台动作 / ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](#p-activefly26)
+  - 2026 · [UAV-CinePilot：用指令驱动飞行与云台协同完成航拍构图 / UAV-CinePilot: Can Embodied Foundation Models Master Autonomous Aerial Cinematography?](#p-cinepilot26)
+- [空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · **组合使用 / Used together**. HUGE-Bench 的目标接近、道路和建筑巡检采用不同终点与过程指标。读策略结果时可沿此边查看每个指标实际测了什么。 HUGE-Bench evaluates target approach, road and building inspection using task-specific stages and endpoints.
+  - 2026 · [HUGE-Bench：低空巡检、测绘和目标接近的高层指令评测 / HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#p-huge2026)
+- [飞行夹爪的视觉语言动作预测 / Vision–language action prediction for flying grippers](#m-vla-gripper) · **方法对照 / Method comparison**. 飞到目标附近与夹爪在正确时刻闭合需要不同的输出。对照两篇工作的实飞结果时，可查清实际进入飞行闭环的是哪项动作。 Arriving near an object and closing the gripper at the right instant require different outputs. Compare which decisions actually reached the physical flight loop.
+  - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
+  - 2026 · [AeroVLA+：双视角飞行策略的机载推理与实地检验 / AeroVLA+: A Minimalist End-to-End Vision-Language-Action Framework for UAV Navigation with Onboard Deployment](#p-aerovlaplusxu26)
 
-[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-task-program) · [返回目录 / Families](#families)
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vla-flight) · [返回目录 / Families](#families)
+
+<a id="m-vla-view"></a>
+
+### 面向主动观察的机体与云台联合动作 / Joint vehicle and gimbal actions for active viewing
+
+由问题、观测指令或构图要求生成机体和相机的动作序列，下一帧观测再进入策略。
+
+A question, observation instruction or framing request determines vehicle and camera actions, with subsequent views fed back to the policy.
+
+**比较时关注 / What to compare**
+
+检查是否分别控制云台和机体，以及任务以获取问题所需信息、满足画面构图还是到达位置计分。
+
+Check independent gimbal and vehicle control, and whether evaluation measures information acquisition, framing or arrival.
+
+**代表工作 / Representative studies**
+
+- 2026 · [ActiveFly-Bench：为回答问题而规划观察视角及机体与云台动作 / ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](#p-activefly26)
+- 2026 · [UAV-CinePilot：用指令驱动飞行与云台协同完成航拍构图 / UAV-CinePilot: Can Embodied Foundation Models Master Autonomous Aerial Cinematography?](#p-cinepilot26)
+
+**关联方法 / Related methods**
+
+- [指令驱动的目标接近与停止 / Instruction-conditioned aerial approach and stopping](#m-vla-flight) · **方法对照 / Method comparison**. 到达策略输出机体位移与停止信号；主动观察或构图还需要控制相机朝向，同一飞行位置可以产生不同的作业结果。 Arrival policies predict vehicle motion and stopping. Observation and framing also depend on camera orientation at that position.
+  - 2026 · [AeroVLA：利用前视与下视图像控制目标接近及停止 / AeroVLA: A Vision-Language-Action Model for UAV Navigation via Minimalist End-to-End Control](#p-aerovlaxu26)
+  - 2026 · [ActiveFly-Bench：为回答问题而规划观察视角及机体与云台动作 / ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](#p-activefly26)
+  - 2026 · [UAV-CinePilot：用指令驱动飞行与云台协同完成航拍构图 / UAV-CinePilot: Can Embodied Foundation Models Master Autonomous Aerial Cinematography?](#p-cinepilot26)
+- [空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · **组合使用 / Used together**. UAV-CinePilot 同时给出机体和云台的动作，并分别检查运镜达成、主体在画和指定构图。 UAV-CinePilot pairs vehicle-and-gimbal controls with separate measures of camera motion, subject retention and requested framing.
+  - 2026 · [UAV-CinePilot：用指令驱动飞行与云台协同完成航拍构图 / UAV-CinePilot: Can Embodied Foundation Models Master Autonomous Aerial Cinematography?](#p-cinepilot26)
+- [主动变换视角与可行抓取筛选 / Active viewpoints and feasible-grasp selection](#m-active) · **方法对照 / Method comparison**. ActiveFly 为回答问题获取视角，AeroGrab 为露出可抓部位改变视角。两者都主动移动相机，选择下一次观察的依据不同。 ActiveFly seeks views that support an answer. AeroGrab seeks views that expose a reachable grasp site. Their criteria for moving the camera differ.
+  - 2026 · [ActiveFly-Bench：为回答问题而规划观察视角及机体与云台动作 / ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](#p-activefly26)
+  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vla-view) · [返回目录 / Families](#families)
+
+<a id="m-vla-evaluation"></a>
+
+### 空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs
+
+在带图像和语言的空中任务上运行策略，记录其输出层级，并用任务阶段或执行结果检验飞行、操作与指令完成情况。
+
+Evaluate policies on visual, language-conditioned aerial tasks. Record their action interface and score stages of flight, manipulation or instruction fulfillment.
+
+**比较时关注 / What to compare**
+
+先问基准提供了哪些机型，再查实测 VLA 用了哪种构型和动作接口。整套仿真数据与实机个案须分别解读。
+
+Distinguish supported embodiments from those used in reported VLA experiments, and simulated suites from individual hardware checks.
+
+**代表工作 / Representative studies**
+
+- 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
+- 2026 · [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
+- 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+- 2026 · [HUGE-Bench：低空巡检、测绘和目标接近的高层指令评测 / HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#p-huge2026)
+- 2026 · [UAV-CinePilot：用指令驱动飞行与云台协同完成航拍构图 / UAV-CinePilot: Can Embodied Foundation Models Master Autonomous Aerial Cinematography?](#p-cinepilot26)
+
+**关联方法 / Related methods**
+
+- [语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla) · **组合使用 / Used together**. AIR-VLA+ 在 AIR-VLA 任务上检验级联动作解码。基准给出比较所用的指令与场景，模型定义怎样分配机臂动作。 AIR-VLA+ tests its cascaded action decoder on AIR-VLA. The benchmark defines instructions and scenarios, while the decoder specifies how actions are allocated.
+  - 2026 · [AIR-VLA+：用级联动作解码器与非对称混合专家协调飞行和机械臂操作 / AIR-VLA+: Decoupling Movement and Manipulation via Cascaded Dual-Action Decoders with Asymmetric MoE for Aerial Robots](#p-airvlaplus)
+  - 2026 · [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
+- [指令驱动的目标接近与停止 / Instruction-conditioned aerial approach and stopping](#m-vla-flight) · **组合使用 / Used together**. HUGE-Bench 的目标接近、道路和建筑巡检采用不同终点与过程指标。读策略结果时可沿此边查看每个指标实际测了什么。 HUGE-Bench evaluates target approach, road and building inspection using task-specific stages and endpoints.
+  - 2026 · [HUGE-Bench：低空巡检、测绘和目标接近的高层指令评测 / HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#p-huge2026)
+- [面向主动观察的机体与云台联合动作 / Joint vehicle and gimbal actions for active viewing](#m-vla-view) · **组合使用 / Used together**. UAV-CinePilot 同时给出机体和云台的动作，并分别检查运镜达成、主体在画和指定构图。 UAV-CinePilot pairs vehicle-and-gimbal controls with separate measures of camera motion, subject retention and requested framing.
+  - 2026 · [UAV-CinePilot：用指令驱动飞行与云台协同完成航拍构图 / UAV-CinePilot: Can Embodied Foundation Models Master Autonomous Aerial Cinematography?](#p-cinepilot26)
+- [脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) · **组合使用 / Used together**. AeroManip-VLA 将强化学习子技能与任务规则合成的示范用于策略评测，轨迹上的事件还能把失败定位到具体阶段。 AeroManip-VLA evaluates policies using demonstrations generated from RL skills and task rules, with events that localize failures to task stages.
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+- [本体、控制与策略的因子化评测 / Factorized embodiment, controller and policy evaluation](#m-modular) · **组合使用 / Used together**. AM-Bench 在可切换本体、控制器和动作接口的仿真中评测包括 π₀ 系列在内的策略，以配对设置分辨系统差异。 AM-Bench tests policies including the π₀ family in a modular simulator with matched embodiment, controller and action-interface conditions.
+  - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
+- [语言任务分层与阶段事件评测 / Language-task suites and stage-event metrics](#m-task-metrics) · **组合使用 / Used together**. 导航的终点、操作任务的阶段完成和带语言的综合评分对应不同评测量；这些基准给出了各自的指标定义。 Navigation endpoints, manipulation-stage completion and composite language-task scores quantify different outcomes. Each benchmark defines its own metrics.
+  - 2026 · [HUGE-Bench：低空巡检、测绘和目标接近的高层指令评测 / HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#p-huge2026)
+  - 2026 · [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vla-evaluation) · [返回目录 / Families](#families)
 
 <a id="f-evaluation"></a>
 
@@ -1176,8 +1603,14 @@ Record base support, reference motion, timing and localization when comparing tr
 
 **关联方法 / Related methods**
 
-- [机械配平与外部支撑 / Mechanical balancing and external support](#m-support) — AirCrab 的单轮支撑与悬空对照在相同工具任务下揭示了基座支撑条件的影响。 AirCrab compares wheel support and flight on the same tool task to expose the effect of base support.
-- [本体、控制与策略的因子化评测 / Factorized embodiment, controller and policy evaluation](#m-modular) — 仿真可独立替换控制器与本体；台架与实飞协议提供检查这些物理差异的独立测量。 Simulation can vary controllers and embodiments independently. Bench and flight protocols measure selected differences on hardware.
+- [机械配平与外部支撑 / Mechanical balancing and external support](#m-support) · **组合使用 / Used together**. AirCrab 的单轮支撑与悬空对照在相同工具任务下揭示了基座支撑条件的影响。 AirCrab compares wheel support and flight on the same tool task to expose the effect of base support.
+  - 2024 · [AirCrab 单轮支撑与悬空时的机械臂跟踪对照 / AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel](#p-aircrab24)
+- [本体、控制与策略的因子化评测 / Factorized embodiment, controller and policy evaluation](#m-modular) · **方法对照 / Method comparison**. 仿真可独立替换控制器与本体；台架与实飞协议提供检查这些物理差异的独立测量。 Simulation can vary controllers and embodiments independently. Bench and flight protocols measure selected differences on hardware.
+  - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
+  - 2020 · [空中操作的台架与实飞评测协议 / Benchmarks for Aerial Manipulation](#p-benchmark20)
+- [语言任务分层与阶段事件评测 / Language-task suites and stage-event metrics](#m-task-metrics) · **方法对照 / Method comparison**. 台架和实飞协议测量位置与接触表现，语言任务基准按指令类别报告作业结果。两种测量的分母和任务终点不同。 Hardware protocols measure position and interaction performance, while language-task suites grade instructed outcomes. Their denominators and endpoints differ.
+  - 2020 · [空中操作的台架与实飞评测协议 / Benchmarks for Aerial Manipulation](#p-benchmark20)
+  - 2026 · [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-bench-hardware) · [返回目录 / Families](#families)
 
@@ -1201,7 +1634,13 @@ Differentiate the four aerial platforms from the idealized tool reference and ha
 
 **关联方法 / Related methods**
 
-- [台架与实飞分项评测 / Bench-to-flight measurement protocols](#m-bench-hardware) — 仿真可独立替换控制器与本体；台架与实飞协议提供检查这些物理差异的独立测量。 Simulation can vary controllers and embodiments independently. Bench and flight protocols measure selected differences on hardware.
+- [台架与实飞分项评测 / Bench-to-flight measurement protocols](#m-bench-hardware) · **方法对照 / Method comparison**. 仿真可独立替换控制器与本体；台架与实飞协议提供检查这些物理差异的独立测量。 Simulation can vary controllers and embodiments independently. Bench and flight protocols measure selected differences on hardware.
+  - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
+  - 2020 · [空中操作的台架与实飞评测协议 / Benchmarks for Aerial Manipulation](#p-benchmark20)
+- [脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) · **组合使用 / Used together**. AM-Bench 在可独立配置机体与控制器的任务中提供脚本专家，能把数据生成条件与待评估策略的配置对应起来。 AM-Bench supplies scripted experts on tasks with configurable platforms and controllers, allowing demonstration conditions to be paired with policy tests.
+  - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
+- [空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · **组合使用 / Used together**. AM-Bench 在可切换本体、控制器和动作接口的仿真中评测包括 π₀ 系列在内的策略，以配对设置分辨系统差异。 AM-Bench tests policies including the π₀ family in a modular simulator with matched embodiment, controller and action-interface conditions.
+  - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-modular) · [返回目录 / Families](#families)
 
@@ -1226,8 +1665,18 @@ Check which embodiments generated demonstrations and which tasks trained and eva
 
 **关联方法 / Related methods**
 
-- [特权教师与视觉学生蒸馏 / Privileged teachers and visual student policies](#m-teacher) — 策略蒸馏传递的是教师行为；专家轨迹生成管线还能产生带阶段标签、供多种下游策略复用的数据。 Distillation transfers teacher behavior, while expert-data pipelines can also export labeled trajectories for different downstream policies.
-- [语言任务分层与阶段事件评测 / Language-task suites and stage-event metrics](#m-task-metrics) — AeroManip-VLA 生成专家示范时记录事件，后续可用同一事件定义定位策略失败环节。 AeroManip-VLA logs events during expert data generation and reuses event definitions to locate policy failures.
+- [特权教师与视觉学生蒸馏 / Privileged teachers and visual student policies](#m-teacher) · **方法对照 / Method comparison**. 策略蒸馏传递的是教师行为；专家轨迹生成管线还能产生带阶段标签、供多种下游策略复用的数据。 Distillation transfers teacher behavior, while expert-data pipelines can also export labeled trajectories for different downstream policies.
+  - 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+- [语言任务分层与阶段事件评测 / Language-task suites and stage-event metrics](#m-task-metrics) · **组合使用 / Used together**. AeroManip-VLA 生成专家示范时记录事件，后续可用同一事件定义定位策略失败环节。 AeroManip-VLA logs events during expert data generation and reuses event definitions to locate policy failures.
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+- [本体、控制与策略的因子化评测 / Factorized embodiment, controller and policy evaluation](#m-modular) · **组合使用 / Used together**. AM-Bench 在可独立配置机体与控制器的任务中提供脚本专家，能把数据生成条件与待评估策略的配置对应起来。 AM-Bench supplies scripted experts on tasks with configurable platforms and controllers, allowing demonstration conditions to be paired with policy tests.
+  - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
+- [空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · **组合使用 / Used together**. AeroManip-VLA 将强化学习子技能与任务规则合成的示范用于策略评测，轨迹上的事件还能把失败定位到具体阶段。 AeroManip-VLA evaluates policies using demonstrations generated from RL skills and task rules, with events that localize failures to task stages.
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+- [场景图分解、技能调用与程序执行 / Scene graphs, skill calls and programmatic execution](#m-task-program) · **方法对照 / Method comparison**. 语言模型在执行时调用离散技能，专家数据生成器也可编排技能，但后者的直接产物是供另一策略学习的轨迹。 A language model can call skills during execution. An expert generator also composes skills, but its immediate output is training trajectories for another policy.
+  - 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-expert) · [返回目录 / Families](#families)
 
@@ -1253,7 +1702,15 @@ Composite scores, stage success and end-to-end success use different denominator
 
 **关联方法 / Related methods**
 
-- [脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) — AeroManip-VLA 生成专家示范时记录事件，后续可用同一事件定义定位策略失败环节。 AeroManip-VLA logs events during expert data generation and reuses event definitions to locate policy failures.
+- [脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) · **组合使用 / Used together**. AeroManip-VLA 生成专家示范时记录事件，后续可用同一事件定义定位策略失败环节。 AeroManip-VLA logs events during expert data generation and reuses event definitions to locate policy failures.
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+- [台架与实飞分项评测 / Bench-to-flight measurement protocols](#m-bench-hardware) · **方法对照 / Method comparison**. 台架和实飞协议测量位置与接触表现，语言任务基准按指令类别报告作业结果。两种测量的分母和任务终点不同。 Hardware protocols measure position and interaction performance, while language-task suites grade instructed outcomes. Their denominators and endpoints differ.
+  - 2020 · [空中操作的台架与实飞评测协议 / Benchmarks for Aerial Manipulation](#p-benchmark20)
+  - 2026 · [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
+- [空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · **组合使用 / Used together**. 导航的终点、操作任务的阶段完成和带语言的综合评分对应不同评测量；这些基准给出了各自的指标定义。 Navigation endpoints, manipulation-stage completion and composite language-task scores quantify different outcomes. Each benchmark defines its own metrics.
+  - 2026 · [HUGE-Bench：低空巡检、测绘和目标接近的高层指令评测 / HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#p-huge2026)
+  - 2026 · [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-task-metrics) · [返回目录 / Families](#families)
 
@@ -1284,6 +1741,26 @@ A hybrid of image-based and position-based visual servoing maintains visibility 
 The authors evaluated grasps of stationary and moving ground targets on hardware.
 
 [图像与位姿视觉伺服 / Image- and pose-based visual servoing](#m-servo) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-carvajal2026hybrid)
+
+<a id="p-activefly26"></a>
+
+### 2026 · ActiveFly-Bench：为回答问题而规划观察视角及机体与云台动作 / ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception
+
+Weichen Zhang et al. · arXiv:2607.10180 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2607.10180>)
+
+**方法 / Method**
+
+视觉语言模型根据问题与初始画面生成观察计划，VLA 根据计划、当前图像和机体状态输出细粒度机体与云台动作，再用取得的观测序列作答。
+
+A VLM plans an observation from a question and initial image. A VLA uses the plan, current view and UAV state to control the aircraft and gimbal, then the accumulated views support the answer.
+
+**实验证据 / Evidence** · 仿真与真机 / Simulation and hardware
+
+基准同时收录仿真与室内外实采轨迹，并分别评估问答、观察行为规划和细粒度控制。作者还在地面计算与飞行器协作的真机系统上部署了 ActiveFly。
+
+Simulation and real indoor/outdoor trajectories support separate evaluations of answering, observation planning and motion control. The authors also deployed ActiveFly on a physical UAV with ground–air collaborative computation.
+
+[面向主动观察的机体与云台联合动作 / Joint vehicle and gimbal actions for active viewing](#m-vla-view) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-activefly26)
 
 <a id="p-zhanwild"></a>
 
@@ -1345,6 +1822,66 @@ Simulations varied support geometry and pose error, and 26 physical perching tri
 
 [触觉成像与离散接触检测 / Optical tactile sensing and discrete contact detection](#m-tactile) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-tactileperch26)
 
+<a id="p-aerialdialogue26"></a>
+
+### 2026 · AerialVLA：根据导航进度主动发问的无人机对话导航 / AerialVLA: A Vision-Language-Action Model for Aerial Navigation with Online Dialogue
+
+Jinyu Chen, Hongyu Li, Zongheng Tang, Xiaoduo Li, Wenjun Wu, Si Liu · AAAI 2026 · 会议 / Conference · [原文 / Primary source](<https://ojs.aaai.org/index.php/AAAI/article/view/38878>)
+
+**方法 / Method**
+
+融合带地理位置的历史俯视观测与对话，根据估计的任务进度决定继续移动或发问，导航动作预测三维航点增量。
+
+A georegistered history of overhead observations and dialogue informs progress estimation, which alternates between querying and predicting three-dimensional waypoint increments.
+
+**实验证据 / Evidence** · 仿真 / Simulation
+
+UNOD 导航评测以语言模型扮演回答询问的指挥员，成功条件是停止在目标邻域。该方法提供在线澄清指令的对照，任务终点为航迹终点。
+
+In the UNOD navigation protocol, a language model plays the commander who answers queries, and success is stopping near the destination. The study provides a dialogue and trajectory-endpoint comparison.
+
+[指令驱动的目标接近与停止 / Instruction-conditioned aerial approach and stopping](#m-vla-flight) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aerialdialogue26)
+
+<a id="p-aermaniplace26"></a>
+
+### 2026 · AERMANI-PLACE：由图像标记生成空中放置点 / AERMANI-PLACE: Language Guided Object Placement with Aerial Manipulators
+
+Sarthak Mishra, Ritama Sanyal, Rishabh Dev Yadav, Wei Pan, Spandan Roy · arXiv:2606.14531 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2606.14531>)
+
+**方法 / Method**
+
+图像编辑模型按语言指令在场景图上标出放置位置。系统用深度将标记转换为三维坐标，在局部检查碰撞后规划下降和释放动作。输出为释放点，末端朝向没有单独预测。
+
+An image editor marks the instructed placement location. Depth lifts the marker to metric coordinates, local collision checks refine it, and a top-down approach releases the object. The model specifies a release point rather than a full tool orientation.
+
+**实验证据 / Evidence** · 真机实验 / Hardware
+
+100 个室内任务评估放置点预测，作者报告成功率 87%。四自由度臂四旋翼在 25 次实体放置中完成 18 次；两组实验的分母和评价阶段不同。
+
+The authors report 87% placement success on a 100-task indoor test set. A quadrotor with a four-DoF arm completed 18 of 25 physical placements. The two figures refer to separate evaluations.
+
+[从语言目标图像恢复三维放置位置 / Grounding language-conditioned goal images for placement](#m-vlm-placement) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aermaniplace26)
+
+<a id="p-aermanivlm26"></a>
+
+### 2026 · AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models
+
+Sarthak Mishra, Rishabh Dev Yadav, Avirup Das, Saksham Gupta, Wei Pan, Spandan Roy · IEEE/RSJ IROS 2026 · 会议 / Conference · [原文 / Primary source](<https://arxiv.org/abs/2511.01472>)
+
+**方法 / Method**
+
+预训练 VLM 读取机载画面、语言指令、执行历史和技能清单，每轮选一个离散技能。分割和深度估计给出抓取或放置位置，再由底层控制器执行。
+
+A pretrained VLM uses onboard imagery, instructions, execution history and a skill list to choose one discrete skill per cycle. Segmentation and depth supply grasp or placement locations to the controllers that execute the skill.
+
+**实验证据 / Evidence** · 仿真与真机 / Simulation and hardware
+
+作者在仿真和室内真机上验证多步取放，展示从搜索紫色杯子一直到放上木桌的过程。被评估的是视觉语言模型指导的技能调用，飞行和机械臂的连续动作由预定义技能实现。
+
+Simulation and indoor hardware tests cover multistep pick-and-place, including searching for a purple cup and placing it on a wooden table. The evaluated model selects skills. Their implementations provide continuous flight and manipulation commands.
+
+[目标分割与操作部位定位 / Segmentation and interaction-site localization](#m-site) · [场景图分解、技能调用与程序执行 / Scene graphs, skill calls and programmatic execution](#m-task-program) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aermanivlm26)
+
 <a id="p-singh2026aerograb"></a>
 
 ### 2026 · 面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments
@@ -1383,7 +1920,67 @@ Parallel physics simulation combines RL skills with expert rules, then filters t
 
 Data generation covers an underslung gripper and a front-mounted articulated arm. Reported policy comparisons focus on grocery pick-and-place.
 
-[脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) · [语言任务分层与阶段事件评测 / Language-task suites and stage-event metrics](#m-task-metrics) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aeromanipvla)
+[空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · [脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) · [语言任务分层与阶段事件评测 / Language-task suites and stage-event metrics](#m-task-metrics) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aeromanipvla)
+
+<a id="p-aeroplaceflow26"></a>
+
+### 2026 · AeroPlace-Flow：由语言描述的放置终态恢复三维物体轨迹 / AeroPlace-Flow: Language-Grounded Object Placement for Aerial Manipulators via Visual Foresight and Object Flow
+
+Sarthak Mishra, Rishabh Dev Yadav, Naveen Nair, Wei Pan, Spandan Roy · IEEE/RSJ IROS 2026 · 会议 / Conference · [原文 / Primary source](<https://arxiv.org/abs/2603.07744>)
+
+**方法 / Method**
+
+根据语言与 RGB-D 观测生成放置后的目标图像，恢复物体接触区域和三维几何，再优化持物轨迹以避开障碍。控制器协调机体和关节，跟踪由物体轨迹得到的末端参考。
+
+A language instruction and RGB-D views condition an edited goal image. The system recovers contact geometry, optimizes a collision-aware trajectory for the held object, and tracks the derived tool references through coordinated base and joint motion.
+
+**实验证据 / Evidence** · 仿真与真机 / Simulation and hardware
+
+四旋翼搭载三自由度臂，在动捕室内对已抓稳的物体做放置实验；20 次中 15 次落在 5 厘米容差内。该数字衡量从持物状态开始的放置，不包含寻找并抓起物体。
+
+A quadrotor with a three-DoF arm placed an already grasped object in a motion-capture lab. Fifteen of twenty attempts finished within 5 cm. The measured task starts with a held object and excludes initial search and grasp.
+
+[从语言目标图像恢复三维放置位置 / Grounding language-conditioned goal images for placement](#m-vlm-placement) · [机臂联合轨迹优化与避碰 / Whole-body trajectory optimization and collision avoidance](#m-trajectory) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aeroplaceflow26)
+
+<a id="p-aerovlaplusxu26"></a>
+
+### 2026 · AeroVLA+：双视角飞行策略的机载推理与实地检验 / AeroVLA+: A Minimalist End-to-End Vision-Language-Action Framework for UAV Navigation with Onboard Deployment
+
+Peng Xu, Chengcheng Wang, Linbo Wang, Xiaoheng Deng, Shaohua Wan · arXiv:2612.03001 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2612.03001>)
+
+**方法 / Method**
+
+沿用 AeroVLA 的双视角、粗方位提示与飞行／停止接口，比较提示粒度与描述扰动，并把量化后的策略部署到 Jetson Orin NX。
+
+Building on AeroVLA’s dual views, coarse bearing hints and motion/stop interface, this work tests prompt perturbations and deploys a quantized policy on a Jetson Orin NX.
+
+**实验证据 / Evidence** · 仿真与真机 / Simulation and hardware
+
+预先记录目标 GNSS 坐标，动作由操作员确认。两个实地环境共 16 次试飞，9 次在目标水平距离 5 米内由模型发起停止并悬停；该指标衡量目标接近。
+
+Target coordinates were registered before flight and actions required operator confirmation. In 9 of 16 field trials, the policy issued a stop within 5 m horizontally and the aircraft hovered. This measures approach and stopping.
+
+[指令驱动的目标接近与停止 / Instruction-conditioned aerial approach and stopping](#m-vla-flight) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aerovlaplusxu26)
+
+<a id="p-aerovlaxu26"></a>
+
+### 2026 · AeroVLA：利用前视与下视图像控制目标接近及停止 / AeroVLA: A Vision-Language-Action Model for UAV Navigation via Minimalist End-to-End Control
+
+Peng Xu, Zhengnan Deng, Jiayan Deng, Zonghua Gu, Shaohua Wan · ECCV 2026 · 会议 / Conference · [原文 / Primary source](<https://xupeng23.github.io/AeroVLA/>)
+
+**方法 / Method**
+
+将前视、下视图像拼接，结合目标描述与粗方向提示，自回归输出前进、高度和偏航增量，并预测降落触发信号。早期预印本名为 AerialVLA。
+
+A front/down image mosaic, target description and coarse bearing cue condition autoregressive predictions of forward, vertical and yaw increments plus a landing trigger. The preprint used the name AerialVLA.
+
+**实验证据 / Evidence** · 仿真 / Simulation
+
+原论文在 TravelUAV 已见与未见场景进行仿真比较，动作接口指向飞行器。项目页的连续控制演示也在仿真中运行。
+
+The original work compares policies in seen and unseen TravelUAV environments. Its actions command the aircraft, and the continuous-control demonstration also runs in simulation.
+
+[指令驱动的目标接近与停止 / Instruction-conditioned aerial approach and stopping](#m-vla-flight) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aerovlaxu26)
 
 <a id="p-q3-liang-2026"></a>
 
@@ -1443,7 +2040,7 @@ ICML 论文报告 3,000 条仿真示范，评测覆盖机体运动、操作和�
 
 The ICML paper reports 3,000 simulated demonstrations and evaluations of vehicle motion, manipulation and high-level planning.
 
-[语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla) · [语言任务分层与阶段事件评测 / Language-task suites and stage-event metrics](#m-task-metrics) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-airvla)
+[语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla) · [空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · [语言任务分层与阶段事件评测 / Language-task suites and stage-event metrics](#m-task-metrics) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-airvla)
 
 <a id="p-ambench"></a>
 
@@ -1463,7 +2060,7 @@ Matched tasks vary embodiment, action interface, low-level controller and policy
 
 The main comparisons across four aerial platforms and 12 tasks are simulated. Hardware validates selected physical effects and one learning pipeline.
 
-[本体、控制与策略的因子化评测 / Factorized embodiment, controller and policy evaluation](#m-modular) · [脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-ambench)
+[空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · [本体、控制与策略的因子化评测 / Factorized embodiment, controller and policy evaluation](#m-modular) · [脚本与强化学习专家合成示范 / Scripted and RL experts for synthetic demonstrations](#m-expert) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-ambench)
 
 <a id="p-se3"></a>
 
@@ -1525,6 +2122,26 @@ Simulation and physical writing trials used a rigid one-joint arm on vertical an
 
 [未建模耦合与扰动估计 / Unmodeled coupling and disturbance estimation](#m-residual) · [全身模型预测跟踪 / Whole-body model predictive tracking](#m-predictive) · [方向力控制与力位混合控制 / Directional force and hybrid force–motion control](#m-force) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-incmpc)
 
+<a id="p-dronevla26"></a>
+
+### 2026 · DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation
+
+Fawad Mehboob, MoniJesu Wonders James, Amir Atef Habel, Jeffrin Sam, Miguel Altamirano Cabrera, Dzmitry Tsetserukou · HRI Companion 2026, 1135–1139 · 会议 / Conference · [原文 / Primary source](<https://doi.org/10.1145/3776734.3794572>)
+
+**方法 / Method**
+
+机载 RGB 图像和目标指令输入轻量策略，由它预测机腹单自由度夹爪的开或闭。空间定位、接近航迹及面向人的运动另由感知与规划控制模块处理。
+
+A lightweight policy reads an onboard RGB frame and target instruction and predicts an open or close command for a belly-mounted one-DoF gripper. Separate perception, planning and control modules handle positioning and approach.
+
+**实验证据 / Evidence** · 仿真与真机 / Simulation and hardware
+
+Unity 中的 10 次测试均预测对夹爪开闭。真实飞行评估了定位与导航；作者明确夹爪 VLA 未接入实机飞控闭环，此处没有实飞抓取或人机递交成功率。
+
+The binary command was correct in ten Unity checks. Physical trials assessed localization and navigation. The authors state that the gripper VLA was outside the real flight loop, so no closed-loop physical grasp or handover rate was measured.
+
+[飞行夹爪的视觉语言动作预测 / Vision–language action prediction for flying grippers](#m-vla-gripper) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-dronevla26)
+
 <a id="p-q3-simonyan-2026"></a>
 
 ### 2026 · 面向变化载荷的快速空中操作 / Fast Aerial Manipulation of a Varying Payload
@@ -1563,7 +2180,7 @@ A coding agent generates a task program and separate simulated viewing or probin
 
 Paired feedback comparisons span six simulated tasks. Revised programs also execute multistage interactions on hardware.
 
-[场景图分解与程序式任务执行 / Scene-graph decomposition and programmatic execution](#m-task-program) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-flybycode)
+[场景图分解、技能调用与程序执行 / Scene graphs, skill calls and programmatic execution](#m-task-program) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-flybycode)
 
 <a id="p-flyaware"></a>
 
@@ -1603,7 +2220,7 @@ A scene graph grounds local interactions. A multiview π₀.₅ predicts base, a
 
 The system completed 21/50 simulated multi-site missions and 2/5 physical bottle-to-watering trials using a registered map.
 
-[语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla) · [场景图分解与程序式任务执行 / Scene-graph decomposition and programmatic execution](#m-task-program) · [语言任务分层与阶段事件评测 / Language-task suites and stage-event metrics](#m-task-metrics) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-wholebodyvla2026)
+[场景图分解、技能调用与程序执行 / Scene graphs, skill calls and programmatic execution](#m-task-program) · [语言条件的机身与手臂动作解码 / Language-conditioned base and arm action decoding](#m-vla) · [语言任务分层与阶段事件评测 / Language-task suites and stage-event metrics](#m-task-metrics) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-wholebodyvla2026)
 
 <a id="p-q3-deshmukh-2026"></a>
 
@@ -1644,6 +2261,26 @@ A single tendon-drive motor reshapes the hand-like body for palm or fingertip gr
 Grasping, perching and door-opening were demonstrated on hardware, with autonomous action-library tasks distinguished from operator-guided demonstrations.
 
 [变构机身与包络抓取 / Morphing bodies and enveloping grasps](#m-morph) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-hiarm26)
+
+<a id="p-huge2026"></a>
+
+### 2026 · HUGE-Bench：低空巡检、测绘和目标接近的高层指令评测 / HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks
+
+Jingyu Guo et al. · ECCV 2026 · 会议 / Conference · [原文 / Primary source](<https://arxiv.org/abs/2603.19822>)
+
+**方法 / Method**
+
+用真实场景配准的 3D 高斯与网格重建生成带子任务标注的飞行轨迹，对 OpenVLA、π₀、π₀.₅ 等策略分别检验目标识别、路径阶段完成与飞行避碰。
+
+Aligned Gaussian splats and meshes of real sites support subtask-labeled flights and tests of OpenVLA, π₀ and π₀.₅ on process completion, terminal accuracy and collision avoidance.
+
+**实验证据 / Evidence** · 仿真 / Simulation
+
+四个数字孪生场景、八类任务包含道路与建筑巡检。Landing 在目标上方降至指定高度并悬停。另采集的 500 条真机建筑巡检轨迹用于训练数据对照，策略统一在仿真中评测。
+
+Four digital twins and eight tasks include road and building inspection. Landing ends in a hover above the target. A training-data comparison uses 500 real inspection flights and evaluates all learned policies in simulation.
+
+[指令驱动的目标接近与停止 / Instruction-conditioned aerial approach and stopping](#m-vla-flight) · [空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-huge2026)
 
 <a id="p-rlest26"></a>
 
@@ -1704,6 +2341,26 @@ A strain-based model couples the aircraft and continuum arm, while supervisory a
 Model-perturbation simulations and prototype experiments include separate fixed-base and simultaneous vehicle–arm motion tests.
 
 [图像与位姿视觉伺服 / Image- and pose-based visual servoing](#m-servo) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-amiri2026)
+
+<a id="p-cinepilot26"></a>
+
+### 2026 · UAV-CinePilot：用指令驱动飞行与云台协同完成航拍构图 / UAV-CinePilot: Can Embodied Foundation Models Master Autonomous Aerial Cinematography?
+
+Xiangdong Li, Jianli Sun, Sibing Wei, Siyao Liu, Changtao Miao, Jian Di, Deyi Ji, Yonglin Tian · arXiv:2611.39384 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2611.39384>)
+
+**方法 / Method**
+
+把航拍指令、视觉历史和机体状态映射到六维动作块，联合预测机体三向位移与偏航、云台俯仰与相对偏航。分项度量运镜完成、主体在画和指定构图。
+
+Filming instructions, image history and vehicle state condition six-dimensional action chunks for base translation and yaw plus gimbal pitch and yaw. Metrics separate camera motion, subject retention and requested framing.
+
+**实验证据 / Evidence** · 仿真 / Simulation
+
+九种策略在十幅仿真地图共用 2,460 个闭环测试案例。即使主体仍在画面中，指定构图也可能随运动丢失；验证对象是机体与相机。
+
+Nine policies share 2,460 closed-loop test cases across ten simulated maps. Subjects can remain visible even when the requested framing is lost. The tested embodiment is an aircraft with a camera gimbal.
+
+[面向主动观察的机体与云台联合动作 / Joint vehicle and gimbal actions for active viewing](#m-vla-view) · [空中 VLA 的动作接口与任务评测 / Action interfaces and task evaluation for aerial VLAs](#m-vla-evaluation) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-cinepilot26)
 
 <a id="p-umionair"></a>
 
@@ -1803,7 +2460,7 @@ A ground-pretrained π₀ policy adds navigation training on reconstructed scene
 
 Physical tests use a body-mounted gripper. The transfer concerns a flying gripper without an independently articulated arm.
 
-[物理约束引导的生成策略 / Physics-guided generative policies](#m-physics) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-pifly)
+[物理约束引导的生成策略 / Physics-guided generative policies](#m-physics) · [飞行夹爪的视觉语言动作预测 / Vision–language action prediction for flying grippers](#m-vla-gripper) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-pifly)
 
 <a id="p-peng2025continuum"></a>
 

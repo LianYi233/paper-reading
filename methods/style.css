@@ -199,3 +199,12 @@ body.has-expanded-map { overflow: hidden; }
 @media(max-width:734px) {
   .graph-view:has(svg.mg-compact) { max-height: clamp(320px,57dvh,540px); }
 }
+.relation-legend {display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;padding:6px 13px;color:#425961;background:#fbfcfc;border-top:1px solid var(--line);font-size:11px}
+.relation-legend[hidden]{display:none}
+.relation-legend>span{display:inline-flex;align-items:center;gap:5px}
+.relation-legend i{width:19px;height:0;border-top:2px solid #7a9a8c}
+.relation-legend .combined{border-top:2px dashed #945925}
+.relation-legend .comparison{border-top:2px dotted #406a93}
+#key-aggregate{font-size:10px;color:var(--muted)}
+.relation-type{display:inline-block;font-size:12px;padding:2px 7px;border:1px solid #dcc8ae;border-radius:3px;background:#fff6eb;color:#724518}
+.relation-type.comparison{border-color:#b7cddd;background:#eef5f9;color:#355a79}

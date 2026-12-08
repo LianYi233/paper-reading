@@ -4,7 +4,7 @@
 
 | 阅读入口 / Atlas | 内容 / Scope |
 | --- | --- |
-| [领域方法图谱 / Field methods atlas](https://lianyi233.github.io/paper-reading/methods/) · [文档版 / Markdown](methods/README.md) | 按技术原理浏览机构、感知、估计、规划、控制、物理接触、遥操作、策略学习与评测。 / Browse aerial manipulation literature by method, then follow each publication to its experimental setting. |
+| [领域方法图谱 / Field methods atlas](https://lianyi233.github.io/paper-reading/methods/) · [文档版 / Markdown](methods/README.md) | 按方法浏览空中操作研究，点选关联线可查看论文依据。 / Select a method connection to see the studies behind it. [低空作业与空中操作 VLA / Aerial VLAs](https://lianyi233.github.io/paper-reading/methods/#f-aerial-vla) |
 | [科学问题图谱 / Research questions](https://lianyi233.github.io/paper-reading/) | 机臂协同、抓取技能泛化与面向抓取的无人机视觉理解。 / Explore base–arm coordination, grasp skill generalization and aerial perception for manipulation. |
 
 **核心问题 · 低空作业机械臂的机臂协同**  

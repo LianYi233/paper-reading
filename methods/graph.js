@@ -3,7 +3,7 @@
   "use strict";
 
   const ns = "http://www.w3.org/2000/svg";
-  const colors = ["#397159", "#536f96", "#875f39", "#336f83", "#78618a", "#39766b", "#8b6537", "#545f96", "#865c61"];
+  const colors = ["#397159", "#536f96", "#875f39", "#336f83", "#78618a", "#39766b", "#8b6537", "#545f96", "#865c61", "#446b71"];
   const measure = document.createElement("canvas").getContext("2d");
   const font = 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';
   const settings = {
@@ -58,10 +58,151 @@
     return "M"+x1+","+source.y+" C"+(x1+gap)+","+source.y+" "+(x2-gap)+","+target.y+" "+x2+","+target.y;
   }
 
+  const pairKey = (kind,a,b) => kind + ":" + [a,b].sort().join("|");
+  const mid = (a,b) => (a+b)/2;
+
+  // Round orthogonal routes in the clear channels beside and between cards.
+  function roundedRoute(points) {
+    const path = points.filter(([x,y],i) => !i || x!==points[i-1][0] || y!==points[i-1][1]);
+    let d = "M"+path[0].join(",");
+    for (let i=1;i<path.length-1;i++) {
+      const [x,y]=path[i], before=path[i-1], after=path[i+1];
+      const first=Math.hypot(before[0]-x,before[1]-y);
+      const last=Math.hypot(after[0]-x,after[1]-y);
+      const r=Math.min(13,first/2,last/2);
+      const enter=[x+(before[0]-x)*r/first,y+(before[1]-y)*r/first];
+      const leave=[x+(after[0]-x)*r/last,y+(after[1]-y)*r/last];
+      d+=" L"+enter.join(",")+" Q"+x+","+y+" "+leave.join(",");
+    }
+    return d+" L"+path[path.length-1].join(",");
+  }
+
+  function indexAssociations(data,methods) {
+    const pairs=new Map();
+    for (const row of data.links) {
+      const a=methods.get(row.a).family,b=methods.get(row.b).family;
+      if (a===b) continue;
+      const key=pairKey("family",a,b);
+      if (!pairs.has(key)) pairs.set(key,{a,b,kind:"family",rows:[]});
+      pairs.get(key).rows.push(row);
+    }
+    return [...pairs.values()];
+  }
+
+  // Preview up to three external methods. Prefer peers connecting several children,
+  // then different local endpoints. Selecting a child exposes its entire neighborhood.
+  function externalPreview(rows,localIDs) {
+    const peers=new Map();
+    for (const row of rows) {
+      const a=localIDs.has(row.a), b=localIDs.has(row.b);
+      if (a===b) continue;
+      const peer=a ? row.b:row.a, local=a ? row.a:row.b;
+      if (!peers.has(peer)) peers.set(peer,[]);
+      peers.get(peer).push(local);
+    }
+    const covered=new Set(), result=[];
+    while (peers.size && result.length<3) {
+      const ranked=[...peers].sort((a,b) => {
+        const fresh=ids=>ids.filter(id=>!covered.has(id)).length;
+        return fresh(b[1])-fresh(a[1]) || b[1].length-a[1].length || a[0].localeCompare(b[0]);
+      });
+      const [peer,local]=ranked[0];
+      result.push(peer);
+      for (const id of local) covered.add(id);
+      peers.delete(peer);
+    }
+    return result;
+  }
+
+  // Cards use a pair of vertical columns. Spread ports by neighbor position so
+  // separate associations remain traceable and individually selectable.
+  function associationPaths(layout, relations, focus, width, compact) {
+    const byId=new Map(layout.nodes.map(n=>[n.id,n]));
+    const side=n=>n.x<width/2 ? -1:1;
+    const pairs=relations.map(rel=>({...rel,u:byId.get(rel.a),v:byId.get(rel.b)}))
+      .filter(r=>r.u && r.v);
+    const ports=new Map();
+    function register(r,n,other) {
+      const sameSide=side(n)===side(other) && other!==focus && n!==focus;
+      const outward = sameSide ? side(n) : Math.sign(other.x-n.x);
+      const key=n.id+"|"+outward;
+      if (!ports.has(key)) ports.set(key,[]);
+      ports.get(key).push({r,n,other,outward});
+    }
+    for (const r of pairs) {register(r,r.u,r.v); register(r,r.v,r.u);}
+    for (const entries of ports.values()) {
+      entries.sort((a,b)=>a.other.y-b.other.y || a.other.id.localeCompare(b.other.id));
+      entries.forEach(({r,n,outward},i)=>{
+        const spread=Math.min(0.62*n.h,8.2*(entries.length-1));
+        const offset=entries.length>1 ? (i/(entries.length-1)-0.5)*spread : 0;
+        const port=[n.x+outward*n.w/2,n.y+offset];
+        if (n===r.u) r.start=port; else r.end=port;
+      });
+    }
+    const centerCards=layout.nodes.filter(n=>n.x===width/2);
+    const usedBridges=[],sideLanes={left:[],right:[]};
+    const calls=pairs.filter(r=>r.u!==focus && r.v!==focus);
+    // Short links get first choice of a nearby channel.
+    calls.sort((a,b)=>Math.abs(a.u.y-a.v.y)-Math.abs(b.u.y-b.v.y) || a.a.localeCompare(b.a));
+    calls.forEach((r,i)=>{
+      const [x1,y1]=r.start,[x2,y2]=r.end;
+      if (side(r.u)===side(r.v)) {
+        const lanes=side(r.u)<0?sideLanes.left:sideLanes.right;
+        const low=Math.min(y1,y2)-6,high=Math.max(y1,y2)+6;
+        let track=lanes.findIndex(busy=>busy.every(([lo,hi])=>high<lo || low>hi));
+        if (track<0) {track=lanes.length;lanes.push([]);}
+        lanes[track].push([low,high]); r.track=track;
+        return;
+      }
+      const yGoal=mid(y1,y2);
+      let bridge=yGoal, best=Infinity;
+      for (let y=10;y<layout.h-8;y+=4) {
+        if (centerCards.some(n=>Math.abs(y-n.y)<n.h/2+10)) continue;
+        const traffic=usedBridges.reduce((n,b)=>n+Math.max(0,9-Math.abs(y-b))*7,0);
+        const cost=Math.abs(y-yGoal)+traffic;
+        if (cost<best) {best=cost;bridge=y;}
+      }
+      usedBridges.push(bridge);
+      const sign=Math.sign(x2-x1), room=Math.min(29,Math.abs(x2-x1)/4);
+      const bend=compact ? Math.min(room,5+(i%3)*2) : Math.min(room,10+(i%5)*3);
+      const c1=x1+sign*bend,c2=x2-sign*bend;
+      r.d=roundedRoute([[x1,y1],[c1,y1],[c1,bridge],[c2,bridge],[c2,y2],[x2,y2]]);
+      r.badge=[mid(c1,c2),bridge];
+    });
+    for (const r of pairs) {
+      const [x1,y1]=r.start,[x2,y2]=r.end;
+      if (r.u===focus || r.v===focus) {
+        const target = r.u===focus ? r.v : r.u;
+        const childY = r.u===focus ? y2:y1;
+        if (compact) {
+          // The focus sits above a two-column list. Use a short independent
+          // channel next to the hierarchy trunk to reach the related method.
+          const s=side(target), rail=width/2+s*6;
+          const start=focus.y+focus.h/2,end=target.x-s*target.w/2;
+          r.d=roundedRoute([[rail,start],[rail,childY],[end,childY]]);
+        } else {
+          const gap=(x2-x1)*.6;
+          r.d="M"+x1+","+y1+" C"+(x1+gap)+","+y1+" "+(x2-gap)+","+y2+" "+x2+","+y2;
+        }
+      } else if (r.track!==undefined) {
+        const s=side(r.u), lanes=s<0?sideLanes.left:sideLanes.right;
+        const edge=s<0?Math.min(x1,x2):width-Math.max(x1,x2);
+        const step=Math.min(compact?4.5:7,Math.max(0,(edge-9)/lanes.length));
+        const dist=Math.min(edge-3,7+(r.track+0.5)*step);
+        const rail=s<0?edge-dist:width-edge+dist;
+        r.d=roundedRoute([[x1,y1],[rail,y1],[rail,y2],[x2,y2]]);
+        r.badge=[rail,mid(y1,y2)];
+      }
+      r.key=pairKey(r.kind,r.a,r.b);
+    }
+    return pairs;
+  }
+
   class Graph {
-    constructor(svg, onSelect) {
+    constructor(svg, onSelect, onRelation) {
       this.svg = svg;
       this.onSelect = onSelect;
+      this.onRelation = onRelation;
       this.scale = 1;
       this.widthSeen = 0;
       this.svg.classList.add("method-graph");
@@ -85,6 +226,7 @@
       this.papers = new Map(data.papers.map(p => [p.id, p]));
       this.familyMethods = new Map(data.families.map(f => [f.id, data.methods.filter(m => m.family === f.id)]));
       this.paperMethods = new Map(data.papers.map(p => [p.id, data.methods.filter(m => m.papers.includes(p.id))]));
+      this.familyPairs=indexAssociations(data,this.methods);
       this.palette = new Map(data.families.map((f,i) => [f.id,colors[i % colors.length]]));
     }
     render(data, state) {
@@ -118,7 +260,7 @@
       }
       let family = this.families.get(state.kind === "family" ? state.id : state.familyId);
       if (method && (state.kind === "method" || state.kind === "paper")) family = this.families.get(method.family);
-      let focus = root, children, ancestors = [];
+      let focus = root, children, ancestors = [], relations = [];
       if ((state.kind === "method" || state.kind === "paper") && method && family) {
         focus = methodNode(method);
         ancestors = [root,familyNode(family)];
@@ -138,12 +280,30 @@
         focus = familyNode(family);
         ancestors = [root];
         children = this.familyMethods.get(family.id).map(methodNode);
+        if (state.showLinks) {
+          const localIDs=new Set(children.map(n=>n.id));
+          for (const id of externalPreview(data.links,localIDs)) {
+            const m=this.methods.get(id), other=methodNode(m), owner=this.families.get(m.family);
+            other.relation=true;
+            other.sub=en ? owner.en : owner.zh;
+            children.push(other);
+          }
+        }
       } else {
         children = data.families.map(familyNode);
       }
-      const topology = [W,focus.kind,focus.id,children.map(c=>c.id).join(",")].join("|");
+      if (state.showLinks) {
+        if (focus.kind==="root") {
+          relations=this.familyPairs;
+        } else {
+          const visibleMethods=new Set([focus,...children].filter(n=>n.kind==="method").map(n=>n.id));
+          relations=data.links.filter(row=>visibleMethods.has(row.a)&&visibleMethods.has(row.b))
+            .map(row=>({kind:"method",a:row.a,b:row.b,rows:[row]}));
+        }
+      }
+      const topology = [W,focus.kind,focus.id,children.map(c=>c.id).join(","),state.showLinks].join("|");
       const layout = compact ? this.compactLayout(W,focus,ancestors,children) : this.wideLayout(W,focus,ancestors,children);
-      const priorFocus = this.svg.contains(document.activeElement) ? document.activeElement.closest(".mg-node") : null;
+      const priorFocus = this.svg.contains(document.activeElement) ? document.activeElement.closest(".mg-node,.mg-association") : null;
       this.svg.classList.toggle("mg-compact",compact);
       this.svg.style.setProperty("--mg-ideal-height",layout.h+"px");
       const edges = svgEl("g",{"class":"mg-edges","aria-hidden":"true"});
@@ -154,20 +314,42 @@
       }
       const nodes = svgEl("g",{"class":"mg-nodes"});
       for (const n of layout.nodes) nodes.append(this.nodeShape(n,state,focus));
-      this.svg.replaceChildren(edges,nodes);
+      const paths=associationPaths(layout,relations,focus,W,compact);
+      this.associations=new Map(paths.map(r=>[r.key,{a:r.a,b:r.b,kind:r.kind,rows:r.rows}]));
+      const associations=svgEl("g",{class:"mg-associations"});
+      const topGroups=paths.filter(r=>r.kind==="family" && r.rows.length>1 && r.badge)
+        .sort((a,b)=>b.rows.length-a.rows.length);
+      const badges=[];
+      for (const r of topGroups) {
+        const [x,y]=r.badge;
+        if (badges.length<5 && badges.every(b=>Math.hypot(b[0]-x,b[1]-y)>23)) {
+          badges.push(r.badge);
+          r.showBadge=true;
+        }
+      }
+      for(const r of paths) associations.append(this.relationShape(r,en));
+      this.svg.replaceChildren(edges,associations,nodes);
+      this.svg.classList.toggle("mg-network",paths.length>0);
+      this.svg.classList.toggle("mg-tall",!compact && layout.h>665);
+      this.svg.style.setProperty("--mg-readable-height",Math.round(layout.h * Math.min(1,size.width/W))+"px");
+      this.markRelation(state.selectedRelation || null);
+      this.highlightNeighbors(null);
       this.bounds = {w:W,h:layout.h};
       if (this.topology !== topology) this.fit();
       else this.updateView();
       this.topology = topology;
       if (priorFocus) {
-        const target = [...nodes.children].find(el=>el.dataset.kind === priorFocus.dataset.kind && el.dataset.id === priorFocus.dataset.id)
-          || nodes.querySelector(".is-selected");
+        const target = priorFocus.dataset.key
+          ? [...associations.children].find(el=>el.dataset.key===priorFocus.dataset.key)
+          : [...nodes.children].find(el=>el.dataset.kind===priorFocus.dataset.kind && el.dataset.id===priorFocus.dataset.id)
+            || nodes.querySelector(".is-selected");
         target?.focus({preventScroll:true});
       }
     }
     wideLayout(w, focus, ancestors, children) {
       const rowCount = Math.ceil(children.length/2);
-      const childW = 215;
+      const childW = this.state.showLinks ? 195 : 215;
+      const inset = this.state.showLinks ? 41 : 14;
       const firstY = ancestors.length ? 144 : 68;
       const spacing = focus.kind === "method" ? 90 : 79;
       const fanH = Math.max(2,rowCount-1)*spacing;
@@ -189,14 +371,14 @@
         const rows = left ? rowCount : children.length-rowCount;
         const row = left ? i : i-rowCount;
         const y = rows <= 1 ? middle : middle + (row-(rows-1)/2)*spacing;
-        Object.assign(node,{x:left ? 14+childW/2 : w-14-childW/2, y, w:childW, h:node.kind==="paper" ? 72 : 65});
-        edges.push({d:lineBetween(focus,node),cross:node.relation,color:node.color});
+        Object.assign(node,{x:left ? inset+childW/2 : w-inset-childW/2, y, w:childW, h:node.kind==="paper" ? 72 : 65});
+        if (!node.relation) edges.push({d:lineBetween(focus,node),color:node.color});
         nodes.push(node);
       }
       return {nodes, edges, h:firstY + fanH + (focus.kind === "method" ? 54 : 48)};
     }
     compactLayout(w, focus, ancestors, children) {
-      const half = w/2, gap=12, inset=6;
+      const half=w/2, gap=this.state.showLinks?18:12, inset=this.state.showLinks?22:6;
       const column = Math.floor(half-inset-gap);
       const nodes = [],edges = [];
       for (let i=0;i<ancestors.length;i++) {
@@ -212,11 +394,13 @@
       const hChild = 74, step=hChild+10, start=top+focus.h/2 + 20 + hChild/2;
       const rows=Math.ceil(children.length/2);
       const lastY=start+(rows-1)*step;
-      edges.push({d:"M"+half+","+(top+focus.h/2)+" V"+lastY,ancestor:true});
+      const lastChild=children.reduce((last,node,index)=>node.relation ? last:index,0);
+      const spineEnd=start+Math.floor(lastChild/2)*step;
+      edges.push({d:"M"+half+","+(top+focus.h/2)+" V"+spineEnd,ancestor:true});
       for(let i=0;i<children.length;i++) {
         const n=children[i],left=i%2===0,y=start+Math.floor(i/2)*step;
         Object.assign(n,{x:left ? inset+column/2 : w-inset-column/2, y,w:column,h:hChild});
-        edges.push({d:"M"+half+","+y+" H"+(left ? half-gap : half+gap),cross:n.relation,color:n.color});
+        if (!n.relation) edges.push({d:"M"+half+","+y+" H"+(left ? half-gap : half+gap),color:n.color});
         nodes.push(n);
       }
       return {nodes,edges,h:lastY+hChild/2+14};
@@ -255,8 +439,53 @@
       const firstY=(n.h-titleHeight-subHeight)/2+size;
       rows.forEach((r,i)=>group.append(svgEl("text",{"class":"mg-label",x:textX,y:firstY+i*lineHeight,
         "text-anchor":textAnchor,"font-size":size,"font-weight":weight},r)));
-      if (!n.small) group.append(svgEl("text",{"class":"mg-meta",x:textX,y:firstY+(rows.length-1)*lineHeight+16,"text-anchor":textAnchor},n.sub));
+      if (!n.small) {
+        const sub=wrap(n.sub,n.w-pad*2,10.6,400,1)[0] || "";
+        group.append(svgEl("text",{"class":"mg-meta",x:textX,y:firstY+(rows.length-1)*lineHeight+16,"text-anchor":textAnchor},sub));
+      }
       return group;
+    }
+    relationShape(rel,en) {
+      const group=svgEl("g",{class:"mg-association","data-key":rel.key,"data-a":rel.a,"data-b":rel.b,
+        "data-kind":rel.kind,"data-count":rel.rows.length,tabindex:"0",role:"button",focusable:"true"});
+      const pair=rel.u.label+" ↔ "+rel.v.label;
+      const type=rel.kind==="family" ? "aggregate" : rel.rows[0].kind || "";
+      group.setAttribute("data-relation-type",type);
+      const typeText=type==="combined" ? (en ? "Used together" : "同一研究中组合使用")
+        : type==="comparison" ? (en ? "Method comparison" : "方法对照") : "";
+      const info=rel.kind==="family"
+        ? en ? rel.rows.length+" method connections" : rel.rows.length+" 条方法联系"
+        : en ? rel.rows[0].en : rel.rows[0].zh;
+      const caption=[pair,typeText,info].filter(Boolean).join(" · ");
+      group.setAttribute("aria-label",caption);
+      group.append(svgEl("title",{},caption));
+      group.append(svgEl("path",{class:"mg-edge is-cross mg-wire",d:rel.d}));
+      group.append(svgEl("path",{class:"mg-wire-target",d:rel.d}));
+      if (rel.showBadge) {
+        const [x,y]=rel.badge;
+        group.append(svgEl("circle",{class:"mg-count-bg",cx:x,cy:y,r:7.5}));
+        group.append(svgEl("text",{class:"mg-count",x,y:y+3.3,"text-anchor":"middle"},rel.rows.length));
+      }
+      return group;
+    }
+    markRelation(relation) {
+      const key=relation && pairKey(relation.kind,relation.a,relation.b);
+      for (const g of this.svg.querySelectorAll(".mg-association")) {
+        g.classList.toggle("is-reading",g.dataset.key===key);
+        g.setAttribute("aria-pressed",String(g.dataset.key===key));
+      }
+    }
+    highlightNeighbors(target) {
+      const id=target?.closest(".mg-node")?.dataset.id;
+      const linkKey=target?.closest(".mg-association")?.dataset.key;
+      const relatedNodes=new Set();
+      for (const g of this.svg.querySelectorAll(".mg-association")) {
+        const on=g.dataset.key===linkKey || id && (g.dataset.a===id || g.dataset.b===id);
+        g.classList.toggle("is-neighbor",!!on);
+        if(on){relatedNodes.add(g.dataset.a);relatedNodes.add(g.dataset.b);}
+      }
+      this.svg.classList.toggle("mg-tracing",relatedNodes.size>0);
+      for (const n of this.svg.querySelectorAll(".mg-node")) n.classList.toggle("mg-neighbor",relatedNodes.has(n.dataset.id));
     }
     refresh() { if (this.data && this.state) this.render(this.data,this.state); }
     fit() {
@@ -292,14 +521,24 @@
     }
     installInputs() {
       let drag=null, suppressClick=false;
-      const activate = n => this.onSelect(n.dataset.kind,n.dataset.id);
+      const activate = n => {
+        if (n.classList.contains("mg-association")) {
+          const relation=this.associations.get(n.dataset.key);
+          if (relation) {this.markRelation(relation);this.onRelation?.(relation);}
+        } else this.onSelect(n.dataset.kind,n.dataset.id);
+      };
+      const graphItem=".mg-node,.mg-association";
+      this.svg.addEventListener("pointerover",e=>this.highlightNeighbors(e.target.closest(graphItem)));
+      this.svg.addEventListener("pointerout",e=>this.highlightNeighbors(e.relatedTarget?.closest?.(graphItem)));
+      this.svg.addEventListener("focusin",e=>this.highlightNeighbors(e.target.closest(graphItem)));
+      this.svg.addEventListener("focusout",e=>this.highlightNeighbors(e.relatedTarget?.closest?.(graphItem)));
       this.svg.addEventListener("click",e=>{
         if (suppressClick) {suppressClick=false;return;}
-        const n=e.target.closest(".mg-node");
+        const n=e.target.closest(graphItem);
         if(n) activate(n);
       });
       this.svg.addEventListener("keydown",e=>{
-        const n=e.target.closest(".mg-node");
+        const n=e.target.closest(graphItem);
         if(n && (e.key==="Enter" || e.key===" ")) {e.preventDefault(); activate(n);return;}
         if(e.key==="+" || e.key==="=") {e.preventDefault();this.zoom(1.2);}
         if(e.key==="-") {e.preventDefault();this.zoom(1/1.2);}
@@ -340,7 +579,7 @@
       this.svg.addEventListener("pointerup",stop);
       this.svg.addEventListener("pointercancel",stop);
       this.svg.addEventListener("pointerleave",e=>{if(drag && !drag.moved) stop(e);});
-      this.svg.addEventListener("dblclick",e=>{if(!e.target.closest(".mg-node")) this.fit();});
+      this.svg.addEventListener("dblclick",e=>{if(!e.target.closest(graphItem)) this.fit();});
     }
   }
   window.MethodGraph = {Graph};

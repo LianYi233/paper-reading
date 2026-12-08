@@ -47,3 +47,21 @@
 .mg-node:hover:not(.mg-root) .mg-box {fill:#f0f6f3}
 .mg-node:focus-visible .mg-box {stroke:#a25c12;stroke-width:3;stroke-opacity:1}
 .mg-node.is-muted {opacity:.34}
+
+/* Dashed ochre links express a documented association, independent of the
+   solid hierarchy. A wider transparent stroke provides an easy click target. */
+.mg-network .mg-edge:not(.is-cross) {stroke-opacity:.48}
+.mg-association {cursor:pointer;outline:none}
+.mg-association .mg-wire {stroke:#9a652f;stroke-width:1.5;stroke-opacity:.73;stroke-dasharray:4 3.5}
+.mg-wire-target {fill:none;stroke:transparent;stroke-width:11;pointer-events:stroke}
+.mg-count-bg {fill:#fff8e9;stroke:#bb915c;stroke-width:.8}
+.mg-count {fill:#77501c;font-size:9.4px;font-weight:690;pointer-events:none}
+.mg-network.mg-tracing .mg-association:not(.is-neighbor,.is-reading) {opacity:.18}
+.mg-association:is(:hover,:focus-visible,.is-reading,.is-neighbor) .mg-wire {stroke:#9c4c0e;stroke-width:2.7;stroke-opacity:1}
+.mg-association.is-reading .mg-wire,.mg-association:focus-visible .mg-wire {stroke-dasharray:6 2}
+.mg-node.mg-neighbor .mg-box {stroke-width:2.4;stroke-opacity:1}
+.mg-node.is-relation:not(.is-hub) .mg-box {fill:#fffcf5}
+.graph-view svg.method-graph.mg-tall {height:var(--mg-readable-height)}
+.graph-view svg.method-graph.mg-compact {height:var(--mg-ideal-height)}
+.mg-association[data-relation-type="comparison"] .mg-wire {stroke:#50728a;stroke-dasharray:1 3.8;stroke-linecap:round}
+.mg-association[data-relation-type="comparison"]:is(:hover,:focus-visible,.is-reading,.is-neighbor) .mg-wire {stroke:#235574;stroke-width:2.8}

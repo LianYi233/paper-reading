@@ -25,6 +25,10 @@ TYPES = {
     "conference": "会议 / Conference",
     "preprint": "预印本 / Preprint",
 }
+RELATION_KINDS = {
+    "combined": "组合使用 / Used together",
+    "comparison": "方法对照 / Method comparison",
+}
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 CJK = re.compile(r"[\u3400-\u9fff]")
 
@@ -128,6 +132,13 @@ def validate(data):
         pair = frozenset((a, b))
         require(pair not in pairs, f"Repeated method connection: {a} ↔ {b}")
         pairs.add(pair)
+        kind = link.get("kind")
+        require(isinstance(kind, str) and kind in RELATION_KINDS, f"{a} ↔ {b}: unknown or missing relation kind")
+        references = link.get("refs")
+        require(isinstance(references, list) and references, f"{a} ↔ {b}: missing source papers")
+        for pid in references:
+            require(isinstance(pid, str) and pid in papers, f"{a} ↔ {b}: unknown source paper {pid!r}")
+        require(len(references) == len(set(references)), f"{a} ↔ {b}: repeated source paper")
 
     return families, methods, papers, by_family, by_paper
 
@@ -156,15 +167,22 @@ def heading(level, anchor, title):
 def markdown(data, families, methods, papers, by_family, by_paper):
     n_multi = sum(len(ms) > 1 for ms in by_paper.values())
     memberships = sum(map(len, by_paper.values()))
+    within = sum(methods[k["a"]]["family"] == methods[k["b"]]["family"] for k in data["links"])
+    across = len(data["links"]) - within
     out = [
         "# 低空作业机械臂方法图谱 / Aerial Manipulation Method Atlas", "",
         f"[交互图谱 / Interactive atlas]({LIVE}) · [仓库首页 / Repository home](../) · "
         "[方法目录 / Browse families](#families) · [论文索引 / Paper index](#studies)", "",
         "本图谱按研究者怎样解决问题组织文献。每种方法都说明输入、求解或控制机制，并列出代表论文、所用平台和实际验证的任务。"
-        "范围涵盖飞行平台搭载的多关节臂、柔性臂、专用夹爪和接触工具。", "",
+        "范围涵盖飞行平台搭载的多关节臂、柔性臂、专用夹爪和接触工具。"
+        "与低空作业相关的视觉语言动作（VLA）论文也单独注明控制对象。可比较仅输出飞行动作的非接触任务、"
+        "直接预测操作动作的策略，以及用视觉语言模型选择技能或生成几何目标，再由控制器执行的系统。", "",
         "This atlas organizes aerial manipulation studies by how a method works. "
         "Each entry describes the sensing, reasoning or control involved, with links to representative papers and their tested tasks. "
-        "Platforms include articulated and continuum arms, dedicated aerial grippers and contact tools.", "",
+        "Platforms include articulated and continuum arms, dedicated aerial grippers and contact tools. "
+        "Entries on low-altitude vision–language–action (VLA) systems identify the body each model controls. "
+        "Compare flight-only actions in non-contact tasks, policies that predict manipulation commands, "
+        "and systems where vision–language models select skills or geometric targets for a separate controller.", "",
         f"**{data['updated']}** · {len(families)} 个方法领域 / families · {len(methods)} 种方法 / methods · "
         f"{len(papers)} 篇独立论文 / distinct papers · {len(data['links'])} 条方法关联 / method connections", "",
         f"文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。"
@@ -172,6 +190,12 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         f"Sources are original publications and author project pages. Years follow the cited records. "
         f"Each paper card identifies publication type and experimental setting. "
         f"{n_multi} studies contribute to more than one method, giving {memberships} method–paper assignments.", "",
+        f"图谱有 {within} 条同分支方法连线和 {across} 条跨分支方法连线。“组合使用”表示论文把两种做法用在同一系统或流程中。"
+        "“方法对照”指出两种做法在输入、输出或求解方式上的区别。每条线都附有说明和论文卡片，可据此核对原文是否做过直接实验比较。", "",
+        f"The graph contains {within} within-family and {across} cross-family method links. "
+        "“Used together” connects approaches combined in a reported system or workflow. "
+        "“Method comparison” identifies a difference in inputs, outputs or procedure. "
+        "Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.", "",
     ]
     out += heading(2, "families", "方法目录 / Browse by family")
     for fid, family in families.items():
@@ -213,7 +237,12 @@ def markdown(data, families, methods, papers, by_family, by_paper):
                 out += ["", "**关联方法 / Related methods**", ""]
                 for k in connections:
                     neighbor = k["b"] if k["a"] == mid else k["a"]
-                    out.append(f"- {local('m', methods[neighbor])} — {k['zh']} {k['en']}")
+                    out.append(f"- {local('m', methods[neighbor])} · **{RELATION_KINDS[k['kind']]}**. "
+                               f"{k['zh']} {k['en']}")
+                    for pid in k["refs"]:
+                        p = papers[pid]
+                        name = escape(p["zh"]) + " / " + escape(p["title"])
+                        out.append(f"  - {p['year']} · {local('p', p, name)}")
             out += ["", web("m", m) + " · [返回目录 / Families](#families)", ""]
     out += heading(2, "studies", "论文与实验证据 / Studies and experimental evidence")
     out += ["每篇论文只列一次。方法链接可返回对应的分支，原文链接指向期刊、会议、预印本或作者项目页。", "",

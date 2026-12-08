@@ -50,7 +50,7 @@
         <nav id="family-list" aria-labelledby="families-label"></nav>
       </div>
       <label class="toggle-row" for="show-links">
-        <input type="checkbox" id="show-links" aria-controls="graph"><span id="links-label">显示方法间联系</span>
+        <input type="checkbox" checked id="show-links" aria-controls="graph"><span id="links-label">显示方法间联系</span>
       </label>
     </aside>
     <section id="map-panel" class="map-panel panel" tabindex="-1" aria-labelledby="graph-title">
@@ -65,6 +65,12 @@
       </header>
       <div id="graph-view" class="graph-view">
         <svg id="graph" role="group" aria-labelledby="graph-title" aria-describedby="graph-description" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="relation-legend" id="relation-legend" aria-label="连线图例">
+        <span><i class="hierarchy" aria-hidden="true"></i><span id="key-hierarchy">层级</span></span>
+        <span><i class="combined" aria-hidden="true"></i><span id="key-combined">组合使用</span></span>
+        <span><i class="comparison" aria-hidden="true"></i><span id="key-comparison">方法对照</span></span>
+        <span id="key-aggregate">数字表示分支间的关联数</span>
       </div>
       <div class="map-foot"><span id="graph-foot" role="status"></span><button type="button" id="jump-details" class="text-button">查看详情 ↓</button></div>
     </section>

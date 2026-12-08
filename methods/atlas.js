@@ -12,9 +12,15 @@ const words = {
   journal: ["期刊", "Journal"], conference: ["会议", "Conference"], preprint: ["预印本", "Preprint"],
   families: ["方法分支", "Method families"], methods: ["具体方法", "Methods"], publications: ["论文", "Papers"],
   map: ["方法图谱", "Method map"], index: ["论文索引", "Paper index"],
+  hierarchy:["层级","Hierarchy"], combined:["组合使用","Used together"], comparison:["方法对照","Method comparison"],
+  aggregate:["数字表示分支间的关联数","Numbers count links between families"], legend:["连线图例","Connection key"],
+  evidencePapers:["支持这条关联的论文","Evidence for this connection"], linked:["连接的方法","Connected methods"],
+  familyLinks:["分支间关联","Connections between families"], within:["本分支内的方法关联","Connections within this family"],
+  returnNode:["返回所选节点","Back to selected node"], relation:["方法关联","Method connection"],
+  comparisons:["对照论文","Comparative evidence"], resources:["相关研究","Related research"],
   cross: ["显示方法之间的联系", "Show related methods"], detail: ["节点详情", "Node details"],
   mapTitle: ["低空作业机械臂", "Aerial manipulation"],
-  help: ["选择分支可展开方法，点击方法或论文可查看详情。", "Open a branch to see its methods. Select a method or paper to read its details."],
+  help: ["点击节点看方法与论文，点击虚线看两个节点怎样关联。", "Select a node for methods and papers, or a dashed line for the relationship and its sources."],
   jump: ["查看所选节点详情 ↓", "Read selected node ↓"], back: ["↑ 返回图谱", "↑ Back to map"],
   skip: ["跳到图谱", "Skip to map"], out: ["缩小", "Zoom out"], zoom: ["放大", "Zoom in"],
   fit: ["适应", "Fit"], full: ["全屏", "Full screen"], exit: ["退出全屏", "Exit full screen"],
@@ -44,6 +50,7 @@ const collatePapers = (a,b) => b.year - a.year || a.title.localeCompare(b.title)
 let data, families, methods, papers, familyMethods, paperMethods, graph;
 let current = {kind:"root", id:"", familyId:"", methodId:""};
 let page = "map";
+let selectedRelation = null;
 let filtered = null;
 let expandedFallback = false;
 const docsUrl = "https://github.com/LianYi233/paper-reading/blob/main/methods/README.md";
@@ -83,6 +90,29 @@ function indexes() {
     for (const id of m.papers) paperMethods.get(id).push(m);
   }
 }
+function samePair(a,b,x,y) {return (a===x && b===y) || (a===y && b===x);}
+function relationUrl(rel, base=location.hash || "#overview") {
+  const [path,search=""] = base.split("?");
+  const params = new URLSearchParams(search);
+  if (rel) params.set("edge",[rel.kind==="family"?"F":"M",rel.a,rel.b].join("."));
+  else params.delete("edge");
+  return (path || "#overview") + (params.size ? "?"+params : "");
+}
+function relationFromHash() {
+  const raw = new URLSearchParams(location.hash.split("?")[1] || "").get("edge");
+  if (!raw) return null;
+  const [prefix,a,b] = raw.split(".");
+  const isFamily = prefix==="F";
+  const catalog = isFamily ? families : methods;
+  if ((!isFamily && prefix!=="M") || !catalog.has(a) || !catalog.has(b) || a===b) return null;
+  const rows = data.links.filter(row=>isFamily ?
+    samePair(methods.get(row.a).family,methods.get(row.b).family,a,b) : samePair(row.a,row.b,a,b));
+  return rows.length ? {kind:isFamily?"family":"method",a,b,rows} : null;
+}
+function selectRelation(rel) {
+  $("show-links").checked=true;
+  go(relationUrl(rel));
+}
 function readRoute() {
   const raw = location.hash.slice(1);
   const cut = raw.indexOf("?");
@@ -109,6 +139,7 @@ function translateShell() {
   const stringIds = {
     "site-title":"title",other:"other",markdown:"docs","filter-title":"filters","search-label":"search",clear:"clear",
     "setting-label":"settings","families-label":"families","links-label":"cross",overview:"map",papers:"index",
+    "key-hierarchy":"hierarchy","key-combined":"combined","key-comparison":"comparison","key-aggregate":"aggregate",
     "graph-title":"mapTitle","graph-description":"help","inspector-label":"detail","jump-details":"jump",
     "back-to-map":"back",fit:"fit",skip:"skip"
   };
@@ -124,6 +155,7 @@ function translateShell() {
     $(id).setAttribute("aria-label", t(key));
   }
   $("fullscreen").setAttribute("aria-pressed",String(isFull()));
+  $("relation-legend").setAttribute("aria-label",t("legend"));
   $("resources").setAttribute("aria-label",t("resource"));
   $("views").setAttribute("aria-label",t("map"));
   $("graph-tools").setAttribute("aria-label",t("map"));
@@ -235,6 +267,7 @@ function overviewCard(parent) {
     const group=element("div"); group.append(element("dt","",t(key)),element("dd","",n)); numbers.append(group);
   }
   parent.append(numbers);
+  addSection(parent,t("start"),itemLink("family",families.get("aerial-vla")));
   addSection(parent,t("popular"),link("#papers",t("index")+" →","detail-link"));
 }
 function familyCard(parent,f) {
@@ -242,6 +275,31 @@ function familyCard(parent,f) {
   parent.append(element("p","",translated(f,"desc")));
   const children=familyMethods.get(f.id);
   addSection(parent,t("methods")+" · "+children.length,listing(children,m=>[itemLink("method",m),element("small","meta",m.papers.length+" "+t("publications"))]));
+  const intra=data.links.filter(row=>methods.get(row.a).family===f.id && methods.get(row.b).family===f.id);
+  if (intra.length) addSection(parent,t("within")+" · "+intra.length,listing(intra,row=>[relationAnchor(row),element("small","meta",t(row.kind))]));
+}
+function relationAnchor(row, caption, base) {
+  const pairName=caption || [label(methods.get(row.a)),label(methods.get(row.b))].join(" ↔ ");
+  return link(relationUrl({kind:"method",a:row.a,b:row.b},base),pairName,"detail-link relation-ref");
+}
+function relationCard(parent,rel) {
+  const isFamily=rel.kind==="family";
+  const catalog=isFamily?families:methods;
+  const title=[label(catalog.get(rel.a)),label(catalog.get(rel.b))].join(" ↔ ");
+  detailHeader(parent,isFamily?"familyLinks":"relation",title,"");
+  if (isFamily) {
+    addSection(parent,t("related")+" · "+rel.rows.length,listing(rel.rows,row=>[
+      relationAnchor(row,undefined,urlFor("method",row.a)),
+      element("small","meta",t(row.kind)),
+      element("p","muted",label(row))
+    ]));
+  } else {
+    const row=rel.rows[0];
+    parent.append(element("strong","relation-type "+row.kind,t(row.kind)),element("p","",label(row)));
+    addSection(parent,t("evidencePapers"),allPapers(row.refs.map(id=>papers.get(id)),current.methodId));
+    addSection(parent,t("linked"),listing([catalog.get(rel.a),catalog.get(rel.b)],m=>[itemLink("method",m),element("small","meta",label(families.get(m.family)))]));
+  }
+  parent.append(link(relationUrl(null),t("returnNode"),"detail-link"));
 }
 function methodCard(parent,m) {
   detailHeader(parent,"method",label(m),otherLabel(m));
@@ -251,7 +309,7 @@ function methodCard(parent,m) {
   const related = data.links.filter(row=>row.a===m.id || row.b===m.id);
   if (related.length) addSection(parent,t("related"),listing(related,row=>{
     const next = methods.get(row.a===m.id ? row.b : row.a);
-    return [itemLink("method",next),element("p","muted",label(row))];
+    return [itemLink("method",next),element("p","muted",label(row)),relationAnchor(row,t("evidencePapers")+" · "+row.refs.length)];
   }));
 }
 function paperCard(parent,p) {
@@ -266,7 +324,9 @@ function paperCard(parent,p) {
 function drawInspector(resetScroll) {
   const panel=$("detail-content");
   const fragment=document.createDocumentFragment();
-  if (page==="index") {
+  if (selectedRelation) {
+    relationCard(fragment,selectedRelation);
+  } else if (page==="index") {
     detailHeader(fragment,"index",t("index"),"");
     const subset=filtered?.papers || data.papers;
     addSection(fragment,t("publications")+" · "+subset.length,subset.length ? allPapers(subset,null) : t("none"));
@@ -288,9 +348,12 @@ function draw(resetScroll = false) {
   if (!data) return;
   const route=readRoute();
   current=route.state;page=route.page;
+  selectedRelation=relationFromHash();
+  if (selectedRelation) $("show-links").checked=true;
+  $("relation-legend").hidden=!$("show-links").checked;
   filtered=getMatches();
   sidebar(); drawInspector(resetScroll);
-  graph.render(data,{...current,english,showLinks:$("show-links").checked,matches:filtered?.ids || null});
+  graph.render(data,{...current,english,showLinks:$("show-links").checked,selectedRelation,matches:filtered?.ids || null});
   $("overview").setAttribute("aria-pressed",String(page!=="index"));
   $("papers").setAttribute("aria-pressed",String(page==="index"));
   const family = families.get(current.familyId);
@@ -345,7 +408,8 @@ function onFull() {
 document.addEventListener("click",e=>{
   const a=e.target.closest?.('a[href^="#"]');
   if (!data || !a || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-  if (!/^#(?:[fmp]-|overview$|papers$)/.test(a.hash)) return;
+  if (!/^#(?:[fmp]-|overview(?:\?|$)|papers(?:\?|$))/.test(a.hash)) return;
+  if (a.hash.includes("edge=")) $("show-links").checked=true;
   e.preventDefault();go(a.hash,a.hash!=="#overview");
 });
 for (const id of ["zoom-in","zoom-out","fit","fullscreen","overview","papers","jump-details","back-to-map","skip"]) {
@@ -366,7 +430,10 @@ $("search").addEventListener("input",e=>{if(!e.isComposing)changeSearch();});
 $("search").addEventListener("keydown",e=>{if(e.key==="Escape"){$("search").value="";draw();}});
 $("clear").addEventListener("click",()=>{$("search").value="";$("setting").value="";draw();$("search").focus();});
 $("setting").addEventListener("change",changeSearch);
-$("show-links").addEventListener("change",()=>draw());
+$("show-links").addEventListener("change",()=>{
+  if (!$("show-links").checked && selectedRelation) history.replaceState(null,"",relationUrl(null));
+  draw();
+});
 $("language").addEventListener("click",()=>{
   english=!english;
   try {localStorage.setItem("uam-methods-locale",english?"en":"zh");} catch {}
@@ -382,9 +449,9 @@ fetch("field.json").then(response=>{
   return response.json();
 }).then(value=>{
   data=value;indexes();
-  graph=new MethodGraph.Graph($("graph"),(kind,id)=>go(urlFor(kind,id,current.methodId),kind!=="root"));
+  graph=new MethodGraph.Graph($("graph"),(kind,id)=>go(urlFor(kind,id,current.methodId),kind!=="root"),selectRelation);
   translateShell();draw();
-  if (current.kind!=="root" || page==="index") mobileDetails();
+  if (current.kind!=="root" || page==="index" || selectedRelation) mobileDetails();
 }).catch(()=>{
   $("detail-content").replaceChildren(element("p","",t("failed")),link(docsUrl,t("docs")));
   $("graph-foot").textContent=t("failed");
