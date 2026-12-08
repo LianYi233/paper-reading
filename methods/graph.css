@@ -1,67 +1,34 @@
 .method-graph {
-  display:block;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-  touch-action:none;
-  user-select:none;
-  -webkit-user-select:none;
+  display:block; width:100%; height:100%; overflow:hidden;
+  touch-action:none; user-select:none; -webkit-user-select:none;
   font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
-  cursor:grab;
+  cursor:default;
 }
-.method-graph.mg-compact {
-  height:var(--mg-ideal-height,440px);
-  touch-action:pan-y;
-}
-.method-graph.mg-zoomed {touch-action:none}
+.method-graph.mg-compact {touch-action:pan-y}
+.method-graph.mg-zoomed {touch-action:none;cursor:grab}
 .method-graph.mg-dragging,.method-graph.mg-dragging * {cursor:grabbing}
-.mg-edge {
-  fill:none;
-  stroke:var(--node-color,#86a49a);
-  stroke-width:2;
-  stroke-opacity:.62;
-  stroke-linecap:round;
-  pointer-events:none;
-}
-.mg-edge.is-cross {stroke-dasharray:4 3;stroke-width:1.6}
-.mg-edge.is-ancestor {stroke:#819e92;stroke-width:1.8;stroke-opacity:.86}
+.mg-region,.mg-edges {pointer-events:none}
+.mg-region-base {fill:#fff;stroke:var(--node-color);stroke-opacity:.31;stroke-width:1}
+.mg-region-wash {fill:var(--node-color);fill-opacity:.048}
+.mg-region-active .mg-region-base {stroke-opacity:.67}
+.mg-branch {fill:none;stroke:var(--node-color,#68817b);stroke-opacity:.59;stroke-width:1.4;stroke-linecap:round}
 .mg-node {cursor:pointer;outline:none}
-.mg-box {
-  fill:#fff;
-  stroke:var(--node-color);
-  stroke-width:1.15;
-  stroke-opacity:.83;
-}
-.mg-node.is-ancestor .mg-box {fill:#eff5f0;stroke-opacity:.61}
-.mg-mark {fill:var(--node-color)}
-.mg-label {fill:#1d322d;pointer-events:none}
-.mg-meta {fill:#566b64;font-size:10.6px;pointer-events:none}
-.mg-root .mg-box {fill:#214e3e;stroke:#214e3e;stroke-opacity:1}
-.mg-root.is-ancestor .mg-box {fill:#214e3e;stroke:#214e3e}
-.mg-root .mg-label {fill:#fff}
-.mg-root .mg-meta {fill:#d4e6db}
-.mg-node.is-hub:not(.mg-root) .mg-box {fill:#eaf3ed;stroke-width:2}
-.mg-node.is-selected:not(.mg-root) .mg-box {fill:#e7f2eb;stroke-width:2.8;stroke-opacity:1}
-.mg-node.is-relation .mg-box {stroke-dasharray:5 3}
-.mg-node:hover .mg-box {stroke-opacity:1;stroke-width:2.3}
-.mg-node:hover:not(.mg-root) .mg-box {fill:#f0f6f3}
-.mg-node:focus-visible .mg-box {stroke:#a25c12;stroke-width:3;stroke-opacity:1}
-.mg-node.is-muted {opacity:.34}
-
-/* Dashed ochre links express a documented association, independent of the
-   solid hierarchy. A wider transparent stroke provides an easy click target. */
-.mg-network .mg-edge:not(.is-cross) {stroke-opacity:.48}
+.mg-box {fill:#fff;stroke:var(--node-color);stroke-opacity:.58;stroke-width:1}
+.mg-label {fill:#19362e;pointer-events:none}
+.mg-family .mg-box,.mg-family .mg-header-fill,.mg-root .mg-box {fill:var(--node-color);stroke:none}
+.mg-family .mg-label,.mg-root .mg-label {fill:white}
+.mg-method:hover .mg-box,.mg-method.mg-neighbor .mg-box {stroke-width:1.7;stroke-opacity:1}
+.mg-method.is-selected .mg-box {fill:#edf6f1;stroke-width:3;stroke-opacity:1}
+.mg-family.is-selected .mg-box,.mg-root:hover .mg-box,.mg-family:hover .mg-box {stroke:#194b44;stroke-opacity:1;stroke-width:2.4}
+.mg-node:focus-visible .mg-box {stroke:#b66b1c;stroke-width:3;stroke-opacity:1}
+.mg-node.is-muted {opacity:.28}
 .mg-association {cursor:pointer;outline:none}
-.mg-association .mg-wire {stroke:#9a652f;stroke-width:1.5;stroke-opacity:.73;stroke-dasharray:4 3.5}
-.mg-wire-target {fill:none;stroke:transparent;stroke-width:11;pointer-events:stroke}
-.mg-count-bg {fill:#fff8e9;stroke:#bb915c;stroke-width:.8}
-.mg-count {fill:#77501c;font-size:9.4px;font-weight:690;pointer-events:none}
-.mg-network.mg-tracing .mg-association:not(.is-neighbor,.is-reading) {opacity:.18}
-.mg-association:is(:hover,:focus-visible,.is-reading,.is-neighbor) .mg-wire {stroke:#9c4c0e;stroke-width:2.7;stroke-opacity:1}
-.mg-association.is-reading .mg-wire,.mg-association:focus-visible .mg-wire {stroke-dasharray:6 2}
-.mg-node.mg-neighbor .mg-box {stroke-width:2.4;stroke-opacity:1}
-.mg-node.is-relation:not(.is-hub) .mg-box {fill:#fffcf5}
-.graph-view svg.method-graph.mg-tall {height:var(--mg-readable-height)}
-.graph-view svg.method-graph.mg-compact {height:var(--mg-ideal-height)}
-.mg-association[data-relation-type="comparison"] .mg-wire {stroke:#50728a;stroke-dasharray:1 3.8;stroke-linecap:round}
-.mg-association[data-relation-type="comparison"]:is(:hover,:focus-visible,.is-reading,.is-neighbor) .mg-wire {stroke:#235574;stroke-width:2.8}
+.mg-wire,.mg-wire-target {fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mg-association .mg-wire {stroke:#a36934;stroke-width:1.65;stroke-opacity:.76;stroke-dasharray:5 3.6;pointer-events:none}
+.mg-association[data-relation-type="comparison"] .mg-wire {stroke:#527996;stroke-dasharray:1 3.7}
+.mg-wire-target {stroke:transparent;stroke-width:9;pointer-events:stroke}
+.mg-tracing .mg-association:not(.is-neighbor,.is-reading) {opacity:.19}
+.mg-association:is(.is-neighbor,:hover) .mg-wire {stroke-width:2.2;stroke-opacity:1}
+.mg-association.is-reading .mg-wire,.mg-association:focus-visible .mg-wire {stroke:#9f4e0e;stroke-width:3.2;stroke-opacity:1}
+.mg-association[data-relation-type="comparison"]:is(.is-reading,:focus-visible) .mg-wire {stroke:#235b81}
+.mg-association:focus-visible .mg-wire {stroke-width:3.6}

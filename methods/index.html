@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interactive bilingual method map for aerial manipulation. Explore mechanisms, perception, planning, control and learning alongside the original publications.">
+  <meta name="description" content="An interactive bilingual map of deep learning, embodied intelligence and vision–language–action research for aerial manipulation.">
   <meta name="theme-color" content="#183c4a">
   <title>低空作业机械臂方法图谱 · Aerial Manipulation Method Atlas</title>
   <link rel="stylesheet" href="style.css">
@@ -20,6 +20,7 @@
     </div>
     <nav id="resources" class="resource-nav" aria-label="相关资源">
       <a id="other" href="../">科学问题图谱</a>
+      <a id="vector-map" href="overview.svg" target="_blank" rel="noopener">矢量全图 ↗</a>
       <a id="markdown" href="https://github.com/LianYi233/paper-reading/blob/main/methods/README.md">文档版</a>
       <button id="language" type="button" lang="en">English</button>
     </nav>
@@ -30,7 +31,7 @@
   </nav>
   <main id="content" class="workspace">
     <aside id="sidebar" class="sidebar panel" aria-labelledby="filter-title">
-      <h2 id="filter-title">浏览图谱</h2>
+      <h2 id="filter-title" class="sr-only">搜索与筛选</h2>
       <div class="query-box">
         <div class="label-row"><label for="search" id="search-label">搜索</label><button id="clear" class="text-button" type="button" hidden>清除</button></div>
         <input id="search" type="search" autocomplete="off" placeholder="方法、论文、作者…">
@@ -42,20 +43,17 @@
           <option value="hardware">真机实验</option>
           <option value="simulation">仿真</option>
           <option value="mixed">仿真与真机</option>
+          <option value="fielddata">实采数据</option>
         </select>
-      </div>
-      <div id="search-results" hidden></div>
-      <div class="family-browser">
-        <h3 id="families-label">方法分支</h3>
-        <nav id="family-list" aria-labelledby="families-label"></nav>
       </div>
       <label class="toggle-row" for="show-links">
         <input type="checkbox" checked id="show-links" aria-controls="graph"><span id="links-label">显示方法间联系</span>
       </label>
+      <div id="search-results" hidden></div>
     </aside>
     <section id="map-panel" class="map-panel panel" tabindex="-1" aria-labelledby="graph-title">
       <header class="map-head">
-        <div class="map-heading"><h2 id="graph-title">领域方法图谱</h2><p id="graph-description">选择节点展开分支，查看研究方法和代表论文。</p></div>
+        <div class="map-heading"><h2 id="graph-title">深度学习与具身智能方法总图</h2><p id="graph-description">点选方法或连线查看论文，拖动画布或缩放以细读。</p></div>
         <div class="toolbar" aria-label="图谱视图" id="graph-tools">
           <button id="zoom-out" type="button" aria-label="缩小" title="缩小">−</button>
           <button id="zoom-in" type="button" aria-label="放大" title="放大">+</button>
@@ -70,7 +68,6 @@
         <span><i class="hierarchy" aria-hidden="true"></i><span id="key-hierarchy">层级</span></span>
         <span><i class="combined" aria-hidden="true"></i><span id="key-combined">组合使用</span></span>
         <span><i class="comparison" aria-hidden="true"></i><span id="key-comparison">方法对照</span></span>
-        <span id="key-aggregate">数字表示分支间的关联数</span>
       </div>
       <div class="map-foot"><span id="graph-foot" role="status"></span><button type="button" id="jump-details" class="text-button">查看详情 ↓</button></div>
     </section>
@@ -80,6 +77,6 @@
     </aside>
   </main>
   <footer class="site-foot"><span id="foot-date"></span><a href="https://github.com/LianYi233/paper-reading/tree/main/methods">GitHub ↗</a></footer>
-  <noscript><p class="noscript"><a href="https://github.com/LianYi233/paper-reading/blob/main/methods/README.md">阅读完整中英文文档 / Read the bilingual atlas</a></p></noscript>
+  <noscript><p class="noscript"><a href="overview.svg">打开矢量全图 / Open the full figure</a> · <a href="https://github.com/LianYi233/paper-reading/blob/main/methods/README.md">阅读完整中英文文档 / Read the bilingual atlas</a></p></noscript>
 </body>
 </html>

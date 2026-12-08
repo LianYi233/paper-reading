@@ -4,8 +4,10 @@
 
 | 阅读入口 / Atlas | 内容 / Scope |
 | --- | --- |
-| [领域方法图谱 / Field methods atlas](https://lianyi233.github.io/paper-reading/methods/) · [文档版 / Markdown](methods/README.md) | 按方法浏览空中操作研究，点选关联线可查看论文依据。 / Select a method connection to see the studies behind it. [低空作业与空中操作 VLA / Aerial VLAs](https://lianyi233.github.io/paper-reading/methods/#f-aerial-vla) |
+| [领域方法图谱 / Field methods atlas](https://lianyi233.github.io/paper-reading/methods/) · [文档版 / Markdown](methods/README.md) | 在一张图中浏览低空作业机械臂的深度学习、具身智能与 VLA 方法，点选节点或连线查看论文。 / Explore learning, embodied AI and VLA methods on one canvas. [矢量全图 / Full figure](https://lianyi233.github.io/paper-reading/methods/overview.svg) · [低空作业与空中操作 VLA / Aerial VLAs](https://lianyi233.github.io/paper-reading/methods/#f-aerial-vla) |
 | [科学问题图谱 / Research questions](https://lianyi233.github.io/paper-reading/) | 机臂协同、抓取技能泛化与面向抓取的无人机视觉理解。 / Explore base–arm coordination, grasp skill generalization and aerial perception for manipulation. |
+
+[![低空作业机械臂的深度学习、具身智能与 VLA 方法总图](methods/overview.svg)](https://lianyi233.github.io/paper-reading/methods/)
 
 **核心问题 · 低空作业机械臂的机臂协同**  
 搭载多关节机械臂与夹爪的无人机在飞行时，观察目标的角度和手臂能触及的范围都在变化。伸臂又会改变机身受力。面对指定的陌生目标，飞机怎样选到一个既看得清、又够得着的位置，机械臂怎样依据机体运动调整抓取动作？

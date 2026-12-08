@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const words = {
   title: ["低空作业机械臂方法图谱", "Aerial Manipulation Method Atlas"],
   other: ["科学问题图谱", "Research questions"], docs: ["文档版", "Markdown edition"],
-  filters: ["探索图谱", "Explore the map"], search: ["搜索方法或论文", "Find a method or paper"],
+  vector: ["矢量全图 ↗", "Full figure ↗"], filters: ["搜索与筛选", "Search and filter"], search: ["搜索方法或论文", "Find a method or paper"],
   placeholder: ["名称、作者、关键词…", "Name, author, keyword…"], clear: ["清除筛选", "Clear filters"],
   settings: ["实验条件", "Evidence setting"], all: ["全部实验条件", "All settings"],
   hardware: ["真机实验", "Hardware"], mixed: ["仿真与真机", "Simulation and hardware"],
@@ -13,14 +13,15 @@ const words = {
   families: ["方法分支", "Method families"], methods: ["具体方法", "Methods"], publications: ["论文", "Papers"],
   map: ["方法图谱", "Method map"], index: ["论文索引", "Paper index"],
   hierarchy:["层级","Hierarchy"], combined:["组合使用","Used together"], comparison:["方法对照","Method comparison"],
-  aggregate:["数字表示分支间的关联数","Numbers count links between families"], legend:["连线图例","Connection key"],
+  legend:["连线图例","Connection key"],
   evidencePapers:["支持这条关联的论文","Evidence for this connection"], linked:["连接的方法","Connected methods"],
   familyLinks:["分支间关联","Connections between families"], within:["本分支内的方法关联","Connections within this family"],
   returnNode:["返回所选节点","Back to selected node"], relation:["方法关联","Method connection"],
   comparisons:["对照论文","Comparative evidence"], resources:["相关研究","Related research"],
   cross: ["显示方法之间的联系", "Show related methods"], detail: ["节点详情", "Node details"],
   mapTitle: ["低空作业机械臂", "Aerial manipulation"],
-  help: ["点击节点看方法与论文，点击虚线看两个节点怎样关联。", "Select a node for methods and papers, or a dashed line for the relationship and its sources."],
+  graphHeading: ["深度学习与具身智能方法总图", "Deep learning and embodied AI methods"],
+  help: ["点选方法或连线查看论文，拖动画布或缩放以细读。", "Select a method or a connection to read its sources. Drag to pan or zoom for a closer look."],
   jump: ["查看所选节点详情 ↓", "Read selected node ↓"], back: ["↑ 返回图谱", "↑ Back to map"],
   skip: ["跳到图谱", "Skip to map"], out: ["缩小", "Zoom out"], zoom: ["放大", "Zoom in"],
   fit: ["适应", "Fit"], full: ["全屏", "Full screen"], exit: ["退出全屏", "Exit full screen"],
@@ -32,9 +33,9 @@ const words = {
   path: ["图中位置", "Map location"], updated: ["更新", "Updated"], match: ["检索结果", "Search results"],
   none: ["没有符合条件的结果。", "No results match these filters."],
   matched: ["匹配", "Matches"], overview: ["全图", "Overview"],
-  summary: ["图谱收录主动关节臂、连续体臂、专用夹爪和接触工具的空中操作研究。每篇论文可从它实际使用的方法进入。", "Browse aerial manipulation with articulated arms, continuum arms, dedicated grippers and contact tools. Each paper links to the methods it actually uses."],
+  summary: ["图中汇总低空作业机械臂的学习方法，以及与飞行接近和主动观察相关的空中 VLA。论文卡片注明模型看到了什么、预测什么动作，以及在仿真或真机上验证了什么。", "The map covers learning for aerial manipulation and aerial VLAs for approach and active observation. Each paper card explains the model’s inputs, its actions and the tasks evaluated in simulation or on a physical robot."],
   start: ["按方法阅读", "Explore by method"], popular: ["按论文阅读", "Browse publications"],
-  chosen: ["当前阅读路径", "Current reading path"], missing: ["未找到这个节点。", "This node was not found."],
+  chosen: ["当前阅读路径", "Current reading path"], missing: ["此条目未收录在当前的学习方法图谱中。", "This entry is outside the current learning-method atlas."],
   failed: ["图谱暂时无法载入。", "The map could not be loaded."], roots: ["全部方法分支", "All method families"],
   linkCount:["方法间联系","Method connections"], resource:["相关资源","Related resources"]
 };
@@ -137,13 +138,14 @@ function fullscreenTarget() {return $("workspace") || $("content");}
 function isFull() {return !!(document.fullscreenElement || document.webkitFullscreenElement || expandedFallback);}
 function translateShell() {
   const stringIds = {
-    "site-title":"title",other:"other",markdown:"docs","filter-title":"filters","search-label":"search",clear:"clear",
-    "setting-label":"settings","families-label":"families","links-label":"cross",overview:"map",papers:"index",
-    "key-hierarchy":"hierarchy","key-combined":"combined","key-comparison":"comparison","key-aggregate":"aggregate",
-    "graph-title":"mapTitle","graph-description":"help","inspector-label":"detail","jump-details":"jump",
+    "site-title":"title",other:"other",markdown:"docs","vector-map":"vector","filter-title":"filters","search-label":"search",clear:"clear",
+    "setting-label":"settings","links-label":"cross",overview:"map",papers:"index",
+    "key-hierarchy":"hierarchy","key-combined":"combined","key-comparison":"comparison",
+    "graph-title":"graphHeading","graph-description":"help","inspector-label":"detail","jump-details":"jump",
     "back-to-map":"back",fit:"fit",skip:"skip"
   };
   for (const [id,key] of Object.entries(stringIds)) if ($(id)) $(id).textContent = t(key);
+  $("vector-map").href = english ? "overview-en.svg" : "overview.svg";
   $("site-subtitle").textContent = words.title[english ? 0 : 1];
   $("site-subtitle").lang = english ? "zh-CN" : "en";
   $("language").textContent = english ? "中文" : "English";
@@ -190,14 +192,6 @@ function getMatches() {
   return {families:selectedFamilies, methods:selectedMethods, papers:selectedPapers, ids};
 }
 function sidebar() {
-  const fragments = document.createDocumentFragment();
-  for (const f of data.families) {
-    const a = itemLink("family",f,null,"family-item");
-    if (current.familyId === f.id) a.setAttribute("aria-current","true");
-    a.append(element("small","family-count",familyMethods.get(f.id).length));
-    fragments.append(a);
-  }
-  $("family-list").replaceChildren(fragments);
   const results = $("search-results");
   results.replaceChildren();
   results.hidden = !filtered;
@@ -267,7 +261,9 @@ function overviewCard(parent) {
     const group=element("div"); group.append(element("dt","",t(key)),element("dd","",n)); numbers.append(group);
   }
   parent.append(numbers);
-  addSection(parent,t("start"),itemLink("family",families.get("aerial-vla")));
+  const directory = listing(data.families, f => [itemLink("family", f)]);
+  directory.id = "family-list";
+  addSection(parent,t("families"),directory);
   addSection(parent,t("popular"),link("#papers",t("index")+" →","detail-link"));
 }
 function familyCard(parent,f) {
@@ -373,15 +369,15 @@ function mobileDetails() {
 function go(href,userSelected=true) {
   const active = document.activeElement;
   const fromDetails = $("detail-content").contains(active);
-  const fromList = $("family-list").contains(active) || $("search-results").contains(active);
+  const fromList = $("search-results").contains(active);
   if (href!==location.hash) history.pushState(null,"",href);
   draw(true);
   if (fromDetails) $("inspector").focus({preventScroll:true});
   else if (fromList) {
-    const replacement = [...document.querySelectorAll("#family-list a, #search-results a")].find(a => a.hash === href);
+    const replacement = [...document.querySelectorAll("#search-results a")].find(a => a.hash === href);
     replacement?.focus({preventScroll:true});
   }
-  if (userSelected) mobileDetails();
+  if (userSelected && page==="index") mobileDetails();
 }
 function setFull(active) {
   expandedFallback = active;
@@ -451,7 +447,7 @@ fetch("field.json").then(response=>{
   data=value;indexes();
   graph=new MethodGraph.Graph($("graph"),(kind,id)=>go(urlFor(kind,id,current.methodId),kind!=="root"),selectRelation);
   translateShell();draw();
-  if (current.kind!=="root" || page==="index" || selectedRelation) mobileDetails();
+  if (page==="index") mobileDetails();
 }).catch(()=>{
   $("detail-content").replaceChildren(element("p","",t("failed")),link(docsUrl,t("docs")));
   $("graph-foot").textContent=t("failed");

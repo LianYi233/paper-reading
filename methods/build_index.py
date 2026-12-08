@@ -173,18 +173,17 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         "# 低空作业机械臂方法图谱 / Aerial Manipulation Method Atlas", "",
         f"[交互图谱 / Interactive atlas]({LIVE}) · [仓库首页 / Repository home](../) · "
         "[方法目录 / Browse families](#families) · [论文索引 / Paper index](#studies)", "",
-        "本图谱按研究者怎样解决问题组织文献。每种方法都说明输入、求解或控制机制，并列出代表论文、所用平台和实际验证的任务。"
-        "范围涵盖飞行平台搭载的多关节臂、柔性臂、专用夹爪和接触工具。"
-        "与低空作业相关的视觉语言动作（VLA）论文也单独注明控制对象。可比较仅输出飞行动作的非接触任务、"
-        "直接预测操作动作的策略，以及用视觉语言模型选择技能或生成几何目标，再由控制器执行的系统。", "",
-        "This atlas organizes aerial manipulation studies by how a method works. "
-        "Each entry describes the sensing, reasoning or control involved, with links to representative papers and their tested tasks. "
-        "Platforms include articulated and continuum arms, dedicated aerial grippers and contact tools. "
-        "Entries on low-altitude vision–language–action (VLA) systems identify the body each model controls. "
-        "Compare flight-only actions in non-contact tasks, policies that predict manipulation commands, "
-        "and systems where vision–language models select skills or geometric targets for a separate controller.", "",
+        f"[![低空作业机械臂学习方法总图 / Learning methods for aerial manipulation](overview.svg)]({LIVE})", "",
+        f"[中文矢量全图]({LIVE}overview.svg) · [Full figure in English]({LIVE}overview-en.svg)", "",
+        "所有方法和它们之间的联系显示在同一张画布上。点选节点可以查看模型输入、动作输出和代表论文，点选连线可以阅读两种方法的关系。"
+        "文献范围涵盖低空作业机械臂的深度学习、具身智能和视觉语言动作模型，以及支持飞行接近或主动观测的研究与评测。"
+        "论文卡片分别注明了飞行器、云台、夹爪或多关节臂的动作和实验条件。", "",
+        "Every method and connection appears on one canvas. Select a node for model inputs, action outputs and representative papers, "
+        "or a connection for the relationship between two methods. Coverage includes deep learning, embodied policies and vision–language–action "
+        "models for aerial manipulation, alongside research and benchmarks for approach and active observation. Paper cards identify the controlled "
+        "vehicle, gimbal, gripper or articulated arm and the setting used for evaluation.", "",
         f"**{data['updated']}** · {len(families)} 个方法领域 / families · {len(methods)} 种方法 / methods · "
-        f"{len(papers)} 篇独立论文 / distinct papers · {len(data['links'])} 条方法关联 / method connections", "",
+        f"{len(papers)} 条文献 / publications · {len(data['links'])} 条方法关联 / method connections", "",
         f"文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。"
         f"一篇研究可以在多个环节提供证据，{n_multi} 篇归入多种方法，共形成 {memberships} 条方法与论文的对应关系。", "",
         f"Sources are original publications and author project pages. Years follow the cited records. "
@@ -206,12 +205,12 @@ def markdown(data, families, methods, papers, by_family, by_paper):
             "从感兴趣的方法出发，先看它用什么信息、要求什么条件，再比较两篇工作的实验平台和实际任务。下列路径可以直接跳转到方法节点。", "",
             "Start from the information a method uses and the assumptions it makes, then compare the platforms and tasks behind the evidence. These paths link directly to method entries.", ""]
     examples = [
-        ("servo", "active", "一项抓取任务有遮挡时，可比较如何跟踪已看见的特征，以及如何移动相机得到新的观测。",
-         "For a grasp under occlusion, compare tracking an already visible feature with moving the camera to obtain new evidence."),
-        ("sampling", "trajectory", "在同一受限空间内，可比较怎样搜索可行路径，以及怎样联合优化机体与关节的连续轨迹。",
-         "For a confined workspace, compare searching for a feasible path with optimizing a continuous trajectory for the vehicle and joints."),
-        ("teleop", "imitation", "读示范驱动的系统时，可沿着操作员给出的命令，追踪哪些动作由控制器执行、哪些规律由策略学习。",
-         "For demonstration-driven systems, trace an operator command through local control and then examine what the policy learns from the resulting trajectories."),
+        ("vla", "vla-gripper", "比较飞行器带夹爪作业时的动作空间，以及加入多关节机械臂后策略需要联合预测的动作。",
+         "Compare the actions of a gripper-equipped aircraft with the joint and base actions predicted for an articulated aerial manipulator."),
+        ("vla-flight", "vla-evaluation", "看飞行接近策略如何决定停下，再读基准如何定义成功到达。",
+         "Read how an approach policy decides to stop, then check how the benchmark measures arrival."),
+        ("vla", "scene-graph", "从场景中的语言目标追踪到局部机臂动作，比较逐层决策和动作预测各自使用的信息。",
+         "Trace a language goal from a scene to local whole-body actions and compare the inputs used at each level."),
     ]
     for a, b, zh, en in examples:
         if a in methods and b in methods:

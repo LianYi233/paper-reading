@@ -463,7 +463,7 @@ function renderFilters() {
   fill("type", Object.entries(typeNames).filter(([type]) => data.papers.some(p => p.type === type)).map(([type, name]) => [type, tr(...name)]));
 }
 const labels = {
-  "field-atlas": ["领域方法图谱", "Field methods atlas"],
+  "field-atlas": ["学习方法总图", "Learning methods map"],
   language: ["English", "中文"], readlink: ["文献索引", "Literature index"],
   "tab-graph": ["研究图谱", "Knowledge graph"], "tab-papers": ["文献库", "Literature"], "tab-questions": ["科学问题", "Research questions"],
   "filter-title": ["探索图谱", "Explore atlas"], "search-label": ["关键词", "Keywords"], "year-label": ["年份", "Year"], "type-label": ["类型", "Type"],
