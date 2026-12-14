@@ -2,32 +2,33 @@
   display:block; width:100%; height:100%; overflow:hidden;
   touch-action:none; user-select:none; -webkit-user-select:none;
   font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
-  cursor:default;
+  cursor:grab;
 }
 .method-graph,.method-graph.mg-compact {touch-action:none;cursor:grab}
 .method-graph.mg-dragging,.method-graph.mg-dragging * {cursor:grabbing}
 .mg-hierarchy,.mg-node,.mg-association {cursor:grab;outline:none}
-.mg-branch {fill:none;stroke:var(--node-color,#68817b);stroke-opacity:.61;stroke-width:1.4}
-.mg-hierarchy:hover .mg-branch,.mg-hierarchy:focus-visible .mg-branch {stroke:#236754;stroke-width:2.7;stroke-opacity:1}
-.mg-box {fill:#fff;stroke:var(--node-color);stroke-opacity:.58;stroke-width:1}
-.mg-label {fill:#19362e;pointer-events:none}
-.mg-family .mg-box,.mg-root .mg-box {fill:var(--node-color);stroke:none}
-.mg-family .mg-label,.mg-root .mg-label {fill:white}
-.mg-method:hover .mg-box,.mg-method.mg-neighbor .mg-box {stroke-width:1.7;stroke-opacity:1}
-.mg-method.is-selected .mg-box {fill:#edf6f1;stroke-width:3;stroke-opacity:1}
-.mg-family.is-selected .mg-box,.mg-root:hover .mg-box,.mg-family:hover .mg-box {stroke:#194b44;stroke-opacity:1;stroke-width:2.4}
-.mg-node:focus-visible .mg-box {stroke:#b66b1c;stroke-width:3;stroke-opacity:1}
-.mg-node.is-muted {opacity:.28}
 .mg-wire,.mg-wire-target {fill:none;stroke-linecap:round;stroke-linejoin:round}
-.mg-association .mg-wire {stroke:#a36934;stroke-width:1.65;stroke-opacity:.76;stroke-dasharray:5 3.6;pointer-events:none}
-.mg-association[data-relation-type="comparison"] .mg-wire {stroke:#527996;stroke-dasharray:1 3.7}
-.mg-wire-target {stroke:transparent;stroke-width:9;pointer-events:stroke}
-.mg-tracing .mg-association:not(.is-neighbor,.is-reading) {opacity:.19}
-.mg-association:is(.is-neighbor,:hover) .mg-wire {stroke-width:2.2;stroke-opacity:1}
-.mg-association.is-reading .mg-wire,.mg-association:focus-visible .mg-wire {stroke:#9f4e0e;stroke-width:3.2;stroke-opacity:1}
-.mg-association[data-relation-type="comparison"]:is(.is-reading,:focus-visible) .mg-wire {stroke:#235b81}
-.mg-association:focus-visible .mg-wire {stroke-width:3.6}
-
-.mg-strategy .mg-box {fill:#fff5e9;stroke:var(--node-color);stroke-opacity:.8;stroke-width:1.4}
-.mg-strategy .mg-label {fill:#63462e}
-.mg-strategy:hover .mg-box,.mg-strategy.is-selected .mg-box,.mg-strategy.mg-neighbor .mg-box {fill:#ffebd3;stroke-width:2;stroke-opacity:1}
+.mg-branch {fill:none;stroke:var(--node-color,#86a19b);stroke-opacity:.62;stroke-width:1.05}
+.mg-hierarchy:hover .mg-branch,.mg-hierarchy:focus-visible .mg-branch {stroke:#48786e;stroke-width:1.8;stroke-opacity:1}
+.mg-box {fill:#fff;stroke:#cfdbdb;stroke-opacity:1;stroke-width:.8}
+.mg-label {fill:#405853;pointer-events:none}
+.mg-accent {fill:var(--node-color);fill-opacity:.85;pointer-events:none}
+.mg-family .mg-box {fill:#f9fcfb;stroke:var(--node-color);stroke-opacity:.7;stroke-width:1}
+.mg-family .mg-label {fill:#36534d}
+.mg-root .mg-box {fill:#315f58;stroke:#315f58;stroke-width:.8}
+.mg-root .mg-label {fill:#fff}
+.mg-strategy .mg-box {fill:#fdfbf8;stroke:#bba289;stroke-opacity:.72;stroke-width:.85}
+.mg-strategy .mg-label {fill:#6a5947}
+.mg-node:hover .mg-box,.mg-node.mg-neighbor .mg-box {stroke:var(--node-color);stroke-width:1.2;stroke-opacity:1}
+.mg-node.is-selected .mg-box {fill:#eaf4f0;stroke:var(--node-color);stroke-width:1.6;stroke-opacity:1}
+.mg-root.is-selected .mg-box {fill:#315f58;stroke:#214c45}
+.mg-strategy:hover .mg-box,.mg-strategy.is-selected .mg-box {fill:#f8eee2}
+.mg-node:focus-visible .mg-box {stroke:#65918e;stroke-width:1.8;stroke-opacity:1}
+.mg-node.is-muted {opacity:.28}
+.mg-association .mg-wire {stroke:#b09c83;stroke-width:.85;stroke-opacity:.66;stroke-dasharray:3 3.7;pointer-events:none}
+.mg-association[data-relation-type="comparison"] .mg-wire {stroke:#87a0b5;stroke-dasharray:1 3.4}
+.mg-wire-target {stroke:transparent;stroke-width:8;pointer-events:stroke}
+.mg-tracing .mg-association:not(.is-neighbor,.is-reading) {opacity:.16}
+.mg-association:is(.is-neighbor,:hover) .mg-wire {stroke-width:1.45;stroke-opacity:1}
+.mg-association.is-reading .mg-wire,.mg-association:focus-visible .mg-wire {stroke:#a77b4d;stroke-width:1.9;stroke-opacity:1}
+.mg-association[data-relation-type="comparison"]:is(.is-reading,:focus-visible) .mg-wire {stroke:#6487a6}

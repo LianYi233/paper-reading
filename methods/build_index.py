@@ -208,8 +208,8 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         "Each method belongs to one family according to the decision it makes. Flight and observation methods select a flight path, stopping point or viewpoint. "
         "Tool methods specify a grasp or placement goal, tool action or gripper command. Coordination methods choose linked base and tool actions "
         "or explicitly account for their joint reachability, timing or dynamics. Papers can support multiple methods. The shared index covers training, data and evaluation.", "",
-        "拖动节点移动位置，拖动任一连线调整弯曲方向。布局保存在当前浏览器。“适应”调整视野，“恢复默认布局”恢复初始排版，“导出当前布局 SVG”可保存排好的矢量图。", "",
-        "Drag nodes to reposition them and drag lines to bend them. The layout is saved in this browser. Fit frames the drawing, Reset layout restores the default, and Export layout as SVG saves your arrangement.", "",
+        "默认采用自由展开的分支网络、小字号卡片与曲线连线。拖动节点移动位置，拖动任一连线调整弯曲方向。布局保存在当前浏览器。“适应”调整视野，“恢复默认布局”恢复初始排版，“导出当前布局 SVG”可保存排好的矢量图。", "",
+        "The default view uses a freely arranged branching network, compact type and curved connections. Drag nodes to reposition them and drag lines to bend them. The layout is saved in this browser. Fit frames the drawing, Reset layout restores the default, and Export layout as SVG saves your arrangement.", "",
         f"**{data['updated']}** · {len(families)} 个方法领域 / families · {len(methods)} 种方法 / methods · "
         f"{len(papers)} 条文献 / publications · {len(data['links'])} 条方法关联 / method connections", "",
         f"文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。"

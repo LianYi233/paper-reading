@@ -3,7 +3,7 @@
   "use strict";
 
   const ns = "http://www.w3.org/2000/svg";
-  const colors = ["#276655", "#4b658e", "#865b3c", "#716087", "#236d7d", "#7b564a"];
+  const colors = ["#5b8d7e", "#6b86a4", "#ab8764", "#8f7f9d", "#628d98", "#9c7b70"];
   const measure = document.createElement("canvas").getContext("2d");
   const font = 'system-ui, "PingFang SC", "Microsoft YaHei", sans-serif';
   function svgEl(tag, attributes, text) {
@@ -45,197 +45,110 @@
   const pairKey = (a,b) => [a,b].sort().join("|");
   const midpoint = (a,b) => (a+b)/2;
 
-  function roundCorners(points) {
-    const path = points.filter(([x,y],i) => !i || x!==points[i-1][0] || y!==points[i-1][1]);
-    let d = "M"+path[0].join(",");
-    for (let i=1;i<path.length-1;i++) {
-      const [x,y]=path[i], prev=path[i-1], next=path[i+1];
-      const first=Math.hypot(prev[0]-x,prev[1]-y), last=Math.hypot(next[0]-x,next[1]-y);
-      const r=Math.min(11,first/2,last/2);
-      d+=" L"+[x+(prev[0]-x)*r/first,y+(prev[1]-y)*r/first].join(",");
-      d+=" Q"+[x,y].join(",")+" "+[x+(next[0]-x)*r/last,y+(next[1]-y)*r/last].join(",");
-    }
-    return d+" L"+path[path.length-1].join(",");
-  }
-
-  const groupWidth=238, horizontalGap=63, outer=40, rowGap=59;
-  const methodWidth=202, headerHeight=40, methodFont=15, headerFont=16;
-
-  function layoutMap(data,groupMethods,columns,en) {
-    const grouped=new Map(data.families.map(f=>[f.id,(data.strategies||[]).filter(s=>s.family===f.id)]));
-    const hasStrategies=(data.strategies||[]).length>0;
-    const columnWidth=hasStrategies?190:groupWidth;
-    const gap=hasStrategies?46:horizontalGap;
-    const leafColumns=data.families.reduce((sum,f)=>sum+Math.max(1,grouped.get(f.id).length),0);
-    const count=hasStrategies?leafColumns:columns;
-    const w=2*outer+count*columnWidth+(count-1)*gap;
-    const root={kind:"root",id:"",label:en?"Aerial manipulation":"低空作业机械臂",x:w/2,y:28,w:213,h:37,color:"#264f49"};
-    const groups=[],strategies=[],methods=new Map(),dividers=[];
-    const width=hasStrategies?174:methodWidth;
+  const methodFont=11.75, headerFont=12.5;
+  // Authored landmarks describe an asymmetric network, not a row/column grid.
+  // A short deterministic collision pass gives longer translated labels room.
+  const landmarks={
+    "root:":[425,285],"family:flight":[245,175],"family:arm":[275,460],"family:coordination":[650,305],
+    "strategy:task-coordination":[710,135],"strategy:ee-allocation":[615,510],"strategy:joint-policy":[960,390],
+    "method:vla-flight":[125,75],"method:clarify":[315,60],"method:next-view":[80,215],
+    "method:vla-view":[175,300],"method:payload-flight":[465,100],"method:site":[80,390],
+    "method:vla-gripper":[440,440],"method:imitation":[360,560],"method:vlm-placement":[105,510],
+    "method:object-flow":[160,605],"method:scene-graph":[650,45],"method:active":[875,65],
+    "method:skill-call":[960,160],"method:task-program":[875,250],"method:wholebody-map":[760,610],
+    "method:physics":[550,625],"method:vla":[1080,290],"method:base-gripper":[1100,470],"method:rl":[970,590]
+  };
+  function hash(text) {let n=2166136261;for(const c of text)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}
+  function layoutMap(data,groupMethods,en) {
+    const all=[],groups=[],strategies=[],methods=new Map();
+    const make=(kind,item,color,parent)=>{
+      const label=en?item.en:item.zh, size=kind==="root"?13:kind==="family"?headerFont:methodFont;
+      const weight=kind==="method"?500:650;
+      let max=kind==="method"?(en?146:138):kind==="root"?168:160;
+      let lines=wrap(label,max-20,size,weight,12);
+      // A small content-driven expansion avoids an isolated final CJK glyph.
+      if(!en && kind==="method" && lines.length>1 && lines.at(-1).length===1) {
+        max+=size+2;lines=wrap(label,max-20,size,weight,12);
+      }
+      measure.font=weight+" "+size+"px "+font;
+      const w=Math.max(kind==="method"?72:94,Math.ceil(Math.max(...lines.map(s=>measure.measureText(s).width)))+20);
+      const h=Math.max(kind==="root"?31:27,lines.length*(size+3)+12);
+      const key=kind+":"+item.id, seed=landmarks[key];
+      const angle=hash(key)/4294967295*Math.PI*2;
+      const p=seed?[seed[0]*.82,seed[1]*.82]:[parent.x+Math.cos(angle)*150,parent.y+Math.sin(angle)*100];
+      const n={id:item.id,kind,label,lines,color,x:p[0],y:p[1],w,h,size,weight,children:[],anchor:p};
+      if(parent){n.family=kind==="family"?undefined:parent.family||parent.id;n.strategy=parent.kind==="strategy"?parent.id:"";parent.children.push(n);}
+      all.push(n);return n;
+    };
+    const root=make("root",{id:"",zh:"低空作业机械臂",en:"Aerial manipulation"},"#315f58");
     const methodData=new Map(data.methods.map(m=>[m.id,m]));
-    let column=0;
-    function placeMethods(parent,items) {
-      let y=parent.top+parent.h+9;
-      for(const m of items) {
-        const label=en?m.en:m.zh, lines=wrap(label,width-18,methodFont,560,6);
-        const h=Math.max(33,lines.length*(methodFont+2)+8);
-        const node={id:m.id,kind:"method",family:parent.family||parent.id,strategy:parent.kind==="strategy"?parent.id:"",
-          label,lines,color:parent.color,x:parent.x+4,y:y+h/2,w:width,h,group:parent,row:parent.row,column:parent.column};
-        methods.set(m.id,node);parent.children.push(node);y+=h+7;
+    for(const [i,f] of data.families.entries()) {
+      const group=make("family",f,colors[i%colors.length],root);groups.push(group);
+      const children=(data.strategies||[]).filter(s=>s.family===f.id),assigned=new Set();
+      for(const s of children){
+        const sub=make("strategy",s,group.color,group);strategies.push(sub);
+        for(const id of s.methods){const item=methodData.get(id);if(!item)continue;methods.set(id,make("method",item,group.color,sub));assigned.add(id);}
       }
-      parent.bottom=y+3;
+      for(const m of groupMethods.get(f.id)||[])if(!assigned.has(m.id))methods.set(m.id,make("method",m,group.color,group));
     }
-    for(const [fi,f] of data.families.entries()) {
-      const subgroups=grouped.get(f.id), span=Math.max(1,subgroups.length);
-      const center=column+(span-1)/2, row=hasStrategies?0:Math.floor(column/columns);
-      const leftColumn=hasStrategies?column:column%columns;
-      const x=outer+columnWidth/2+(hasStrategies?center:leftColumn)*(columnWidth+gap);
-      const top=row?dividers[row-1].bottom+rowGap:77;
-      const color=colors[fi%colors.length], label=en?f.en:f.zh;
-      const lines=wrap(label,columnWidth-22,headerFont,700,4),h=Math.max(headerHeight,lines.length*(headerFont+2)+12);
-      const group={id:f.id,kind:"family",label,lines,color,x,y:top+h/2,w:columnWidth,h,top,row,column:leftColumn,children:[]};
-      groups.push(group);
-      if(subgroups.length) {
-        const subTop=top+h+19;
-        for(const [si,item] of subgroups.entries()) {
-          const sx=outer+columnWidth/2+(column+si)*(columnWidth+gap);
-          const name=en?item.en:item.zh, rows=wrap(name,columnWidth-18,methodFont,700,5);
-          const sh=Math.max(36,rows.length*(methodFont+2)+12);
-          const sub={id:item.id,kind:"strategy",family:f.id,label:name,lines:rows,color,x:sx,y:subTop+sh/2,
-            w:columnWidth,h:sh,top:subTop,row,column:column+si,children:[]};
-          placeMethods(sub,item.methods.map(id=>methodData.get(id)).filter(Boolean));
-          strategies.push(sub);group.children.push(sub);
+    // Keep a little breathing room between every pair of cards. Anchors keep
+    // the characteristic branching shape stable across viewport sizes.
+    for(let pass=0;pass<90;pass++) {
+      if(pass<55)for(const n of all){n.x+=(n.anchor[0]-n.x)*.015;n.y+=(n.anchor[1]-n.y)*.015;}
+      for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++) {
+        const a=all[i],b=all[j],dx=b.x-a.x,dy=b.y-a.y;
+        const ox=(a.w+b.w)/2+17-Math.abs(dx),oy=(a.h+b.h)/2+17-Math.abs(dy);
+        if(ox<=0||oy<=0)continue;
+        const aw=a.kind==="root"?4:a.kind==="family"?2:1,bw=b.kind==="root"?4:b.kind==="family"?2:1;
+        if(ox<oy*1.25){const push=(ox+.1)*(dx<0?-1:1);a.x-=push*bw/(aw+bw);b.x+=push*aw/(aw+bw);}
+        else {const push=(oy+.1)*(dy<0?-1:1);a.y-=push*bw/(aw+bw);b.y+=push*aw/(aw+bw);}
+      }
+    }
+    const left=Math.min(...all.map(n=>n.x-n.w/2))-22,top=Math.min(...all.map(n=>n.y-n.h/2))-22;
+    for(const n of all){n.x-=left;n.y-=top;}
+    return {w:Math.max(...all.map(n=>n.x+n.w/2))+22,h:Math.max(...all.map(n=>n.y+n.h/2))+22,root,groups,strategies,methods,all};
+  }
+  function boundary(node,toward) {
+    const dx=toward.x-node.x,dy=toward.y-node.y;
+    const t=1/Math.max(Math.abs(dx)/(node.w/2+1),Math.abs(dy)/(node.h/2+1),.0001);
+    return {x:node.x+dx*t,y:node.y+dy*t};
+  }
+  function cubicAt(p,t) {
+    const u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;
+    return {x:a*p[0].x+b*p[1].x+c*p[2].x+d*p[3].x,y:a*p[0].y+b*p[1].y+c*p[2].y+d*p[3].y};
+  }
+  function smoothRoute(a,b,all,key,structural) {
+    const dx=b.x-a.x,dy=b.y-a.y,d=Math.max(1,Math.hypot(dx,dy)),nx=-dy/d,ny=dx/d;
+    const sign=hash(key)%2?-1:1,base=Math.min(structural?24:38,d*.11);
+    const candidates=[base*sign,-base*sign,0,55*sign,-55*sign,95*sign,-95*sign,145*sign,-145*sign,205*sign,-205*sign];
+    let best=null,bestScore=Infinity;
+    for(const bend of candidates){
+      const c1={x:a.x+dx*.32+nx*bend,y:a.y+dy*.32+ny*bend};
+      const c2={x:b.x-dx*.32+nx*bend,y:b.y-dy*.32+ny*bend};
+      const p=[boundary(a,c1),c1,c2,boundary(b,c2)];
+      let score=Math.abs(bend)*.13;
+      for(let k=1;k<48;k++){
+        const q=cubicAt(p,k/48);
+        for(const n of all){
+          if(n===a||n===b)continue;
+          const ex=n.w/2+7-Math.abs(q.x-n.x),ey=n.h/2+7-Math.abs(q.y-n.y);
+          if(ex>0&&ey>0)score+=120+Math.min(ex,ey)*3;
         }
-        group.bottom=Math.max(...group.children.map(s=>s.bottom));
-      } else placeMethods(group,groupMethods.get(f.id));
-      if(!dividers[row])dividers[row]={top,bottom:group.bottom};
-      else dividers[row].bottom=Math.max(dividers[row].bottom,group.bottom);
-      column+=span;
+      }
+      if(score<bestScore){bestScore=score;best=p;}
     }
-    return {w,h:dividers.at(-1).bottom+32,root,groups,strategies,methods,dividers,columns:count};
+    const xy=p=>p.x.toFixed(2)+","+p.y.toFixed(2);
+    return "M"+xy(best[0])+" C"+xy(best[1])+" "+xy(best[2])+" "+xy(best[3]);
   }
-
-  function getLane(pool,key,lo,hi) {
-    const lanes=pool.get(key) || [];
-    let n=lanes.findIndex(parts=>parts.every(([a,b])=>hi+4<a || lo>b+4));
-    if(n<0){n=lanes.length;lanes.push([]);}
-    lanes[n].push([lo,hi]);
-    pool.set(key,lanes);
-    return n;
-  }
-
-  // Each method has explicit attachment points on either side. Vertical routes
-  // stay in the gutters. Long horizontal connections use the space between
-  // rows, so no line runs across another method label.
   function wirePaths(layout,links) {
-    const top=layout.dividers[0].top, bounds=layout.dividers;
-    const routes=links.map(row=>({a:layout.methods.get(row.a),b:layout.methods.get(row.b),row}));
-    const ports=new Map(), sides=new Map();
-    function side(node,sign){return node.column+"|"+sign;}
-    function addPort(r,node,peer,sign,end) {
-      const key=node.id+"|"+sign;
-      if (!ports.has(key)) ports.set(key,[]);
-      ports.get(key).push({r,node,peer,sign,end});
-    }
-    routes.forEach(r=>{
-      const {a,b}=r;
-      if(a.column===b.column) {
-        const left=sides.get(side(a,-1))||0,right=sides.get(side(a,1))||0;
-        const sign=(a.column===0 && right+1>=left) || (a.column!==layout.columns-1 && left<right) ? -1 : 1;
-        // The outer edge of the last group is also an uncrowded routing lane.
-        r.from=r.to=sign;
-        sides.set(side(a,sign),(sides.get(side(a,sign))||0)+1);
-      } else {
-        r.from=Math.sign(b.column-a.column);r.to=-r.from;
-      }
-      addPort(r,a,b,r.from,"start");addPort(r,b,a,r.to,"end");
-    });
-    for(const entries of ports.values()) {
-      entries.sort((a,b)=>a.peer.y-b.peer.y || a.peer.column-b.peer.column || a.peer.id.localeCompare(b.peer.id));
-      entries.forEach(({r,node,sign,end},i)=>{
-        const spread=Math.min(node.h-10,(entries.length-1)*7.5);
-        const delta=entries.length>1?(i/(entries.length-1)-.5)*spread:0;
-        r[end]=[node.x+sign*node.w/2,node.y+delta];
-      });
-    }
-    const vertical=new Map(), horizontal=new Map();
-    function rail(node,sign,offset) {
-      // First tracks sit just outside each group; the two edges of a shared
-      // gutter have their own tracks. The outer gutters also take fan-out.
-      return node.group.x+sign*(node.group.w/2+7+offset);
-    }
-    const longRoutes=routes.filter(r=>r.a.column===r.b.column || Math.abs(r.a.column-r.b.column)>1)
-      .sort((a,b)=>Math.abs(a.a.y-a.b.y)-Math.abs(b.a.y-b.b.y));
-    for(const r of longRoutes) {
-      const [x1,y1]=r.start,[x2,y2]=r.end;
-      if(r.a.column===r.b.column) {
-        r.lanes=[getLane(vertical,side(r.a,r.from),Math.min(y1,y2),Math.max(y1,y2))];
-        continue;
-      }
-      // Use the nearest clear row boundary. Between two rows there is exactly
-      // one such channel. For two nodes in one row, select its nearer edge.
-      const above=Math.min(r.a.row,r.b.row), below=Math.max(r.a.row,r.b.row);
-      let band=below;
-      if(above===below) {
-        const row=bounds[above], mean=midpoint(y1,y2);
-        band=mean-row.top <= row.bottom-mean ? above : above+1;
-      }
-      const center=band===0 ? top-20 : band===bounds.length ? bounds.at(-1).bottom+15
-        : midpoint(bounds[band-1].bottom,bounds[band].top);
-      r.band=band;
-      r.horizontalLane=getLane(horizontal,band,Math.min(x1,x2),Math.max(x1,x2));
-      r.lanes=[getLane(vertical,side(r.a,r.from),Math.min(y1,center),Math.max(y1,center)),
-        getLane(vertical,side(r.b,r.to),Math.min(y2,center),Math.max(y2,center))];
-      r.bridge=center;
-    }
-    for(const r of routes) {
-      const [x1,y1]=r.start,[x2,y2]=r.end;
-      if(!r.lanes) {
-        const dx=x2-x1;
-        // Adjacent columns share a clear gutter over the full height, including
-        // at the boundary between two rows.
-        r.d="M"+[x1,y1]+" C"+[x1+dx*.64,y1]+" "+[x2-dx*.64,y2]+" "+[x2,y2];
-        continue;
-      }
-      const offset=(node,sign,track)=>{
-        const n=vertical.get(side(node,sign)).length;
-        return track*Math.min(5,18/Math.max(1,n-1));
-      };
-      const l1=rail(r.a,r.from,offset(r.a,r.from,r.lanes[0]));
-      if(r.lanes.length===1) {r.d=roundCorners([[x1,y1],[l1,y1],[l1,y2],[x2,y2]]);continue;}
-      const l2=rail(r.b,r.to,offset(r.b,r.to,r.lanes[1]));
-      const n=horizontal.get(r.band).length;
-      const diff=Math.min(5,(r.band===0 || r.band===bounds.length ? 16:34)/Math.max(1,n-1));
-      const y=r.bridge+(r.horizontalLane-(n-1)/2)*diff;
-      r.d=roundCorners([[x1,y1],[l1,y1],[l1,y],[l2,y],[l2,y2],[x2,y2]]);
-    }
-    return routes;
+    return links.map(row=>{const a=layout.methods.get(row.a),b=layout.methods.get(row.b);return {a,b,row,d:smoothRoute(a,b,layout.all,pairKey(a.id,b.id),false)};});
   }
   function hierarchyPaths(layout) {
-    const routes=[], root=layout.root;
-    function connectChildren(parent) {
-      for(const [i,child] of parent.children.entries()) {
-        if(child.kind==="strategy") {
-          const x=parent.x+((i+.5)/parent.children.length-.5)*parent.w*.7;
-          const bottom=parent.y+parent.h/2, top=child.y-child.h/2, center=midpoint(bottom,top);
-          routes.push({a:parent,b:child,d:"M"+[x,bottom]+" C"+[x,center]+" "+[child.x,center]+" "+[child.x,top]});
-          connectChildren(child);
-          continue;
-        }
-        const left=parent.x-parent.w/2, gap=18/(parent.children.length+1);
-        const lane=left+3+(parent.children.length-1-i)*gap;
-        const top=parent.y+parent.h/2, targetX=child.x-child.w/2+25, targetY=child.y-child.h/2;
-        routes.push({a:parent,b:child,d:roundCorners([[lane,top],[lane,targetY-4],[targetX,targetY-4],[targetX,targetY]])});
-      }
-    }
-    for(const [i,f] of layout.groups.entries()) {
-      const x=root.x+((i+.5)/layout.groups.length-.5)*root.w*.74, y=root.y+root.h/2;
-      const top=f.y-f.h/2, center=midpoint(y,top);
-      routes.push({a:root,b:f,d:"M"+[x,y]+" C"+[x,center+5]+" "+[f.x,center-5]+" "+[f.x,top]});
-      connectChildren(f);
-    }
+    const routes=[];
+    for(const a of layout.all)for(const b of a.children)routes.push({a,b,d:smoothRoute(a,b,layout.all,"h:"+a.id+"|"+b.id,true)});
     return routes;
   }
+
   function nodeShape(n) {
     const g=svgEl("g",{class:"mg-node mg-"+n.kind,role:"button",tabindex:"0",focusable:"true",
       "data-id":n.id,"data-kind":n.kind,"aria-label":n.label,
@@ -244,12 +157,13 @@
     if (n.family) g.dataset.family=n.family;
     if (n.strategy) g.dataset.strategy=n.strategy;
     g.append(svgEl("title",{},n.label));
-    g.append(svgEl("rect",{class:"mg-box",width:n.w,height:n.h,rx:n.kind==="root"?n.h/2:n.kind==="method"?6:8}));
-    const fontSize=n.kind==="family"?headerFont:n.kind==="root"?16:methodFont;
-    const rows=n.lines||[n.label], centered=n.kind!=="method";
-    const lines=svgEl("text",{class:"mg-label","font-size":fontSize,"font-weight":n.kind==="method"?560:700,
+    g.append(svgEl("rect",{class:"mg-box",width:n.w,height:n.h,rx:n.kind==="root"?10:6}));
+    if(n.kind!=="root")g.append(svgEl("rect",{class:"mg-accent",x:0,y:7,width:2,height:Math.max(7,n.h-14),rx:1}));
+    const fontSize=n.size;
+    const rows=n.lines||[n.label], centered=true;
+    const lines=svgEl("text",{class:"mg-label","font-size":fontSize,"font-weight":n.weight,
       "text-anchor":centered?"middle":"start"});
-    const x=centered ? n.w/2 : 9, step=fontSize+2;
+    const x=centered ? n.w/2 : 10, step=fontSize+3;
     rows.forEach((row,i)=>lines.append(svgEl("tspan",{x,y:n.h/2-(rows.length-1)*step/2+fontSize*.33+i*step},row)));
     g.append(lines);
     return g;
@@ -270,15 +184,15 @@
     return g;
   }
 
-  const storageKey="uam-atlas-layout-v1";
+  const storageKey="uam-atlas-layout-v2-organic";
   const itemSelector=".mg-association,.mg-hierarchy,.mg-node";
   const nodeKey=(node)=>node.kind+":"+node.id;
   const shiftFor=(store,key)=>store.get(key)||{x:0,y:0};
-  function readLayout(signature,previousSignature,validNodeKeys,validEdgeKeys) {
+  function readLayout(signature,validNodeKeys,validEdgeKeys) {
     const nodes=new Map(), edges=new Map();
     try {
       const saved=JSON.parse(localStorage.getItem(storageKey));
-      if(saved?.signature===signature || saved?.signature===previousSignature) {
+      if(saved?.signature===signature) {
         const valid=p=>p && Number.isFinite(p.x) && Number.isFinite(p.y);
         for(const [k,v] of Object.entries(saved.nodes||{}))if(validNodeKeys.has(k) && valid(v))nodes.set(k,v);
         for(const [k,v] of Object.entries(saved.edges||{})) {
@@ -335,22 +249,21 @@
         this.index(data);
         const previous=data.methods.map(m=>m.family+":"+m.id).sort().join(";");
         const ancestry=[...this.strategies.values()].map(s=>s.family+":"+s.id+":"+s.methods.join(",")).sort().join(";");
-        this.signature=previous+(ancestry?"|strategies="+ancestry:"");
+        this.signature="organic-1|"+previous+(ancestry?"|strategies="+ancestry:"");
         const nodeKeys=new Set(["root:",...data.families.map(f=>"family:"+f.id),...data.methods.map(m=>"method:"+m.id),...[...this.strategies.keys()].map(id=>"strategy:"+id)]);
         const edgeKeys=new Set([...data.links.map(r=>pairKey(r.a,r.b)),...data.families.map(f=>"h:|"+f.id),
           ...data.methods.map(m=>"h:"+(this.methodStrategies.get(m.id)||m.family)+"|"+m.id),
           ...[...this.strategies.values()].map(s=>"h:"+s.family+"|"+s.id)]);
-        this.edits=readLayout(this.signature,previous,nodeKeys,edgeKeys);
+        this.edits=readLayout(this.signature,nodeKeys,edgeKeys);
       }
       this.state=state;
       const size=this.svg.getBoundingClientRect(), en=!!state.english;
-      // The same column arrangement is preserved when rotating a phone or
-      // switching language, so customized geometry remains recognizable.
-      const columns=Math.min(3,data.families.length);
+      // Authored landmarks stay consistent across viewport sizes. Only label
+      // dimensions and small collision clearances differ between languages.
       if(fresh || this.layoutKey!==en) {
         const focused=this.svg.contains(document.activeElement)?document.activeElement.closest(itemSelector):null;
         this.layoutKey=en;
-        const layout=layoutMap(data,this.groupMethods,columns,en);
+        const layout=layoutMap(data,this.groupMethods,en);
         this.layout=layout;
         this.svg.setAttribute("aria-label",en?"Aerial manipulation learning methods and connections":"低空作业机械臂学习方法及其关联总图");
         const nodes=svgEl("g",{class:"mg-nodes"});
@@ -512,7 +425,7 @@
     fit() {
       if(!this.layout)return;
       let left=0,top=0,right=this.layout.w,bottom=this.layout.h;
-      if(this.edits.nodes.size || this.edits.edges.size) {
+      {
         left=Infinity;top=Infinity;right=-Infinity;bottom=-Infinity;
         const include=(x,y,x2,y2)=>{left=Math.min(left,x);top=Math.min(top,y);right=Math.max(right,x2);bottom=Math.max(bottom,y2);};
         for(const [key,{n}] of this.shapes){
@@ -522,7 +435,7 @@
         for(const e of this.edges.values()){
           const b=e.path.getBBox();include(b.x,b.y,b.x+b.width,b.y+b.height);
         }
-        left-=24;top-=24;right+=24;bottom+=24;
+        left-=20;top-=20;right+=20;bottom+=20;
       }
       this.bounds={w:right-left,h:bottom-top};this.scale=1;this.autoFit=true;
       this.cx=(left+right)/2;this.cy=(top+bottom)/2;this.updateView();

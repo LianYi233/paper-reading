@@ -32,11 +32,16 @@
         "xml:lang":en?"en":"zh-CN","aria-labelledby":"figure-name figure-description"});
       const title=en?"Learning methods for aerial manipulation":"低空作业机械臂学习方法总图";
       const subtitle=en?"Grouped by the decision each method makes":"按方法直接决定的作业变量归类";
+      const defs=el("defs",{}), dots=el("pattern",{id:"atlas-paper-dots",width:22,height:22,patternUnits:"userSpaceOnUse"});
+      dots.append(el("circle",{cx:1,cy:1,r:.7,fill:"#b8cfca","fill-opacity":.55}));
+      defs.append(dots);
       picture.append(el("title",{id:"figure-name"},title),el("desc",{id:"figure-description"},subtitle),
-        el("rect",{width:"100%",height:"100%",fill:"#fcfcfa"}),caption(22,37,25,title,{"font-weight":700}),
-        caption(22,61,14,subtitle),el("line",{x1:22,x2:width-22,y1:73,y2:73,stroke:"#d3dfdb"}));
+        defs,el("rect",{width:"100%",height:"100%",fill:"#f5f9f7"}),
+        el("rect",{x:0,y:78,width,height:h,fill:"url(#atlas-paper-dots)"}),
+        caption(22,35,20,title,{"font-weight":650}),
+        caption(22,58,12,subtitle),el("line",{x1:22,x2:width-22,y1:73,y2:73,stroke:"#dbe6e1"}));
       const count=en?`${data.methods.length} methods · ${data.papers.length} papers`:`${data.methods.length} 种方法 · ${data.papers.length} 篇文献`;
-      picture.append(caption(width-22,37,13,count,{"text-anchor":"end"}));
+      picture.append(caption(width-22,35,11,count,{"text-anchor":"end"}));
       const drawing=el("g",{transform:`translate(${(width-box.width)/2-box.x},${78+padding-box.y})`});
       const props=["fill","fill-opacity","stroke","stroke-opacity","stroke-width","stroke-dasharray","stroke-dashoffset","stroke-linecap","stroke-linejoin","opacity"];
       const selector="g,path,line,rect,polyline,polygon,circle,ellipse,text,tspan";
@@ -63,12 +68,12 @@
       if(showLinks) legends.push([en?"Used together":"组合使用","#a36934","6 4",146],[en?"Method comparison":"方法对照","#527996","2 4",184]);
       for(const [name,color,dash,offset] of legends) {
         const y=h+96;
-        picture.append(el("line",{x1:x,x2:x+22,y1:y-4,y2:y-4,stroke:color,"stroke-width":2,"stroke-dasharray":dash}),
-          caption(x+31,y,12,name));
+        picture.append(el("line",{x1:x,x2:x+22,y1:y-4,y2:y-4,stroke:color,"stroke-width":1.3,"stroke-dasharray":dash}),
+          caption(x+31,y,11,name));
         x+=offset;
       }
       const site=el("a",{href:"https://lianyi233.github.io/paper-reading/methods/"});
-      site.append(caption(width-22,h+96,12,en?"Interactive atlas ↗":"打开交互图谱 ↗",{"text-anchor":"end"}));
+      site.append(caption(width-22,h+96,11,en?"Interactive atlas ↗":"打开交互图谱 ↗",{"text-anchor":"end"}));
       picture.append(site);
       return new XMLSerializer().serializeToString(picture);
     } finally {measuring.remove();}
