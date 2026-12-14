@@ -1,8 +1,8 @@
 # 低空作业机械臂的机臂协同 / Base–arm coordination in low-altitude aerial manipulation
 
-无人机移动既改变观察目标的视角，也改变机械臂能伸到哪里。机械臂伸出又会改变机身受力。面对陌生目标，怎样让无人机为手臂看清并到达抓点，让手臂根据机体运动调整动作，完成指定抓取？
+在飞行与伸臂共同改变目标观测和动作可执行性的条件下，如何根据任务需求与执行反馈，选择并调整机体—机械臂的运动组合，使已学操作技能在新机位、新目标上可靠完成？
 
-Flying changes both the view of the object and the arm’s reachable workspace. Extending the arm changes the forces on the aircraft. How can the aircraft obtain a usable view and put a grasp site within reach while the arm adapts its motion to the moving base?
+When flight and arm motion alter both target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?
 
 这里的低空作业机械臂指搭载多关节机械臂和夹爪的无人机系统。以指定目标的接近、对准和抓取为共同任务。恒定载荷是基本工况，质量或重心变化是扩展工况。
 

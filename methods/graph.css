@@ -27,3 +27,7 @@
 .mg-association.is-reading .mg-wire,.mg-association:focus-visible .mg-wire {stroke:#9f4e0e;stroke-width:3.2;stroke-opacity:1}
 .mg-association[data-relation-type="comparison"]:is(.is-reading,:focus-visible) .mg-wire {stroke:#235b81}
 .mg-association:focus-visible .mg-wire {stroke-width:3.6}
+
+.mg-strategy .mg-box {fill:#fff5e9;stroke:var(--node-color);stroke-opacity:.8;stroke-width:1.4}
+.mg-strategy .mg-label {fill:#63462e}
+.mg-strategy:hover .mg-box,.mg-strategy.is-selected .mg-box,.mg-strategy.mg-neighbor .mg-box {fill:#ffebd3;stroke-width:2;stroke-opacity:1}

@@ -62,40 +62,57 @@
   const methodWidth=202, headerHeight=40, methodFont=15, headerFont=16;
 
   function layoutMap(data,groupMethods,columns,en) {
-    const ordered=data.families;
-    const w=2*outer+columns*groupWidth+(columns-1)*horizontalGap;
+    const grouped=new Map(data.families.map(f=>[f.id,(data.strategies||[]).filter(s=>s.family===f.id)]));
+    const hasStrategies=(data.strategies||[]).length>0;
+    const columnWidth=hasStrategies?190:groupWidth;
+    const gap=hasStrategies?46:horizontalGap;
+    const leafColumns=data.families.reduce((sum,f)=>sum+Math.max(1,grouped.get(f.id).length),0);
+    const count=hasStrategies?leafColumns:columns;
+    const w=2*outer+count*columnWidth+(count-1)*gap;
     const root={kind:"root",id:"",label:en?"Aerial manipulation":"低空作业机械臂",x:w/2,y:28,w:213,h:37,color:"#264f49"};
-    const groups=[], methods=new Map(), dividers=[];
-    let nextY=77;
-    for(let offset=0;offset<ordered.length;offset+=columns) {
-      const bandStart=nextY, first=groups.length;
-      for(const [column,f] of ordered.slice(offset,offset+columns).entries()) {
-        const x=outer+groupWidth/2+column*(groupWidth+horizontalGap);
-        const color=colors[data.families.indexOf(f)%colors.length];
-        const label=en?f.en:f.zh;
-        const lines=wrap(label,groupWidth-22,headerFont,700,4);
-        const hh=Math.max(headerHeight,lines.length*(headerFont+2)+12);
-        const group={id:f.id,kind:"family",label,lines,color,x,y:bandStart+hh/2,w:groupWidth,h:hh,
-          top:bandStart,row:Math.floor(offset/columns),column,children:[]};
-        let y=bandStart+hh+9;
-        for(const m of groupMethods.get(f.id)) {
-          const label=en?m.en:m.zh;
-          const lines=wrap(label,methodWidth-18,methodFont,560,6);
-          const h=Math.max(33,lines.length*(methodFont+2)+8);
-          const node={id:m.id,kind:"method",family:f.id,label,lines,color,x:x+4,y:y+h/2,
-            w:methodWidth,h,group,row:group.row,column};
-          methods.set(m.id,node);
-          group.children.push(node);
-          y+=h+7;
-        }
-        group.bottom=y+3;
-        groups.push(group);
+    const groups=[],strategies=[],methods=new Map(),dividers=[];
+    const width=hasStrategies?174:methodWidth;
+    const methodData=new Map(data.methods.map(m=>[m.id,m]));
+    let column=0;
+    function placeMethods(parent,items) {
+      let y=parent.top+parent.h+9;
+      for(const m of items) {
+        const label=en?m.en:m.zh, lines=wrap(label,width-18,methodFont,560,6);
+        const h=Math.max(33,lines.length*(methodFont+2)+8);
+        const node={id:m.id,kind:"method",family:parent.family||parent.id,strategy:parent.kind==="strategy"?parent.id:"",
+          label,lines,color:parent.color,x:parent.x+4,y:y+h/2,w:width,h,group:parent,row:parent.row,column:parent.column};
+        methods.set(m.id,node);parent.children.push(node);y+=h+7;
       }
-      const bottom=Math.max(...groups.slice(first).map(f=>f.bottom));
-      dividers.push({top:bandStart,bottom});
-      nextY=bottom+rowGap;
+      parent.bottom=y+3;
     }
-    return {w,h:dividers[dividers.length-1].bottom+32,root,groups,methods,dividers,columns};
+    for(const [fi,f] of data.families.entries()) {
+      const subgroups=grouped.get(f.id), span=Math.max(1,subgroups.length);
+      const center=column+(span-1)/2, row=hasStrategies?0:Math.floor(column/columns);
+      const leftColumn=hasStrategies?column:column%columns;
+      const x=outer+columnWidth/2+(hasStrategies?center:leftColumn)*(columnWidth+gap);
+      const top=row?dividers[row-1].bottom+rowGap:77;
+      const color=colors[fi%colors.length], label=en?f.en:f.zh;
+      const lines=wrap(label,columnWidth-22,headerFont,700,4),h=Math.max(headerHeight,lines.length*(headerFont+2)+12);
+      const group={id:f.id,kind:"family",label,lines,color,x,y:top+h/2,w:columnWidth,h,top,row,column:leftColumn,children:[]};
+      groups.push(group);
+      if(subgroups.length) {
+        const subTop=top+h+19;
+        for(const [si,item] of subgroups.entries()) {
+          const sx=outer+columnWidth/2+(column+si)*(columnWidth+gap);
+          const name=en?item.en:item.zh, rows=wrap(name,columnWidth-18,methodFont,700,5);
+          const sh=Math.max(36,rows.length*(methodFont+2)+12);
+          const sub={id:item.id,kind:"strategy",family:f.id,label:name,lines:rows,color,x:sx,y:subTop+sh/2,
+            w:columnWidth,h:sh,top:subTop,row,column:column+si,children:[]};
+          placeMethods(sub,item.methods.map(id=>methodData.get(id)).filter(Boolean));
+          strategies.push(sub);group.children.push(sub);
+        }
+        group.bottom=Math.max(...group.children.map(s=>s.bottom));
+      } else placeMethods(group,groupMethods.get(f.id));
+      if(!dividers[row])dividers[row]={top,bottom:group.bottom};
+      else dividers[row].bottom=Math.max(dividers[row].bottom,group.bottom);
+      column+=span;
+    }
+    return {w,h:dividers.at(-1).bottom+32,root,groups,strategies,methods,dividers,columns:count};
   }
 
   function getLane(pool,key,lo,hi) {
@@ -145,7 +162,7 @@
     function rail(node,sign,offset) {
       // First tracks sit just outside each group; the two edges of a shared
       // gutter have their own tracks. The outer gutters also take fan-out.
-      return node.group.x+sign*(groupWidth/2+7+offset);
+      return node.group.x+sign*(node.group.w/2+7+offset);
     }
     const longRoutes=routes.filter(r=>r.a.column===r.b.column || Math.abs(r.a.column-r.b.column)>1)
       .sort((a,b)=>Math.abs(a.a.y-a.b.y)-Math.abs(b.a.y-b.b.y));
@@ -195,22 +212,27 @@
     return routes;
   }
   function hierarchyPaths(layout) {
-    const routes=[];
-    const root=layout.root;
-    const rootPorts=layout.groups.length;
-    for(const [i,f] of layout.groups.entries()) {
-      const rx=root.x+((i+.5)/rootPorts-.5)*root.w*.74, ry=root.y+root.h/2;
-      const fy=f.y-f.h/2, turn=midpoint(ry,fy);
-      routes.push({a:root,b:f,d:"M"+[rx,ry]+" C"+[rx,turn+5]+" "+[f.x,turn-5]+" "+[f.x,fy]});
-      for(const [j,child] of f.children.entries()) {
-        // Each child gets its own slender rail and its own attachment port.
-        const left=f.x-f.w/2, gap=18/(f.children.length+1), lane=left+4+(f.children.length-1-j)*gap;
-        const top=f.y+f.h/2, targetX=child.x-child.w/2+25, targetY=child.y-child.h/2;
-        // The last run lies above the child's card, away from the left/right
-        // ports used by method links. Every structural edge can be picked.
-        const turnY=targetY-4;
-        routes.push({a:f,b:child,d:roundCorners([[lane,top],[lane,turnY],[targetX,turnY],[targetX,targetY]])});
+    const routes=[], root=layout.root;
+    function connectChildren(parent) {
+      for(const [i,child] of parent.children.entries()) {
+        if(child.kind==="strategy") {
+          const x=parent.x+((i+.5)/parent.children.length-.5)*parent.w*.7;
+          const bottom=parent.y+parent.h/2, top=child.y-child.h/2, center=midpoint(bottom,top);
+          routes.push({a:parent,b:child,d:"M"+[x,bottom]+" C"+[x,center]+" "+[child.x,center]+" "+[child.x,top]});
+          connectChildren(child);
+          continue;
+        }
+        const left=parent.x-parent.w/2, gap=18/(parent.children.length+1);
+        const lane=left+3+(parent.children.length-1-i)*gap;
+        const top=parent.y+parent.h/2, targetX=child.x-child.w/2+25, targetY=child.y-child.h/2;
+        routes.push({a:parent,b:child,d:roundCorners([[lane,top],[lane,targetY-4],[targetX,targetY-4],[targetX,targetY]])});
       }
+    }
+    for(const [i,f] of layout.groups.entries()) {
+      const x=root.x+((i+.5)/layout.groups.length-.5)*root.w*.74, y=root.y+root.h/2;
+      const top=f.y-f.h/2, center=midpoint(y,top);
+      routes.push({a:root,b:f,d:"M"+[x,y]+" C"+[x,center+5]+" "+[f.x,center-5]+" "+[f.x,top]});
+      connectChildren(f);
     }
     return routes;
   }
@@ -220,6 +242,7 @@
       transform:"translate("+(n.x-n.w/2)+","+(n.y-n.h/2)+")"});
     g.style.setProperty("--node-color",n.color);
     if (n.family) g.dataset.family=n.family;
+    if (n.strategy) g.dataset.strategy=n.strategy;
     g.append(svgEl("title",{},n.label));
     g.append(svgEl("rect",{class:"mg-box",width:n.w,height:n.h,rx:n.kind==="root"?n.h/2:n.kind==="method"?6:8}));
     const fontSize=n.kind==="family"?headerFont:n.kind==="root"?16:methodFont;
@@ -251,15 +274,15 @@
   const itemSelector=".mg-association,.mg-hierarchy,.mg-node";
   const nodeKey=(node)=>node.kind+":"+node.id;
   const shiftFor=(store,key)=>store.get(key)||{x:0,y:0};
-  function readLayout(signature) {
+  function readLayout(signature,previousSignature,validNodeKeys,validEdgeKeys) {
     const nodes=new Map(), edges=new Map();
     try {
       const saved=JSON.parse(localStorage.getItem(storageKey));
-      if(saved?.signature===signature) {
+      if(saved?.signature===signature || saved?.signature===previousSignature) {
         const valid=p=>p && Number.isFinite(p.x) && Number.isFinite(p.y);
-        for(const [k,v] of Object.entries(saved.nodes||{}))if(valid(v))nodes.set(k,v);
+        for(const [k,v] of Object.entries(saved.nodes||{}))if(validNodeKeys.has(k) && valid(v))nodes.set(k,v);
         for(const [k,v] of Object.entries(saved.edges||{})) {
-          if(Array.isArray(v) && v.length && v.every((p,i)=>valid(p) && p.t>0 && p.t<1 && (!i || p.t>v[i-1].t)))edges.set(k,v);
+          if(validEdgeKeys.has(k) && Array.isArray(v) && v.length && v.every((p,i)=>valid(p) && p.t>0 && p.t<1 && (!i || p.t>v[i-1].t)))edges.set(k,v);
         }
       }
     } catch {}
@@ -302,14 +325,22 @@
       this.data=data;
       this.groupMethods=new Map(data.families.map(f=>[f.id,data.methods.filter(m=>m.family===f.id)]));
       this.owners=new Map(data.methods.map(m=>[m.id,m.family]));
+      this.strategies=new Map((data.strategies||[]).map(s=>[s.id,s]));
+      this.methodStrategies=new Map((data.strategies||[]).flatMap(s=>s.methods.map(id=>[id,s.id])));
       this.associations=new Map(data.links.map(row=>[pairKey(row.a,row.b),{kind:"method",a:row.a,b:row.b,rows:[row]}]));
     }
     render(data,state) {
       const fresh=data!==this.data;
       if(fresh) {
         this.index(data);
-        this.signature=data.methods.map(m=>m.family+":"+m.id).sort().join(";");
-        this.edits=readLayout(this.signature);
+        const previous=data.methods.map(m=>m.family+":"+m.id).sort().join(";");
+        const ancestry=[...this.strategies.values()].map(s=>s.family+":"+s.id+":"+s.methods.join(",")).sort().join(";");
+        this.signature=previous+(ancestry?"|strategies="+ancestry:"");
+        const nodeKeys=new Set(["root:",...data.families.map(f=>"family:"+f.id),...data.methods.map(m=>"method:"+m.id),...[...this.strategies.keys()].map(id=>"strategy:"+id)]);
+        const edgeKeys=new Set([...data.links.map(r=>pairKey(r.a,r.b)),...data.families.map(f=>"h:|"+f.id),
+          ...data.methods.map(m=>"h:"+(this.methodStrategies.get(m.id)||m.family)+"|"+m.id),
+          ...[...this.strategies.values()].map(s=>"h:"+s.family+"|"+s.id)]);
+        this.edits=readLayout(this.signature,previous,nodeKeys,edgeKeys);
       }
       this.state=state;
       const size=this.svg.getBoundingClientRect(), en=!!state.english;
@@ -326,7 +357,7 @@
         const branches=svgEl("g",{class:"mg-edges"});
         const wires=svgEl("g",{class:"mg-associations"});
         this.shapes=new Map();this.edges=new Map();this.incident=new Map();
-        for(const n of [layout.root,...layout.groups,...layout.methods.values()]) {
+        for(const n of [layout.root,...layout.groups,...layout.strategies,...layout.methods.values()]) {
           const el=nodeShape(n),key=nodeKey(n);
           this.shapes.set(key,{n,el});this.incident.set(key,[]);nodes.append(el);
         }
@@ -360,7 +391,8 @@
       for(const n of this.nodeElements) {
         const selected=n.dataset.kind===state.kind && n.dataset.id===state.id;
         n.classList.toggle("is-selected",selected);
-        n.classList.toggle("is-muted",!!state.matches && n.dataset.kind!=="root" && !state.matches.has(n.dataset.id));
+        const matches=state.matches && (state.matches.has(n.dataset.id) || n.dataset.kind==="strategy" && this.strategies.get(n.dataset.id)?.methods.some(id=>state.matches.has(id)));
+        n.classList.toggle("is-muted",!!state.matches && n.dataset.kind!=="root" && !matches);
         n.setAttribute("aria-pressed",String(selected));
       }
       for(const w of this.wireElements) {
@@ -380,13 +412,15 @@
       if(!this.nodeElements)return;
       const state=this.state, rel=state.selectedRelation;
       const nodes=new Set(),activeWires=new Set(),groupIDs=new Set();
-      let activeMethod="",activeGroup="",edgeKey="",paper="";
+      let activeMethod="",activeGroup="",activeStrategy="",edgeKey="",paper="";
       if(target?.classList.contains("mg-association"))edgeKey=target.dataset.key;
       else if(target?.dataset.kind==="method")activeMethod=target.dataset.id;
       else if(target?.dataset.kind==="family")activeGroup=target.dataset.id;
+      else if(target?.dataset.kind==="strategy")activeStrategy=target.dataset.id;
       else if(!target && !rel) {
         if(state.kind==="method")activeMethod=state.id;
         if(state.kind==="family")activeGroup=state.id;
+        if(state.kind==="strategy")activeStrategy=state.id;
         if(state.kind==="paper")paper=state.id;
       }
       if(activeMethod)nodes.add(activeMethod);
@@ -394,11 +428,13 @@
         groupIDs.add(activeGroup);
         for(const m of this.groupMethods.get(activeGroup)||[])nodes.add(m.id);
       }
+      const strategyMethods=new Set(this.strategies.get(activeStrategy)?.methods || []);
+      for(const id of strategyMethods)nodes.add(id);
       if(paper)for(const m of this.data.methods)if(m.papers.includes(paper))nodes.add(m.id);
       for(const w of this.wireElements) {
         const {a,b,key}=w.dataset;
         const active=key===edgeKey || (!target && this.selectedWire(w,rel))
-          || activeMethod===a || activeMethod===b
+          || activeMethod===a || activeMethod===b || strategyMethods.has(a) || strategyMethods.has(b)
           || !!activeGroup && (this.owners.get(a)===activeGroup || this.owners.get(b)===activeGroup);
         w.classList.toggle("is-neighbor",!!active);
         if(active){
@@ -406,7 +442,7 @@
           if(!activeGroup){nodes.add(a);nodes.add(b);}
         }
       }
-      for(const id of nodes)groupIDs.add(this.owners.get(id));
+      for(const id of nodes){groupIDs.add(this.owners.get(id));if(this.methodStrategies.has(id))groupIDs.add(this.methodStrategies.get(id));}
       this.svg.classList.toggle("mg-tracing",activeWires.size>0 || nodes.size>0);
       for(const n of this.nodeElements)n.classList.toggle("mg-neighbor",nodes.has(n.dataset.id) || groupIDs.has(n.dataset.id));
 

@@ -14,7 +14,7 @@ Each method belongs to one family according to the decision it makes. Flight and
 
 Drag nodes to reposition them and drag lines to bend them. The layout is saved in this browser. Fit frames the drawing, Reset layout restores the default, and Export layout as SVG saves your arrangement.
 
-**2026-12-08** · 3 个方法领域 / families · 19 种方法 / methods · 24 条文献 / publications · 30 条方法关联 / method connections
+**2026-12-14** · 3 个方法领域 / families · 19 种方法 / methods · 24 条文献 / publications · 30 条方法关联 / method connections
 
 文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。一篇研究可以在多个环节提供证据，9 篇归入多种方法，共形成 37 条方法与论文的对应关系。
 
@@ -23,6 +23,120 @@ Sources are original publications and author project pages. Years follow the cit
 图谱有 17 条同分支方法连线和 13 条跨分支方法连线。“组合使用”表示论文把两种做法用在同一系统或流程中。“方法对照”指出两种做法在输入、输出或求解方式上的区别。每条线都附有说明和论文卡片，可据此核对原文是否做过直接实验比较。
 
 The graph contains 17 within-family and 13 cross-family method links. “Used together” connects approaches combined in a reported system or workflow. “Method comparison” identifies a difference in inputs, outputs or procedure. Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.
+
+<a id="coordination-science"></a>
+
+## 机臂协同的科学问题与方法 / Science and methods of base–arm coordination
+
+**感知不确定条件下的机臂动作分配 / Base–arm motion allocation under perceptual uncertainty**
+
+在飞行与伸臂共同改变目标观测和动作可执行性的条件下，如何根据任务需求与执行反馈，选择并调整机体—机械臂的运动组合，使已学操作技能在新机位、新目标上可靠完成？
+
+When flight and arm motion alter both target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?
+
+同一夹爪轨迹可由不同的机体与关节运动实现。这些实现会留下不同的目标可见性、臂展余量和飞行状态，因此当前末端对准程度不足以决定后续操作能否成功。
+
+Different combinations of base and joint motion can realize the same tool trajectory. They leave different target visibility, arm reach and flight states, so current tool alignment alone does not determine whether the next interaction will succeed.
+
+按机体与机械臂的分工由什么机制决定来分类：在任务层安排作业条件与阶段；依据末端参考由显式全身控制器求解动作分配；或由学习策略直接生成联合动作。分类针对具体方法模块，一套系统可以组合多类，不能仅凭最终输出或是否使用 VLA、PID 来归类。
+
+Classes distinguish the mechanism that determines base–arm coordination: task-level conditions and stage choices; explicit whole-body allocation from a tool reference; or a learned policy that directly produces joint actions. Classification applies to individual method modules, and a system may combine classes. Final commands or the use of VLA or PID alone do not determine the class.
+
+| 协同方法 / Mechanism | 输出 / Output |
+| --- | --- |
+| [作业条件与阶段协调 / Task conditions and stage coordination](#g-task-coordination) | 作业状态或技能的选择，以及可执行条件。 A selected operation state or skill and the conditions for execution. |
+| [末端参考驱动的全身分配 / Whole-body allocation from tool references](#g-ee-allocation) | 实现末端参考的机体与关节运动，以及可能被反馈修正的末端轨迹。 Base and joint motion that realizes a tool reference, with optional feedback adjustments to that reference. |
+| [联合机臂动作学习 / Learning joint base–arm actions](#g-joint-policy) | 共同预测的机体动作及关节或夹爪动作。 Jointly predicted base and joint or gripper actions. |
+
+**与研究基础的关联 / Connections to the research background**
+
+判断哪个观察或接近位置能提供足够的目标证据，并使后续抓取可执行。可用多视角目标、遮挡和相对空间关系形成任务相关状态。
+
+Determine which observation or approach position provides sufficient target evidence and supports an executable grasp, using multiview target, occlusion and relative spatial information.
+
+判断可复用的末端技能在当前机位还能执行多少，何时需要移机、调整关节或改变动作时序，并用实际执行反馈更新分配。
+
+Determine how much of a reusable tool skill remains executable at the current base state, when base or joint motion and timing must change, and how execution feedback updates that allocation.
+
+**拟研究方向 / Candidate direction**
+
+研究切入点是用任务相关的视觉不确定性和执行能力预测来指导分配。应在相同任务、示范、控制器与动作预算下，检验其在未见目标和机位上的额外收益。
+
+A candidate research direction is to guide allocation using task-relevant visual uncertainty and predicted execution capability. Test its added value on unseen targets and base poses with matched tasks, demonstrations, controllers and action budgets.
+
+[AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb) · [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand) · [UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair) · [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026) · [AIR-VLA+: Decoupling Movement and Manipulation via Cascaded Dual-Action Decoders with Asymmetric MoE for Aerial Robots](#p-airvlaplus)
+
+<a id="g-task-coordination"></a>
+
+### 作业条件与阶段协调 / Task conditions and stage coordination
+
+输出作业点、可行抓姿、技能次序或进入操作阶段的条件。通过明确的任务与可行性约束，把飞行接近、观察、抓取和转移连接起来。
+
+Outputs an operation site, feasible grasp, skill sequence or handoff condition. Explicit task and feasibility constraints connect approach, observation, grasping and transfer.
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#g-task-coordination)
+
+**输入 / Inputs**
+
+语言目标、场景观测、机体及机械臂状态。
+
+Language goals, scene observations, and vehicle and arm state.
+
+**待研究的问题 / Research questions**
+
+一个阶段的局部成功能否维持下一阶段的视觉与操作条件，需要结合连续任务检验。本文献分组中的阶段选择与连续动作执行可由不同模块完成。
+
+Whether local stage success preserves visual and manipulation conditions for the next stage needs testing across complete tasks. Stage selection and continuous execution may be handled by different modules.
+
+[从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program)
+
+<a id="g-ee-allocation"></a>
+
+### 末端参考驱动的全身分配 / Whole-body allocation from tool references
+
+先在任务空间预测末端轨迹，再由整机控制器求解机体与关节运动。可将控制器的跟踪代价反馈给轨迹生成过程，使生成动作适应平台能力。
+
+Predicts a tool trajectory in task space, then solves base and joint motion through a whole-body controller. Controller tracking costs can guide trajectory generation toward actions the platform can execute.
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#g-ee-allocation)
+
+**输入 / Inputs**
+
+末端目标或预测轨迹、本体状态及控制模型。
+
+A tool goal or predicted trajectory, proprioception and a control model.
+
+**待研究的问题 / Research questions**
+
+可复用的操作轨迹需要适应飞行平台的跟踪能力。UMI-on-Air 的反馈引导依赖可求梯度的模型控制器，其策略更新与底层执行还存在时间尺度差异。
+
+Reusable manipulation trajectories must match the aerial platform's tracking capability. UMI-on-Air uses gradients from a model-based controller, and policy updates occur on a different timescale from low-level execution.
+
+[末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics)
+
+<a id="g-joint-policy"></a>
+
+### 联合机臂动作学习 / Learning joint base–arm actions
+
+策略直接预测机体运动与关节或夹爪指令，协同关系通过示范、奖励或动作解码结构学习。包括单一动作头、级联解码器和强化学习策略。
+
+A policy predicts base motion and joint or gripper commands. Demonstrations, rewards or decoder structure train the coordination. Implementations include a single action head, cascaded decoders and reinforcement learning.
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy)
+
+**输入 / Inputs**
+
+视觉与本体观测、任务目标，以及模型支持的语言条件。
+
+Visual and proprioceptive observations, task goals, and language conditioning where supported.
+
+**待研究的问题 / Research questions**
+
+动作接口与训练平台决定可复用范围。需分别检验多关节臂与机腹夹爪、仿真与真机、已见与未见机位。AIR-VLA+ 的级联动作头仍按本类归属。
+
+The action interface and training embodiment constrain transfer. Test articulated arms and body-mounted grippers, simulation and hardware, and seen and unseen base poses separately. AIR-VLA+'s cascaded action heads belong to this class.
+
+[机身与关节联合预测 / Joint base and arm prediction](#m-vla) · [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · [强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl)
 
 <a id="families"></a>
 
@@ -239,7 +353,7 @@ Compare the role of altitude guidance, its payload indicator and the tracking st
 
 - [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · **组合使用 / Used together**. π, But Make It Fly 生成飞行和夹爪指令时，使用近期抓取命令与实测开度形成高度引导项。 During joint flight-and-gripper action generation, π, But Make It Fly uses recent grasp commands and measured aperture to guide altitude.
   - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
-- [按机臂跟踪能力调整轨迹 / Whole-body-guided trajectory sampling](#m-physics) · **方法对照 / Method comparison**. 前者针对带载后的飞行高度，后者用目标平台的整机跟踪代价引导工具轨迹采样。 The first guides flight altitude after pickup. The second shapes tool trajectories using the deployment platform’s whole-body tracking cost.
+- [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics) · **方法对照 / Method comparison**. 前者针对带载后的飞行高度，后者用目标平台的整机跟踪代价引导工具轨迹采样。 The first guides flight altitude after pickup. The second shapes tool trajectories using the deployment platform’s whole-body tracking cost.
   - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
   - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
 - [语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · **方法对照 / Method comparison**. 下降与悬停的飞行参考可以来自任务目标，也可以由检测到带载后的高度修正给出。 A flight reference can follow a hover objective or an altitude correction activated by detecting a grasped load.
@@ -380,7 +494,7 @@ Record the policy’s tool trajectory separately from the downstream allocation 
 - [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · **组合使用 / Used together**. 策略先给出末端运动。执行器分配机身与关节运动，以跟踪同一参考。 The policy supplies tool motion. The execution layer allocates base and joint motion to track that reference.
   - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
   - 2026 · [机载感知、策略学习与全身控制的户外空中操作 / Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#p-zhanwild)
-- [按机臂跟踪能力调整轨迹 / Whole-body-guided trajectory sampling](#m-physics) · **组合使用 / Used together**. UMI-on-Air 先从手持示范学到工具轨迹分布，再在采样时加入目标平台的跟踪代价。 UMI-on-Air learns a tool-trajectory distribution from handheld demonstrations and uses the target platform’s tracking cost during sampling.
+- [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics) · **组合使用 / Used together**. UMI-on-Air 先从手持示范学到工具轨迹分布，再在采样时加入目标平台的跟踪代价。 UMI-on-Air learns a tool-trajectory distribution from handheld demonstrations and uses the target platform’s tracking cost during sampling.
   - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-imitation) · [返回目录 / Families](#families)
@@ -473,7 +587,7 @@ Determines a joint action, a distribution of motion, a whole-body feasible confi
 - [机身与关节联合预测 / Joint base and arm prediction](#m-vla)
 - [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper)
 - [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map)
-- [按机臂跟踪能力调整轨迹 / Whole-body-guided trajectory sampling](#m-physics)
+- [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics)
 - [强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl)
 
 <a id="m-scene-graph"></a>
@@ -743,7 +857,7 @@ Evaluate tool reference generation separately from conversion of that reference 
 - [从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · **组合使用 / Used together**. 策略先给出末端运动。执行器分配机身与关节运动，以跟踪同一参考。 The policy supplies tool motion. The execution layer allocates base and joint motion to track that reference.
   - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
   - 2026 · [机载感知、策略学习与全身控制的户外空中操作 / Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#p-zhanwild)
-- [按机臂跟踪能力调整轨迹 / Whole-body-guided trajectory sampling](#m-physics) · **组合使用 / Used together**. 整机控制器的跟踪代价及其梯度被反馈给生成器，改变随后要由机臂执行的轨迹。 The whole-body controller’s tracking cost and its gradient feed back into the generator to change the trajectory to be executed.
+- [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics) · **组合使用 / Used together**. 整机控制器的跟踪代价及其梯度被反馈给生成器，改变随后要由机臂执行的轨迹。 The whole-body controller’s tracking cost and its gradient feed back into the generator to change the trajectory to be executed.
   - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
 - [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · **方法对照 / Method comparison**. 可先输出工具目标再由控制器分配动作，也可让策略直接给出机体和关节目标。 The controller can allocate motion from tool targets, or the policy can directly predict both vehicle and joint targets.
   - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
@@ -757,7 +871,7 @@ Evaluate tool reference generation separately from conversion of that reference 
 
 <a id="m-physics"></a>
 
-### 按机臂跟踪能力调整轨迹 / Whole-body-guided trajectory sampling
+### 控制反馈引导轨迹 / Whole-body-guided trajectory sampling
 
 **归类依据与直接输出 / Decision output and classification**
 
@@ -842,7 +956,7 @@ Compare source demonstrations, pretrained action spaces and target platforms. Ha
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-guided)
 
-[从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · [按机臂跟踪能力调整轨迹 / Whole-body-guided trajectory sampling](#m-physics) · [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper)
+[从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics) · [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper)
 
 - [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
 - [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
@@ -1381,7 +1495,7 @@ A diffusion policy learns from handheld demonstrations. At inference, gradients 
 
 Simulation studies span several tasks. Physical insertion and lemon pick-and-place use a four-joint arm on a hexarotor with motion capture.
 
-[从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [按机臂跟踪能力调整轨迹 / Whole-body-guided trajectory sampling](#m-physics) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-umionair)
+[从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-umionair)
 
 <a id="p-partialgrasp26"></a>
 

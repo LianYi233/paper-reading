@@ -132,6 +132,21 @@ def validate(data):
             require(isinstance(new, list) and new and all(mid in methods for mid in new),
                     f"{key}: invalid replacement for {old}")
 
+    strategies = indexed(data, "strategies")
+    members = []
+    for row in strategies.values():
+        text_fields(row, "zh en descZh descEn inputZh inputEn outputZh outputEn gapZh gapEn", row["id"])
+        require(row.get("family") in families, "Unknown strategy family")
+        require(isinstance(row.get("methods"), list) and row["methods"], "Empty strategy")
+        require(all(mid in methods and methods[mid]["family"] == row["family"] for mid in row["methods"]), "Strategy methods must be in its family")
+        require(isinstance(row.get("papers"), list) and row["papers"] and all(pid in papers for pid in row["papers"]), "Unknown strategy evidence")
+        members.extend(row["methods"])
+    require(len(members) == len(set(members)), "Each coordination method must have exactly one strategy")
+    require(set(members) == set(by_family["coordination"]), "Coordination strategies must cover all methods")
+    q=data.get("coordinationQuestion", {})
+    text_fields(q, "zh en questionZh questionEn reasonZh reasonEn classificationZh classificationEn visualZh visualEn skillZh skillEn hypothesisZh hypothesisEn", "scientific question")
+    require(q.get("papers") and all(pid in papers for pid in q["papers"]), "Scientific question references must exist")
+
     links = data.get("links")
     require(isinstance(links, list) and links, "Expected annotated connections between methods.")
     pairs = set()
@@ -209,6 +224,23 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         "“Method comparison” identifies a difference in inputs, outputs or procedure. "
         "Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.", "",
     ]
+    q=data["coordinationQuestion"]
+    out += heading(2, "coordination-science", "机臂协同的科学问题与方法 / Science and methods of base–arm coordination")
+    out += ["**" + q["zh"] + " / " + q["en"] + "**", "", q["questionZh"], "", q["questionEn"], "",
+            q["reasonZh"], "", q["reasonEn"], "", q["classificationZh"], "", q["classificationEn"], ""]
+    out += ["| 协同方法 / Mechanism | 输出 / Output |", "| --- | --- |"]
+    for strategy in data["strategies"]:
+        out.append("| " + local("g",strategy) + " | " + strategy["outputZh"] + " " + strategy["outputEn"] + " |")
+    out += ["", "**与研究基础的关联 / Connections to the research background**", "",
+            q["visualZh"], "", q["visualEn"], "", q["skillZh"], "", q["skillEn"], "",
+            "**拟研究方向 / Candidate direction**", "", q["hypothesisZh"], "", q["hypothesisEn"], "",
+            " · ".join(local("p",papers[pid],escape(papers[pid]["title"])) for pid in q["papers"]), ""]
+    for strategy in data["strategies"]:
+        out += heading(3, "g-"+strategy["id"], label(strategy))
+        out += [strategy["descZh"], "", strategy["descEn"], "", web("g",strategy), "",
+                "**输入 / Inputs**", "", strategy["inputZh"], "", strategy["inputEn"], "",
+                "**待研究的问题 / Research questions**", "", strategy["gapZh"], "", strategy["gapEn"], "",
+                " · ".join(local("m",methods[mid]) for mid in strategy["methods"]), ""]
     out += heading(2, "families", "方法目录 / Browse by family")
     for fid, family in families.items():
         distinct = set(pid for mid in by_family[fid] for pid in methods[mid]["papers"])

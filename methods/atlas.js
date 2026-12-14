@@ -14,6 +14,11 @@ const words = {
   map: ["方法图谱", "Method map"], index: ["论文索引", "Paper index"],
   hierarchy:["层级","Hierarchy"], combined:["组合使用","Used together"], comparison:["方法对照","Method comparison"],
   legend:["连线图例","Connection key"],
+  strategy:["协同方法类别","Coordination mechanism"], strategyClasses:["三类协同方法","Three coordination mechanisms"],
+  scientific:["核心科学问题","Core scientific question"], rationale:["问题的来源","Why coordination is difficult"],
+  classify:["分类依据","Classification criterion"], inputs:["输入","Inputs"], outputs:["输出与协同机制","Outputs and coordination"],
+  frontier:["待研究的问题","Research questions"], visualQuestion:["视觉理解的研究接口","Connection to visual understanding"],
+  skillQuestion:["操作技能的研究接口","Connection to skill transfer"], candidate:["拟研究方向","Candidate direction"],
   evidencePapers:["支持这条关联的论文","Evidence for this connection"], linked:["连接的方法","Connected methods"],
   familyLinks:["分支间关联","Connections between families"], within:["本分支内的方法关联","Connections within this family"],
   returnNode:["返回所选节点","Back to selected node"], relation:["方法关联","Method connection"],
@@ -50,14 +55,14 @@ const label = obj => english ? obj.en : obj.zh;
 const translated = (obj, stem) => obj[stem + (english ? "En" : "Zh")];
 const paperTitle = p => english ? p.title : p.zh;
 const author = p => Array.isArray(p.authors) ? p.authors.join(", ") : p.authors;
-const prefixes = {family:"f", method:"m", paper:"p", technique:"s"};
+const prefixes = {family:"f", method:"m", paper:"p", technique:"s", strategy:"g"};
 const earlierFamilies = {
   perception:["作业目标感知","Perception for manipulation"], reasoning:["语言任务推理","Language-based task reasoning"],
   demonstration:["模仿学习与生成策略","Imitation and generative policies"], learning:["强化学习与机臂协同","Reinforcement learning and coordination"],
   "aerial-vla":["空中视觉语言动作","Aerial VLA"], evaluation:["训练数据与策略评测","Training data and policy evaluation"]
 };
 const collatePapers = (a,b) => b.year - a.year || a.title.localeCompare(b.title);
-let data, families, methods, papers, techniques, familyMethods, paperMethods, graph;
+let data, families, methods, papers, techniques, strategies, familyMethods, paperMethods, graph;
 let current = {kind:"root", id:"", familyId:"", methodId:""};
 let page = "map";
 let selectedRelation = null;
@@ -94,6 +99,7 @@ function indexes() {
   methods = index(data.methods);
   papers = index(data.papers);
   techniques = index(data.shared);
+  strategies = index(data.strategies);
   familyMethods = new Map(data.families.map(f => [f.id,[]]));
   paperMethods = new Map(data.papers.map(p => [p.id,[]]));
   for (const m of data.methods) {
@@ -141,6 +147,7 @@ function readRoute() {
   if ((prefix==="s-" || prefix==="m-") && techniques.has(id)) return {page:"map",state:{...root,kind:"technique",id}};
   const previous = prefix==="f-" ? data.legacyFamilies?.[id] : prefix==="m-" ? data.legacyMethods?.[id] : null;
   if (Array.isArray(previous) && previous.length) return {page:"map",state:{...root,kind:"collection",id,previous,oldFamily:prefix==="f-"}};
+  if (prefix === "g-" && strategies.has(id)) return {page:"map",state:{kind:"strategy",id,familyId:strategies.get(id).family,methodId:""}};
   if (prefix === "p-" && papers.has(id)) {
     const parents = paperMethods.get(id);
     const m = parents.find(p => p.id === params.get("via")) || parents[0];
@@ -192,7 +199,7 @@ function getMatches() {
   const exactFamilies = data.families.filter(f => tokens.length && matches([f.id,f.en,f.zh]));
   const selectedMethods = data.methods.filter(m => {
     const f = families.get(m.family);
-    return m.papers.some(id => allowed.has(id)) && matches([m.id,m.zh,m.en,m.outputZh,m.outputEn,...data.shared.filter(s=>s.methods.includes(m.id)).flatMap(s=>[s.zh,s.en]),m.howZh,m.howEn,m.readZh,m.readEn,f.en,f.zh]);
+    return m.papers.some(id => allowed.has(id)) && matches([m.id,m.zh,m.en,m.outputZh,m.outputEn,...data.shared.filter(s=>s.methods.includes(m.id)).flatMap(s=>[s.zh,s.en]),...data.strategies.filter(s=>s.methods.includes(m.id)).flatMap(s=>[s.zh,s.en]),m.howZh,m.howEn,m.readZh,m.readEn,f.en,f.zh]);
   });
   const selectedPapers = settingPapers.filter(p => matches([
     p.id,p.year,p.title,p.zh,p.authors,p.venue,p.type,p.setting,p.methodZh,p.methodEn,p.evidenceZh,p.evidenceEn,
@@ -259,6 +266,8 @@ function breadcrumbs() {
   nav.append(link("#overview",t("overview")));
   const levels = [];
   if (current.familyId) levels.push(itemLink("family",families.get(current.familyId)));
+  const group = current.kind==="strategy" ? strategies.get(current.id) : data.strategies.find(s=>s.methods.includes(current.methodId));
+  if(group) levels.push(itemLink("strategy",group));
   if (current.methodId) levels.push(itemLink("method",methods.get(current.methodId)));
   for (const a of levels) {
     const divider = element("span","", "›");
@@ -280,13 +289,37 @@ function overviewCard(parent) {
   addSection(parent,t("families"),directory);
   addSection(parent,t("popular"),link("#papers",t("index")+" →","detail-link"));
 }
+function coordinationScience(parent) {
+  const q=data.coordinationQuestion;
+  addSection(parent,t("scientific"),translated(q,"question"));
+  addSection(parent,t("rationale"),translated(q,"reason"));
+  addSection(parent,t("classify"),translated(q,"classification"));
+  addSection(parent,t("visualQuestion"),translated(q,"visual"));
+  addSection(parent,t("skillQuestion"),translated(q,"skill"));
+  addSection(parent,t("candidate"),translated(q,"hypothesis"));
+  addSection(parent,t("evidencePapers"),allPapers(q.papers.map(id=>papers.get(id)),null));
+}
 function familyCard(parent,f) {
   detailHeader(parent,"family",label(f),otherLabel(f));
   parent.append(element("p","",translated(f,"desc")));
-  const children=familyMethods.get(f.id);
-  addSection(parent,t("methods")+" · "+children.length,listing(children,m=>[itemLink("method",m),element("small","meta",m.papers.length+" "+t("publications"))]));
+  const children=familyMethods.get(f.id),groups=data.strategies.filter(s=>s.family===f.id);
+  if(groups.length) {
+    addSection(parent,t("strategyClasses"),listing(groups,s=>[itemLink("strategy",s),element("p","muted",translated(s,"output"))]));
+    coordinationScience(parent);
+  } else {
+    addSection(parent,t("methods")+" · "+children.length,listing(children,m=>[itemLink("method",m),element("small","meta",m.papers.length+" "+t("publications"))]));
+  }
   const intra=data.links.filter(row=>methods.get(row.a).family===f.id && methods.get(row.b).family===f.id);
   if (intra.length) addSection(parent,t("within")+" · "+intra.length,listing(intra,row=>[relationAnchor(row),element("small","meta",t(row.kind))]));
+}
+function strategyCard(parent,s) {
+  detailHeader(parent,"strategy",label(s),otherLabel(s));
+  parent.append(element("p","",translated(s,"desc")));
+  addSection(parent,t("inputs"),translated(s,"input"));
+  addSection(parent,t("outputs"),translated(s,"output"));
+  addSection(parent,t("methods"),listing(s.methods.map(id=>methods.get(id)),m=>[itemLink("method",m)]));
+  addSection(parent,t("frontier"),translated(s,"gap"));
+  addSection(parent,t("sources"),allPapers(s.papers.map(id=>papers.get(id)),null));
 }
 function relationAnchor(row, caption, base) {
   const pairName=caption || [label(methods.get(row.a)),label(methods.get(row.b))].join(" ↔ ");
@@ -313,6 +346,8 @@ function relationCard(parent,rel) {
 }
 function methodCard(parent,m) {
   detailHeader(parent,"method",label(m),otherLabel(m));
+  const strategy=data.strategies.find(s=>s.methods.includes(m.id));
+  if(strategy) addSection(parent,t("strategy"),itemLink("strategy",strategy));
   addSection(parent,t("output"),translated(m,"output"));
   addSection(parent,t("how"),translated(m,"how"));
   const tags=data.shared.filter(x=>x.methods.includes(m.id));
@@ -373,6 +408,7 @@ function drawInspector(resetScroll) {
     if (current.kind==="paper") paperCard(fragment,papers.get(current.id));
     else if (current.kind==="method") methodCard(fragment,methods.get(current.id));
     else if (current.kind==="family") familyCard(fragment,families.get(current.id));
+    else if (current.kind==="strategy") strategyCard(fragment,strategies.get(current.id));
     else overviewCard(fragment);
   }
   panel.replaceChildren(fragment);
@@ -389,7 +425,7 @@ function draw(resetScroll = false) {
   $("relation-legend").hidden=!$("show-links").checked;
   filtered=getMatches();
   sidebar(); drawInspector(resetScroll);
-  const ids=current.kind==="technique" ? techniques.get(current.id).methods : current.previous;
+  const ids=current.kind==="technique" ? techniques.get(current.id).methods : current.kind==="strategy" ? strategies.get(current.id).methods : current.previous;
   let matches=filtered?.ids || null;
   if(ids && !selectedRelation) {
     const scoped=ids.filter(id=>!matches || matches.has(id));
@@ -451,7 +487,7 @@ function onFull() {
 document.addEventListener("click",e=>{
   const a=e.target.closest?.('a[href^="#"]');
   if (!data || !a || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-  if (!/^#(?:[fmps]-|overview(?:\?|$)|papers(?:\?|$)|techniques(?:\?|$))/.test(a.hash)) return;
+  if (!/^#(?:[fmpsg]-|overview(?:\?|$)|papers(?:\?|$)|techniques(?:\?|$))/.test(a.hash)) return;
   if (a.hash.includes("edge=")) $("show-links").checked=true;
   e.preventDefault();go(a.hash,a.hash!=="#overview");
 });

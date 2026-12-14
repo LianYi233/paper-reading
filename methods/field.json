@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-14",
   "families": [
     {
       "id": "flight",
@@ -298,7 +298,7 @@
     {
       "family": "coordination",
       "id": "physics",
-      "zh": "按机臂跟踪能力调整轨迹",
+      "zh": "控制反馈引导轨迹",
       "en": "Whole-body-guided trajectory sampling",
       "outputZh": "经机臂联合跟踪代价修正、可供整机执行的末端轨迹。",
       "outputEn": "A tool trajectory revised using the coupled platform’s tracking cost.",
@@ -1257,5 +1257,109 @@
       "vla-view",
       "scene-graph"
     ]
-  }
+  },
+  "coordinationQuestion": {
+    "zh": "感知不确定条件下的机臂动作分配",
+    "en": "Base–arm motion allocation under perceptual uncertainty",
+    "questionZh": "在飞行与伸臂共同改变目标观测和动作可执行性的条件下，如何根据任务需求与执行反馈，选择并调整机体—机械臂的运动组合，使已学操作技能在新机位、新目标上可靠完成？",
+    "questionEn": "When flight and arm motion alter both target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?",
+    "reasonZh": "同一夹爪轨迹可由不同的机体与关节运动实现。这些实现会留下不同的目标可见性、臂展余量和飞行状态，因此当前末端对准程度不足以决定后续操作能否成功。",
+    "reasonEn": "Different combinations of base and joint motion can realize the same tool trajectory. They leave different target visibility, arm reach and flight states, so current tool alignment alone does not determine whether the next interaction will succeed.",
+    "classificationZh": "按机体与机械臂的分工由什么机制决定来分类：在任务层安排作业条件与阶段；依据末端参考由显式全身控制器求解动作分配；或由学习策略直接生成联合动作。分类针对具体方法模块，一套系统可以组合多类，不能仅凭最终输出或是否使用 VLA、PID 来归类。",
+    "classificationEn": "Classes distinguish the mechanism that determines base–arm coordination: task-level conditions and stage choices; explicit whole-body allocation from a tool reference; or a learned policy that directly produces joint actions. Classification applies to individual method modules, and a system may combine classes. Final commands or the use of VLA or PID alone do not determine the class.",
+    "visualZh": "判断哪个观察或接近位置能提供足够的目标证据，并使后续抓取可执行。可用多视角目标、遮挡和相对空间关系形成任务相关状态。",
+    "visualEn": "Determine which observation or approach position provides sufficient target evidence and supports an executable grasp, using multiview target, occlusion and relative spatial information.",
+    "skillZh": "判断可复用的末端技能在当前机位还能执行多少，何时需要移机、调整关节或改变动作时序，并用实际执行反馈更新分配。",
+    "skillEn": "Determine how much of a reusable tool skill remains executable at the current base state, when base or joint motion and timing must change, and how execution feedback updates that allocation.",
+    "hypothesisZh": "研究切入点是用任务相关的视觉不确定性和执行能力预测来指导分配。应在相同任务、示范、控制器与动作预算下，检验其在未见目标和机位上的额外收益。",
+    "hypothesisEn": "A candidate research direction is to guide allocation using task-relevant visual uncertainty and predicted execution capability. Test its added value on unseen targets and base poses with matched tasks, demonstrations, controllers and action budgets.",
+    "papers": [
+      "singh2026aerograb",
+      "flyinghand",
+      "umionair",
+      "wholebodyvla2026",
+      "airvlaplus"
+    ]
+  },
+  "strategies": [
+    {
+      "id": "task-coordination",
+      "family": "coordination",
+      "zh": "作业条件与阶段协调",
+      "en": "Task conditions and stage coordination",
+      "descZh": "输出作业点、可行抓姿、技能次序或进入操作阶段的条件。通过明确的任务与可行性约束，把飞行接近、观察、抓取和转移连接起来。",
+      "descEn": "Outputs an operation site, feasible grasp, skill sequence or handoff condition. Explicit task and feasibility constraints connect approach, observation, grasping and transfer.",
+      "inputZh": "语言目标、场景观测、机体及机械臂状态。",
+      "inputEn": "Language goals, scene observations, and vehicle and arm state.",
+      "outputZh": "作业状态或技能的选择，以及可执行条件。",
+      "outputEn": "A selected operation state or skill and the conditions for execution.",
+      "gapZh": "一个阶段的局部成功能否维持下一阶段的视觉与操作条件，需要结合连续任务检验。本文献分组中的阶段选择与连续动作执行可由不同模块完成。",
+      "gapEn": "Whether local stage success preserves visual and manipulation conditions for the next stage needs testing across complete tasks. Stage selection and continuous execution may be handled by different modules.",
+      "methods": [
+        "scene-graph",
+        "active",
+        "skill-call",
+        "task-program"
+      ],
+      "papers": [
+        "singh2026aerograb",
+        "aermanivlm26",
+        "wholebodyvla2026",
+        "flybycode"
+      ]
+    },
+    {
+      "id": "ee-allocation",
+      "family": "coordination",
+      "zh": "末端参考驱动的全身分配",
+      "en": "Whole-body allocation from tool references",
+      "descZh": "先在任务空间预测末端轨迹，再由整机控制器求解机体与关节运动。可将控制器的跟踪代价反馈给轨迹生成过程，使生成动作适应平台能力。",
+      "descEn": "Predicts a tool trajectory in task space, then solves base and joint motion through a whole-body controller. Controller tracking costs can guide trajectory generation toward actions the platform can execute.",
+      "inputZh": "末端目标或预测轨迹、本体状态及控制模型。",
+      "inputEn": "A tool goal or predicted trajectory, proprioception and a control model.",
+      "outputZh": "实现末端参考的机体与关节运动，以及可能被反馈修正的末端轨迹。",
+      "outputEn": "Base and joint motion that realizes a tool reference, with optional feedback adjustments to that reference.",
+      "gapZh": "可复用的操作轨迹需要适应飞行平台的跟踪能力。UMI-on-Air 的反馈引导依赖可求梯度的模型控制器，其策略更新与底层执行还存在时间尺度差异。",
+      "gapEn": "Reusable manipulation trajectories must match the aerial platform's tracking capability. UMI-on-Air uses gradients from a model-based controller, and policy updates occur on a different timescale from low-level execution.",
+      "methods": [
+        "wholebody-map",
+        "physics"
+      ],
+      "papers": [
+        "flyinghand",
+        "umionair",
+        "zhanwild",
+        "ambench"
+      ]
+    },
+    {
+      "id": "joint-policy",
+      "family": "coordination",
+      "zh": "联合机臂动作学习",
+      "en": "Learning joint base–arm actions",
+      "descZh": "策略直接预测机体运动与关节或夹爪指令，协同关系通过示范、奖励或动作解码结构学习。包括单一动作头、级联解码器和强化学习策略。",
+      "descEn": "A policy predicts base motion and joint or gripper commands. Demonstrations, rewards or decoder structure train the coordination. Implementations include a single action head, cascaded decoders and reinforcement learning.",
+      "inputZh": "视觉与本体观测、任务目标，以及模型支持的语言条件。",
+      "inputEn": "Visual and proprioceptive observations, task goals, and language conditioning where supported.",
+      "outputZh": "共同预测的机体动作及关节或夹爪动作。",
+      "outputEn": "Jointly predicted base and joint or gripper actions.",
+      "gapZh": "动作接口与训练平台决定可复用范围。需分别检验多关节臂与机腹夹爪、仿真与真机、已见与未见机位。AIR-VLA+ 的级联动作头仍按本类归属。",
+      "gapEn": "The action interface and training embodiment constrain transfer. Test articulated arms and body-mounted grippers, simulation and hardware, and seen and unseen base poses separately. AIR-VLA+'s cascaded action heads belong to this class.",
+      "methods": [
+        "vla",
+        "base-gripper",
+        "rl"
+      ],
+      "papers": [
+        "airvlaplus",
+        "airvla",
+        "wholebodyvla2026",
+        "pifly",
+        "aeromanipvla",
+        "partialgrasp26",
+        "rlest26",
+        "q3-deshmukh-2026"
+      ]
+    }
+  ]
 }

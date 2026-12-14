@@ -10,9 +10,11 @@
 [![低空作业机械臂的深度学习、具身智能与 VLA 方法总图](methods/overview.svg)](https://lianyi233.github.io/paper-reading/methods/)
 
 **核心问题 · 低空作业机械臂的机臂协同**  
-搭载多关节机械臂与夹爪的无人机在飞行时，观察目标的角度和手臂能触及的范围都在变化。伸臂又会改变机身受力。面对指定的陌生目标，飞机怎样选到一个既看得清、又够得着的位置，机械臂怎样依据机体运动调整抓取动作？
+在飞行与伸臂共同改变目标观测和动作可执行性的条件下，如何根据任务需求与执行反馈，选择并调整机体—机械臂的运动组合，使已学操作技能在新机位、新目标上可靠完成？
 
-**Base–arm coordination in low-altitude aerial manipulation.** The system is a UAV carrying an articulated arm and gripper. Flying changes the viewing angle and the arm’s workspace. Extending the arm changes the forces acting on the aircraft. How can the aircraft bring a designated object into view and within reach while the arm adapts its grasp to the moving base?
+**Base–arm coordination in low-altitude aerial manipulation.** When flight and arm motion alter target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?
+
+机臂协同的九种具体方法进一步按决策输出划分为三类，分别是作业条件与阶段协调、末端参考驱动的全身分配、联合机臂动作学习。每个方法节点归入一类，一套系统可组合多个模块。[科学问题与三类方法 / Scientific question and three coordination mechanisms](https://lianyi233.github.io/paper-reading/methods/#f-coordination)
 
 [打开交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/) · [两个子问题与实验 / Questions and experiments](questions.md) · [文献与适用范围 / Literature and scope](papers.md) · [检索方法 / Methods](methodology.md)
 
