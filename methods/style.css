@@ -185,3 +185,16 @@ body.has-expanded-map { overflow: hidden; }
 .relation-legend .comparison{border-top:2px dotted #406a93}
 .relation-type{display:inline-block;font-size:12px;padding:2px 7px;border:1px solid #dcc8ae;border-radius:3px;background:#fff6eb;color:#724518}
 .relation-type.comparison{border-color:#b7cddd;background:#eef5f9;color:#355a79}
+
+.viewbar { flex-wrap:wrap }
+#updates { color:#963b0b; background:#fff2de; border-radius:5px; padding:3px 11px; min-height:26px }
+#updates[aria-pressed=true],#updates:hover { color:white; background:#a33e10 }
+.update-key b,.update-tag { border-radius:4px; padding:1px 5px; font-size:10px; font-weight:700; white-space:nowrap; display:inline-block }
+.update-key b {color:#fff; background:#a33e10}
+.update-key,.update-tag,.update-note {color:#923905}
+.update-tag {background:#ffedcd; margin-inline-end:5px; vertical-align:1px}
+#detail-content .update-note {display:block; background:#fff7e9; border-left:3px solid #ce5d18; padding:8px 10px; font-size:12px; border-radius:0 5px 5px 0; margin-block:10px}
+@media(max-width:600px) {
+  .viewbar .tab {padding:4px 6px;font-size:11px}
+  #updates {padding:3px 6px}
+}

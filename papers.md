@@ -4,6 +4,22 @@
 
 Two complementary questions support base–arm coordination: arm skill generalization and UAV visual understanding. Distinguish articulated hardware, specialized grippers, simulation and transferable ground or navigation evidence.
 
+## 2026-12-23 本次新增 / Added to the atlas (13)
+
+- [Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](#paper-coupled26) (2026) · 机臂交叉耦合动力学学习与变工况适配
+- [Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness](#paper-readiness26) (2026) · 空中操作中的接触、介质耦合与作业准备能力
+- [Experimental Validation of a Hybrid Geometric Computed Torque Controller for a Quadrotor with an Attached 2-DOF Robot Manipulator](#paper-px4torque26) (2026) · 四旋翼与两自由度机械臂的混合几何计算力矩控制实飞验证
+- [Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning](#paper-softgp26) (2026) · 软体臂空中抓取的高斯过程误差修正与全身规划
+- [CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation](#paper-comowm26) (2026) · CoMo-WM：基于动量守恒结构的浮动基座操作世界模型
+- [Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation](#paper-prompt2fly26) (2026) · Prompt2Fly：语言驱动的行为树与视觉引导空中取放
+- [Visual feature prediction based interaction control of aerial manipulator under transient visual disappearance](#paper-xiucontact26) (2026) · 目标短时离开视野时的视觉特征预测与空中接触控制
+- [A Learning-Enhanced Control Scheme for Aerial Manipulator Under Composite Disturbances](#paper-compound26) (2026) · 复合扰动下空中机械臂的学习增强控制
+- [Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning](#paper-impedance26) (2026) · 基于异策略积分强化学习的空中机械臂接触阻抗控制
+- [Adaptive Aerial Loco-Manipulation Policy Learning via LLM-Assisted Proactive Task Generation](#paper-alma26) (2026) · ALMA：利用语言模型生成训练任务，学习伸臂过程中的飞行补偿
+- [Temporal Learning for End-Effector Position Estimation under Aerodynamic Disturbances in Aerial Continuum Manipulation](#paper-cfcarm26) (2026) · 时序网络估计旋翼气流扰动下的连续臂末端位置
+- [Prior Evolution and Task Alignment for Aerial Grasping](#paper-graspprior26) (2026) · 执行结果引导的空中抓取轨迹先验与任务对齐
+- [Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping](#paper-casevlm26) (2026) · 视觉语言模型引导的无人机抓取与目标对准
+
 ## 按研究分支查找 / Find papers by branch
 
 - [Q1](questions.md#question-q1) · 飞行基座下机械臂抓取技能的泛化 / Generalizing arm grasping skills on a flying base
@@ -16,10 +32,13 @@ Branch membership includes topic assignments and explicit question citations. Th
 | 文献 / Paper | 年份 / Year | 关联分支 / Branches | 问题直接引用 / Cited by |
 | --- | --- | --- | --- |
 | [A hybrid bio-inspired visual servoing strategy for aerial grasping of static and moving targets](#paper-carvajal2026hybrid) | 2026 | [Q2](questions.md#question-q2) | — |
+| **新增 / Added** [A Learning-Enhanced Control Scheme for Aerial Manipulator Under Composite Disturbances](#paper-compound26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation](#paper-activevla) | 2026 | [Q2](questions.md#question-q2) | — |
 | [ADAPT-Tracker: Adaptive dynamic perception and trajectory-consistent network for aerial multi-object tracking](#paper-zou2026adapt) | 2026 | [Q2](questions.md#question-q2) | — |
+| **新增 / Added** [Adaptive Aerial Loco-Manipulation Policy Learning via LLM-Assisted Proactive Task Generation](#paper-alma26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#paper-zhanwild) | 2026 | [Q1](questions.md#question-q1) | — |
 | [Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](#paper-contactvio) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
+| **新增 / Added** [Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness](#paper-readiness26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1) |
 | [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#paper-singh2026aerograb) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#paper-aeromanipvla) | 2026 | [Q1](questions.md#question-q1) | — |
 | [AeRSoM: An Aerial Rigid-Soft Integrated Manipulator for Contact-Rich Manipulation](#paper-q3-liang-2026) | 2026 | [Q1](questions.md#question-q1) | — |
@@ -28,22 +47,32 @@ Branch membership includes topic assignments and explicit question citations. Th
 | [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#paper-ambench) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning](#paper-se3) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
 | [CAPTURER: A Dexterous Aerial Manipulator for Dynamic and Precise Grasping across Diverse Environments](#paper-capturer26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| **新增 / Added** [CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation](#paper-comowm26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](#paper-incmpc) | 2026 | [Q1](questions.md#question-q1) | — |
+| **新增 / Added** [Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning](#paper-impedance26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
+| **新增 / Added** [Experimental Validation of a Hybrid Geometric Computed Torque Controller for a Quadrotor with an Attached 2-DOF Robot Manipulator](#paper-px4torque26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Fast Aerial Manipulation of a Varying Payload](#paper-q3-simonyan-2026) | 2026 | [Q1](questions.md#question-q1) | — |
 | [Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#paper-flybycode) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
 | [FlyAware: Inertia-Aware Aerial Manipulation via Vision-Based Estimation and Post-Grasp Adaptation](#paper-flyaware) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#paper-wholebodyvla2026) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1) |
 | [Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](#paper-q3-deshmukh-2026) | 2026 | [Q1](questions.md#question-q1) | — |
 | [HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#paper-huge2026) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| **新增 / Added** [Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](#paper-coupled26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [LIBERO-Plus: A Progressive Robustness Benchmark for Visual-Language-Action Models](#paper-liberoplus) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Mapping canopy foliar functional traits in a mixed temperate forest using imaging spectroscopy](#paper-gravel2026) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [MoRe-UAV: A Large-Scale Benchmark for Motion-Aware Visual Grounding in UAV Videos](#paper-moreuav26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| **新增 / Added** [Prior Evolution and Task Alignment for Aerial Grasping](#paper-graspprior26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) |
+| **新增 / Added** [Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation](#paper-prompt2fly26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation](#paper-robotwin2) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Robust image-based control for aerial interaction under external disturbances](#paper-robustimage26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
 | [SearchWorld: Spatial Value-Grounded Imagination for UAV Object Search via World Models](#paper-searchworld26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| **新增 / Added** [Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning](#paper-softgp26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) |
 | [Strain-Parameterized Coupled Dynamics and Dual-Camera Visual Servoing for Aerial Continuum Manipulators](#paper-amiri2026) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| **新增 / Added** [Temporal Learning for End-Effector Position Estimation under Aerodynamic Disturbances in Aerial Continuum Manipulation](#paper-cfcarm26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) |
 | [UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#paper-umionair) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#paper-avocado) | 2026 | [Q2](questions.md#question-q2) | — |
+| **新增 / Added** [Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping](#paper-casevlm26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| **新增 / Added** [Visual feature prediction based interaction control of aerial manipulator under transient visual disappearance](#paper-xiucontact26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#paper-partialgrasp26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Whole-body motion planning and safety-critical control for aerial manipulation](#paper-yang2025safety) | 2026 | [Q2](questions.md#question-q2) | — |
 | [Wind-Induced Response Characteristics of Cotton Seedlings Under Multi-Rotor Plant-Protection UAV Downwash Airflow](#paper-yang2026cotton) | 2026 | [Q2](questions.md#question-q2) | — |
@@ -111,6 +140,30 @@ The experiments establish closed-loop interception of moving ground targets. Est
 
 [原始记录 / Publication record](https://doi.org/10.1016/j.conengprac.2026.106967) · [补充来源 / Supporting source](https://www.sciencedirect.com/science/article/pii/S096706612600211X)
 
+<a id="paper-compound26"></a>
+
+### A Learning-Enhanced Control Scheme for Aerial Manipulator Under Composite Disturbances
+
+**新增 / Added** 复合扰动下空中机械臂的学习增强控制
+
+Meng Wang, Jindou Jia, Kexin Guo, Xiang Yu, Lei Guo · 2026 · arXiv:2611.27048 · 11-20
+
+预印本 / Preprint · 空中操作 / Aerial manipulation · ID `compound26`
+
+主题 / Topics · 基座运动与载荷扰动 / Base motion and payload disturbances · 固定基座到飞行基座的迁移 / Transfer from fixed to flying bases
+
+将高阶耦合项分解为跨任务共享的基、状态项与任务参数。离线学习共享部分，在线调整任务参数，并由扰动观测器补偿剩余偏差。
+
+High-order coupling is factored into a shared basis, state terms and task parameters. The shared component is learned offline. Online adaptation and a disturbance observer address changing conditions.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+搭载五自由度机械臂的真机在 200 g 带载悬停伸臂测试中，机体平均位置误差为 4.83 cm。该数值描述飞行平台，不能用作夹爪对准误差。
+
+With a five-DoF arm moving under a 200 g load during hover, the mean base position error was 4.83 cm. This metric describes the aircraft. Gripper alignment requires its own measurement.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2611.27048)
+
 <a id="paper-activevla"></a>
 
 ### ActiveVLA: Injecting Active Perception into Vision-Language-Action Models for Precise 3D Robotic Manipulation
@@ -159,6 +212,30 @@ The evaluation concerns aerial multi-object tracks. Contact-time 3D part states 
 
 [原始记录 / Publication record](https://doi.org/10.1016/j.isprsjprs.2026.07.010) · [补充来源 / Supporting source](https://www.sciencedirect.com/science/article/pii/S0924271626003576)
 
+<a id="paper-alma26"></a>
+
+### Adaptive Aerial Loco-Manipulation Policy Learning via LLM-Assisted Proactive Task Generation
+
+**新增 / Added** ALMA：利用语言模型生成训练任务，学习伸臂过程中的飞行补偿
+
+Jingyu Ru, Xiangyuan Xie, Lixuan Jin, Jian An, Xingming Zhang, Binghao Li, Siyu Wang, Xiang Zhou, Lei Yuan, Hongli Xu, Yang Yu · 2026 · arXiv:2610.30810 · 10-22
+
+预印本 / Preprint · 空中操作 / Aerial manipulation · ID `alma26`
+
+主题 / Topics · 基座运动与载荷扰动 / Base motion and payload disturbances · 固定基座到飞行基座的迁移 / Transfer from fixed to flying bases
+
+训练时，大语言模型根据跟踪困难生成机械臂运动任务。策略从近期状态与动作学习飞行响应，部署时只输出飞行控制指令，机械臂指令由外部给定。
+
+An LLM proposes challenging arm motions during training. Predictive supervision teaches a flight policy to infer responses from recent states and actions. Arm commands are supplied externally at deployment.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+仿真与四自由度臂实飞。外部动捕下周期摆臂悬停的机体位置均方根误差为 3.17 cm，PID 为 15.55 cm。该对照只涉及飞行跟踪，未检验联合抓取决策。
+
+Simulation and four-DoF arm flights. With motion capture and periodic arm motion, hover position RMSE was 3.17 cm versus 15.55 cm for PID. This comparison tests flight tracking only.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2610.30810)
+
 <a id="paper-zhanwild"></a>
 
 ### Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control
@@ -206,6 +283,30 @@ Contact consistency augments VIO; visual servoing and hybrid force-motion contro
 The hardware force-holding tests use a rigidly attached probe on a fixed surface. The observations provide a surface-contact sensing comparator. Load-transfer timing and in-gripper slip require separate pickup measurements.
 
 [原始记录 / Publication record](https://doi.org/10.1109/ICRA57385.2026.11696434) · [补充来源 / Supporting source](https://arxiv.org/html/2602.08251v2)
+
+<a id="paper-readiness26"></a>
+
+### Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness
+
+**新增 / Added** 空中操作中的接触、介质耦合与作业准备能力
+
+Antonio Franchi · 2026 · Annual Review of Control, Robotics, and Autonomous Systems 10 (in press) · 12-11
+
+期刊 / Journal · 空中操作 / Aerial manipulation · ID `readiness26`
+
+主题 / Topics · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp · 基座运动与载荷扰动 / Base motion and payload disturbances
+
+相同的任务输出可由不同内部状态维持。综述从执行器约束和气流作用出发，比较改变任务输出的速度，以及外部气流转化为受力扰动的程度。
+
+At a given task output, actuator limits and air–robot interaction can leave different capacities to change that output and different sensitivities to airflow disturbances.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+期刊综述。为比较等效末端位姿下的抗扰能力和能量代价提供概念依据，未给出采摘任务的最优运动比例或实测节能幅度。
+
+Review in Advance. The framework motivates comparisons at matched tool poses. It gives no measured energy savings or optimal motion split for fruit picking.
+
+[原始记录 / Publication record](https://doi.org/10.1146/annurev-control-041025-020524) · [补充来源 / Supporting source](https://www.annualreviews.org/content/journals/10.1146/annurev-control-041025-020524)
 
 <a id="paper-singh2026aerograb"></a>
 
@@ -399,6 +500,30 @@ The experiments link observations and relative range to the division of base and
 
 [原始记录 / Publication record](https://arxiv.org/abs/2610.39119)
 
+<a id="paper-comowm26"></a>
+
+### CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation
+
+**新增 / Added** CoMo-WM：基于动量守恒结构的浮动基座操作世界模型
+
+Zizhe Wang, Jia Deng, Yunjian Zhang, Mengyi Yan · 2026 · arXiv:2612.14830 · 12-09
+
+预印本 / Preprint · 可迁移方法 / Transfer method · ID `comowm26`
+
+主题 / Topics · 基座运动与载荷扰动 / Base motion and payload disturbances · 固定基座到飞行基座的迁移 / Transfer from fixed to flying bases
+
+将机臂动量交换、接触时的冲量与外力残差分别建模。AeroGrasp 子实验检验重力影响下的运动状态预测。
+
+The model separates momentum exchange, contact impulses and residual external forces. Its AeroGrasp experiment examines motion prediction under gravity.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+AeroGrasp 为仿真预测实验，三个随机种子中两个收敛。已知运动学和抓取坐标系，未验证视觉闭环。太空场景的捕获率不能当作空中抓取结果。
+
+AeroGrasp tested simulated predictions with known kinematics and grasp frames. Two of three seeds converged. Capture rates from the space experiment do not measure aerial grasp success.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2612.14830)
+
 <a id="paper-incmpc"></a>
 
 ### Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator
@@ -422,6 +547,54 @@ A quadrotor with a single-joint rigid arm combined contact-aware nonlinear MPC w
 The tool maintains surface contact during writing. Evaluating a pickup mass step and recovery with an eccentric load requires a pick-and-place task with corresponding measurements.
 
 [原始记录 / Publication record](https://doi.org/10.1109/LRA.2026.3748692)
+
+<a id="paper-impedance26"></a>
+
+### Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning
+
+**新增 / Added** 基于异策略积分强化学习的空中机械臂接触阻抗控制
+
+Zeming Zhang, Xu Tang, Yan Xiao, Dong Ye · 2026 · International Journal of Micro Air Vehicles 18, e021 · 10-30
+
+期刊 / Journal · 空中操作 / Aerial manipulation · ID `impedance26`
+
+主题 / Topics · 跨目标的抓取技能 / Grasp skills across objects · 基座运动与载荷扰动 / Base motion and payload disturbances
+
+沿接触面法向调节作用力。利用交互轨迹学习随时间变化的刚度与阻尼，无需预先确定接触模型参数。
+
+Off-policy integral reinforcement learning estimates time-varying stiffness and damping along the surface normal from interaction trajectories, without prescribed contact parameters.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+数值实验针对平面接触力调节，假设飞行基座稳定悬停。完整机臂耦合下的实飞力控仍待验证。
+
+Numerical tests examine planar contact with a stabilized hovering base. Force control on a freely moving coupled system still requires hardware evaluation.
+
+[原始记录 / Publication record](https://doi.org/10.48130/mav-0026-0019) · [补充来源 / Supporting source](https://www.maxapress.com/article/id/6ae429c2fa6c584334416a15)
+
+<a id="paper-px4torque26"></a>
+
+### Experimental Validation of a Hybrid Geometric Computed Torque Controller for a Quadrotor with an Attached 2-DOF Robot Manipulator
+
+**新增 / Added** 四旋翼与两自由度机械臂的混合几何计算力矩控制实飞验证
+
+Stamatina C. Barakou, Lorenzo Bonelli, Omar Manaf Azzawi, Costas S. Tzafestas, Kimon P. Valavanis · 2026 · arXiv:2612.18377 · 12-11
+
+预印本 / Preprint · 空中操作 / Aerial manipulation · ID `px4torque26`
+
+主题 / Topics · 基座运动与载荷扰动 / Base motion and payload disturbances
+
+用同一耦合动力学模型计算推力和关节力矩，机身姿态由 PX4 内环跟踪。对照组沿用相同关节反馈，改变模型前馈，分离飞控接口和耦合补偿的影响。
+
+One coupled model supplies thrust and joint torques, while PX4 tracks attitude. Holding joint feedback fixed helps isolate model-based terms and the effect of the flight interface.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+软件在环与户外实飞。飞控内环会影响机体侧的收益，实验比较的是轨迹跟踪，未评价语言条件下的自主抓取。
+
+Software-in-the-loop and outdoor flights examine trajectory tracking. The inner attitude loop affects the observed gains on the base. No language-conditioned grasp was tested.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2612.18377)
 
 <a id="paper-q3-simonyan-2026"></a>
 
@@ -567,6 +740,30 @@ Target Landing ends when the UAV reaches the overhead position, descends to the 
 
 [原始记录 / Publication record](https://doi.org/10.1007/978-3-032-37167-6_21) · [补充来源 / Supporting source](https://arxiv.org/html/2603.19822v4)
 
+<a id="paper-coupled26"></a>
+
+### Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation
+
+**新增 / Added** 机臂交叉耦合动力学学习与变工况适配
+
+Rishabh Dev Yadav, Samaksh Ujjawal, Shivansh Pratap Singh, Akshat Singh, Sihao Sun, Spandan Roy, Wei Pan · 2026 · arXiv:2605.14805 · v1 05-14 → v3 12-16
+
+预印本 / Preprint · 空中操作 / Aerial manipulation · ID `coupled26`
+
+主题 / Topics · 基座运动与载荷扰动 / Base motion and payload disturbances · 固定基座到飞行基座的迁移 / Transfer from fixed to flying bases
+
+从机体与关节的历史状态学习动力学模型未能解释的偏差。执行时固定非线性编码器，用贝叶斯更新调整线性解码器，将残差预测送入模型预测控制器（MPC）。
+
+A history encoder models residuals across base and arm states. A Bayesian update adapts a linear decoder online, supplying corrected dynamics to model predictive control (MPC).
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+四旋翼搭载两自由度机械臂，实飞测试包括 500 g 载荷释放。指标是机体位置、偏航和关节跟踪误差。未测视觉抓取成功率或整机节能。引文采用 12 月修订稿，文首注明 IEEE T-RL 已接收。
+
+A quadrotor with a two-joint arm was tested in flight, including a 500 g payload release. Results cover base, yaw and joint tracking. Visual grasp success and task energy were not evaluated. The cited December revision reports acceptance by IEEE T-RL.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2605.14805) · [补充来源 / Supporting source](https://arxiv.org/html/2605.14805v3)
+
 <a id="paper-liberoplus"></a>
 
 ### LIBERO-Plus: A Progressive Robustness Benchmark for Visual-Language-Action Models
@@ -638,6 +835,54 @@ The Northwestern Polytechnical University benchmark pairs 22,225 videos and expr
 The benchmark supplies recorded views. Evaluating active perception for manipulation requires choosing the next view and measuring its effect on grasp-site error.
 
 [原始记录 / Publication record](https://doi.org/10.1145/3767308.3838660) · [补充来源 / Supporting source](https://more-uav.github.io/)
+
+<a id="paper-graspprior26"></a>
+
+### Prior Evolution and Task Alignment for Aerial Grasping
+
+**新增 / Added** 执行结果引导的空中抓取轨迹先验与任务对齐
+
+Weiliang Deng, Zhengyang Dang, Yao Mu, Ximin Lyu · 2026 · arXiv:2609.18153 · v1 09-16 → v2 10-22
+
+预印本 / Preprint · 空中操作 / Aerial manipulation · ID `graspprior26`
+
+主题 / Topics · 跨目标的抓取技能 / Grasp skills across objects · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp · 基座运动与载荷扰动 / Base motion and payload disturbances
+
+保留解析轨迹优化器。用求解结果更新轨迹初值先验，再以接触、提离和任务完成反馈训练轨迹评价器，供候选排序或优化时使用。
+
+An analytical optimizer refines initial trajectories drawn from a learned prior. A critic trained on contact, lift and completion can rank candidates or guide optimization through a differentiable cost.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+仿真消融与三自由度 Delta 臂真机演示。状态估计使用动捕和惯性测量。轨迹评价器中的能量函数是优化代价，不能当作整机耗电量。
+
+Simulation ablations and hardware demonstrations use a three-DoF Delta arm, with motion capture and IMU on hardware. The critic energy is an optimization score, distinct from electrical consumption.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2609.18153) · [补充来源 / Supporting source](https://arxiv.org/html/2609.18153v2)
+
+<a id="paper-prompt2fly26"></a>
+
+### Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation
+
+**新增 / Added** Prompt2Fly：语言驱动的行为树与视觉引导空中取放
+
+Miguel Gil-Castilla, Mrunal Sarvaiya, Guillermo Heredia, Anibal Ollero, Giuseppe Loianno · 2026 · arXiv:2612.15907 · 12-09
+
+预印本 / Preprint · 相关领域 / Adjacent work · ID `prompt2fly26`
+
+主题 / Topics · 从俯视场景认准指定目标 / Target identity from overhead to close views · 为看清操作部位选择视角 / Selecting a view of the grasp site
+
+大语言模型将运输指令分解为可响应执行反馈的行为树。视觉语言模型根据机载画面引导接近，系统依次完成磁吸对准、拾取和转运。
+
+An LLM assembles a reactive behavior tree from transport skills. A vision-language model guides approach from onboard imagery before magnetic alignment, pickup and delivery.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+真机使用绳悬磁吸装置，物体顶部有金属板。可借鉴任务分解与视觉引导流程，未涉及独立多关节臂的动作分配。
+
+Hardware uses a cable-suspended magnet and metal plates on the objects. The evidence concerns skill sequencing and visual guidance. The platform has no articulated arm.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2612.15907)
 
 <a id="paper-robotwin2"></a>
 
@@ -711,6 +956,30 @@ Search value is defined around finding the requested object. Observation poses f
 
 [原始记录 / Publication record](https://arxiv.org/abs/2610.09335)
 
+<a id="paper-softgp26"></a>
+
+### Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning
+
+**新增 / Added** 软体臂空中抓取的高斯过程误差修正与全身规划
+
+Aabhash Bhandari, Jason Wakim Richards, Miguel Fernandez-Cortizas, Holger Voos · 2026 · arXiv:2612.15255 · 12-09
+
+预印本 / Preprint · 空中操作 / Aerial manipulation · ID `softgp26`
+
+主题 / Topics · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp · 基座运动与载荷扰动 / Base motion and payload disturbances
+
+约束逆运动学选择终态构型，RRT* 规划避障路径，非线性 MPC 生成轨迹。高斯过程修正常曲率模型预测的软臂末端位置。
+
+Constrained inverse kinematics selects the final configuration. RRT* finds a collision-free path and nonlinear MPC generates trajectories. A Gaussian process corrects the constant-curvature prediction of the soft arm tip.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+全驱无人机与连续软臂的软件在环仿真。场景 A 中抓取从 1/5 提高至 4/5，场景 B 两组均为 5/5。改善与障碍布局有关，每组只有 5 次，尚无实飞结论。
+
+Software-in-the-loop only, with a fully actuated UAV and a continuum arm. Grasps improved from 1/5 to 4/5 in scene A and stayed at 5/5 in B. Each condition had five attempts.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2612.15255)
+
 <a id="paper-amiri2026"></a>
 
 ### Strain-Parameterized Coupled Dynamics and Dual-Camera Visual Servoing for Aerial Continuum Manipulators
@@ -734,6 +1003,30 @@ Combines supervisory and local visual servoing with coupled base–continuum-arm
 Feature alignment and field-of-view management provide an ego-motion comparator. Pre-contact world-frame motion of a flexible target requires separate measurements.
 
 [原始记录 / Publication record](https://doi.org/10.1109/TMECH.2026.3739180) · [补充来源 / Supporting source](https://arxiv.org/html/2603.23333v1)
+
+<a id="paper-cfcarm26"></a>
+
+### Temporal Learning for End-Effector Position Estimation under Aerodynamic Disturbances in Aerial Continuum Manipulation
+
+**新增 / Added** 时序网络估计旋翼气流扰动下的连续臂末端位置
+
+Niloufar Amiri, Houman Masnavi, Farrokh Janabi-Sharifi · 2026 · arXiv:2609.28716 · 09-23
+
+预印本 / Preprint · 空中操作 / Aerial manipulation · ID `cfcarm26`
+
+主题 / Topics · 基座运动与载荷扰动 / Base motion and payload disturbances · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp
+
+用应变参数化的运动学模型估计连续臂末端位置，再由连续时间神经网络（CfC）根据历史观测预测三维残差。
+
+A strain-based kinematic model gives the nominal tip position. A closed-form continuous-time network (CfC) estimates its 3D residual from temporal data.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+实采停桨和悬停数据。独立测试实验中五个随机种子的定位 RMSE 为 22.00 ± 1.70 mm。指标反映位置估计精度，未测闭环抓取成功率。
+
+Real rotor-off and hover measurements. Test RMSE was 22.00 ± 1.70 mm over five seeds. The endpoint is position estimation. Closed-loop grasp success was not tested.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2609.28716)
 
 <a id="paper-umionair"></a>
 
@@ -782,6 +1075,54 @@ Vision estimates fruit pose and derives a peduncle grasp point from an offset. O
 Section 4.3 reports no pose update after detection and identifies ambient wind and possible UAV airflow as error sources. Section 4.4 reports a manually piloted integrated approach to an artificial avocado, with no observed downwash or ground effect in that trial.
 
 [原始记录 / Publication record](https://doi.org/10.1002/adrr.202500003) · [补充来源 / Supporting source](https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adrr.202500003)
+
+<a id="paper-casevlm26"></a>
+
+### Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping
+
+**新增 / Added** 视觉语言模型引导的无人机抓取与目标对准
+
+VVS Viswa Kiran, Aashish Sahu, Siddanth Bhogoju, R. Prasanth Kumar · 2026 · IEEE CASE · 08 (conference)
+
+会议 / Conference · 相关领域 / Adjacent work · ID `casevlm26`
+
+主题 / Topics · 从俯视场景认准指定目标 / Target identity from overhead to close views · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp
+
+用仿真数据对视觉语言模型进行 LoRA 适配。利用下视图像，比较直接预测运动指令与以语言为中介的逐步对准。
+
+Simulation data support LoRA adaptation of vision-language models. Downward imagery guides either direct motion commands or iterative alignment mediated by language.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+仿真和真机均有验证，推理使用机外 GPU。作者公开摘要未明确多关节臂的联合动作接口，按视觉对准证据收录。
+
+Simulation and hardware experiments use offboard GPU inference. The authors describe visual alignment without specifying joint action outputs for an articulated arm.
+
+[原始记录 / Publication record](https://doi.org/10.1109/CASE69030.2026.11704162) · [补充来源 / Supporting source](https://aspirelabiith.github.io/publications/vision-language-aerial-manipulation-uav-grasping-2026)
+
+<a id="paper-xiucontact26"></a>
+
+### Visual feature prediction based interaction control of aerial manipulator under transient visual disappearance
+
+**新增 / Added** 目标短时离开视野时的视觉特征预测与空中接触控制
+
+Bingkai Xiu, Jingyue Yun, Zhan Li · 2026 · ISA Transactions 179, 728–744 · online 10-30 · issue 12
+
+期刊 / Journal · 空中操作 / Aerial manipulation · ID `xiucontact26`
+
+主题 / Topics · 为看清操作部位选择视角 / Selecting a view of the grasp site · 基座运动与载荷扰动 / Base motion and payload disturbances
+
+短时失去视觉反馈后，按置信度加权预测视觉特征以延续位置控制。接触过程中调整阻抗刚度以改善力跟踪。
+
+Confidence-weighted feature prediction maintains position control during temporary target loss. Impedance stiffness adapts to improve force tracking during contact.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+仿真与实物实验覆盖静态及滑动接触。研究对象是短时视觉中断，未验证长时间遮挡后的目标重识别或果实抓取。
+
+Simulation and physical tests cover static and sliding contact with short visual interruptions. Long-term identity recovery and fruit grasping were outside the tests.
+
+[原始记录 / Publication record](https://doi.org/10.1016/j.isatra.2026.10.024) · [补充来源 / Supporting source](https://pubmed.ncbi.nlm.nih.gov/42982675/)
 
 <a id="paper-partialgrasp26"></a>
 

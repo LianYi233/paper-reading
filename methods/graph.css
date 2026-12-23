@@ -32,3 +32,14 @@
 .mg-association:is(.is-neighbor,:hover) .mg-wire {stroke-width:1.45;stroke-opacity:1}
 .mg-association.is-reading .mg-wire,.mg-association:focus-visible .mg-wire {stroke:#a77b4d;stroke-width:1.9;stroke-opacity:1}
 .mg-association[data-relation-type="comparison"]:is(.is-reading,:focus-visible) .mg-wire {stroke:#6487a6}
+
+/* Warm chips count papers added in this release. A warm box marks a new method. */
+.mg-new .mg-box {fill:#fff1d6;stroke:#cc6b26;stroke-width:1.2}
+.mg-new .mg-label {fill:#7e380e}
+.mg-new .mg-accent {fill:#b44c11}
+.mg-updated .mg-box {stroke:#db8848;stroke-width:1}
+.mg-count rect {fill:#a33e10;stroke:white;stroke-width:1.1}
+.mg-count text {fill:white}
+.mg-association.mg-recent .mg-wire {stroke:#ce5d18;stroke-width:1.48;stroke-opacity:.9}
+.mg-association.mg-recent.is-reading .mg-wire {stroke:#873205;stroke-width:2.15}
+.mg-association.is-old:not(.is-reading,:hover,:focus-visible,.is-neighbor) {opacity:.14}

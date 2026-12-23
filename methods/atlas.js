@@ -2,6 +2,11 @@
 
 const $ = id => document.getElementById(id);
 const words = {
+  updates:["本次新增","New additions"], fresh:["新增","Added"], freshPaper:["本次收录","Added this update"],
+  freshMethod:["新增方法","New method"], freshLink:["新增关联","New connection"],
+  keyUpdates:["橙底为新方法 · + 为新增论文数 · 橙线为新增关联","Orange fill: new method · + papers added · Orange line: new link"],
+  updateIntro:["按图谱收录时间标记，发表及修订时间见论文卡。一个方法可以关联多篇论文，同一篇论文也可支持多个方法。","Highlights mark the date added to this atlas. See each paper for its publication or revision date. One paper can inform several methods."],
+  updateOther:["查看科学问题图的全部新增文献 ↗","See all additions in Research questions ↗"],
   title: ["低空作业机械臂方法图谱", "Aerial Manipulation Method Atlas"],
   other: ["科学问题图谱", "Research questions"], docs: ["文档版", "Markdown edition"],
   vector: ["导出当前布局 SVG", "Export layout as SVG"], filters: ["搜索与筛选", "Search and filter"], search: ["搜索方法或论文", "Find a method or paper"],
@@ -61,7 +66,10 @@ const earlierFamilies = {
   demonstration:["模仿学习与生成策略","Imitation and generative policies"], learning:["强化学习与机臂协同","Reinforcement learning and coordination"],
   "aerial-vla":["空中视觉语言动作","Aerial VLA"], evaluation:["训练数据与策略评测","Training data and policy evaluation"]
 };
-const collatePapers = (a,b) => b.year - a.year || a.title.localeCompare(b.title);
+const isNew = obj => !!obj && obj.added===data.updated;
+const addedWorks = () => data.papers.filter(isNew);
+const updateTag = key => element("span","update-tag",t(key));
+const collatePapers = (a,b) => Number(isNew(b))-Number(isNew(a)) || b.year - a.year || a.title.localeCompare(b.title);
 let data, families, methods, papers, techniques, strategies, familyMethods, paperMethods, graph;
 let current = {kind:"root", id:"", familyId:"", methodId:""};
 let page = "map";
@@ -91,7 +99,9 @@ function link(href, value, cls) {
   return a;
 }
 function itemLink(kind, obj, via, cls) {
-  return link(urlFor(kind, obj.id, via), kind === "paper" ? paperTitle(obj) : label(obj), cls || "detail-link");
+  const a=link(urlFor(kind, obj.id, via), kind === "paper" ? paperTitle(obj) : label(obj), cls || "detail-link");
+  if(isNew(obj)) a.prepend(updateTag("fresh"));
+  return a;
 }
 function indexes() {
   const index = arr => new Map(arr.map(v => [v.id,v]));
@@ -137,6 +147,7 @@ function readRoute() {
   const params = new URLSearchParams(cut < 0 ? "" : raw.slice(cut+1));
   const root = {kind:"root",id:"",familyId:"",methodId:""};
   if (path === "techniques") return {page:"techniques",state:root};
+  if (path === "updates") return {page:"updates",state:root};
   if (path === "papers") return {page:"index", state:root};
   if (!path || path === "overview" || path === "content") return {page:"map",state:root};
   const prefix = path.slice(0,2);
@@ -161,7 +172,7 @@ function translateShell() {
   const stringIds = {
     "site-title":"title",other:"other",markdown:"docs","vector-map":"vector","filter-title":"filters","search-label":"search",clear:"clear",
     "setting-label":"settings","links-label":"cross",overview:"map",papers:"index",
-    "shared-index":"shared","reset-layout":"reset","key-hierarchy":"hierarchy","key-combined":"combined","key-comparison":"comparison",
+    "shared-index":"shared","reset-layout":"reset","key-updates":"keyUpdates","key-hierarchy":"hierarchy","key-combined":"combined","key-comparison":"comparison",
     "graph-title":"graphHeading","graph-description":"help","inspector-label":"detail","jump-details":"jump",
     "back-to-map":"back",fit:"fit",skip:"skip"
   };
@@ -183,18 +194,24 @@ function translateShell() {
   $("views").setAttribute("aria-label",t("map"));
   $("graph-tools").setAttribute("aria-label",t("map"));
   document.documentElement.lang = english ? "en" : "zh-CN";
+  if(data){
+    const count=addedWorks().length;
+    $("updates").hidden=!count;
+    $("updates").textContent=t("updates")+" · "+count;
+    $("key-updates").parentElement.hidden=!count;
+  }
   if (data) $("foot-date").textContent = t("updated") + " · " + data.updated;
 }
 function getMatches() {
   const normalize = s => String(s).normalize("NFKC").toLocaleLowerCase();
   const tokens = normalize($("search").value).trim().split(/\s+/).filter(Boolean);
   const setting = $("setting").value;
-  if (!tokens.length && !setting) return null;
+  if (!tokens.length && !setting && page!=="updates") return null;
   const matches = values => {
     const s = normalize(values.join(" "));
     return tokens.every(v => s.includes(v));
   };
-  const settingPapers = data.papers.filter(p => !setting || p.setting === setting);
+  const settingPapers = data.papers.filter(p => (page!=="updates" || isNew(p)) && (!setting || p.setting === setting));
   const allowed = new Set(settingPapers.map(p => p.id));
   const exactFamilies = data.families.filter(f => tokens.length && matches([f.id,f.en,f.zh]));
   const selectedMethods = data.methods.filter(m => {
@@ -215,10 +232,11 @@ function getMatches() {
 function sidebar() {
   const results = $("search-results");
   results.replaceChildren();
-  results.hidden = !filtered;
-  $("clear").disabled = !filtered;
-  $("clear").hidden = !filtered;
-  if (!filtered) return;
+  const cleanUpdate=page==="updates" && !$("search").value.trim() && !$("setting").value;
+  results.hidden = !filtered || cleanUpdate;
+  $("clear").disabled = results.hidden;
+  $("clear").hidden = results.hidden;
+  if (results.hidden) return;
   results.append(element("h3","",t("match")));
   if (!filtered.families.length && !filtered.methods.length && !filtered.papers.length) {
     results.append(element("p","muted",t("none")));
@@ -284,6 +302,7 @@ function overviewCard(parent) {
     const group=element("div"); group.append(element("dt","",t(key)),element("dd","",n)); numbers.append(group);
   }
   parent.append(numbers);
+  if(addedWorks().length)parent.append(link("#updates",data.updated+"  ·  "+t("updates")+" "+addedWorks().length+"  →","update-note"));
   const directory = listing(data.families, f => [itemLink("family", f)]);
   directory.id = "family-list";
   addSection(parent,t("families"),directory);
@@ -323,7 +342,9 @@ function strategyCard(parent,s) {
 }
 function relationAnchor(row, caption, base) {
   const pairName=caption || [label(methods.get(row.a)),label(methods.get(row.b))].join(" ↔ ");
-  return link(relationUrl({kind:"method",a:row.a,b:row.b},base),pairName,"detail-link relation-ref");
+  const result=link(relationUrl({kind:"method",a:row.a,b:row.b},base),pairName,"detail-link relation-ref");
+  if(isNew(row))result.prepend(updateTag("freshLink"));
+  return result;
 }
 function relationCard(parent,rel) {
   const isFamily=rel.kind==="family";
@@ -338,6 +359,7 @@ function relationCard(parent,rel) {
     ]));
   } else {
     const row=rel.rows[0];
+    if(isNew(row))parent.append(updateTag("freshLink"));
     parent.append(element("strong","relation-type "+row.kind,t(row.kind)),element("p","",label(row)));
     addSection(parent,t("evidencePapers"),allPapers(row.refs.map(id=>papers.get(id)),current.methodId));
     addSection(parent,t("linked"),listing([catalog.get(rel.a),catalog.get(rel.b)],m=>[itemLink("method",m),element("small","meta",label(families.get(m.family)))]));
@@ -346,6 +368,9 @@ function relationCard(parent,rel) {
 }
 function methodCard(parent,m) {
   detailHeader(parent,"method",label(m),otherLabel(m));
+  if(isNew(m))parent.append(updateTag("freshMethod"));
+  const fresh=m.papers.map(id=>papers.get(id)).filter(isNew);
+  if(fresh.length && fresh.length<m.papers.length) addSection(parent,t("freshPaper"),allPapers(fresh,m.id));
   const strategy=data.strategies.find(s=>s.methods.includes(m.id));
   if(strategy) addSection(parent,t("strategy"),itemLink("strategy",strategy));
   addSection(parent,t("output"),translated(m,"output"));
@@ -353,7 +378,8 @@ function methodCard(parent,m) {
   const tags=data.shared.filter(x=>x.methods.includes(m.id));
   if(tags.length) addSection(parent,t("shared"),listing(tags,x=>[itemLink("technique",x)]));
   addSection(parent,t("read"),translated(m,"read"));
-  addSection(parent,t("sources")+" · "+m.papers.length,allPapers(m.papers.map(id=>papers.get(id)),m.id));
+  const sources=m.papers.map(id=>papers.get(id)).filter(p=>fresh.length===m.papers.length || !isNew(p));
+  addSection(parent,t("sources")+" · "+sources.length,allPapers(sources,m.id));
   const related = data.links.filter(row=>row.a===m.id || row.b===m.id);
   if (related.length) addSection(parent,t("related"),listing(related,row=>{
     const next = methods.get(row.a===m.id ? row.b : row.a);
@@ -362,6 +388,7 @@ function methodCard(parent,m) {
 }
 function paperCard(parent,p) {
   detailHeader(parent,"paper",paperTitle(p),english?p.zh:p.title);
+  if(isNew(p)) parent.append(link("#updates",t("freshPaper")+" · "+p.added,"update-note"));
   parent.append(pMeta(p),element("p","muted",author(p)+" · "+t(p.type)));
   const source = link(p.url,t("original"),"source-link");source.target="_blank";source.rel="noopener noreferrer";
   parent.append(source);
@@ -388,6 +415,16 @@ function drawInspector(resetScroll) {
   const fragment=document.createDocumentFragment();
   if (selectedRelation) {
     relationCard(fragment,selectedRelation);
+  } else if(page==="updates") {
+    detailHeader(fragment,"updates",data.updated,t("updateIntro"));
+    const subset=filtered.papers;
+    const refs=new Set(subset.map(p=>p.id));
+    const freshMethods=data.methods.filter(m=>isNew(m)&&m.papers.some(id=>refs.has(id)));
+    const links=data.links.filter(row=>isNew(row)&&row.refs.some(id=>refs.has(id)));
+    addSection(fragment,t("publications")+" · "+subset.length,subset.length ? listing(subset,p=>[itemLink("paper",p),pMeta(p)]) : t("none"));
+    if(freshMethods.length)addSection(fragment,t("freshMethod")+" · "+freshMethods.length,listing(freshMethods,m=>[itemLink("method",m)]));
+    if(links.length)addSection(fragment,t("freshLink")+" · "+links.length,listing(links,r=>[relationAnchor(r)]));
+    fragment.append(link("../?new=1",t("updateOther"),"update-note"));
   } else if(page==="techniques") {
     detailHeader(fragment,"index",t("shared"),"");
     fragment.append(element("p","",t("sharedIntro")),listing(data.shared,row=>[itemLink("technique",row)]));
@@ -431,8 +468,9 @@ function draw(resetScroll = false) {
     const scoped=ids.filter(id=>!matches || matches.has(id));
     matches=new Set(scoped.flatMap(id=>[id,methods.get(id).family]));
   }
-  graph.render(data,{...current,english,showLinks:$("show-links").checked,selectedRelation,matches});
-  $("overview").setAttribute("aria-pressed",String(page!=="index" && page!=="techniques" && current.kind!=="technique"));
+  graph.render(data,{...current,english,updates:page==="updates",showLinks:$("show-links").checked,selectedRelation,matches});
+  $("updates").setAttribute("aria-pressed",String(page==="updates"));
+  $("overview").setAttribute("aria-pressed",String(page!=="updates" && page!=="index" && page!=="techniques" && current.kind!=="technique"));
   $("shared-index").setAttribute("aria-pressed",String(page==="techniques" || current.kind==="technique"));
   $("papers").setAttribute("aria-pressed",String(page==="index"));
   const family = families.get(current.familyId);
@@ -460,7 +498,7 @@ function go(href,userSelected=true) {
     const replacement = [...document.querySelectorAll("#search-results a")].find(a => a.hash === href);
     replacement?.focus({preventScroll:true});
   }
-  if (userSelected && (page==="index" || page==="techniques")) mobileDetails();
+  if (userSelected && (page==="index" || page==="techniques" || page==="updates" || current.kind==="paper")) mobileDetails();
 }
 function setFull(active) {
   expandedFallback = active;
@@ -487,11 +525,11 @@ function onFull() {
 document.addEventListener("click",e=>{
   const a=e.target.closest?.('a[href^="#"]');
   if (!data || !a || e.defaultPrevented || e.button!==0 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
-  if (!/^#(?:[fmpsg]-|overview(?:\?|$)|papers(?:\?|$)|techniques(?:\?|$))/.test(a.hash)) return;
+  if (!/^#(?:[fmpsg]-|overview(?:\?|$)|updates(?:\?|$)|papers(?:\?|$)|techniques(?:\?|$))/.test(a.hash)) return;
   if (a.hash.includes("edge=")) $("show-links").checked=true;
   e.preventDefault();go(a.hash,a.hash!=="#overview");
 });
-for (const id of ["zoom-in","zoom-out","fit","reset-layout","fullscreen","overview","papers","shared-index","jump-details","back-to-map","skip"]) {
+for (const id of ["zoom-in","zoom-out","fit","reset-layout","fullscreen","overview","papers","updates","shared-index","jump-details","back-to-map","skip"]) {
   $(id).addEventListener("click",e=>{
     e.preventDefault();
     if (id==="jump-details") return scrollToPanel("inspector");
@@ -500,6 +538,7 @@ for (const id of ["zoom-in","zoom-out","fit","reset-layout","fullscreen","overvi
     if (id==="zoom-in" || id==="zoom-out") graph.zoom(id==="zoom-in"?1.25:0.8);
     else if (id==="fit") graph.fit();
     else if (id==="reset-layout") graph.resetLayout();
+    else if (id==="updates") go("#updates");
     else if (id==="shared-index") go("#techniques");
     else if (id==="fullscreen") fullscreen();
     else go(id==="overview"?"#overview":"#papers",id==="papers");
@@ -533,7 +572,7 @@ document.addEventListener("webkitfullscreenchange",onFull);
 document.addEventListener("keydown",e=>{if(e.key==="Escape" && expandedFallback){setFull(false);onFull();}});
 window.addEventListener("hashchange",()=>draw(true));
 translateShell();
-fetch("field.json").then(response=>{
+fetch("field.json",{cache:"no-cache"}).then(response=>{
   if (!response.ok) throw Error("HTTP "+response.status);
   return response.json();
 }).then(value=>{

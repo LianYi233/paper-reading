@@ -13,7 +13,7 @@ function svg(tag, attrs = {}, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
-const state = { lang: "zh", group: "all", year: "all", type: "all", query: "", tab: "graph", selected: null, paper: null, zoom: 1, tx: 0, ty: 0, expanded: false, sort: "new" };
+const state = { lang: "zh", group: "all", year: "all", type: "all", query: "", addedOnly: false, tab: "graph", selected: null, paper: null, zoom: 1, tx: 0, ty: 0, expanded: false, sort: "new" };
 try { state.lang = localStorage.getItem("ers-lang") === "en" ? "en" : "zh"; } catch {}
 const tr = (zh, en) => state.lang === "zh" ? zh : en;
 const alt = (zh, en) => state.lang === "zh" ? en : zh;
@@ -30,6 +30,10 @@ let positions = {}, defaults = {}, nodes = {}, links = [], clusters = {}, drag =
 const byId = items => Object.fromEntries(items.map(item => [item.id, item]));
 const handoffs = () => data.handoffs || [];
 const isCore = id => id === data.centralQuestion.id;
+// This flag tracks the atlas update, independently of publication year or revision.
+const added = p => p.added === data.updated;
+const addedLabel = count => tr("本次新增 " + count + " 篇", count + " added this update");
+const additionsFirst = (a, b) => Number(added(b)) - Number(added(a));
 const nodeSize = id => isCore(id) ? [RW, RH] : questions[id] ? [QW, QH] : [NW, NH];
 function searchIn(parts) {
   const query = state.query.toLowerCase();
@@ -40,6 +44,7 @@ function searchIn(parts) {
 }
 function matchedPapers() {
   return data.papers.filter(p =>
+    (!state.addedOnly || added(p)) &&
     (state.group === "all" || p.topics.some(id => topics[id].group === state.group)) &&
     (state.year === "all" || String(p.year) === state.year) &&
     (state.type === "all" || p.type === state.type) &&
@@ -49,7 +54,7 @@ function matchedPapers() {
 }
 function visibleNodes(matches) {
   const ids = new Set(), matchingPapers = new Set(matches.map(p => p.id));
-  const canMatchText = state.year === "all" && state.type === "all";
+  const canMatchText = !state.addedOnly && state.year === "all" && state.type === "all";
   for (const topic of data.topics) {
     if (state.group !== "all" && topic.group !== state.group) continue;
     if ((canMatchText && searchIn([topic.zh, topic.en, topic.descZh, topic.descEn, topic.metricZh, topic.metricEn])) ||
@@ -128,8 +133,10 @@ function graphNode(n) {
     const y = lines.length + sub.length > 2 ? 13 : 20;
     putLines(g, lines, 13, y, "node-label", 13);
     putLines(g, sub, 13, y + lines.length * 13 + 1, "node-alt", 11);
-    g.append(svg("circle", { cx: w - 19, cy: 23, r: 12, fill: color, "fill-opacity": .13 }));
-    g.append(svg("text", { x: w - 19, y: 23, class: "count-text", fill: color }, data.papers.filter(p => p.topics.includes(n.id)).length));
+    g.append(svg("circle", { cx: w - 19, cy: 23, r: 10, fill: color, "fill-opacity": .13 }));
+    g.append(svg("text", { x: w - 19, y: 23, class: "count-text", fill: color }));
+    g.append(svg("rect", { x: w - 33, y: 27, width: 28, height: 16, rx: 6, class: "added-marker" }));
+    g.append(svg("text", { x: w - 19, y: 35, class: "count-text added-marker", fill: "white" }));
   }
   g.addEventListener("pointerdown", e => {
     if (e.button !== 0) return;
@@ -239,7 +246,7 @@ $("graph").addEventListener("wheel", e => {
   const r = $("graph").getBoundingClientRect();
   zoomAt(Math.exp(-e.deltaY * .0015), e.clientX - r.left, e.clientY - r.top);
 }, { passive: false });
-function highlight(matches, visible) {
+function highlight(matches, visible, counts) {
   const related = new Set();
   links.forEach(({ e, path }) => {
     const incident = e.a === state.selected || e.b === state.selected;
@@ -251,6 +258,18 @@ function highlight(matches, visible) {
     path.classList.toggle("highlight", incident); path.classList.toggle("dim", Boolean(dim));
   });
   Object.entries(nodes).forEach(([id, n]) => {
+    if (topics[id]) {
+      const { total, fresh } = counts[id];
+      n.classList.toggle("has-additions", fresh > 0);
+      n.querySelector("circle").setAttribute("cy", fresh ? 14 : 23);
+      const count = n.querySelector(".count-text");
+      count.setAttribute("y", fresh ? 14 : 23);
+      count.textContent = total;
+      n.querySelector("text.added-marker").textContent = "+" + fresh;
+      const name = primary(topics[id]) + (fresh ? " · " + addedLabel(fresh) : "");
+      n.setAttribute("aria-label", name);
+      n.querySelector("title").textContent = name + " / " + secondary(topics[id]);
+    }
     n.classList.toggle("dim", !visible.has(id) || Boolean(state.selected && state.selected !== id && !related.has(id)));
     n.classList.toggle("selected", id === state.selected);
     n.setAttribute("aria-pressed", String(id === state.selected));
@@ -282,6 +301,7 @@ function chip(id) {
 }
 function paperMeta(p) {
   const m = el("div", "meta");
+  if (added(p)) m.append(el("span", "tag added-tag", tr("本次新增", "Added") + " · " + p.added));
   m.append(el("span", "tag", tr(...scopeNames[p.scope])), el("span", "tag " + p.type, tr(...typeNames[p.type])), el("span", "", p.year + " · " + p.venue));
   return m;
 }
@@ -292,6 +312,7 @@ function paperSource(p, supporting = false) {
 }
 function paperCard(p, compact = false) {
   const c = el("article", compact ? "smallcard" : "result-card");
+  if (added(p)) c.classList.add("added-paper");
   const h = el(compact ? "h4" : "h3");
   h.append(button(tr(p.zh, p.title), "title-link", () => selectPaper(p.id)));
   c.append(paperMeta(p), h, el("p", "alt", alt(p.zh, p.title)));
@@ -307,7 +328,7 @@ function paperList(root, ids) {
     if (p) root.append(paperCard(p, true));
   }
 }
-function renderMobile(visible) {
+function renderMobile(visible, counts) {
   const root = $("mobile-graph"); root.replaceChildren();
   if (visible.has(data.centralQuestion.id)) {
     const core = button("", "mobile-core", () => selectNode(data.centralQuestion.id));
@@ -320,9 +341,11 @@ function renderMobile(visible) {
     stage.style.setProperty("--branch", groups[q.group].color);
     stage.append(el("span", "detail-kicker", questionLabel(q.id)), button(primary(q), "mobile-question" + (state.selected === q.id ? " chosen" : ""), () => selectNode(q.id)));
     q.topics.filter(id => visible.has(id)).forEach(id => {
-      const count = data.papers.filter(p => p.topics.includes(id)).length;
+      const { total, fresh } = counts[id];
       const choice = button(primary(topics[id]), "mobile-topic" + (state.selected === id ? " chosen" : ""), () => selectNode(id));
-      choice.append(el("span", "n", count)); stage.append(choice);
+      choice.append(el("span", "n", total));
+      if (fresh) choice.append(el("span", "tag added-tag", "+" + fresh));
+      stage.append(choice);
     });
     root.append(stage);
   });
@@ -330,6 +353,7 @@ function renderMobile(visible) {
 }
 function renderDetail(matches) {
   const root = $("detail-content"); root.replaceChildren();
+  $("details").scrollTop = 0;
   if (state.paper) {
     const p = papers[state.paper];
     root.append(button(tr("← 返回", "← Back"), "text-button", () => { state.paper = null; renderDetail(matchedPapers()); }));
@@ -367,6 +391,17 @@ function renderDetail(matches) {
       section(root, tr("研究对象与范围", "System and scope"), tField(data.centralQuestion, "scope"));
       section(root, tr("协同验证", "Testing coordination"), tField(data.centralQuestion, "test"));
     } else {
+      const additions = matches.filter(added);
+      if (additions.length) {
+        root.append(el("h2", "added-heading", addedLabel(additions.length)));
+        if (state.addedOnly) {
+          paperList(root, additions.map(p => p.id));
+          return;
+        }
+        const list = el("div", "added-preview");
+        additions.forEach(p => list.append(button(tr(p.zh, p.title), "citation-link", () => selectPaper(p.id))));
+        root.append(list);
+      }
       root.append(el("h2", "", tr("以枝果抓取为例", "A canopy grasping example")));
     }
     for (const q of data.questions.filter(q => visible.has(q.id))) {
@@ -377,7 +412,7 @@ function renderDetail(matches) {
     }
     if (isCore(state.selected)) {
       root.append(el("h3", "", tr("机臂协同的代表研究", "Research on base–arm coordination")));
-      paperList(root, data.centralQuestion.papers.filter(id => matches.some(p => p.id === id)));
+      paperList(root, data.centralQuestion.papers.filter(id => matches.some(p => p.id === id)).sort((a, b) => additionsFirst(papers[a], papers[b])));
     }
     return;
   }
@@ -388,13 +423,15 @@ function renderDetail(matches) {
     root.append(el("p", "question-statement", tField(n, "title")));
     section(root, tr("工作假设", "Working hypothesis"), tField(n, "desc"));
     section(root, tr("研究范围", "Scope"), tField(n, "scope"));
-    if (n.evidenceBlocks?.length) {
+    const blocks = n.evidenceBlocks?.filter(block => !state.addedOnly || block.papers.some(id => matches.some(p => p.id === id)));
+    if (blocks?.length) {
       root.append(el("h3", "", tr("文献依据", "Evidence from the literature")));
-      n.evidenceBlocks.forEach(block => {
+      blocks.forEach(block => {
         const box = el("div", "evidence-block"); box.append(el("p", "bodycopy", primary(block)));
         for (const id of block.papers || []) {
-          const p = papers[id]; if (!p) continue;
+          const p = papers[id]; if (!p || (state.addedOnly && !matches.includes(p))) continue;
           const cite = button(tr(p.zh, p.title), "citation-link", () => selectPaper(id));
+          if (added(p)) cite.prepend(el("span", "tag added-tag", tr("新增", "Added")));
           box.append(cite);
         }
         root.append(box);
@@ -420,13 +457,13 @@ function renderDetail(matches) {
     const q = data.questions.find(q => q.topics.includes(n.id));
     if (q) { root.append(el("h3", "", tr("所属问题", "Research question"))); root.append(chip(q.id)); }
   }
-  const pp = matches.filter(p => isQ ? n.papers.includes(p.id) : p.topics.includes(n.id)).sort((a, b) => b.year - a.year);
+  const pp = matches.filter(p => isQ ? n.papers.includes(p.id) : p.topics.includes(n.id)).sort((a, b) => additionsFirst(a, b) || b.year - a.year);
   root.append(el("h3", "", tr("匹配文献", "Matching papers") + " (" + pp.length + ")")); paperList(root, pp.map(p => p.id));
 }
 function renderLists(matches, visible) {
   const pp = [...matches].sort((a, b) => {
     if (state.sort === "title") return a.title.localeCompare(b.title);
-    return (state.sort === "old" ? a.year - b.year : b.year - a.year) || a.title.localeCompare(b.title);
+    return (state.sort === "old" ? a.year - b.year : b.year - a.year || additionsFirst(a, b)) || a.title.localeCompare(b.title);
   });
   const rp = $("paper-results"); rp.replaceChildren();
   if (!pp.length) rp.append(el("p", "empty", tr("当前筛选条件下没有文献。", "No papers match these filters.")));
@@ -450,7 +487,7 @@ function renderFilters() {
       state.group = g.id; state.selected = null; state.paper = null; renderFilters(); refresh();
     });
     const dot = el("span", "dot"); dot.style.background = g.color;
-    const count = g.id === "all" ? data.papers.length : data.papers.filter(p => p.topics.some(id => topics[id].group === g.id)).length;
+    const count = data.papers.filter(p => (!state.addedOnly || added(p)) && (g.id === "all" || p.topics.some(id => topics[id].group === g.id))).length;
     btn.append(dot, el("span", "", primary(g)), el("span", "n", count));
     btn.setAttribute("aria-pressed", String(active)); routes.append(btn);
   }
@@ -484,6 +521,11 @@ function languageUI() {
   $("intro-title").textContent = primary(data.centralQuestion);
   $("intro-desc").textContent = tField(data.centralQuestion, "desc");
   $("updated").textContent = tr("更新 ", "Updated ") + data.updated;
+  const nAdded = data.papers.filter(added).length;
+  $("added-only").hidden = !nAdded;
+  $("added-only").textContent = tr("只看本次新增", "Added only") + " · " + nAdded;
+  $("added-only").title = tr("按图谱收录日期筛选，非论文发表日期", "Filters by date added to the atlas, regardless of publication date");
+  if (nAdded) $("legend-3").textContent = tr("匹配文献数，+ 表示本次新增", "Matches, + added this update");
   $("search").placeholder = tr("论文、主题、作者…", "Papers, topics, authors…");
   $("method").textContent = primary(data.methodology);
   $("graph").setAttribute("aria-label", tr("一个核心问题、两个子问题及其研究主题", "An overarching question, two research questions and their topics"));
@@ -501,7 +543,13 @@ function languageUI() {
 }
 function refresh() {
   const matches = matchedPapers(), visible = visibleNodes(matches);
-  highlight(matches, visible); renderMobile(visible); renderLists(matches, visible); renderDetail(matches);
+  const counts = {};
+  for (const t of data.topics) {
+    const inTopic = matches.filter(p => p.topics.includes(t.id));
+    counts[t.id] = { total: inTopic.length, fresh: inTopic.filter(added).length };
+  }
+  $("added-only").setAttribute("aria-pressed", String(state.addedOnly));
+  highlight(matches, visible, counts); renderMobile(visible, counts); renderLists(matches, visible); renderDetail(matches);
   const handoffList = $("handoff-list"); handoffList.replaceChildren();
   const activeHandoffs = handoffs().filter(e => visible.has(e.a) && visible.has(e.b));
   handoffList.hidden = !$("show-handoffs").checked || !activeHandoffs.length;
@@ -542,9 +590,18 @@ for (const id of ["year", "type", "sort", "search"]) $(id).addEventListener(id =
   if (id !== "sort") { state.selected = null; state.paper = null; }
   refresh();
 });
+function setAddedOnly(enabled) {
+  state.addedOnly = enabled;
+  state.selected = state.paper = null;
+  const url = new URL(location.href);
+  if (enabled) url.searchParams.set("new", "1"); else url.searchParams.delete("new");
+  history.replaceState(null, "", url);
+  renderFilters(); refresh();
+}
+$("added-only").onclick = () => setAddedOnly(!state.addedOnly);
 $("clear").onclick = () => {
   state.group = state.year = state.type = "all"; state.query = ""; state.selected = state.paper = null;
-  $("search").value = ""; renderFilters(); refresh();
+  $("search").value = ""; setAddedOnly(false);
 };
 document.querySelectorAll("[data-tab]").forEach(n => n.onclick = () => goTab(n.dataset.tab));
 $("language").onclick = () => {
@@ -568,9 +625,10 @@ async function init() {
     }
   }
   try {
-    const res = await fetch("data.json");
+    const res = await fetch("data.json", {cache: "no-cache"});
     if (!res.ok) throw Error("HTTP " + res.status);
     data = await res.json(); topics = byId(data.topics); groups = byId(data.groups); papers = byId(data.papers); questions = byId(data.questions);
+    state.addedOnly = data.papers.some(added) && new URLSearchParams(location.search).get("new") === "1";
     buildLayout(); languageUI(); goTab("graph"); requestAnimationFrame(fit);
   } catch (error) {
     $("error").hidden = false;

@@ -6,11 +6,11 @@
   <meta name="description" content="An interactive bilingual map of deep learning, embodied intelligence and vision–language–action research for aerial manipulation.">
   <meta name="theme-color" content="#315b59">
   <title>低空作业机械臂方法图谱 · Aerial Manipulation Method Atlas</title>
-  <link rel="stylesheet" href="style.css?v=20261214-network">
-  <link rel="stylesheet" href="graph.css?v=20261214-network">
-  <script src="graph.js?v=20261214-network" defer></script>
-  <script src="figure.js?v=20261214-network" defer></script>
-  <script src="atlas.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261223">
+  <link rel="stylesheet" href="graph.css?v=20261223">
+  <script src="graph.js?v=20261223" defer></script>
+  <script src="figure.js?v=20261223" defer></script>
+  <script src="atlas.js?v=20261223" defer></script>
 </head>
 <body>
   <button type="button" class="skip" id="skip">跳到图谱</button>
@@ -28,6 +28,7 @@
   </header>
   <nav id="views" class="viewbar" aria-label="浏览方式">
     <button id="overview" class="tab" aria-pressed="true" type="button">方法图谱</button>
+    <button id="updates" class="tab" aria-pressed="false" type="button" hidden>本次新增</button>
     <button id="shared-index" class="tab" aria-pressed="false" type="button">共用技术索引</button>
     <button id="papers" class="tab" aria-pressed="false" type="button">论文索引</button>
   </nav>
@@ -71,6 +72,7 @@
         <span><i class="hierarchy" aria-hidden="true"></i><span id="key-hierarchy">层级</span></span>
         <span><i class="combined" aria-hidden="true"></i><span id="key-combined">组合使用</span></span>
         <span><i class="comparison" aria-hidden="true"></i><span id="key-comparison">方法对照</span></span>
+        <span class="update-key"><b aria-hidden="true">+1</b><span id="key-updates">新增论文数 · 橙线为新增关联</span></span>
       </div>
       <div class="map-foot"><span id="graph-foot" role="status"></span><button type="button" id="jump-details" class="text-button">查看详情 ↓</button></div>
     </section>

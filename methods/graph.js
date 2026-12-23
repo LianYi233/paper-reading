@@ -51,6 +51,9 @@
   const landmarks={
     "root:":[425,285],"family:flight":[245,175],"family:arm":[275,460],"family:coordination":[650,305],
     "strategy:task-coordination":[710,135],"strategy:ee-allocation":[615,510],"strategy:joint-policy":[960,390],
+    "method:visual-align":[52,135],"method:arm-rejection":[440,193],
+    "method:tip-state":[310,376],"method:force-learning":[505,535],
+    "method:execution-prior":[748,714],"method:residual-mpc":[835,455],
     "method:vla-flight":[125,75],"method:clarify":[315,60],"method:next-view":[80,215],
     "method:vla-view":[175,300],"method:payload-flight":[465,100],"method:site":[80,390],
     "method:vla-gripper":[440,440],"method:imitation":[360,560],"method:vlm-placement":[105,510],
@@ -61,6 +64,7 @@
   function hash(text) {let n=2166136261;for(const c of text)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}
   function layoutMap(data,groupMethods,en) {
     const all=[],groups=[],strategies=[],methods=new Map();
+    const added=new Set(data.papers.filter(p=>p.added===data.updated).map(p=>p.id));
     const make=(kind,item,color,parent)=>{
       const label=en?item.en:item.zh, size=kind==="root"?13:kind==="family"?headerFont:methodFont;
       const weight=kind==="method"?500:650;
@@ -77,6 +81,10 @@
       const angle=hash(key)/4294967295*Math.PI*2;
       const p=seed?[seed[0]*.82,seed[1]*.82]:[parent.x+Math.cos(angle)*150,parent.y+Math.sin(angle)*100];
       const n={id:item.id,kind,label,lines,color,x:p[0],y:p[1],w,h,size,weight,children:[],anchor:p};
+      if(kind==="method"){
+        n.newCount=item.papers.filter(id=>added.has(id)).length;
+        n.newMethod=item.added===data.updated;
+      }
       if(parent){n.family=kind==="family"?undefined:parent.family||parent.id;n.strategy=parent.kind==="strategy"?parent.id:"";parent.children.push(n);}
       all.push(n);return n;
     };
@@ -149,7 +157,7 @@
     return routes;
   }
 
-  function nodeShape(n) {
+  function nodeShape(n,en) {
     const g=svgEl("g",{class:"mg-node mg-"+n.kind,role:"button",tabindex:"0",focusable:"true",
       "data-id":n.id,"data-kind":n.kind,"aria-label":n.label,
       transform:"translate("+(n.x-n.w/2)+","+(n.y-n.h/2)+")"});
@@ -166,10 +174,20 @@
     const x=centered ? n.w/2 : 10, step=fontSize+3;
     rows.forEach((row,i)=>lines.append(svgEl("tspan",{x,y:n.h/2-(rows.length-1)*step/2+fontSize*.33+i*step},row)));
     g.append(lines);
+    if(n.newCount){
+      const message=n.label+(n.newMethod?(en?" · New method":" · 新增方法"):"")+(en?" · Papers added: ":" · 本次新增论文 ")+n.newCount;
+      g.querySelector("title").textContent=message;
+      g.setAttribute("aria-label",message);
+      g.classList.add(n.newMethod?"mg-new":"mg-updated");
+      const badge=svgEl("g",{class:"mg-count","pointer-events":"none",transform:"translate("+(n.w-16)+",-7)"});
+      badge.append(svgEl("rect",{width:22,height:14,rx:6}),svgEl("text",{x:11,y:10.45,"font-size":10,"text-anchor":"middle","font-weight":700},"+"+n.newCount));
+      g.append(badge);
+    }
     return g;
   }
 
-  function edgeShape(route,en,structural) {
+  function edgeShape(route,en,structural,updated) {
+    const recent=!structural && route.row.added===updated;
     const {a,b}=route;
     const key=structural ? "h:"+a.id+"|"+b.id : pairKey(a.id,b.id);
     const caption=structural ? a.label+" → "+b.label : [a.label+" ↔ "+b.label,
@@ -177,6 +195,10 @@
       en?route.row.en:route.row.zh].join(" · ");
     const g=svgEl("g",{class:structural?"mg-hierarchy":"mg-association",tabindex:"0",role:"button",focusable:"true",
       "aria-label":caption,"data-key":key,"data-a":a.id,"data-b":b.id,"data-kind":structural?"hierarchy":"method"});
+    if(recent){
+      g.classList.add("mg-recent");
+      g.setAttribute("aria-label",(en?"Added link · ":"新增关联 · ")+caption);
+    }
     if(structural)g.style.setProperty("--node-color",b.color);
     else {g.dataset.count="1";g.dataset.relationType=route.row.kind;}
     g.append(svgEl("title",{},caption),svgEl("path",{class:structural?"mg-edge mg-branch mg-wire":"mg-edge is-cross mg-wire",d:route.d}),
@@ -192,7 +214,7 @@
     const nodes=new Map(), edges=new Map();
     try {
       const saved=JSON.parse(localStorage.getItem(storageKey));
-      if(saved?.signature===signature) {
+      if(saved?.signature===signature || saved?.signature?.startsWith("organic-1|")) {
         const valid=p=>p && Number.isFinite(p.x) && Number.isFinite(p.y);
         for(const [k,v] of Object.entries(saved.nodes||{}))if(validNodeKeys.has(k) && valid(v))nodes.set(k,v);
         for(const [k,v] of Object.entries(saved.edges||{})) {
@@ -271,12 +293,12 @@
         const wires=svgEl("g",{class:"mg-associations"});
         this.shapes=new Map();this.edges=new Map();this.incident=new Map();
         for(const n of [layout.root,...layout.groups,...layout.strategies,...layout.methods.values()]) {
-          const el=nodeShape(n),key=nodeKey(n);
+          const el=nodeShape(n,en),key=nodeKey(n);
           this.shapes.set(key,{n,el});this.incident.set(key,[]);nodes.append(el);
         }
         this.svg.replaceChildren(branches,wires,nodes);
         const register=(route,structural)=>{
-          const g=edgeShape(route,en,structural);
+          const g=edgeShape(route,en,structural,data.updated);
           (structural?branches:wires).append(g);
           const path=g.querySelector(".mg-wire"), hit=g.querySelector(".mg-wire-target");
           const length=path.getTotalLength(), count=Math.max(6,Math.ceil(length/4));
@@ -311,6 +333,7 @@
       for(const w of this.wireElements) {
         const active=this.selectedWire(w,state.selectedRelation);
         w.classList.toggle("is-reading",active);
+        w.classList.toggle("is-old",!!state.updates && !w.classList.contains("mg-recent"));
         w.setAttribute("aria-pressed",String(active));
       }
       this.highlight(null);

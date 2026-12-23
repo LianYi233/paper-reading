@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-23",
   "families": [
     {
       "id": "flight",
@@ -40,7 +40,8 @@
         "aerovlaplusxu26",
         "huge2026",
         "aerialdialogue26",
-        "pifly"
+        "pifly",
+        "prompt2fly26"
       ]
     },
     {
@@ -103,6 +104,39 @@
       "papers": [
         "pifly"
       ]
+    },
+    {
+      "family": "flight",
+      "id": "visual-align",
+      "zh": "视觉语言引导抓取对准",
+      "en": "Vision-language alignment",
+      "outputZh": "使指定目标逐步居中的飞行指令。",
+      "outputEn": "Flight commands for centering a specified target.",
+      "howZh": "下视图像与任务描述共同指导小幅调整。可直接生成运动指令，也可先描述目标相对位置，再迭代调整。",
+      "howEn": "Downward views and instructions guide small movements. Compare direct commands with iterative adjustments mediated by language.",
+      "readZh": "区分图像居中、三维夹持部位对准与最终抓取。比较机载和机外推理的时延。",
+      "readEn": "Measure image centering, 3D tool alignment and pickup separately. Track onboard versus offboard latency.",
+      "papers": [
+        "casevlm26"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "family": "flight",
+      "id": "arm-rejection",
+      "zh": "伸臂扰动下的飞行补偿",
+      "en": "Flight compensation for arm motion",
+      "outputZh": "给定机械臂动作时的飞行控制指令。",
+      "outputEn": "Flight corrections under externally supplied arm motions.",
+      "howZh": "ALMA 从状态和动作历史学习机体响应，并在训练时用语言模型生成困难臂轨迹。Wang 等学习共享耦合项，在线调整任务参数并观测剩余扰动。",
+      "howEn": "ALMA learns from state and action histories and uses an LLM to generate challenging arm motions in training. Wang et al. combine a learned basis with online adaptation and disturbance observation.",
+      "readZh": "固定臂轨迹和载荷，比较悬停及动态跟踪。机体偏差和夹爪偏差需要分别测量。",
+      "readEn": "Hold arm trajectories and load fixed across hover and tracking tests. Measure base error and tool error separately.",
+      "papers": [
+        "alma26",
+        "compound26"
+      ],
+      "added": "2026-12-23"
     },
     {
       "family": "arm",
@@ -184,6 +218,39 @@
       ]
     },
     {
+      "family": "arm",
+      "id": "tip-state",
+      "zh": "末端位置残差估计",
+      "en": "Tool position residuals",
+      "outputZh": "相对名义运动学模型的末端位置修正量。",
+      "outputEn": "A correction to the nominal kinematic prediction of tool position.",
+      "howZh": "对连续软臂，旋翼气流与形变会改变实际末端位置。可用时序网络回归偏差，也可用高斯过程修正静态模型，再将估计值用于规划。",
+      "howEn": "Rotor flow and deformation shift a continuum tip. Temporal networks can learn residuals, while a Gaussian process can correct a quasi-static model used for planning.",
+      "readZh": "考察位置估计的改善是否足以避免夹爪碰撞或抓空。注意软臂形变与刚性关节臂的误差来源不同。",
+      "readEn": "Test whether improved estimates avert collisions or misses. A flexible arm deforms differently from a rigid jointed arm.",
+      "papers": [
+        "cfcarm26",
+        "softgp26"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "family": "arm",
+      "id": "force-learning",
+      "zh": "接触力与阻抗学习",
+      "en": "Learned contact impedance",
+      "outputZh": "末端接触法向的刚度和阻尼。",
+      "outputEn": "Stiffness and damping normal to a contact surface.",
+      "howZh": "用接触过程中的轨迹和力反馈学习阻抗参数，在环境刚度未知时调整法向力。",
+      "howEn": "Interaction trajectories and force feedback guide impedance selection when surface stiffness is unknown.",
+      "readZh": "明确基座是否保持悬停，并同时报告力误差和机体响应。",
+      "readEn": "Specify how the base is stabilized and measure both force error and base response.",
+      "papers": [
+        "impedance26"
+      ],
+      "added": "2026-12-23"
+    },
+    {
       "family": "coordination",
       "id": "scene-graph",
       "zh": "从飞行接近切换到操作",
@@ -210,7 +277,8 @@
       "readZh": "比较抓姿的视觉得分与整机筛选后的得分，检查候选被淘汰的物理原因。",
       "readEn": "Compare visual grasp scores with the full-system scores and inspect which physical constraint rejects a candidate.",
       "papers": [
-        "singh2026aerograb"
+        "singh2026aerograb",
+        "softgp26"
       ]
     },
     {
@@ -226,7 +294,8 @@
       "readEn": "Check which skills are preimplemented and whether the high-level model reads their outcomes.",
       "papers": [
         "aermanivlm26",
-        "wholebodyvla2026"
+        "wholebodyvla2026",
+        "prompt2fly26"
       ]
     },
     {
@@ -284,15 +353,17 @@
       "en": "Allocating tool motion to base and arm",
       "outputZh": "共同实现末端目标的机体与关节命令。",
       "outputEn": "Coordinated vehicle and joint commands that realize a tool target.",
-      "howZh": "学习策略先指定末端参考，整机控制器求解机身和关节运动。Flying Hand 使用全身模型预测控制，AM-Bench 可比较末端参考经逆运动学或全身控制执行的接口。",
-      "howEn": "The learned policy supplies a tool reference and a whole-body controller allocates vehicle and joint motion. Flying Hand uses whole-body MPC; AM-Bench supports comparisons of IK and whole-body control interfaces for tool targets.",
+      "howZh": "给定末端目标或预测轨迹，整机控制器求解机身与机械臂运动。Flying Hand 使用全身 MPC，AM-Bench 支持逆运动学与全身控制接口对照，软体臂抓取则把末端预测修正纳入规划。",
+      "howEn": "Given a tool goal or predicted trajectory, a controller solves for base and arm motion. Flying Hand uses whole-body MPC. AM-Bench offers IK and whole-body interfaces. Soft-arm grasping incorporates corrected tip predictions into planning.",
       "readZh": "将策略生成末端参考的质量与执行器把参考转换为机体、关节运动的效果分开评估。",
       "readEn": "Evaluate tool reference generation separately from conversion of that reference into base and arm motion.",
       "papers": [
         "flyinghand",
         "zhanwild",
         "ambench",
-        "umionair"
+        "umionair",
+        "softgp26",
+        "graspprior26"
       ]
     },
     {
@@ -326,6 +397,38 @@
         "partialgrasp26",
         "rlest26"
       ]
+    },
+    {
+      "family": "coordination",
+      "id": "execution-prior",
+      "zh": "执行反馈引导轨迹择优",
+      "en": "Execution-guided trajectory selection",
+      "outputZh": "经抓取过程反馈筛选或修正的机臂轨迹。",
+      "outputEn": "A whole-body trajectory ranked or refined using grasp outcomes.",
+      "howZh": "从优化器求解结果学习初值分布，再用接触、提离和完成信号评价轨迹。评价器既可为候选排序，也可提供可微优化代价。",
+      "howEn": "Optimizer results refine a prior over trajectory initializations. A critic learns from contact, lift and completion to rank trajectories or provide a differentiable cost.",
+      "readZh": "固定求解预算，对照仅改变初值、仅做结果排序和将评价器纳入优化的收益。",
+      "readEn": "Match solver budgets and isolate the effects of initialization, ranking and differentiable optimization.",
+      "papers": [
+        "graspprior26"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "family": "coordination",
+      "id": "residual-mpc",
+      "zh": "耦合残差修正全身跟踪",
+      "en": "Residual-adaptive whole-body MPC",
+      "outputZh": "经学习动力学修正的机体与关节跟踪指令。",
+      "outputEn": "Base and joint tracking commands from a corrected dynamics model.",
+      "howZh": "利用历史状态预测机体和机械臂之间的耦合偏差。在线适配轻量解码器，在 MPC 预测时加入修正量。",
+      "howEn": "A learned history model captures cross-coupled dynamics. A small decoder adapts online to correct whole-body MPC predictions.",
+      "readZh": "同一参考轨迹下分析稳态与载荷释放瞬间的分项误差。跟踪结果只能说明给定轨迹的执行能力。",
+      "readEn": "Separate steady tracking from payload-release transients on matched references. Tracking evaluates execution of a given trajectory.",
+      "papers": [
+        "coupled26"
+      ],
+      "added": "2026-12-23"
     }
   ],
   "papers": [
@@ -688,6 +791,150 @@
       "evidenceZh": "全驱六旋翼配四自由度臂完成多种实物操作，论文分别演示遥操作和策略执行。",
       "evidenceEn": "Experiments use a fully actuated hexarotor with a four-DoF arm and report both teleoperated and policy-driven tasks.",
       "setting": "hardware"
+    },
+    {
+      "id": "coupled26",
+      "year": 2026,
+      "venue": "arXiv:2605.14805 · v1 05-14 → v3 12-16",
+      "type": "preprint",
+      "title": "Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation",
+      "zh": "机臂交叉耦合动力学学习与变工况适配",
+      "authors": "Rishabh Dev Yadav, Samaksh Ujjawal, Shivansh Pratap Singh, Akshat Singh, Sihao Sun, Spandan Roy, Wei Pan",
+      "url": "https://arxiv.org/abs/2605.14805",
+      "added": "2026-12-23",
+      "setting": "hardware",
+      "methodZh": "从机体与关节的历史状态学习动力学模型未能解释的偏差。执行时固定非线性编码器，用贝叶斯更新调整线性解码器，将残差预测送入模型预测控制器（MPC）。",
+      "methodEn": "A history encoder models residuals across base and arm states. A Bayesian update adapts a linear decoder online, supplying corrected dynamics to model predictive control (MPC).",
+      "evidenceZh": "四旋翼搭载两自由度机械臂，实飞测试包括 500 g 载荷释放。指标是机体位置、偏航和关节跟踪误差。未测视觉抓取成功率或整机节能。引文采用 12 月修订稿，文首注明 IEEE T-RL 已接收。",
+      "evidenceEn": "A quadrotor with a two-joint arm was tested in flight, including a 500 g payload release. Results cover base, yaw and joint tracking. Visual grasp success and task energy were not evaluated. The cited December revision reports acceptance by IEEE T-RL."
+    },
+    {
+      "id": "softgp26",
+      "year": 2026,
+      "venue": "arXiv:2612.15255 · 12-09",
+      "type": "preprint",
+      "title": "Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning",
+      "zh": "软体臂空中抓取的高斯过程误差修正与全身规划",
+      "authors": "Aabhash Bhandari, Jason Wakim Richards, Miguel Fernandez-Cortizas, Holger Voos",
+      "url": "https://arxiv.org/abs/2612.15255",
+      "added": "2026-12-23",
+      "setting": "simulation",
+      "methodZh": "约束逆运动学选择终态构型，RRT* 规划避障路径，非线性 MPC 生成轨迹。高斯过程修正常曲率模型预测的软臂末端位置。",
+      "methodEn": "Constrained inverse kinematics selects the final configuration. RRT* finds a collision-free path and nonlinear MPC generates trajectories. A Gaussian process corrects the constant-curvature prediction of the soft arm tip.",
+      "evidenceZh": "全驱无人机与连续软臂的软件在环仿真。场景 A 中抓取从 1/5 提高至 4/5，场景 B 两组均为 5/5。改善与障碍布局有关，每组只有 5 次，尚无实飞结论。",
+      "evidenceEn": "Software-in-the-loop only, with a fully actuated UAV and a continuum arm. Grasps improved from 1/5 to 4/5 in scene A and stayed at 5/5 in B. Each condition had five attempts."
+    },
+    {
+      "id": "prompt2fly26",
+      "year": 2026,
+      "venue": "arXiv:2612.15907 · 12-09",
+      "type": "preprint",
+      "title": "Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation",
+      "zh": "Prompt2Fly：语言驱动的行为树与视觉引导空中取放",
+      "authors": "Miguel Gil-Castilla, Mrunal Sarvaiya, Guillermo Heredia, Anibal Ollero, Giuseppe Loianno",
+      "url": "https://arxiv.org/abs/2612.15907",
+      "added": "2026-12-23",
+      "setting": "hardware",
+      "methodZh": "大语言模型将运输指令分解为可响应执行反馈的行为树。视觉语言模型根据机载画面引导接近，系统依次完成磁吸对准、拾取和转运。",
+      "methodEn": "An LLM assembles a reactive behavior tree from transport skills. A vision-language model guides approach from onboard imagery before magnetic alignment, pickup and delivery.",
+      "evidenceZh": "真机使用绳悬磁吸装置，物体顶部有金属板。可借鉴任务分解与视觉引导流程，未涉及独立多关节臂的动作分配。",
+      "evidenceEn": "Hardware uses a cable-suspended magnet and metal plates on the objects. The evidence concerns skill sequencing and visual guidance. The platform has no articulated arm."
+    },
+    {
+      "id": "compound26",
+      "year": 2026,
+      "venue": "arXiv:2611.27048 · 11-20",
+      "type": "preprint",
+      "title": "A Learning-Enhanced Control Scheme for Aerial Manipulator Under Composite Disturbances",
+      "zh": "复合扰动下空中机械臂的学习增强控制",
+      "authors": "Meng Wang, Jindou Jia, Kexin Guo, Xiang Yu, Lei Guo",
+      "url": "https://arxiv.org/abs/2611.27048",
+      "added": "2026-12-23",
+      "setting": "hardware",
+      "methodZh": "将高阶耦合项分解为跨任务共享的基、状态项与任务参数。离线学习共享部分，在线调整任务参数，并由扰动观测器补偿剩余偏差。",
+      "methodEn": "High-order coupling is factored into a shared basis, state terms and task parameters. The shared component is learned offline. Online adaptation and a disturbance observer address changing conditions.",
+      "evidenceZh": "搭载五自由度机械臂的真机在 200 g 带载悬停伸臂测试中，机体平均位置误差为 4.83 cm。该数值描述飞行平台，不能用作夹爪对准误差。",
+      "evidenceEn": "With a five-DoF arm moving under a 200 g load during hover, the mean base position error was 4.83 cm. This metric describes the aircraft. Gripper alignment requires its own measurement."
+    },
+    {
+      "id": "impedance26",
+      "year": 2026,
+      "venue": "International Journal of Micro Air Vehicles 18, e021 · 10-30",
+      "type": "journal",
+      "title": "Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning",
+      "zh": "基于异策略积分强化学习的空中机械臂接触阻抗控制",
+      "authors": "Zeming Zhang, Xu Tang, Yan Xiao, Dong Ye",
+      "url": "https://doi.org/10.48130/mav-0026-0019",
+      "added": "2026-12-23",
+      "setting": "simulation",
+      "methodZh": "沿接触面法向调节作用力。利用交互轨迹学习随时间变化的刚度与阻尼，无需预先确定接触模型参数。",
+      "methodEn": "Off-policy integral reinforcement learning estimates time-varying stiffness and damping along the surface normal from interaction trajectories, without prescribed contact parameters.",
+      "evidenceZh": "数值实验针对平面接触力调节，假设飞行基座稳定悬停。完整机臂耦合下的实飞力控仍待验证。",
+      "evidenceEn": "Numerical tests examine planar contact with a stabilized hovering base. Force control on a freely moving coupled system still requires hardware evaluation."
+    },
+    {
+      "id": "alma26",
+      "year": 2026,
+      "venue": "arXiv:2610.30810 · 10-22",
+      "type": "preprint",
+      "title": "Adaptive Aerial Loco-Manipulation Policy Learning via LLM-Assisted Proactive Task Generation",
+      "zh": "ALMA：利用语言模型生成训练任务，学习伸臂过程中的飞行补偿",
+      "authors": "Jingyu Ru, Xiangyuan Xie, Lixuan Jin, Jian An, Xingming Zhang, Binghao Li, Siyu Wang, Xiang Zhou, Lei Yuan, Hongli Xu, Yang Yu",
+      "url": "https://arxiv.org/abs/2610.30810",
+      "added": "2026-12-23",
+      "setting": "mixed",
+      "methodZh": "训练时，大语言模型根据跟踪困难生成机械臂运动任务。策略从近期状态与动作学习飞行响应，部署时只输出飞行控制指令，机械臂指令由外部给定。",
+      "methodEn": "An LLM proposes challenging arm motions during training. Predictive supervision teaches a flight policy to infer responses from recent states and actions. Arm commands are supplied externally at deployment.",
+      "evidenceZh": "仿真与四自由度臂实飞。外部动捕下周期摆臂悬停的机体位置均方根误差为 3.17 cm，PID 为 15.55 cm。该对照只涉及飞行跟踪，未检验联合抓取决策。",
+      "evidenceEn": "Simulation and four-DoF arm flights. With motion capture and periodic arm motion, hover position RMSE was 3.17 cm versus 15.55 cm for PID. This comparison tests flight tracking only."
+    },
+    {
+      "id": "cfcarm26",
+      "year": 2026,
+      "venue": "arXiv:2609.28716 · 09-23",
+      "type": "preprint",
+      "title": "Temporal Learning for End-Effector Position Estimation under Aerodynamic Disturbances in Aerial Continuum Manipulation",
+      "zh": "时序网络估计旋翼气流扰动下的连续臂末端位置",
+      "authors": "Niloufar Amiri, Houman Masnavi, Farrokh Janabi-Sharifi",
+      "url": "https://arxiv.org/abs/2609.28716",
+      "added": "2026-12-23",
+      "setting": "fielddata",
+      "methodZh": "用应变参数化的运动学模型估计连续臂末端位置，再由连续时间神经网络（CfC）根据历史观测预测三维残差。",
+      "methodEn": "A strain-based kinematic model gives the nominal tip position. A closed-form continuous-time network (CfC) estimates its 3D residual from temporal data.",
+      "evidenceZh": "实采停桨和悬停数据。独立测试实验中五个随机种子的定位 RMSE 为 22.00 ± 1.70 mm。指标反映位置估计精度，未测闭环抓取成功率。",
+      "evidenceEn": "Real rotor-off and hover measurements. Test RMSE was 22.00 ± 1.70 mm over five seeds. The endpoint is position estimation. Closed-loop grasp success was not tested."
+    },
+    {
+      "id": "graspprior26",
+      "year": 2026,
+      "venue": "arXiv:2609.18153 · v1 09-16 → v2 10-22",
+      "type": "preprint",
+      "title": "Prior Evolution and Task Alignment for Aerial Grasping",
+      "zh": "执行结果引导的空中抓取轨迹先验与任务对齐",
+      "authors": "Weiliang Deng, Zhengyang Dang, Yao Mu, Ximin Lyu",
+      "url": "https://arxiv.org/abs/2609.18153",
+      "added": "2026-12-23",
+      "setting": "mixed",
+      "methodZh": "保留解析轨迹优化器。用求解结果更新轨迹初值先验，再以接触、提离和任务完成反馈训练轨迹评价器，供候选排序或优化时使用。",
+      "methodEn": "An analytical optimizer refines initial trajectories drawn from a learned prior. A critic trained on contact, lift and completion can rank candidates or guide optimization through a differentiable cost.",
+      "evidenceZh": "仿真消融与三自由度 Delta 臂真机演示。状态估计使用动捕和惯性测量。轨迹评价器中的能量函数是优化代价，不能当作整机耗电量。",
+      "evidenceEn": "Simulation ablations and hardware demonstrations use a three-DoF Delta arm, with motion capture and IMU on hardware. The critic energy is an optimization score, distinct from electrical consumption."
+    },
+    {
+      "id": "casevlm26",
+      "year": 2026,
+      "venue": "IEEE CASE · 08 (conference)",
+      "type": "conference",
+      "title": "Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping",
+      "zh": "视觉语言模型引导的无人机抓取与目标对准",
+      "authors": "VVS Viswa Kiran, Aashish Sahu, Siddanth Bhogoju, R. Prasanth Kumar",
+      "url": "https://doi.org/10.1109/CASE69030.2026.11704162",
+      "added": "2026-12-23",
+      "setting": "mixed",
+      "methodZh": "用仿真数据对视觉语言模型进行 LoRA 适配。利用下视图像，比较直接预测运动指令与以语言为中介的逐步对准。",
+      "methodEn": "Simulation data support LoRA adaptation of vision-language models. Downward imagery guides either direct motion commands or iterative alignment mediated by language.",
+      "evidenceZh": "仿真和真机均有验证，推理使用机外 GPU。作者公开摘要未明确多关节臂的联合动作接口，按视觉对准证据收录。",
+      "evidenceEn": "Simulation and hardware experiments use offboard GPU inference. The authors describe visual alignment without specifying joint action outputs for an articulated arm."
     }
   ],
   "links": [
@@ -1010,6 +1257,136 @@
         "huge2026",
         "pifly"
       ]
+    },
+    {
+      "a": "visual-align",
+      "b": "site",
+      "zh": "比较下视图像居中与三维抓姿候选。目标位于画面中央时，夹爪仍可能缺少合适的接近方向。",
+      "en": "Compare centering a target in the image with estimating feasible 3D grasps. Image centering alone leaves the approach direction unresolved.",
+      "kind": "comparison",
+      "refs": [
+        "casevlm26",
+        "singh2026aerograb"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "a": "vla-flight",
+      "b": "skill-call",
+      "zh": "Prompt2Fly 的行为树调用视觉语言导航技能，为磁吸拾取与转运提供飞行引导。",
+      "en": "Prompt2Fly invokes visual navigation skills inside a behavior tree for magnetic pickup and delivery.",
+      "kind": "combined",
+      "refs": [
+        "prompt2fly26"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "a": "arm-rejection",
+      "b": "payload-flight",
+      "zh": "载荷变化和伸臂都可能影响飞行。比较依据抓取结果调整高度与根据连续运动历史补偿扰动。",
+      "en": "Contrast height correction after pickup with continuous compensation based on motion history.",
+      "kind": "comparison",
+      "refs": [
+        "alma26",
+        "compound26",
+        "pifly"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "a": "arm-rejection",
+      "b": "residual-mpc",
+      "zh": "前者给定臂动作后调整飞行，后者将预测的耦合偏差纳入机体与关节的联合跟踪。",
+      "en": "Compare flight correction given arm commands with correcting a predictive model for joint base and arm tracking.",
+      "kind": "comparison",
+      "refs": [
+        "alma26",
+        "compound26",
+        "coupled26"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "a": "tip-state",
+      "b": "active",
+      "zh": "软臂抓取中，约束逆运动学确定可行终态，高斯过程修正末端预测。",
+      "en": "Soft-arm grasping combines terminal configuration screening by constrained IK with corrected tip predictions.",
+      "kind": "combined",
+      "refs": [
+        "softgp26"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "a": "tip-state",
+      "b": "wholebody-map",
+      "zh": "修正的软臂末端预测用于整机规划，减少夹爪闭合时偏离目标的风险。",
+      "en": "Corrected soft-arm tip predictions inform whole-body planning to reduce misalignment at closure.",
+      "kind": "combined",
+      "refs": [
+        "softgp26"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "a": "force-learning",
+      "b": "rl",
+      "zh": "比较接触面法向的阻抗参数与飞行、关节、夹爪联合指令。二者的强化学习动作空间和任务终点不同。",
+      "en": "Compare learned normal impedance with joint flight, arm and closure commands. The two RL formulations have distinct actions and endpoints.",
+      "kind": "comparison",
+      "refs": [
+        "impedance26",
+        "partialgrasp26"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "a": "execution-prior",
+      "b": "physics",
+      "zh": "Deng 等从抓取分阶段结果学习轨迹代价，UMI-on-Air 则用控制器跟踪代价引导扩散采样。",
+      "en": "Deng et al. learn trajectory cost from grasp stages. UMI-on-Air uses controller tracking cost to guide diffusion sampling.",
+      "kind": "comparison",
+      "refs": [
+        "graspprior26",
+        "umionair"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "a": "execution-prior",
+      "b": "wholebody-map",
+      "zh": "Deng 等保留解析规划器，用学习先验改善初值，并利用评价器筛选或修正规划结果。",
+      "en": "Deng et al. retain the analytical planner, initialize it from a learned prior and use a critic to rank or refine its solutions.",
+      "kind": "combined",
+      "refs": [
+        "graspprior26"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "a": "residual-mpc",
+      "b": "wholebody-map",
+      "zh": "全身求解器可以执行末端动作参考。残差适配研究给定参考后，动力学模型随载荷变化如何更新。",
+      "en": "One study executes a learned tool reference using whole-body MPC. The other adapts predictive dynamics under load changes given a reference.",
+      "kind": "comparison",
+      "refs": [
+        "coupled26",
+        "zhanwild"
+      ],
+      "added": "2026-12-23"
+    },
+    {
+      "a": "residual-mpc",
+      "b": "rl",
+      "zh": "比较将学习残差加入预测模型和在联合策略的内环中补偿动力学误差。",
+      "en": "Compare adapting the predictive model with compensating dynamics in the inner loop of a joint policy.",
+      "kind": "comparison",
+      "refs": [
+        "coupled26",
+        "rlest26"
+      ],
+      "added": "2026-12-23"
     }
   ],
   "shared": [
@@ -1138,6 +1515,25 @@
         "base-gripper",
         "scene-graph"
       ]
+    },
+    {
+      "id": "learned-dynamics",
+      "zh": "耦合效应与误差学习",
+      "en": "Learning coupling and prediction errors",
+      "descZh": "比较误差发生在哪个环节。飞控可以补偿摆臂引起的扰动，运动学模型可以修正末端位置，预测控制器可以更新机臂动力学。",
+      "descEn": "Compare what is corrected. Flight controllers compensate arm motion, kinematic models correct tip errors, and predictive controllers adapt coupled dynamics.",
+      "papers": [
+        "coupled26",
+        "compound26",
+        "alma26",
+        "softgp26",
+        "cfcarm26"
+      ],
+      "methods": [
+        "arm-rejection",
+        "tip-state",
+        "residual-mpc"
+      ]
     }
   ],
   "legacyMethods": {
@@ -1265,8 +1661,8 @@
     "questionEn": "When flight and arm motion alter both target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?",
     "reasonZh": "同一夹爪轨迹可由不同的机体与关节运动实现。这些实现会留下不同的目标可见性、臂展余量和飞行状态，因此当前末端对准程度不足以决定后续操作能否成功。",
     "reasonEn": "Different combinations of base and joint motion can realize the same tool trajectory. They leave different target visibility, arm reach and flight states, so current tool alignment alone does not determine whether the next interaction will succeed.",
-    "classificationZh": "按机体与机械臂的分工由什么机制决定来分类：在任务层安排作业条件与阶段；依据末端参考由显式全身控制器求解动作分配；或由学习策略直接生成联合动作。分类针对具体方法模块，一套系统可以组合多类，不能仅凭最终输出或是否使用 VLA、PID 来归类。",
-    "classificationEn": "Classes distinguish the mechanism that determines base–arm coordination: task-level conditions and stage choices; explicit whole-body allocation from a tool reference; or a learned policy that directly produces joint actions. Classification applies to individual method modules, and a system may combine classes. Final commands or the use of VLA or PID alone do not determine the class.",
+    "classificationZh": "按机臂分工的决定方式归类。第一类在任务层安排作业条件与阶段，第二类由显式求解器根据任务参考协调机体与关节，第三类由策略直接预测联合动作。同一系统可组合多个模块。",
+    "classificationEn": "At the task level, a planner sets conditions and stages. At the reference level, an explicit solver coordinates the base and joints. A joint policy can also produce both actions directly. One system can contain several modules.",
     "visualZh": "判断哪个观察或接近位置能提供足够的目标证据，并使后续抓取可执行。可用多视角目标、遮挡和相对空间关系形成任务相关状态。",
     "visualEn": "Determine which observation or approach position provides sufficient target evidence and supports an executable grasp, using multiview target, occlusion and relative spatial information.",
     "skillZh": "判断可复用的末端技能在当前机位还能执行多少，何时需要移机、调整关节或改变动作时序，并用实际执行反馈更新分配。",
@@ -1278,7 +1674,9 @@
       "flyinghand",
       "umionair",
       "wholebodyvla2026",
-      "airvlaplus"
+      "airvlaplus",
+      "graspprior26",
+      "coupled26"
     ]
   },
   "strategies": [
@@ -1305,31 +1703,38 @@
         "singh2026aerograb",
         "aermanivlm26",
         "wholebodyvla2026",
-        "flybycode"
+        "flybycode",
+        "prompt2fly26",
+        "softgp26"
       ]
     },
     {
       "id": "ee-allocation",
       "family": "coordination",
-      "zh": "末端参考驱动的全身分配",
-      "en": "Whole-body allocation from tool references",
-      "descZh": "先在任务空间预测末端轨迹，再由整机控制器求解机体与关节运动。可将控制器的跟踪代价反馈给轨迹生成过程，使生成动作适应平台能力。",
-      "descEn": "Predicts a tool trajectory in task space, then solves base and joint motion through a whole-body controller. Controller tracking costs can guide trajectory generation toward actions the platform can execute.",
-      "inputZh": "末端目标或预测轨迹、本体状态及控制模型。",
-      "inputEn": "A tool goal or predicted trajectory, proprioception and a control model.",
-      "outputZh": "实现末端参考的机体与关节运动，以及可能被反馈修正的末端轨迹。",
-      "outputEn": "Base and joint motion that realizes a tool reference, with optional feedback adjustments to that reference.",
+      "zh": "参考轨迹驱动的全身控制",
+      "en": "Reference-based whole-body control",
+      "descZh": "给定末端目标或整机参考轨迹，由显式求解器协调机体与关节运动。学习可用于修正候选轨迹、优化代价或预测动力学。",
+      "descEn": "Given a tool goal or whole-body reference, an explicit solver coordinates the base and joints. Learning can refine trajectories, costs or dynamics.",
+      "inputZh": "末端目标或整机参考轨迹、本体状态及动力学模型。",
+      "inputEn": "Tool goals or whole-body references, proprioception and dynamics.",
+      "outputZh": "满足任务参考的机体与关节指令，以及经反馈修正的轨迹。",
+      "outputEn": "Base and joint commands tracking the reference, including feedback-refined trajectories.",
       "gapZh": "可复用的操作轨迹需要适应飞行平台的跟踪能力。UMI-on-Air 的反馈引导依赖可求梯度的模型控制器，其策略更新与底层执行还存在时间尺度差异。",
       "gapEn": "Reusable manipulation trajectories must match the aerial platform's tracking capability. UMI-on-Air uses gradients from a model-based controller, and policy updates occur on a different timescale from low-level execution.",
       "methods": [
         "wholebody-map",
-        "physics"
+        "physics",
+        "execution-prior",
+        "residual-mpc"
       ],
       "papers": [
         "flyinghand",
         "umionair",
         "zhanwild",
-        "ambench"
+        "ambench",
+        "graspprior26",
+        "softgp26",
+        "coupled26"
       ]
     },
     {

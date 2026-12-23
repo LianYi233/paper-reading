@@ -85,7 +85,11 @@ def source_key(url):
 def validate(data):
     require(isinstance(data, dict), "The atlas must be a JSON object.")
     text_fields(data, "updated", "atlas")
-    date.fromisoformat(data["updated"])
+    updated = date.fromisoformat(data["updated"])
+    for key in ("methods", "papers", "links"):
+        for obj in data[key]:
+            if "added" in obj:
+                require(date.fromisoformat(obj["added"]) <= updated, f"{key}: added after update date")
     families, methods, papers = (indexed(data, key) for key in ("families", "methods", "papers"))
     require(set(families) == {"flight", "arm", "coordination"}, "Expected the three decision families.")
     for f in families.values():
@@ -224,6 +228,26 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         "“Method comparison” identifies a difference in inputs, outputs or procedure. "
         "Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.", "",
     ]
+    def is_added(row):
+        return row.get("added") == data["updated"]
+
+    def tag(row):
+        return "🟠 新增 / Added · " if is_added(row) else ""
+
+    additions = [p for p in papers.values() if is_added(p)]
+    if additions:
+        new_methods = sum(map(is_added, methods.values()))
+        new_links = sum(map(is_added, data["links"]))
+        out += heading(2, "updates", f"🟠 {data['updated']} · 本次新增 / New additions")
+        out += [f"[在总图中查看 / Show on map]({LIVE}#updates) · {len(additions)} 篇论文 / papers · "
+                f"{new_methods} 个方法 / methods · {new_links} 条关联 / links", "",
+                "橙底为新增方法，橙框为补入文献的已有方法。角标统计每个方法本次新增的论文。橙色连线为新增关联。日期对应收录时间，出版或修订信息见各论文卡片。", "",
+                "Orange fills mark new methods, outlines flag additional evidence, badges count added papers per method and orange lines mark new connections. Dates of publication or revision appear on each paper card.", ""]
+        for p in additions:
+            name = escape(p["zh"]) + " / " + escape(p["title"])
+            related = " · ".join(local("m", methods[mid]) for mid in by_paper[p["id"]])
+            out.append(f"- {local('p', p, name)} — {related}")
+        out.append("")
     q=data["coordinationQuestion"]
     out += heading(2, "coordination-science", "机臂协同的科学问题与方法 / Science and methods of base–arm coordination")
     out += ["**" + q["zh"] + " / " + q["en"] + "**", "", q["questionZh"], "", q["questionEn"], "",
@@ -269,20 +293,20 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         out.append("")
         for mid in by_family[fid]:
             m = methods[mid]
-            out += heading(3, "m-" + mid, label(m))
+            out += heading(3, "m-" + mid, tag(m) + label(m))
             out += ["**归类依据与直接输出 / Decision output and classification**", "", m["outputZh"], "", m["outputEn"], "",
                     m["howZh"], "", m["howEn"], "",
                     "**比较时关注 / What to compare**", "", m["readZh"], "", m["readEn"], "",
                     "**代表工作 / Representative studies**", ""]
             for pid in m["papers"]:
                 p = papers[pid]
-                out.append(f"- {p['year']} · {local('p', p, escape(p['zh']) + ' / ' + escape(p['title']))}")
+                out.append(f"- {tag(p)}{p['year']} · {local('p', p, escape(p['zh']) + ' / ' + escape(p['title']))}")
             connections = [k for k in data["links"] if mid in (k["a"], k["b"])]
             if connections:
                 out += ["", "**关联方法 / Related methods**", ""]
                 for k in connections:
                     neighbor = k["b"] if k["a"] == mid else k["a"]
-                    out.append(f"- {local('m', methods[neighbor])} · **{RELATION_KINDS[k['kind']]}**. "
+                    out.append(f"- {tag(k)}{local('m', methods[neighbor])} · **{RELATION_KINDS[k['kind']]}**. "
                                f"{k['zh']} {k['en']}")
                     for pid in k["refs"]:
                         p = papers[pid]
@@ -303,7 +327,7 @@ def markdown(data, families, methods, papers, by_family, by_paper):
             "Each paper appears once below. Method links lead back to the relevant branches. Source links open the publication or author project page.", ""]
     for p in sorted(papers.values(), key=lambda p: (-p["year"], p["title"].casefold())):
         pid = p["id"]
-        out += heading(3, "p-" + pid, f"{p['year']} · {escape(p['zh'])} / {escape(p['title'])}")
+        out += heading(3, "p-" + pid, f"{tag(p)}{p['year']} · {escape(p['zh'])} / {escape(p['title'])}")
         out += [f"{escape(p['authors'])} · {escape(p['venue'])} · {TYPES[p['type']]} · "
                 f"[原文 / Primary source](<{p['url']}>)", "",
                 "**方法 / Method**", "", p["methodZh"], "", p["methodEn"], "",

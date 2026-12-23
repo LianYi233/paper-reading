@@ -2,6 +2,12 @@
 
 本仓库有两张可独立浏览的中英双语图谱。
 
+> 🟠 **2026-12-23** · [全部新增 13 篇 / All 13 additions](https://lianyi233.github.io/paper-reading/?new=1) · [其中 9 篇进入方法总图 / 9 on the methods map](https://lianyi233.github.io/paper-reading/methods/#updates) · [收录范围与原文 / Sources](methodology.md#dec23)
+>
+> 方法总图新增 6 个方法节点、11 条关联。橙底表示新方法，橙框表示已有方法补入文献，角标为新增论文数，橙色连线表示新增关联。高亮按本次收录时间标记，论文卡片另列首发、修订或出版信息。
+>
+> Orange fills mark 6 new methods and orange outlines identify existing methods with new evidence. Badges count added papers per method. Orange lines mark 11 new connections. Highlights refer to inclusion in this update. See each record for publication or revision details.
+
 | 阅读入口 / Atlas | 内容 / Scope |
 | --- | --- |
 | [领域方法图谱 / Field methods atlas](https://lianyi233.github.io/paper-reading/methods/) · [文档版 / Markdown](methods/README.md) | 按飞行与观测、末端操作、机臂协同浏览学习方法。节点和连线可以自由拖动。 / Drag nodes and lines to explore flight, tool use and base–arm coordination. [矢量全图 / Full figure](https://lianyi233.github.io/paper-reading/methods/overview.svg) · [共用技术索引 / Shared techniques](https://lianyi233.github.io/paper-reading/methods/#techniques) |
@@ -14,7 +20,7 @@
 
 **Base–arm coordination in low-altitude aerial manipulation.** When flight and arm motion alter target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?
 
-机臂协同的九种具体方法进一步按决策输出划分为三类，分别是作业条件与阶段协调、末端参考驱动的全身分配、联合机臂动作学习。每个方法节点归入一类，一套系统可组合多个模块。[科学问题与三类方法 / Scientific question and three coordination mechanisms](https://lianyi233.github.io/paper-reading/methods/#f-coordination)
+机臂协同的 11 种具体方法进一步按决策输出划分为三类，分别是作业条件与阶段协调、参考轨迹驱动的全身控制、联合机臂动作学习。每个方法节点归入一类，一套系统可组合多个模块。[科学问题与三类方法 / Scientific question and three coordination mechanisms](https://lianyi233.github.io/paper-reading/methods/#f-coordination)
 
 [打开交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/) · [两个子问题与实验 / Questions and experiments](questions.md) · [文献与适用范围 / Literature and scope](papers.md) · [检索方法 / Methods](methodology.md)
 
@@ -55,6 +61,6 @@ flowchart LR
 
 ## 文献范围与使用 · Coverage and use
 
-截至 **2026 年 12 月 8 日**，图谱收录 **69 篇**，其中 58 篇的目录年份在 2024–2026 年；28 篇期刊、30 篇会议、11 篇预印本。本轮新增 22 篇，分别围绕机械臂泛化（8）、无人机视觉（8）和机臂协同（6）检索。同一研究可关联多个主题。逐篇记录提供中英文摘要、实验范围和原文链接。 / **As of 8 December 2026**, the atlas includes **69 studies**, 58 indexed in 2024–2026. There are 28 journal articles, 30 conference papers and 11 preprints. This update adds 22 studies found through searches on arm generalization (8), UAV vision (8) and coordination (6). A paper can support several topics. [文献索引 / Paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv) · [图谱数据 / Data](data.json)
+截至 **2026 年 12 月 23 日**，科学问题图谱收录 **82 篇**，其中 71 篇的目录年份在 2024–2026 年。按所引版本统计，期刊 31 篇、会议 31 篇、预印本 20 篇。方法图谱独立选取 33 篇研究，按 25 种方法建立 41 条方法关联。两图有交叉，同一研究可支持多个节点。 / **As of 23 December 2026**, the research questions atlas has **82 records**, including 71 indexed in 2024–2026. The cited versions comprise 31 journal articles, 31 conference papers and 20 preprints. The methods atlas maps 33 publications to 25 methods with 41 links. The two selections overlap. [文献索引 / Paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv) · [图谱数据 / Data](data.json)
 
 在仓库目录运行 `python3 -m http.server 8000` 可本地预览交互图，也可以直接阅读静态问题与文献页。 / For a local preview, run `python3 -m http.server 8000` in this directory. GitHub also renders the static questions and literature pages. [本地预览 / Local preview](http://localhost:8000/) · [交互形式参考 / Atlas design reference](https://xwangrs.github.io/robot-arm-research-atlas/)

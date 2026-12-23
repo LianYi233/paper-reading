@@ -107,3 +107,27 @@ body{overflow-wrap:break-word}
 @media (max-width: 1239px) {
   .graph-view #return-graph { display: inline-block; margin-bottom: 12px; }
 }
+
+/* Highlight additions to the atlas independently from publication dates. */
+:root { --added:#a33e10; --added-soft:#fff2de; }
+.tabs { flex-wrap:wrap; }
+#added-only { font-weight:680; font-size:12px; background:var(--added-soft); color:var(--added); border:1px solid #efbf88; padding:5px 10px; margin:5px 0 5px 9px; border-radius:20px; }
+#added-only:hover,#added-only[aria-pressed=true] { background:var(--added); border-color:var(--added); color:white; }
+#added-only[aria-pressed=true]::before { content:"✓ "; }
+.node:not(.has-additions) .added-marker { display:none; }
+.node.has-additions rect.node-bg { fill:#fff8ea; }
+.node rect.added-marker { fill:var(--added); }
+.node text.added-marker { font-size:11px; }
+.added-paper { background:#fffcf6; border-left:3px solid #d76b2a; }
+.tag.added-tag { color:var(--added); background:var(--added-soft); font-size:10px; }
+.citation-link .added-tag { margin-right:5px; }
+.details .added-heading { color:var(--added); font-size:15px; }
+.added-preview { border-left:3px solid #e88b45; margin:8px 0 18px; padding:2px 10px; background:#fffbf4; border-radius:0 6px 6px 0; }
+.added-preview .citation-link { font-size:12px; padding:3px 0; }
+.mobile-topic .n { margin-left:auto; }
+@media(max-width:620px) {
+  .tabs { gap:0; }
+  .tab { padding-inline:7px; }
+  .tabs .date { order:1; padding:0 5px 4px; }
+  #added-only { font-size:11px; margin-left:auto; padding-inline:7px; }
+}

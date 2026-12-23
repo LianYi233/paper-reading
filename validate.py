@@ -15,7 +15,7 @@ QUESTION_ORDER = ('q1', 'q2')
 COLUMNS = (
     'id', 'year', 'venue', 'type', 'scope', 'title', 'zh', 'authors', 'url',
     'topics', 'summaryZh', 'summaryEn', 'boundaryZh', 'boundaryEn',
-    'boundaryKind', 'checked', 'questions', 'evidenceUrl',
+    'boundaryKind', 'checked', 'questions', 'evidenceUrl', 'added',
 )
 SCOPES = {
     'aerial': '空中操作 / Aerial manipulation',
@@ -182,12 +182,16 @@ def question_membership(questions, topics, papers):
     return stages, cited_by
 
 
+def addition_badge(data, paper):
+    return '**新增 / Added** ' if paper.get('added') == data['updated'] else ''
+
+
 def render_questions(data, questions, topics, papers):
     core = data['centralQuestion']
     lines = [f'# {core["zh"]} / {core["en"]}', '', core['descZh'], '', core['descEn'], '',
              core['scopeZh'], '', core['scopeEn'], '', '## 协同验证 / Testing coordination', '',
              core['testZh'], '', core['testEn'], '',
-             ' · '.join(link(papers[i]['title'], papers[i]['url']) for i in core['papers']), '',
+             ' · '.join(addition_badge(data, papers[i]) + link(papers[i]['title'], papers[i]['url']) for i in core['papers']), '',
              '## 两个子问题 / Two complementary questions', '']
     for key, q in questions.items():
         lines.append(f'- {link(q["zh"] + " / " + q["en"], "#question-" + key)}')
@@ -207,7 +211,7 @@ def render_questions(data, questions, topics, papers):
                       '### 研究范围 / Scope', '', question['scopeZh'], '', question['scopeEn'], '',
                       '### 文献证据 / Evidence from the literature', ''])
         for block in question['evidenceBlocks']:
-            refs = ' · '.join(link(papers[p]['title'], papers[p]['url']) for p in block['papers'])
+            refs = ' · '.join(addition_badge(data, papers[p]) + link(papers[p]['title'], papers[p]['url']) for p in block['papers'])
             lines.extend([block['zh'], '', block['en'], '', f'文献 / Sources · {refs}', ''])
         lines.extend(['### 诊断实验 / Diagnostic experiment', '', question['testZh'], '', question['testEn'], '',
                       '### 主题与观测指标 / Topics and observables', '',
@@ -220,14 +224,20 @@ def render_questions(data, questions, topics, papers):
         lines.extend(['', '### 关联文献与适用范围 / Related papers and their boundaries', ''])
         for pid in question['papers']:
             p = papers[pid]
-            lines.append(f'- {link(p["title"], "papers.md#paper-" + pid)} ({p["year"]}) · {p["zh"]}')
+            lines.append(f'- {addition_badge(data, p)}{link(p["title"], "papers.md#paper-" + pid)} ({p["year"]}) · {p["zh"]}')
         lines.append('')
     return '\n'.join(lines)
 
 
 def render_papers(data, questions, topics, papers, stages, cited_by):
-    lines = ['# 文献索引 / Literature index', '', data['methodology']['zh'], '', data['methodology']['en'], '',
-             '## 按研究分支查找 / Find papers by branch', '']
+    lines = ['# 文献索引 / Literature index', '', data['methodology']['zh'], '', data['methodology']['en'], '']
+    additions = [p for p in papers.values() if addition_badge(data, p)]
+    if additions:
+        lines.extend([f'## {data["updated"]} 本次新增 / Added to the atlas ({len(additions)})', ''])
+        for p in additions:
+            lines.append(f'- {link(p["title"], "#paper-" + p["id"])} ({p["year"]}) · {p["zh"]}')
+        lines.append('')
+    lines.extend(['## 按研究分支查找 / Find papers by branch', ''])
     for key, question in questions.items():
         lines.append(f'- {stage_link(question)} · {question["zh"]} / {question["en"]}')
     lines.extend(['', '分支关联包括主题归属与子问题直接引用。直接引用另列，便于追溯问题中的论断。', '',
@@ -240,7 +250,7 @@ def render_papers(data, questions, topics, papers, stages, cited_by):
         membership = ', '.join(stage_link(q) for q in stages[pid])
         direct = ', '.join(stage_link(q) for q in cited_by[pid]) or '—'
         paper_link = table_text(link(p['title'], f'#paper-{pid}'))
-        lines.append(f'| {paper_link} | {p["year"]} | {membership} | {direct} |')
+        lines.append(f'| {addition_badge(data, p)}{paper_link} | {p["year"]} | {membership} | {direct} |')
     lines.extend(['', '## 逐篇证据与边界 / Evidence and boundaries by paper', ''])
     for p in ordered:
         key = p['id']
@@ -248,7 +258,7 @@ def render_papers(data, questions, topics, papers, stages, cited_by):
         source_links = [link('原始记录 / Publication record', p['url'])]
         if p.get('evidenceUrl') and p['evidenceUrl'] != p['url']:
             source_links.append(link('补充来源 / Supporting source', p['evidenceUrl']))
-        lines.extend([anchor('paper', key), '', f'### {p["title"]}', '', p['zh'], '',
+        lines.extend([anchor('paper', key), '', f'### {p["title"]}', '', addition_badge(data, p) + p['zh'], '',
                       f'{p["authors"]} · {p["year"]} · {p["venue"]}', '',
                       f'{PUBLICATIONS[p["type"]]} · {SCOPES[p["scope"]]} · ID `{key}`', '',
                       f'主题 / Topics · {names}', '', p['summaryZh'], '', p['summaryEn'], '',

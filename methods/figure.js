@@ -19,8 +19,8 @@
     measuring.setAttribute("aria-hidden","true");
     measuring.style.cssText="position:fixed;left:-100000px;top:0;width:1200px;height:800px;pointer-events:none";
     measuring.classList.remove("mg-tracing");
-    measuring.querySelectorAll(".is-selected,.is-reading,.is-neighbor,.is-muted,.mg-neighbor,.mg-region-active").forEach(node=>{
-      node.classList.remove("is-selected","is-reading","is-neighbor","is-muted","mg-neighbor","mg-region-active");
+    measuring.querySelectorAll(".is-old,.is-selected,.is-reading,.is-neighbor,.is-muted,.mg-neighbor,.mg-region-active").forEach(node=>{
+      node.classList.remove("is-old","is-selected","is-reading","is-neighbor","is-muted","mg-neighbor","mg-region-active");
     });
     measuring.querySelectorAll(".mg-wire-target,.mg-hierarchy-target,.mg-handle,.mg-bend-handle").forEach(node=>node.remove());
     if(!showLinks) measuring.querySelector(".mg-associations")?.remove();
@@ -42,6 +42,8 @@
         caption(22,58,12,subtitle),el("line",{x1:22,x2:width-22,y1:73,y2:73,stroke:"#dbe6e1"}));
       const count=en?`${data.methods.length} methods · ${data.papers.length} papers`:`${data.methods.length} 种方法 · ${data.papers.length} 篇文献`;
       picture.append(caption(width-22,35,11,count,{"text-anchor":"end"}));
+      const nAdded=data.papers.filter(p=>p.added===data.updated).length;
+      if(nAdded)picture.append(caption(width-22,58,11,data.updated+" · "+(en?nAdded+" papers added": "本次收录 "+nAdded+" 篇"),{"text-anchor":"end",fill:"#a33e10","font-weight":650}));
       const drawing=el("g",{transform:`translate(${(width-box.width)/2-box.x},${78+padding-box.y})`});
       const props=["fill","fill-opacity","stroke","stroke-opacity","stroke-width","stroke-dasharray","stroke-dashoffset","stroke-linecap","stroke-linejoin","opacity"];
       const selector="g,path,line,rect,polyline,polygon,circle,ellipse,text,tspan";
@@ -72,6 +74,7 @@
           caption(x+31,y,11,name));
         x+=offset;
       }
+      if(nAdded)picture.append(caption(x,h+96,11,en?"Orange: new methods & links · + papers added":"橙底为新方法 · 橙线为新增关联 · + 为新增论文数",{fill:"#a33e10"}));
       const site=el("a",{href:"https://lianyi233.github.io/paper-reading/methods/"});
       site.append(caption(width-22,h+96,11,en?"Interactive atlas ↗":"打开交互图谱 ↗",{"text-anchor":"end"}));
       picture.append(site);

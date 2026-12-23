@@ -1,7 +1,7 @@
 {
   "titleZh": "低空作业机械臂研究图谱",
   "titleEn": "Low-Altitude Aerial Manipulator Research Atlas",
-  "updated": "2026-12-14",
+  "updated": "2026-12-23",
   "centralQuestion": {
     "id": "core",
     "zh": "低空作业机械臂的机臂协同",
@@ -21,7 +21,11 @@
       "scissor25",
       "umionair",
       "capturer26",
-      "partialgrasp26"
+      "partialgrasp26",
+      "readiness26",
+      "coupled26",
+      "graspprior26",
+      "px4torque26"
     ]
   },
   "groups": [
@@ -218,6 +222,37 @@
             "octo",
             "openvla"
           ]
+        },
+        {
+          "zh": "给定伸臂指令后，ALMA 和 Wang 等考察如何维持机体跟踪。Yadav 等同时分析机体和两关节的跟踪误差，Barakou 等则保留同一关节反馈来分离动力学前馈的作用。比较时应分开记录机体误差与末端误差。",
+          "en": "ALMA and Wang et al. evaluate base tracking under arm motion. Yadav et al. report base and joint tracking, while Barakou et al. keep joint feedback fixed to isolate model terms. Base and tool errors need separate measurements.",
+          "papers": [
+            "coupled26",
+            "compound26",
+            "alma26",
+            "px4torque26"
+          ],
+          "added": "2026-12-23"
+        },
+        {
+          "zh": "末端估计、规划和接触可以分别验证。连续臂位置预测关注误差，带障碍物的抓取检验误差是否改变成败，Deng 等把分阶段执行结果反馈给优化器，阻抗学习则考察接触后的力跟踪。",
+          "en": "Tip estimation, trajectory choice and contact regulation have different endpoints. Compare position error, grasps under constrained geometry, execution-guided trajectory ranking and contact force tracking separately.",
+          "papers": [
+            "cfcarm26",
+            "softgp26",
+            "graspprior26",
+            "impedance26"
+          ],
+          "added": "2026-12-23"
+        },
+        {
+          "zh": "相同末端位姿可能对应不同的受力响应和可用动作余量。Franchi 的综述界定这一问题，CoMo-WM 在仿真中研究如何预测接触引起的运动变化。两者均未直接测量采摘能耗。",
+          "en": "Matched tool poses may leave different capacities to react. Franchi frames this question, and CoMo-WM predicts contact effects in simulation. Neither reports harvesting energy.",
+          "papers": [
+            "readiness26",
+            "comowm26"
+          ],
+          "added": "2026-12-23"
         }
       ],
       "papers": [
@@ -234,7 +269,17 @@
         "liberoplus",
         "robotwin2",
         "octo",
-        "openvla"
+        "openvla",
+        "coupled26",
+        "compound26",
+        "alma26",
+        "px4torque26",
+        "cfcarm26",
+        "softgp26",
+        "graspprior26",
+        "impedance26",
+        "readiness26",
+        "comowm26"
       ]
     },
     {
@@ -293,6 +338,26 @@
             "capturer26",
             "partialgrasp26"
           ]
+        },
+        {
+          "zh": "Kiran 等比较视觉语言模型如何迭代对准，Prompt2Fly 将任务分解与磁吸对准相连。Xiu 等进一步考察接触过程中短时失去目标时如何延续控制。三者分别对应目标居中、技能衔接与视觉中断，实验终点不同。",
+          "en": "Kiran et al. compare alignment commands. Prompt2Fly links planning to magnetic pickup, and Xiu et al. address temporary loss of target features during contact. These evaluate centering, sequencing and interruption tolerance respectively.",
+          "papers": [
+            "casevlm26",
+            "prompt2fly26",
+            "xiucontact26"
+          ],
+          "added": "2026-12-23"
+        },
+        {
+          "zh": "对准误差是否导致失败取决于可接近方向、障碍和夹持余量。应在相同视觉定位精度下比较不同接近轨迹，区分末端位置估计误差和抓取执行误差。",
+          "en": "Whether alignment error causes a miss depends on approach geometry, obstacles and grasp tolerance. Compare approach paths at matched localization accuracy to separate tip estimation error from execution error.",
+          "papers": [
+            "softgp26",
+            "graspprior26",
+            "cfcarm26"
+          ],
+          "added": "2026-12-23"
         }
       ],
       "papers": [
@@ -306,7 +371,13 @@
         "citynav25",
         "reliablegrasp25",
         "capturer26",
-        "partialgrasp26"
+        "partialgrasp26",
+        "casevlm26",
+        "prompt2fly26",
+        "xiucontact26",
+        "softgp26",
+        "graspprior26",
+        "cfcarm26"
       ]
     }
   ],
@@ -315,6 +386,298 @@
     "en": "Two complementary questions support base–arm coordination: arm skill generalization and UAV visual understanding. Distinguish articulated hardware, specialized grippers, simulation and transferable ground or navigation evidence."
   },
   "papers": [
+    {
+      "id": "coupled26",
+      "year": 2026,
+      "venue": "arXiv:2605.14805 · v1 05-14 → v3 12-16",
+      "type": "preprint",
+      "title": "Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation",
+      "zh": "机臂交叉耦合动力学学习与变工况适配",
+      "authors": "Rishabh Dev Yadav, Samaksh Ujjawal, Shivansh Pratap Singh, Akshat Singh, Sihao Sun, Spandan Roy, Wei Pan",
+      "url": "https://arxiv.org/abs/2605.14805",
+      "added": "2026-12-23",
+      "scope": "aerial",
+      "summaryZh": "从机体与关节的历史状态学习动力学模型未能解释的偏差。执行时固定非线性编码器，用贝叶斯更新调整线性解码器，将残差预测送入模型预测控制器（MPC）。",
+      "summaryEn": "A history encoder models residuals across base and arm states. A Bayesian update adapts a linear decoder online, supplying corrected dynamics to model predictive control (MPC).",
+      "boundaryZh": "四旋翼搭载两自由度机械臂，实飞测试包括 500 g 载荷释放。指标是机体位置、偏航和关节跟踪误差。未测视觉抓取成功率或整机节能。引文采用 12 月修订稿，文首注明 IEEE T-RL 已接收。",
+      "boundaryEn": "A quadrotor with a two-joint arm was tested in flight, including a 500 g payload release. Results cover base, yaw and joint tracking. Visual grasp success and task energy were not evaluated. The cited December revision reports acceptance by IEEE T-RL.",
+      "topics": [
+        "robustness",
+        "transfer"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://arxiv.org/html/2605.14805v3"
+    },
+    {
+      "id": "readiness26",
+      "year": 2026,
+      "venue": "Annual Review of Control, Robotics, and Autonomous Systems 10 (in press) · 12-11",
+      "type": "journal",
+      "title": "Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness",
+      "zh": "空中操作中的接触、介质耦合与作业准备能力",
+      "authors": "Antonio Franchi",
+      "url": "https://doi.org/10.1146/annurev-control-041025-020524",
+      "added": "2026-12-23",
+      "scope": "aerial",
+      "summaryZh": "相同的任务输出可由不同内部状态维持。综述从执行器约束和气流作用出发，比较改变任务输出的速度，以及外部气流转化为受力扰动的程度。",
+      "summaryEn": "At a given task output, actuator limits and air–robot interaction can leave different capacities to change that output and different sensitivities to airflow disturbances.",
+      "boundaryZh": "期刊综述。为比较等效末端位姿下的抗扰能力和能量代价提供概念依据，未给出采摘任务的最优运动比例或实测节能幅度。",
+      "boundaryEn": "Review in Advance. The framework motivates comparisons at matched tool poses. It gives no measured energy savings or optimal motion split for fruit picking.",
+      "topics": [
+        "geometry",
+        "robustness"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://www.annualreviews.org/content/journals/10.1146/annurev-control-041025-020524"
+    },
+    {
+      "id": "px4torque26",
+      "year": 2026,
+      "venue": "arXiv:2612.18377 · 12-11",
+      "type": "preprint",
+      "title": "Experimental Validation of a Hybrid Geometric Computed Torque Controller for a Quadrotor with an Attached 2-DOF Robot Manipulator",
+      "zh": "四旋翼与两自由度机械臂的混合几何计算力矩控制实飞验证",
+      "authors": "Stamatina C. Barakou, Lorenzo Bonelli, Omar Manaf Azzawi, Costas S. Tzafestas, Kimon P. Valavanis",
+      "url": "https://arxiv.org/abs/2612.18377",
+      "added": "2026-12-23",
+      "scope": "aerial",
+      "summaryZh": "用同一耦合动力学模型计算推力和关节力矩，机身姿态由 PX4 内环跟踪。对照组沿用相同关节反馈，改变模型前馈，分离飞控接口和耦合补偿的影响。",
+      "summaryEn": "One coupled model supplies thrust and joint torques, while PX4 tracks attitude. Holding joint feedback fixed helps isolate model-based terms and the effect of the flight interface.",
+      "boundaryZh": "软件在环与户外实飞。飞控内环会影响机体侧的收益，实验比较的是轨迹跟踪，未评价语言条件下的自主抓取。",
+      "boundaryEn": "Software-in-the-loop and outdoor flights examine trajectory tracking. The inner attitude loop affects the observed gains on the base. No language-conditioned grasp was tested.",
+      "topics": [
+        "robustness"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial"
+    },
+    {
+      "id": "softgp26",
+      "year": 2026,
+      "venue": "arXiv:2612.15255 · 12-09",
+      "type": "preprint",
+      "title": "Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning",
+      "zh": "软体臂空中抓取的高斯过程误差修正与全身规划",
+      "authors": "Aabhash Bhandari, Jason Wakim Richards, Miguel Fernandez-Cortizas, Holger Voos",
+      "url": "https://arxiv.org/abs/2612.15255",
+      "added": "2026-12-23",
+      "scope": "aerial",
+      "summaryZh": "约束逆运动学选择终态构型，RRT* 规划避障路径，非线性 MPC 生成轨迹。高斯过程修正常曲率模型预测的软臂末端位置。",
+      "summaryEn": "Constrained inverse kinematics selects the final configuration. RRT* finds a collision-free path and nonlinear MPC generates trajectories. A Gaussian process corrects the constant-curvature prediction of the soft arm tip.",
+      "boundaryZh": "全驱无人机与连续软臂的软件在环仿真。场景 A 中抓取从 1/5 提高至 4/5，场景 B 两组均为 5/5。改善与障碍布局有关，每组只有 5 次，尚无实飞结论。",
+      "boundaryEn": "Software-in-the-loop only, with a fully actuated UAV and a continuum arm. Grasps improved from 1/5 to 4/5 in scene A and stayed at 5/5 in B. Each condition had five attempts.",
+      "topics": [
+        "geometry",
+        "robustness"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial"
+    },
+    {
+      "id": "comowm26",
+      "year": 2026,
+      "venue": "arXiv:2612.14830 · 12-09",
+      "type": "preprint",
+      "title": "CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation",
+      "zh": "CoMo-WM：基于动量守恒结构的浮动基座操作世界模型",
+      "authors": "Zizhe Wang, Jia Deng, Yunjian Zhang, Mengyi Yan",
+      "url": "https://arxiv.org/abs/2612.14830",
+      "added": "2026-12-23",
+      "scope": "transfer",
+      "summaryZh": "将机臂动量交换、接触时的冲量与外力残差分别建模。AeroGrasp 子实验检验重力影响下的运动状态预测。",
+      "summaryEn": "The model separates momentum exchange, contact impulses and residual external forces. Its AeroGrasp experiment examines motion prediction under gravity.",
+      "boundaryZh": "AeroGrasp 为仿真预测实验，三个随机种子中两个收敛。已知运动学和抓取坐标系，未验证视觉闭环。太空场景的捕获率不能当作空中抓取结果。",
+      "boundaryEn": "AeroGrasp tested simulated predictions with known kinematics and grasp frames. Two of three seeds converged. Capture rates from the space experiment do not measure aerial grasp success.",
+      "topics": [
+        "robustness",
+        "transfer"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial"
+    },
+    {
+      "id": "prompt2fly26",
+      "year": 2026,
+      "venue": "arXiv:2612.15907 · 12-09",
+      "type": "preprint",
+      "title": "Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation",
+      "zh": "Prompt2Fly：语言驱动的行为树与视觉引导空中取放",
+      "authors": "Miguel Gil-Castilla, Mrunal Sarvaiya, Guillermo Heredia, Anibal Ollero, Giuseppe Loianno",
+      "url": "https://arxiv.org/abs/2612.15907",
+      "added": "2026-12-23",
+      "scope": "adjacent",
+      "summaryZh": "大语言模型将运输指令分解为可响应执行反馈的行为树。视觉语言模型根据机载画面引导接近，系统依次完成磁吸对准、拾取和转运。",
+      "summaryEn": "An LLM assembles a reactive behavior tree from transport skills. A vision-language model guides approach from onboard imagery before magnetic alignment, pickup and delivery.",
+      "boundaryZh": "真机使用绳悬磁吸装置，物体顶部有金属板。可借鉴任务分解与视觉引导流程，未涉及独立多关节臂的动作分配。",
+      "boundaryEn": "Hardware uses a cable-suspended magnet and metal plates on the objects. The evidence concerns skill sequencing and visual guidance. The platform has no articulated arm.",
+      "topics": [
+        "identity",
+        "viewpoint"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial"
+    },
+    {
+      "id": "xiucontact26",
+      "year": 2026,
+      "venue": "ISA Transactions 179, 728–744 · online 10-30 · issue 12",
+      "type": "journal",
+      "title": "Visual feature prediction based interaction control of aerial manipulator under transient visual disappearance",
+      "zh": "目标短时离开视野时的视觉特征预测与空中接触控制",
+      "authors": "Bingkai Xiu, Jingyue Yun, Zhan Li",
+      "url": "https://doi.org/10.1016/j.isatra.2026.10.024",
+      "added": "2026-12-23",
+      "scope": "aerial",
+      "summaryZh": "短时失去视觉反馈后，按置信度加权预测视觉特征以延续位置控制。接触过程中调整阻抗刚度以改善力跟踪。",
+      "summaryEn": "Confidence-weighted feature prediction maintains position control during temporary target loss. Impedance stiffness adapts to improve force tracking during contact.",
+      "boundaryZh": "仿真与实物实验覆盖静态及滑动接触。研究对象是短时视觉中断，未验证长时间遮挡后的目标重识别或果实抓取。",
+      "boundaryEn": "Simulation and physical tests cover static and sliding contact with short visual interruptions. Long-term identity recovery and fruit grasping were outside the tests.",
+      "topics": [
+        "viewpoint",
+        "robustness"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://pubmed.ncbi.nlm.nih.gov/42982675/"
+    },
+    {
+      "id": "compound26",
+      "year": 2026,
+      "venue": "arXiv:2611.27048 · 11-20",
+      "type": "preprint",
+      "title": "A Learning-Enhanced Control Scheme for Aerial Manipulator Under Composite Disturbances",
+      "zh": "复合扰动下空中机械臂的学习增强控制",
+      "authors": "Meng Wang, Jindou Jia, Kexin Guo, Xiang Yu, Lei Guo",
+      "url": "https://arxiv.org/abs/2611.27048",
+      "added": "2026-12-23",
+      "scope": "aerial",
+      "summaryZh": "将高阶耦合项分解为跨任务共享的基、状态项与任务参数。离线学习共享部分，在线调整任务参数，并由扰动观测器补偿剩余偏差。",
+      "summaryEn": "High-order coupling is factored into a shared basis, state terms and task parameters. The shared component is learned offline. Online adaptation and a disturbance observer address changing conditions.",
+      "boundaryZh": "搭载五自由度机械臂的真机在 200 g 带载悬停伸臂测试中，机体平均位置误差为 4.83 cm。该数值描述飞行平台，不能用作夹爪对准误差。",
+      "boundaryEn": "With a five-DoF arm moving under a 200 g load during hover, the mean base position error was 4.83 cm. This metric describes the aircraft. Gripper alignment requires its own measurement.",
+      "topics": [
+        "robustness",
+        "transfer"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial"
+    },
+    {
+      "id": "impedance26",
+      "year": 2026,
+      "venue": "International Journal of Micro Air Vehicles 18, e021 · 10-30",
+      "type": "journal",
+      "title": "Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning",
+      "zh": "基于异策略积分强化学习的空中机械臂接触阻抗控制",
+      "authors": "Zeming Zhang, Xu Tang, Yan Xiao, Dong Ye",
+      "url": "https://doi.org/10.48130/mav-0026-0019",
+      "added": "2026-12-23",
+      "scope": "aerial",
+      "summaryZh": "沿接触面法向调节作用力。利用交互轨迹学习随时间变化的刚度与阻尼，无需预先确定接触模型参数。",
+      "summaryEn": "Off-policy integral reinforcement learning estimates time-varying stiffness and damping along the surface normal from interaction trajectories, without prescribed contact parameters.",
+      "boundaryZh": "数值实验针对平面接触力调节，假设飞行基座稳定悬停。完整机臂耦合下的实飞力控仍待验证。",
+      "boundaryEn": "Numerical tests examine planar contact with a stabilized hovering base. Force control on a freely moving coupled system still requires hardware evaluation.",
+      "topics": [
+        "skills",
+        "robustness"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://www.maxapress.com/article/id/6ae429c2fa6c584334416a15"
+    },
+    {
+      "id": "alma26",
+      "year": 2026,
+      "venue": "arXiv:2610.30810 · 10-22",
+      "type": "preprint",
+      "title": "Adaptive Aerial Loco-Manipulation Policy Learning via LLM-Assisted Proactive Task Generation",
+      "zh": "ALMA：利用语言模型生成训练任务，学习伸臂过程中的飞行补偿",
+      "authors": "Jingyu Ru, Xiangyuan Xie, Lixuan Jin, Jian An, Xingming Zhang, Binghao Li, Siyu Wang, Xiang Zhou, Lei Yuan, Hongli Xu, Yang Yu",
+      "url": "https://arxiv.org/abs/2610.30810",
+      "added": "2026-12-23",
+      "scope": "aerial",
+      "summaryZh": "训练时，大语言模型根据跟踪困难生成机械臂运动任务。策略从近期状态与动作学习飞行响应，部署时只输出飞行控制指令，机械臂指令由外部给定。",
+      "summaryEn": "An LLM proposes challenging arm motions during training. Predictive supervision teaches a flight policy to infer responses from recent states and actions. Arm commands are supplied externally at deployment.",
+      "boundaryZh": "仿真与四自由度臂实飞。外部动捕下周期摆臂悬停的机体位置均方根误差为 3.17 cm，PID 为 15.55 cm。该对照只涉及飞行跟踪，未检验联合抓取决策。",
+      "boundaryEn": "Simulation and four-DoF arm flights. With motion capture and periodic arm motion, hover position RMSE was 3.17 cm versus 15.55 cm for PID. This comparison tests flight tracking only.",
+      "topics": [
+        "robustness",
+        "transfer"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial"
+    },
+    {
+      "id": "cfcarm26",
+      "year": 2026,
+      "venue": "arXiv:2609.28716 · 09-23",
+      "type": "preprint",
+      "title": "Temporal Learning for End-Effector Position Estimation under Aerodynamic Disturbances in Aerial Continuum Manipulation",
+      "zh": "时序网络估计旋翼气流扰动下的连续臂末端位置",
+      "authors": "Niloufar Amiri, Houman Masnavi, Farrokh Janabi-Sharifi",
+      "url": "https://arxiv.org/abs/2609.28716",
+      "added": "2026-12-23",
+      "scope": "aerial",
+      "summaryZh": "用应变参数化的运动学模型估计连续臂末端位置，再由连续时间神经网络（CfC）根据历史观测预测三维残差。",
+      "summaryEn": "A strain-based kinematic model gives the nominal tip position. A closed-form continuous-time network (CfC) estimates its 3D residual from temporal data.",
+      "boundaryZh": "实采停桨和悬停数据。独立测试实验中五个随机种子的定位 RMSE 为 22.00 ± 1.70 mm。指标反映位置估计精度，未测闭环抓取成功率。",
+      "boundaryEn": "Real rotor-off and hover measurements. Test RMSE was 22.00 ± 1.70 mm over five seeds. The endpoint is position estimation. Closed-loop grasp success was not tested.",
+      "topics": [
+        "robustness",
+        "geometry"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial"
+    },
+    {
+      "id": "graspprior26",
+      "year": 2026,
+      "venue": "arXiv:2609.18153 · v1 09-16 → v2 10-22",
+      "type": "preprint",
+      "title": "Prior Evolution and Task Alignment for Aerial Grasping",
+      "zh": "执行结果引导的空中抓取轨迹先验与任务对齐",
+      "authors": "Weiliang Deng, Zhengyang Dang, Yao Mu, Ximin Lyu",
+      "url": "https://arxiv.org/abs/2609.18153",
+      "added": "2026-12-23",
+      "scope": "aerial",
+      "summaryZh": "保留解析轨迹优化器。用求解结果更新轨迹初值先验，再以接触、提离和任务完成反馈训练轨迹评价器，供候选排序或优化时使用。",
+      "summaryEn": "An analytical optimizer refines initial trajectories drawn from a learned prior. A critic trained on contact, lift and completion can rank candidates or guide optimization through a differentiable cost.",
+      "boundaryZh": "仿真消融与三自由度 Delta 臂真机演示。状态估计使用动捕和惯性测量。轨迹评价器中的能量函数是优化代价，不能当作整机耗电量。",
+      "boundaryEn": "Simulation ablations and hardware demonstrations use a three-DoF Delta arm, with motion capture and IMU on hardware. The critic energy is an optimization score, distinct from electrical consumption.",
+      "topics": [
+        "skills",
+        "geometry",
+        "robustness"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://arxiv.org/html/2609.18153v2"
+    },
+    {
+      "id": "casevlm26",
+      "year": 2026,
+      "venue": "IEEE CASE · 08 (conference)",
+      "type": "conference",
+      "title": "Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping",
+      "zh": "视觉语言模型引导的无人机抓取与目标对准",
+      "authors": "VVS Viswa Kiran, Aashish Sahu, Siddanth Bhogoju, R. Prasanth Kumar",
+      "url": "https://doi.org/10.1109/CASE69030.2026.11704162",
+      "added": "2026-12-23",
+      "scope": "adjacent",
+      "summaryZh": "用仿真数据对视觉语言模型进行 LoRA 适配。利用下视图像，比较直接预测运动指令与以语言为中介的逐步对准。",
+      "summaryEn": "Simulation data support LoRA adaptation of vision-language models. Downward imagery guides either direct motion commands or iterative alignment mediated by language.",
+      "boundaryZh": "仿真和真机均有验证，推理使用机外 GPU。作者公开摘要未明确多关节臂的联合动作接口，按视觉对准证据收录。",
+      "boundaryEn": "Simulation and hardware experiments use offboard GPU inference. The authors describe visual alignment without specifying joint action outputs for an articulated arm.",
+      "topics": [
+        "identity",
+        "geometry"
+      ],
+      "checked": "2026-12-23",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://aspirelabiith.github.io/publications/vision-language-aerial-manipulation-uav-grasping-2026"
+    },
     {
       "id": "gravel2026",
       "year": 2026,

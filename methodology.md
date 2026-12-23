@@ -8,9 +8,9 @@
 
 ## 收录与核对 · Selection and verification
 
-截至 **2026 年 12 月 8 日**，本轮围绕两个分支与核心问题补入 22 篇 2024—2026 年的研究。图谱现有 69 条独立记录，其中 58 条的目录年份在该窗口内（2024 年 7 条、2025 年 18 条、2026 年 33 条），另有 11 篇较早研究用于追溯相关方法。全部记录中有 28 篇期刊论文、30 篇会议论文和 11 篇预印本。这些数量描述本图谱按科学问题检索、筛选得到的样本。
+截至 **2026 年 12 月 23 日**，科学问题图谱共收录 82 篇，按所引版本分为期刊 31 篇、会议 31 篇和预印本 20 篇。按目录年份统计，2024 年 7 篇、2025 年 18 篇、2026 年 46 篇，另有 11 篇较早工作。图谱按科学问题选材，数量仅描述收录样本。
 
-The update of **8 December 2026** adds 22 studies from 2024–2026. The atlas contains 69 distinct records, of which 58 fall within this window by indexed year (7 in 2024, 18 in 2025, 33 in 2026). Eleven earlier papers provide methodological context. Across the collection there are 28 journal articles, 30 conference papers and 11 preprints. These counts describe a question-driven selection.
+As of **23 December 2026**, the research questions atlas includes 82 records, comprising 31 journal articles, 31 conference papers and 20 preprints by cited version. Indexed years include 7 records from 2024, 18 from 2025, 46 from 2026 and 11 earlier studies. These counts describe a question-driven selection.
 
 | 阅读方向 · Focus | 查找的技术与实验条件 · Concepts and evaluation conditions |
 |---|---|
@@ -22,7 +22,33 @@ The update of **8 December 2026** adds 22 studies from 2024–2026. The atlas co
 
 Searches followed titles, keywords, project pages and citations, checking the task, embodiment, observations and evaluation endpoint in the original source. An archival publication takes precedence when available. A preprint and its later archival version share one record. The index uses the cited publication year. A conference edition may differ from its proceedings year. For example, OpenVLA appeared at CoRL 2024 and in the 2025 PMLR proceedings. Each record has its own verification date.
 
-## 本轮补入的 22 篇原始研究 · The 22 additions
+<a id="dec23"></a>
+
+## 🟠 2026-12-23 新收录的 13 篇 · 13 additions
+
+本轮优先查找 12 月新公开或修订的工作，并补入与机臂耦合、末端估计、接触和视觉对准直接相关的早期论文。补充检索词包括 aerial loco-manipulation、aerial grasping、cross-coupled dynamics、aerial continuum manipulation、aerial transportation、impedance learning 和 vision-language UAV grasping。核对 arXiv 版本记录、出版方页面、论文实验及公开摘要。日期按所引来源标示，v1 为首次提交，后续版本为修订。橙色标记采用图谱收录日。
+
+[学习方法总图](https://lianyi233.github.io/paper-reading/methods/#updates)收录其中 9 篇。另 4 篇分别提供综述、控制基线、视觉中断实验和动力学预测对照，见[科学问题图](https://lianyi233.github.io/paper-reading/?new=1)。对绳悬磁吸装置、软体臂和多关节机械臂，分别标明执行机构与实验条件。图中“方法对照”用于说明输入、输出或机制的区别，原文是否开展同条件比较以各论文卡片为准。
+
+This round prioritizes December releases and revisions, with earlier work on coupling, tool estimation, contact and visual alignment. The search covered the terms above, arXiv version histories, publisher records, experimental reports and available abstracts. The 9 additions to the methods map belong to these same 13 records. The other 4 provide a review, control baselines, visual interruption experiments or dynamics prediction. Dates below reflect the cited sources. Highlighting tracks inclusion in this atlas. Method comparisons describe technical differences and may span separate studies.
+
+| 研究与证据卡 / Study and evidence | 所引版本与日期 / Source and date | 收录位置 / Map |
+| --- | --- | --- |
+| [机臂交叉耦合动力学学习与变工况适配 · Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](papers.md#paper-coupled26) | [arXiv:2605.14805 · v1 05-14 → v3 12-16](<https://arxiv.org/abs/2605.14805>) | [两图 / Both](methods/README.md#p-coupled26) |
+| [空中操作中的接触、介质耦合与作业准备能力 · Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness](papers.md#paper-readiness26) | [Annual Review of Control, Robotics, and Autonomous Systems 10 (in press) · 12-11](<https://doi.org/10.1146/annurev-control-041025-020524>) | 科学问题 / Questions |
+| [四旋翼与两自由度机械臂的混合几何计算力矩控制实飞验证 · Experimental Validation of a Hybrid Geometric Computed Torque Controller for a Quadrotor with an Attached 2-DOF Robot Manipulator](papers.md#paper-px4torque26) | [arXiv:2612.18377 · 12-11](<https://arxiv.org/abs/2612.18377>) | 科学问题 / Questions |
+| [软体臂空中抓取的高斯过程误差修正与全身规划 · Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning](papers.md#paper-softgp26) | [arXiv:2612.15255 · 12-09](<https://arxiv.org/abs/2612.15255>) | [两图 / Both](methods/README.md#p-softgp26) |
+| [CoMo-WM：基于动量守恒结构的浮动基座操作世界模型 · CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation](papers.md#paper-comowm26) | [arXiv:2612.14830 · 12-09](<https://arxiv.org/abs/2612.14830>) | 科学问题 / Questions |
+| [Prompt2Fly：语言驱动的行为树与视觉引导空中取放 · Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation](papers.md#paper-prompt2fly26) | [arXiv:2612.15907 · 12-09](<https://arxiv.org/abs/2612.15907>) | [两图 / Both](methods/README.md#p-prompt2fly26) |
+| [目标短时离开视野时的视觉特征预测与空中接触控制 · Visual feature prediction based interaction control of aerial manipulator under transient visual disappearance](papers.md#paper-xiucontact26) | [ISA Transactions 179, 728–744 · online 10-30 · issue 12](<https://doi.org/10.1016/j.isatra.2026.10.024>) | 科学问题 / Questions |
+| [复合扰动下空中机械臂的学习增强控制 · A Learning-Enhanced Control Scheme for Aerial Manipulator Under Composite Disturbances](papers.md#paper-compound26) | [arXiv:2611.27048 · 11-20](<https://arxiv.org/abs/2611.27048>) | [两图 / Both](methods/README.md#p-compound26) |
+| [基于异策略积分强化学习的空中机械臂接触阻抗控制 · Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning](papers.md#paper-impedance26) | [International Journal of Micro Air Vehicles 18, e021 · 10-30](<https://doi.org/10.48130/mav-0026-0019>) | [两图 / Both](methods/README.md#p-impedance26) |
+| [ALMA：利用语言模型生成训练任务，学习伸臂过程中的飞行补偿 · Adaptive Aerial Loco-Manipulation Policy Learning via LLM-Assisted Proactive Task Generation](papers.md#paper-alma26) | [arXiv:2610.30810 · 10-22](<https://arxiv.org/abs/2610.30810>) | [两图 / Both](methods/README.md#p-alma26) |
+| [时序网络估计旋翼气流扰动下的连续臂末端位置 · Temporal Learning for End-Effector Position Estimation under Aerodynamic Disturbances in Aerial Continuum Manipulation](papers.md#paper-cfcarm26) | [arXiv:2609.28716 · 09-23](<https://arxiv.org/abs/2609.28716>) | [两图 / Both](methods/README.md#p-cfcarm26) |
+| [执行结果引导的空中抓取轨迹先验与任务对齐 · Prior Evolution and Task Alignment for Aerial Grasping](papers.md#paper-graspprior26) | [arXiv:2609.18153 · v1 09-16 → v2 10-22](<https://arxiv.org/abs/2609.18153>) | [两图 / Both](methods/README.md#p-graspprior26) |
+| [视觉语言模型引导的无人机抓取与目标对准 · Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping](papers.md#paper-casevlm26) | [IEEE CASE · 08 (conference)](<https://doi.org/10.1109/CASE69030.2026.11704162>) | [两图 / Both](methods/README.md#p-casevlm26) |
+
+## 2026-12-08 收录记录 · 22 previous additions
 
 以下按实验贡献列出主要归属。一篇论文支持多个问题时，具体关联记在图谱节点和论文卡片中。 / Each paper is listed once below by its main contribution. Links to additional questions and topics appear in the graph and paper records.
 
