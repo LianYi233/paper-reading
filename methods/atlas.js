@@ -22,6 +22,7 @@ const words = {
   strategy:["协同方法类别","Coordination mechanism"], strategyClasses:["三类协同方法","Three coordination mechanisms"],
   scientific:["核心科学问题","Core scientific question"], rationale:["问题的来源","Why coordination is difficult"],
   classify:["分类依据","Classification criterion"], inputs:["输入","Inputs"], outputs:["输出与协同机制","Outputs and coordination"],
+  training:["策略与训练信号","Policy and training signal"], actions:["动作接口","Action interface"],
   frontier:["待研究的问题","Research questions"], visualQuestion:["视觉理解的研究接口","Connection to visual understanding"],
   skillQuestion:["操作技能的研究接口","Connection to skill transfer"], candidate:["拟研究方向","Candidate direction"],
   evidencePapers:["支持这条关联的论文","Evidence for this connection"], linked:["连接的方法","Connected methods"],
@@ -118,6 +119,11 @@ function indexes() {
   }
 }
 function samePair(a,b,x,y) {return (a===x && b===y) || (a===y && b===x);}
+function currentMethod(id) {
+  if (!id || methods.has(id) || techniques.has(id)) return id;
+  const replacement=data.legacyMethods?.[id];
+  return replacement?.length===1 ? replacement[0] : id;
+}
 function relationUrl(rel, base=location.hash || "#overview") {
   const [path,search=""] = base.split("?");
   const params = new URLSearchParams(search);
@@ -128,8 +134,9 @@ function relationUrl(rel, base=location.hash || "#overview") {
 function relationFromHash() {
   const raw = new URLSearchParams(location.hash.split("?")[1] || "").get("edge");
   if (!raw) return null;
-  const [prefix,a,b] = raw.split(".");
+  const [prefix,left,right] = raw.split(".");
   const isFamily = prefix==="F";
+  const [a,b]=isFamily ? [left,right] : [left,right].map(currentMethod);
   const catalog = isFamily ? families : methods;
   if ((!isFamily && prefix!=="M") || !catalog.has(a) || !catalog.has(b) || a===b) return null;
   const rows = data.links.filter(row=>isFamily ?
@@ -153,6 +160,7 @@ function readRoute() {
   const prefix = path.slice(0,2);
   let id = "";
   try { id = decodeURIComponent(path.slice(2)); } catch { return {page:"missing", state:root}; }
+  if(prefix==="m-")id=currentMethod(id);
   if (prefix === "f-" && families.has(id)) return {page:"map",state:{kind:"family",id,familyId:id,methodId:""}};
   if (prefix === "m-" && methods.has(id)) return {page:"map",state:{kind:"method",id,familyId:methods.get(id).family,methodId:id}};
   if ((prefix==="s-" || prefix==="m-") && techniques.has(id)) return {page:"map",state:{...root,kind:"technique",id}};
@@ -161,7 +169,7 @@ function readRoute() {
   if (prefix === "g-" && strategies.has(id)) return {page:"map",state:{kind:"strategy",id,familyId:strategies.get(id).family,methodId:""}};
   if (prefix === "p-" && papers.has(id)) {
     const parents = paperMethods.get(id);
-    const m = parents.find(p => p.id === params.get("via")) || parents[0];
+    const m = parents.find(p => p.id === currentMethod(params.get("via"))) || parents[0];
     return {page:"map",state:{kind:"paper",id,familyId:m?.family || "",methodId:m?.id || ""}};
   }
   return {page:"missing",state:root};
@@ -200,7 +208,7 @@ function translateShell() {
     $("updates").textContent=t("updates")+" · "+count;
     $("key-updates").parentElement.hidden=!count;
   }
-  if (data) $("foot-date").textContent = t("updated") + " · " + data.updated;
+  if (data) $("foot-date").textContent = t("updated") + " · " + [data.updated,data.taxonomyUpdated].filter(Boolean).sort().pop();
 }
 function getMatches() {
   const normalize = s => String(s).normalize("NFKC").toLocaleLowerCase();
@@ -220,6 +228,7 @@ function getMatches() {
   });
   const selectedPapers = settingPapers.filter(p => matches([
     p.id,p.year,p.title,p.zh,p.authors,p.venue,p.type,p.setting,p.methodZh,p.methodEn,p.evidenceZh,p.evidenceEn,
+    p.policyZh,p.policyEn,p.interfaceZh,p.interfaceEn,
     ...paperMethods.get(p.id).flatMap(m => [m.en,m.zh,families.get(m.family).en,families.get(m.family).zh])
   ]));
   const ids = new Set([...selectedMethods,...selectedPapers].map(row => row.id));
@@ -275,7 +284,12 @@ function pMeta(p) {
   return element("small","meta",[p.year,p.venue,t(p.setting)].filter(Boolean).join(" · "));
 }
 function allPapers(items,via) {
-  return listing([...items].sort(collatePapers),p => [itemLink("paper",p,via),pMeta(p)]);
+  return listing([...items].sort(collatePapers),p => {
+    const row=[itemLink("paper",p,via),pMeta(p)];
+    if(p.policyZh) row.push(element("small","meta policy-info",translated(p,"policy")),
+      element("small","meta",t("actions")+" · "+translated(p,"interface")));
+    return row;
+  });
 }
 function otherLabel(row) {return english ? row.zh : row.en;}
 function breadcrumbs() {
@@ -336,7 +350,11 @@ function strategyCard(parent,s) {
   parent.append(element("p","",translated(s,"desc")));
   addSection(parent,t("inputs"),translated(s,"input"));
   addSection(parent,t("outputs"),translated(s,"output"));
-  addSection(parent,t("methods"),listing(s.methods.map(id=>methods.get(id)),m=>[itemLink("method",m)]));
+  addSection(parent,t("methods"),listing(s.methods.map(id=>methods.get(id)),m=>{
+    const row=[itemLink("method",m)];
+    if(s.id==="joint-policy") row.push(element("small","meta",m.papers.length+" "+t("publications")+" · "+translated(m,"output")));
+    return row;
+  }));
   addSection(parent,t("frontier"),translated(s,"gap"));
   addSection(parent,t("sources"),allPapers(s.papers.map(id=>papers.get(id)),null));
 }
@@ -392,6 +410,10 @@ function paperCard(parent,p) {
   parent.append(pMeta(p),element("p","muted",author(p)+" · "+t(p.type)));
   const source = link(p.url,t("original"),"source-link");source.target="_blank";source.rel="noopener noreferrer";
   parent.append(source);
+  if(p.policyZh) {
+    addSection(parent,t("training"),translated(p,"policy"));
+    addSection(parent,t("actions"),translated(p,"interface"));
+  }
   addSection(parent,t("approach"),translated(p,"method"));
   addSection(parent,t("evidence"),translated(p,"evidence"));
   const shared=data.shared.filter(row=>row.papers.includes(p.id));

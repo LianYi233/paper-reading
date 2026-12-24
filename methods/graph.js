@@ -59,7 +59,7 @@
     "method:vla-gripper":[440,440],"method:imitation":[360,560],"method:vlm-placement":[105,510],
     "method:object-flow":[160,605],"method:scene-graph":[650,45],"method:active":[875,65],
     "method:skill-call":[960,160],"method:task-program":[875,250],"method:wholebody-map":[760,610],
-    "method:physics":[550,625],"method:vla":[1080,290],"method:base-gripper":[1100,470],"method:rl":[970,590]
+    "method:physics":[550,625],"method:joint-il":[1083,290],"method:rl":[1092,515]
   };
   function hash(text) {let n=2166136261;for(const c of text)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}
   function layoutMap(data,groupMethods,en) {
@@ -69,7 +69,13 @@
       const label=en?item.en:item.zh, size=kind==="root"?13:kind==="family"?headerFont:methodFont;
       const weight=kind==="method"?500:650;
       let max=kind==="method"?(en?146:138):kind==="root"?168:160;
+      if(parent?.id==="joint-policy")max=166;
       let lines=wrap(label,max-20,size,weight,12);
+      // Keep method abbreviations such as (BC/SFT) on a single line.
+      if(en && lines.length>1 && / \([A-Z/]+\)$/.test(label)){
+        const split=label.lastIndexOf(" (");
+        lines=[...wrap(label.slice(0,split),max-20,size,weight,11),label.slice(split+1)];
+      }
       // A small content-driven expansion avoids an isolated final CJK glyph.
       if(!en && kind==="method" && lines.length>1 && lines.at(-1).length===1) {
         max+=size+2;lines=wrap(label,max-20,size,weight,12);

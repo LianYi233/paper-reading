@@ -1,4 +1,5 @@
 {
+  "taxonomyUpdated": "2026-12-24",
   "updated": "2026-12-23",
   "families": [
     {
@@ -315,35 +316,22 @@
     },
     {
       "family": "coordination",
-      "id": "vla",
-      "zh": "机身与关节联合预测",
-      "en": "Joint base and arm prediction",
-      "outputZh": "同一动作决策中的机体运动与机械臂关节目标。",
-      "outputEn": "Vehicle motion and articulated-arm joint targets from one policy decision.",
-      "howZh": "把指令、观测及本体状态映射为机臂动作。可共同预测，也可先解码手臂，再以其特征生成飞行动作。",
-      "howEn": "Map language, observations and robot state to base and arm actions jointly or via an arm-conditioned flight decoder.",
-      "readZh": "比较动作坐标系、同步方式、底层执行器和用于报告结果的任务集合。",
-      "readEn": "Check frames, synchronization, low-level execution and which task set supports the reported results.",
+      "id": "joint-il",
+      "zh": "监督模仿学习（BC/SFT）",
+      "en": "Supervised imitation (BC/SFT)",
+      "outputZh": "根据专家或教师提供的动作标签，学习在每个观测状态下如何同时控制飞行与操作。",
+      "outputEn": "Learn coordinated flight and manipulation from expert or teacher action targets at each observation.",
+      "howZh": "行为克隆（BC）学习复现示范动作。对预训练模型，可用示范做监督微调（SFT）。两者可以同时成立。即使示范来自强化学习教师，只要学生仅根据教师标注学习动作，仍归入本类。",
+      "howEn": "Behavior cloning (BC) learns to reproduce demonstrated actions. Supervised fine-tuning (SFT) adapts a pretrained model and can implement BC. A student trained on teacher labels belongs here even when the teacher learned through reinforcement learning.",
+      "readZh": "比较示范来源和覆盖的作业状态。AIR-VLA+ 预测飞行、关节和夹爪动作，π, But Make It Fly 预测飞行与夹爪动作。两者都从示范学习。",
+      "readEn": "Compare demonstration sources and state coverage. AIR-VLA+ commands flight, arm joints and a gripper. π, But Make It Fly controls flight and a gripper. Both learn from demonstrations.",
       "papers": [
         "airvlaplus",
+        "airvla",
         "wholebodyvla2026",
-        "airvla"
-      ]
-    },
-    {
-      "family": "coordination",
-      "id": "base-gripper",
-      "zh": "飞行与夹爪联合预测",
-      "en": "Joint flight and gripper prediction",
-      "outputZh": "同一策略输出飞行参考和夹爪指令。该接口可用于仅带夹爪的飞行器。",
-      "outputEn": "One policy outputs both a flight reference and a gripper command, including on gripper-only aircraft.",
-      "howZh": "π, But Make It Fly 同时给出飞行器的相对运动和机腹夹爪动作。AeroManip-VLA 的五维策略接口包含三向飞行速度、偏航角速度和夹爪开度。",
-      "howEn": "π, But Make It Fly predicts relative motion for the vehicle and commands for its underbody gripper. AeroManip-VLA uses a five-dimensional policy interface with three flight velocities, yaw rate and gripper opening.",
-      "readZh": "报告机身动作和夹爪动作各自的自由度，另标明平台是否具有可独立控制的手臂关节。",
-      "readEn": "Report the degrees of freedom for flight and grasping, and identify whether the platform has independently controlled arm joints.",
-      "papers": [
         "pifly",
-        "aeromanipvla"
+        "aeromanipvla",
+        "partialgrasp26"
       ]
     },
     {
@@ -384,17 +372,16 @@
     {
       "family": "coordination",
       "id": "rl",
-      "zh": "强化学习机臂联合控制",
-      "en": "Whole-body reinforcement learning",
-      "outputZh": "任务奖励训练出的联合机体与关节指令。",
-      "outputEn": "Vehicle and joint commands jointly learned from task rewards.",
-      "howZh": "策略将作业目标和当前状态映射为联合动作。实现包括由特权教师向双视角视觉学生蒸馏，以及用内环动力学估计补偿臂运动或载荷造成的跟踪误差。",
-      "howEn": "Policies map the task goal and current state to whole-body actions. Implementations include distilling a privileged teacher into a dual-view visual student and tracking with an inner-loop dynamics estimator that compensates for arm motion or payload effects.",
-      "readZh": "比较策略的观测、动作接口与内环补偿能力，并单独核查真机载荷条件。",
-      "readEn": "Compare observations, action interface and inner-loop compensation, then check physical payload tests.",
+      "zh": "强化学习（RL）",
+      "en": "Reinforcement learning (RL)",
+      "outputZh": "根据任务回报优化联合策略，使飞行与操作动作共同改善任务结果。",
+      "outputEn": "Optimize the joint policy for task return so that flight and manipulation actions improve task outcomes together.",
+      "howZh": "例如，近端策略优化（PPO）根据交互轨迹估计动作的优势，更新机体与机械臂的联合策略。若同一策略先模仿示范，再用 PPO 优化，也归入本类。",
+      "howEn": "For example, proximal policy optimization (PPO) estimates action advantages from rollouts to update the joint policy. A policy initialized by imitation and then optimized with PPO belongs here.",
+      "readZh": "核对奖励中包含的任务目标和惩罚项，并区分策略学习的收益与低层控制器的补偿效果。仅用奖励筛选示范、训练独立教师或评价结果，不算对当前策略做强化学习。",
+      "readEn": "Inspect the reward terms and separate policy gains from low-level compensation. Filtering demonstrations, training a separate teacher or evaluating rollouts with rewards alone does not place the current policy here.",
       "papers": [
         "q3-deshmukh-2026",
-        "partialgrasp26",
         "rlest26"
       ]
     },
@@ -531,11 +518,15 @@
       "venue": "arXiv · Sep",
       "type": "preprint",
       "url": "https://arxiv.org/abs/2609.36915",
-      "methodZh": "并行物理仿真中组合强化学习子技能和专家规则生成示范，随后根据接触、掉落等事件筛选轨迹与分析失败。",
-      "methodEn": "Parallel physics simulation combines RL skills with expert rules, then filters trajectories and diagnoses failures from contact and drop events.",
+      "methodZh": "图中归类的是利用示范微调的 VLA。论文另外比较行为克隆和 PPO 技能策略，二者可使用相同的五维动作接口。PPO 更新的是独立技能策略。",
+      "methodEn": "The map classifies the VLA fine-tuned on demonstrations. The study separately compares behavior-cloned and PPO skill policies using the same five-dimensional action interface. PPO updates the separate skill policy.",
       "evidenceZh": "示范涉及下置夹爪和前伸关节臂两种构型；公开的策略对比分数集中于杂货取放任务。",
       "evidenceEn": "Data generation covers an underslung gripper and a front-mounted articulated arm. Reported policy comparisons focus on grocery pick-and-place.",
-      "setting": "simulation"
+      "setting": "simulation",
+      "policyZh": "VLA 策略 · 示范监督微调",
+      "policyEn": "VLA policy · SFT on demonstrations",
+      "interfaceZh": "三向飞行速度、偏航角速度和夹爪开度（五维）",
+      "interfaceEn": "Three flight velocities, yaw rate and gripper opening (5D)"
     },
     {
       "id": "aeroplaceflow26",
@@ -595,7 +586,11 @@
       "methodEn": "A flow-matching architecture decodes manipulation first, then conditions flight actions on arm features and gripper–object visual cues.",
       "evidenceZh": "论文在 AIR-VLA 仿真任务上比较双解码器及特征融合方式，报告的综合评分与任务成功率含义不同。",
       "evidenceEn": "The decoder and fusion comparisons are on simulated AIR-VLA tasks. The aggregate benchmark score is distinct from task success.",
-      "setting": "simulation"
+      "setting": "simulation",
+      "policyZh": "级联策略 · 专家动作流匹配监督",
+      "policyEn": "Cascaded policy · flow matching on expert actions",
+      "interfaceZh": "飞行速度与偏航角速度、关节角、夹爪状态",
+      "interfaceEn": "Flight velocity, yaw rate, joint angles and gripper state"
     },
     {
       "id": "airvla",
@@ -606,11 +601,15 @@
       "venue": "ICML",
       "type": "conference",
       "url": "https://proceedings.mlr.press/v306/sun26an.html",
-      "methodZh": "建立带语言指令及人工遥操作示范的物理仿真任务，用空间、语义和长程任务分别评估 VLA 与 VLM。",
-      "methodEn": "A physics-based suite with language instructions and human demonstrations evaluates VLA and VLM capabilities across spatial, semantic and long-horizon tasks.",
+      "methodZh": "AIR-VLA 提供带语言指令的物理仿真任务与人工遥操作示范。图中归类的是使用示范训练或微调的联合动作基线。",
+      "methodEn": "AIR-VLA provides language-conditioned simulation tasks and human teleoperation data. The map classifies the joint policies trained or fine-tuned on these demonstrations.",
       "evidenceZh": "ICML 论文报告 3,000 条仿真示范，评测覆盖机体运动、操作和高层规划。",
       "evidenceEn": "The ICML paper reports 3,000 simulated demonstrations and evaluations of vehicle motion, manipulation and high-level planning.",
-      "setting": "simulation"
+      "setting": "simulation",
+      "policyZh": "评测的 VLA 基线 · 遥操作示范监督",
+      "policyEn": "Evaluated VLA baselines · teleoperation demonstrations",
+      "interfaceZh": "飞行、机械臂关节与夹爪",
+      "interfaceEn": "Flight, arm joints and gripper"
     },
     {
       "id": "ambench",
@@ -670,7 +669,11 @@
       "methodEn": "A scene graph identifies objects and feasible approach regions. A π₀.₅ policy trained on synthetic demonstrations reads body and wrist views, predicts joint base, arm and gripper actions, and aligns action chunks to measured progress.",
       "evidenceZh": "五类跨作业点任务在仿真中合计 21/50 成功；实体取瓶浇花任务为 2/5。系统使用已配准地图。",
       "evidenceEn": "The system completed 21/50 simulated multi-site missions and 2/5 physical bottle-to-watering trials using a registered map.",
-      "setting": "mixed"
+      "setting": "mixed",
+      "policyZh": "局部 π₀.₅ 策略 · 合成示范监督微调",
+      "policyEn": "Local π₀.₅ policy · SFT on synthetic demonstrations",
+      "interfaceZh": "机体、机械臂和夹爪的联合动作序列",
+      "interfaceEn": "Action sequences for the base, arm and gripper"
     },
     {
       "id": "q3-deshmukh-2026",
@@ -685,7 +688,11 @@
       "methodEn": "A PPO policy supplies base acceleration, body rates and joint targets to an incremental nonlinear dynamic inversion attitude controller and a joint PID loop.",
       "evidenceZh": "两自由度差动臂四旋翼完成带载位姿跟踪和推箱实飞，载荷下仍有末端位姿误差。",
       "evidenceEn": "Flight tests on a quadrotor with a differential two-DoF arm cover loaded pose tracking and pushing. Residual pose errors persist under load.",
-      "setting": "mixed"
+      "setting": "mixed",
+      "policyZh": "末端位姿跟踪策略 · PPO 回报优化",
+      "policyEn": "Tool pose tracking policy · PPO return optimization",
+      "interfaceZh": "机体加速度、角速度与机械臂关节目标",
+      "interfaceEn": "Base acceleration, body rates and joint targets"
     },
     {
       "id": "huge2026",
@@ -715,7 +722,11 @@
       "methodEn": "An RL outer loop maps six-DoF tool targets to whole-body commands. An inner dynamics estimator compensates tracking errors.",
       "evidenceZh": "四旋翼搭载三自由度臂，在不同载荷下与 RL 加 PID、RL 加增量动态逆等内环进行了实机对比。",
       "evidenceEn": "A quadrotor with a three-DoF arm was tested under varying loads against RL with PID and RL with INDI plus PID.",
-      "setting": "hardware"
+      "setting": "hardware",
+      "policyZh": "外环联合策略 · PPO 回报优化",
+      "policyEn": "Outer-loop policy · PPO return optimization",
+      "interfaceZh": "飞行参考与三个关节的位置目标",
+      "interfaceEn": "Flight references and three joint position targets"
     },
     {
       "id": "cinepilot26",
@@ -756,11 +767,15 @@
       "venue": "arXiv:2610.00404",
       "type": "preprint",
       "url": "https://arxiv.org/abs/2610.00404",
-      "methodZh": "特权状态教师通过奖励学习抓取与提离，再将行为蒸馏到只读取双视角点云、观测历史和本体状态的循环学生策略。",
-      "methodEn": "A privileged-state teacher learns grasp and lift by RL. A recurrent student imitates its behavior from dual-view point clouds, history and proprioception.",
+      "methodZh": "特权教师用 PPO 学习抓取和提离。图中归类的是视觉学生，它根据双视角点云、观测历史和本体状态模仿教师，先用行为克隆训练，再对学生访问的状态追加教师标注并进行监督更新。",
+      "methodEn": "A privileged teacher learns grasping and lifting through PPO. The mapped visual student uses dual-view point clouds, history and proprioception. It first clones the teacher, then receives supervised updates using teacher labels at student-visited states.",
       "evidenceZh": "主要结果使用仿真锁定与载荷模型。跨模拟器补充试验包括原生接触，文中没有报告实机抓持保持率。",
       "evidenceEn": "Main trials use virtual latching and a payload model. Additional cross-simulator tests include native contact. Physical retention rates were not reported.",
-      "setting": "simulation"
+      "setting": "simulation",
+      "policyZh": "视觉学生策略 · 行为克隆与 DAgger 教师标注",
+      "policyEn": "Visual student · BC and DAgger with teacher labels",
+      "interfaceZh": "总推力、机体角速度、机械臂关节与夹爪闭合指令",
+      "interfaceEn": "Thrust, body rates, arm joints and gripper closure"
     },
     {
       "id": "pifly",
@@ -775,7 +790,11 @@
       "methodEn": "A ground-pretrained π₀ policy adds navigation training on reconstructed scenes and payload-guided flow sampling for aerial interaction.",
       "evidenceZh": "实飞使用机腹夹持装置，体现的是飞行器带夹爪的迁移；装置没有独立的多关节手臂。",
       "evidenceEn": "Physical tests use a body-mounted gripper. The transfer concerns a flying gripper without an independently articulated arm.",
-      "setting": "mixed"
+      "setting": "mixed",
+      "policyZh": "π₀ 策略 · 遥操作与合成数据监督微调",
+      "policyEn": "π₀ policy · SFT on teleoperated and synthetic data",
+      "interfaceZh": "机体相对运动与机腹夹爪指令",
+      "interfaceEn": "Relative vehicle motion and underbody gripper command"
     },
     {
       "id": "flyinghand",
@@ -1044,42 +1063,20 @@
       ]
     },
     {
-      "a": "vla-gripper",
-      "b": "base-gripper",
-      "zh": "DroneVLA 的预测变量只含夹爪开闭；飞行与夹爪联合策略还输出给机体的运动参考。",
-      "en": "DroneVLA predicts gripper opening or closing. A joint flight-and-gripper policy also supplies a reference for vehicle motion.",
+      "a": "joint-il",
+      "b": "vla-gripper",
+      "zh": "DroneVLA 只预测夹爪开闭。另两项工作都用示范学习联合动作，π, But Make It Fly 同时控制飞行与夹爪，局部全身 VLA 还控制机械臂关节。",
+      "en": "DroneVLA only predicts gripper closure. The two imitation policies also command flight. π, But Make It Fly adds flight to gripper control, while the local whole-body VLA also commands arm joints.",
       "kind": "comparison",
       "refs": [
         "dronevla26",
-        "pifly"
-      ]
-    },
-    {
-      "a": "vla",
-      "b": "vla-gripper",
-      "zh": "多关节平台可以联合解码机身、关节及夹爪动作。DroneVLA 的视觉语言策略仅预测夹爪开闭。",
-      "en": "An articulated platform can decode base, joint and gripper commands together. DroneVLA’s language-conditioned interface predicts only gripper opening or closing.",
-      "kind": "comparison",
-      "refs": [
-        "wholebodyvla2026",
-        "dronevla26"
-      ]
-    },
-    {
-      "a": "base-gripper",
-      "b": "vla",
-      "zh": "两类接口都控制飞行和操作，只有后者显式给出可独立移动的手臂关节目标。",
-      "en": "Both interfaces command flight and manipulation. Only the articulated one explicitly commands independently movable arm joints.",
-      "kind": "comparison",
-      "refs": [
         "pifly",
-        "aeromanipvla",
         "wholebodyvla2026"
       ]
     },
     {
       "a": "payload-flight",
-      "b": "base-gripper",
+      "b": "joint-il",
       "zh": "π, But Make It Fly 生成飞行和夹爪指令时，使用近期抓取命令与实测开度形成高度引导项。",
       "en": "During joint flight-and-gripper action generation, π, But Make It Fly uses recent grasp commands and measured aperture to guide altitude.",
       "kind": "combined",
@@ -1100,7 +1097,7 @@
     },
     {
       "a": "vla-flight",
-      "b": "base-gripper",
+      "b": "joint-il",
       "zh": "同一套 π₀ 飞行取放策略在长程实验中连续执行穿门、悬停和夹取。",
       "en": "The same π₀ aerial policy executes traversal, hover and pickup in a compositional mission.",
       "kind": "combined",
@@ -1174,7 +1171,7 @@
     },
     {
       "a": "scene-graph",
-      "b": "vla",
+      "b": "joint-il",
       "zh": "场景图先确定交接状态，局部 VLA 在该处向机身、关节和夹爪同时发送动作目标。",
       "en": "The scene graph establishes a handoff state; the local VLA there produces vehicle, joint and gripper targets.",
       "kind": "combined",
@@ -1215,7 +1212,7 @@
     },
     {
       "a": "wholebody-map",
-      "b": "vla",
+      "b": "joint-il",
       "zh": "可先输出工具目标再由控制器分配动作，也可让策略直接给出机体和关节目标。",
       "en": "The controller can allocate motion from tool targets, or the policy can directly predict both vehicle and joint targets.",
       "kind": "comparison",
@@ -1226,14 +1223,15 @@
       ]
     },
     {
-      "a": "vla",
+      "a": "joint-il",
       "b": "rl",
-      "zh": "两类策略都能输出联合动作。一个由语言和图像指定任务，另一个用末端目标与奖励训练姿态跟踪。",
-      "en": "Both policies can emit whole-body actions. One conditions on language and images; the other uses a tool target and a tracking reward.",
+      "zh": "在相同的飞行与夹爪接口下，AeroManip-VLA 分别训练了模仿专家动作的 BC 技能与优化任务回报的 PPO 技能。另一项抓取研究用 PPO 训练教师，视觉学生仅接受监督更新。分类取决于被考察的策略。",
+      "en": "With the same flight and gripper interface, AeroManip-VLA compares BC skills that imitate expert actions with PPO skills optimized for return. A separate grasping study uses PPO for the teacher and supervised updates for the visual student. The classification follows the policy being studied.",
       "kind": "comparison",
       "refs": [
-        "wholebodyvla2026",
-        "q3-deshmukh-2026"
+        "aeromanipvla",
+        "partialgrasp26",
+        "rlest26"
       ]
     },
     {
@@ -1332,12 +1330,12 @@
     {
       "a": "force-learning",
       "b": "rl",
-      "zh": "比较接触面法向的阻抗参数与飞行、关节、夹爪联合指令。二者的强化学习动作空间和任务终点不同。",
-      "en": "Compare learned normal impedance with joint flight, arm and closure commands. The two RL formulations have distinct actions and endpoints.",
+      "zh": "比较学习接触面法向阻抗和用 PPO 跟踪末端位姿。前者调整刚度和阻尼，后者联合给出飞行与关节目标。",
+      "en": "Compare learning normal contact impedance with PPO for tool pose tracking. The former adjusts stiffness and damping, while the latter commands the vehicle and arm joints together.",
       "kind": "comparison",
       "refs": [
         "impedance26",
-        "partialgrasp26"
+        "q3-deshmukh-2026"
       ],
       "added": "2026-12-23"
     },
@@ -1403,7 +1401,7 @@
       "methods": [
         "imitation",
         "physics",
-        "base-gripper"
+        "joint-il"
       ]
     },
     {
@@ -1416,7 +1414,7 @@
         "partialgrasp26"
       ],
       "methods": [
-        "rl"
+        "joint-il"
       ]
     },
     {
@@ -1443,7 +1441,7 @@
         "ambench"
       ],
       "methods": [
-        "base-gripper",
+        "joint-il",
         "wholebody-map"
       ]
     },
@@ -1460,7 +1458,7 @@
       ],
       "methods": [
         "vla-flight",
-        "vla"
+        "joint-il"
       ]
     },
     {
@@ -1492,8 +1490,7 @@
       "methods": [
         "vla-flight",
         "vla-view",
-        "vla",
-        "base-gripper",
+        "joint-il",
         "wholebody-map"
       ]
     },
@@ -1511,8 +1508,7 @@
       ],
       "methods": [
         "vla-flight",
-        "vla",
-        "base-gripper",
+        "joint-il",
         "scene-graph"
       ]
     },
@@ -1568,11 +1564,11 @@
       "rl"
     ],
     "vla": [
-      "vla"
+      "joint-il"
     ],
     "vla-gripper": [
       "vla-gripper",
-      "base-gripper"
+      "joint-il"
     ],
     "vla-flight": [
       "vla-flight"
@@ -1583,21 +1579,21 @@
     "guided": [
       "imitation",
       "physics",
-      "base-gripper"
+      "joint-il"
     ],
     "teacher": [
-      "rl"
+      "joint-il"
     ],
     "residual": [
       "rl"
     ],
     "expert": [
-      "base-gripper",
+      "joint-il",
       "wholebody-map"
     ],
     "digital-twin": [
       "vla-flight",
-      "vla"
+      "joint-il"
     ],
     "modular": [
       "wholebody-map"
@@ -1605,15 +1601,16 @@
     "vla-evaluation": [
       "vla-flight",
       "vla-view",
-      "vla",
-      "base-gripper",
+      "joint-il",
       "wholebody-map"
     ],
     "task-metrics": [
       "vla-flight",
-      "vla",
-      "base-gripper",
+      "joint-il",
       "scene-graph"
+    ],
+    "base-gripper": [
+      "joint-il"
     ]
   },
   "legacyFamilies": {
@@ -1632,24 +1629,22 @@
     "demonstration": [
       "imitation",
       "physics",
-      "base-gripper",
+      "joint-il",
       "payload-flight"
     ],
     "learning": [
       "rl"
     ],
     "aerial-vla": [
-      "vla",
+      "joint-il",
       "vla-gripper",
-      "base-gripper",
       "vla-flight",
       "vla-view"
     ],
     "evaluation": [
-      "base-gripper",
+      "joint-il",
       "wholebody-map",
       "vla-flight",
-      "vla",
       "vla-view",
       "scene-graph"
     ]
@@ -1661,8 +1656,8 @@
     "questionEn": "When flight and arm motion alter both target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?",
     "reasonZh": "同一夹爪轨迹可由不同的机体与关节运动实现。这些实现会留下不同的目标可见性、臂展余量和飞行状态，因此当前末端对准程度不足以决定后续操作能否成功。",
     "reasonEn": "Different combinations of base and joint motion can realize the same tool trajectory. They leave different target visibility, arm reach and flight states, so current tool alignment alone does not determine whether the next interaction will succeed.",
-    "classificationZh": "按机臂分工的决定方式归类。第一类在任务层安排作业条件与阶段，第二类由显式求解器根据任务参考协调机体与关节，第三类由策略直接预测联合动作。同一系统可组合多个模块。",
-    "classificationEn": "At the task level, a planner sets conditions and stages. At the reference level, an explicit solver coordinates the base and joints. A joint policy can also produce both actions directly. One system can contain several modules.",
+    "classificationZh": "先按谁决定机臂分工来分。任务规划器安排作业条件与阶段，显式求解器根据参考轨迹分配运动，联合策略直接给出飞行与操作指令。联合策略再按训练信号细分，具体动作接口见论文卡片。",
+    "classificationEn": "Group methods by how coordination is decided. Task planners set conditions and stages, explicit solvers allocate motion from a reference, and joint policies predict flight and manipulation commands directly. Joint policies are subdivided by training signal. Paper cards report their action interfaces.",
     "visualZh": "判断哪个观察或接近位置能提供足够的目标证据，并使后续抓取可执行。可用多视角目标、遮挡和相对空间关系形成任务相关状态。",
     "visualEn": "Determine which observation or approach position provides sufficient target evidence and supports an executable grasp, using multiview target, occlusion and relative spatial information.",
     "skillZh": "判断可复用的末端技能在当前机位还能执行多少，何时需要移机、调整关节或改变动作时序，并用实际执行反馈更新分配。",
@@ -1742,17 +1737,16 @@
       "family": "coordination",
       "zh": "联合机臂动作学习",
       "en": "Learning joint base–arm actions",
-      "descZh": "策略直接预测机体运动与关节或夹爪指令，协同关系通过示范、奖励或动作解码结构学习。包括单一动作头、级联解码器和强化学习策略。",
-      "descEn": "A policy predicts base motion and joint or gripper commands. Demonstrations, rewards or decoder structure train the coordination. Implementations include a single action head, cascaded decoders and reinforcement learning.",
+      "descZh": "同一策略同时决定飞行与操作。分类只看被评估的联合策略如何学习动作。只用示范或教师动作监督的归入监督模仿学习。若任务回报直接参与策略优化，即使先做监督微调，也归入强化学习。",
+      "descEn": "One policy determines both flight and manipulation. Classify the evaluated policy by its training signal. Demonstration or teacher targets alone give supervised imitation. Direct optimization of task return places the policy under reinforcement learning, even after supervised fine-tuning.",
       "inputZh": "视觉与本体观测、任务目标，以及模型支持的语言条件。",
       "inputEn": "Visual and proprioceptive observations, task goals, and language conditioning where supported.",
-      "outputZh": "共同预测的机体动作及关节或夹爪动作。",
-      "outputEn": "Jointly predicted base and joint or gripper actions.",
-      "gapZh": "动作接口与训练平台决定可复用范围。需分别检验多关节臂与机腹夹爪、仿真与真机、已见与未见机位。AIR-VLA+ 的级联动作头仍按本类归属。",
-      "gapEn": "The action interface and training embodiment constrain transfer. Test articulated arms and body-mounted grippers, simulation and hardware, and seen and unseen base poses separately. AIR-VLA+'s cascaded action heads belong to this class.",
+      "outputZh": "策略直接输出飞行指令及操作指令。关节目标、夹爪开度等动作接口在论文卡片中单独标注。",
+      "outputEn": "The policy issues flight and manipulation commands together. Each paper card specifies the action interface, including joint or gripper commands.",
+      "gapZh": "固定任务、动作接口和低层控制器后，相比仅用示范监督，增加任务回报优化能否在相同抓取成功率下减小机体扰动、缩短作业时间或降低整机能耗？",
+      "gapEn": "With the task, action interface and low-level controller fixed, can return optimization beyond imitation reduce vehicle disturbance, completion time or energy use at a matched grasp success rate?",
       "methods": [
-        "vla",
-        "base-gripper",
+        "joint-il",
         "rl"
       ],
       "papers": [
@@ -1762,8 +1756,8 @@
         "pifly",
         "aeromanipvla",
         "partialgrasp26",
-        "rlest26",
-        "q3-deshmukh-2026"
+        "q3-deshmukh-2026",
+        "rlest26"
       ]
     }
   ]

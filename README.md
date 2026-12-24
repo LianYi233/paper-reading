@@ -20,7 +20,13 @@
 
 **Base–arm coordination in low-altitude aerial manipulation.** When flight and arm motion alter target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?
 
-机臂协同的 11 种具体方法进一步按决策输出划分为三类，分别是作业条件与阶段协调、参考轨迹驱动的全身控制、联合机臂动作学习。每个方法节点归入一类，一套系统可组合多个模块。[科学问题与三类方法 / Scientific question and three coordination mechanisms](https://lianyi233.github.io/paper-reading/methods/#f-coordination)
+机臂协同的 10 种具体方法进一步按决策输出划分为三类，分别是作业条件与阶段协调、参考轨迹驱动的全身控制、联合机臂动作学习。每个方法节点归入一类，一套系统可组合多个模块。[科学问题与三类方法 / Scientific question and three coordination mechanisms](https://lianyi233.github.io/paper-reading/methods/#f-coordination)
+
+**[联合机臂动作学习 / Learning joint base–arm actions](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy) · 2026-12-24**
+
+按同一策略的训练信号分为[监督模仿学习（BC/SFT）](https://lianyi233.github.io/paper-reading/methods/#m-joint-il)和[强化学习（RL）](https://lianyi233.github.io/paper-reading/methods/#m-rl)。若在示范学习后进一步用任务回报优化该策略，归入强化学习。飞行、关节和夹爪指令的组合另列在每篇论文的动作接口中。
+
+Joint policies are classified by their training signal. Supervised imitation covers learning from action labels. Direct return optimization, including after imitation, places a policy under reinforcement learning. Flight, joint and gripper outputs are documented separately on each paper card.
 
 [打开交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/) · [两个子问题与实验 / Questions and experiments](questions.md) · [文献与适用范围 / Literature and scope](papers.md) · [检索方法 / Methods](methodology.md)
 
@@ -61,6 +67,6 @@ flowchart LR
 
 ## 文献范围与使用 · Coverage and use
 
-截至 **2026 年 12 月 23 日**，科学问题图谱收录 **82 篇**，其中 71 篇的目录年份在 2024–2026 年。按所引版本统计，期刊 31 篇、会议 31 篇、预印本 20 篇。方法图谱独立选取 33 篇研究，按 25 种方法建立 41 条方法关联。两图有交叉，同一研究可支持多个节点。 / **As of 23 December 2026**, the research questions atlas has **82 records**, including 71 indexed in 2024–2026. The cited versions comprise 31 journal articles, 31 conference papers and 20 preprints. The methods atlas maps 33 publications to 25 methods with 41 links. The two selections overlap. [文献索引 / Paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv) · [图谱数据 / Data](data.json)
+截至 **2026 年 12 月 23 日**，科学问题图谱收录 **82 篇**，其中 71 篇的目录年份在 2024–2026 年。按所引版本统计，期刊 31 篇、会议 31 篇、预印本 20 篇。方法图谱独立选取 33 篇研究，按 24 种方法建立 39 条方法关联。两图有交叉，同一研究可支持多个节点。 / **As of 23 December 2026**, the research questions atlas has **82 records**, including 71 indexed in 2024–2026. The cited versions comprise 31 journal articles, 31 conference papers and 20 preprints. The methods atlas maps 33 publications to 24 methods with 39 links. The two selections overlap. [文献索引 / Paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv) · [图谱数据 / Data](data.json)
 
 在仓库目录运行 `python3 -m http.server 8000` 可本地预览交互图，也可以直接阅读静态问题与文献页。 / For a local preview, run `python3 -m http.server 8000` in this directory. GitHub also renders the static questions and literature pages. [本地预览 / Local preview](http://localhost:8000/) · [交互形式参考 / Atlas design reference](https://xwangrs.github.io/robot-arm-research-atlas/)

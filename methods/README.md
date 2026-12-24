@@ -14,15 +14,15 @@ Each method belongs to one family according to the decision it makes. Flight and
 
 The default view uses a freely arranged branching network, compact type and curved connections. Drag nodes to reposition them and drag lines to bend them. The layout is saved in this browser. Fit frames the drawing, Reset layout restores the default, and Export layout as SVG saves your arrangement.
 
-**2026-12-23** · 3 个方法领域 / families · 25 种方法 / methods · 33 条文献 / publications · 41 条方法关联 / method connections
+**2026-12-24** · 3 个方法领域 / families · 24 种方法 / methods · 33 条文献 / publications · 39 条方法关联 / method connections
 
 文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。一篇研究可以在多个环节提供证据，12 篇归入多种方法，共形成 50 条方法与论文的对应关系。
 
 Sources are original publications and author project pages. Years follow the cited records. Each paper card identifies publication type and experimental setting. 12 studies contribute to more than one method, giving 50 method–paper assignments.
 
-图谱有 22 条同分支方法连线和 19 条跨分支方法连线。“组合使用”表示论文把两种做法用在同一系统或流程中。“方法对照”指出两种做法在输入、输出或求解方式上的区别。每条线都附有说明和论文卡片，可据此核对原文是否做过直接实验比较。
+图谱有 21 条同分支方法连线和 18 条跨分支方法连线。“组合使用”表示论文把两种做法用在同一系统或流程中。“方法对照”指出两种做法在输入、输出或求解方式上的区别。每条线都附有说明和论文卡片，可据此核对原文是否做过直接实验比较。
 
-The graph contains 22 within-family and 19 cross-family method links. “Used together” connects approaches combined in a reported system or workflow. “Method comparison” identifies a difference in inputs, outputs or procedure. Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.
+The graph contains 21 within-family and 18 cross-family method links. “Used together” connects approaches combined in a reported system or workflow. “Method comparison” identifies a difference in inputs, outputs or procedure. Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.
 
 <a id="updates"></a>
 
@@ -58,15 +58,15 @@ When flight and arm motion alter both target observations and action feasibility
 
 Different combinations of base and joint motion can realize the same tool trajectory. They leave different target visibility, arm reach and flight states, so current tool alignment alone does not determine whether the next interaction will succeed.
 
-按机臂分工的决定方式归类。第一类在任务层安排作业条件与阶段，第二类由显式求解器根据任务参考协调机体与关节，第三类由策略直接预测联合动作。同一系统可组合多个模块。
+先按谁决定机臂分工来分。任务规划器安排作业条件与阶段，显式求解器根据参考轨迹分配运动，联合策略直接给出飞行与操作指令。联合策略再按训练信号细分，具体动作接口见论文卡片。
 
-At the task level, a planner sets conditions and stages. At the reference level, an explicit solver coordinates the base and joints. A joint policy can also produce both actions directly. One system can contain several modules.
+Group methods by how coordination is decided. Task planners set conditions and stages, explicit solvers allocate motion from a reference, and joint policies predict flight and manipulation commands directly. Joint policies are subdivided by training signal. Paper cards report their action interfaces.
 
 | 协同方法 / Mechanism | 输出 / Output |
 | --- | --- |
 | [作业条件与阶段协调 / Task conditions and stage coordination](#g-task-coordination) | 作业状态或技能的选择，以及可执行条件。 A selected operation state or skill and the conditions for execution. |
 | [参考轨迹驱动的全身控制 / Reference-based whole-body control](#g-ee-allocation) | 满足任务参考的机体与关节指令，以及经反馈修正的轨迹。 Base and joint commands tracking the reference, including feedback-refined trajectories. |
-| [联合机臂动作学习 / Learning joint base–arm actions](#g-joint-policy) | 共同预测的机体动作及关节或夹爪动作。 Jointly predicted base and joint or gripper actions. |
+| [联合机臂动作学习 / Learning joint base–arm actions](#g-joint-policy) | 策略直接输出飞行指令及操作指令。关节目标、夹爪开度等动作接口在论文卡片中单独标注。 The policy issues flight and manipulation commands together. Each paper card specifies the action interface, including joint or gripper commands. |
 
 **与研究基础的关联 / Connections to the research background**
 
@@ -138,9 +138,9 @@ Reusable manipulation trajectories must match the aerial platform's tracking cap
 
 ### 联合机臂动作学习 / Learning joint base–arm actions
 
-策略直接预测机体运动与关节或夹爪指令，协同关系通过示范、奖励或动作解码结构学习。包括单一动作头、级联解码器和强化学习策略。
+同一策略同时决定飞行与操作。分类只看被评估的联合策略如何学习动作。只用示范或教师动作监督的归入监督模仿学习。若任务回报直接参与策略优化，即使先做监督微调，也归入强化学习。
 
-A policy predicts base motion and joint or gripper commands. Demonstrations, rewards or decoder structure train the coordination. Implementations include a single action head, cascaded decoders and reinforcement learning.
+One policy determines both flight and manipulation. Classify the evaluated policy by its training signal. Demonstration or teacher targets alone give supervised imitation. Direct optimization of task return places the policy under reinforcement learning, even after supervised fine-tuning.
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy)
 
@@ -152,11 +152,22 @@ Visual and proprioceptive observations, task goals, and language conditioning wh
 
 **待研究的问题 / Research questions**
 
-动作接口与训练平台决定可复用范围。需分别检验多关节臂与机腹夹爪、仿真与真机、已见与未见机位。AIR-VLA+ 的级联动作头仍按本类归属。
+固定任务、动作接口和低层控制器后，相比仅用示范监督，增加任务回报优化能否在相同抓取成功率下减小机体扰动、缩短作业时间或降低整机能耗？
 
-The action interface and training embodiment constrain transfer. Test articulated arms and body-mounted grippers, simulation and hardware, and seen and unseen base poses separately. AIR-VLA+'s cascaded action heads belong to this class.
+With the task, action interface and low-level controller fixed, can return optimization beyond imitation reduce vehicle disturbance, completion time or energy use at a matched grasp success rate?
 
-[机身与关节联合预测 / Joint base and arm prediction](#m-vla) · [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · [强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl)
+[监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [强化学习（RL） / Reinforcement learning (RL)](#m-rl)
+
+| 归类 / Training | 代表工作 / Study | 策略与训练信号 / Policy and training signal | 动作接口 / Action interface |
+| --- | --- | --- | --- |
+| [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) | [AIR-VLA+: Decoupling Movement and Manipulation via Cascaded Dual-Action Decoders with Asymmetric MoE for Aerial Robots](#p-airvlaplus) | 级联策略 · 专家动作流匹配监督 / Cascaded policy · flow matching on expert actions | 飞行速度与偏航角速度、关节角、夹爪状态 / Flight velocity, yaw rate, joint angles and gripper state |
+| [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) | [AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla) | 评测的 VLA 基线 · 遥操作示范监督 / Evaluated VLA baselines · teleoperation demonstrations | 飞行、机械臂关节与夹爪 / Flight, arm joints and gripper |
+| [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) | [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026) | 局部 π₀.₅ 策略 · 合成示范监督微调 / Local π₀.₅ policy · SFT on synthetic demonstrations | 机体、机械臂和夹爪的联合动作序列 / Action sequences for the base, arm and gripper |
+| [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) | [π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly) | π₀ 策略 · 遥操作与合成数据监督微调 / π₀ policy · SFT on teleoperated and synthetic data | 机体相对运动与机腹夹爪指令 / Relative vehicle motion and underbody gripper command |
+| [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) | [AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla) | VLA 策略 · 示范监督微调 / VLA policy · SFT on demonstrations | 三向飞行速度、偏航角速度和夹爪开度（五维） / Three flight velocities, yaw rate and gripper opening (5D) |
+| [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) | [Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26) | 视觉学生策略 · 行为克隆与 DAgger 教师标注 / Visual student · BC and DAgger with teacher labels | 总推力、机体角速度、机械臂关节与夹爪闭合指令 / Thrust, body rates, arm joints and gripper closure |
+| [强化学习（RL） / Reinforcement learning (RL)](#m-rl) | [Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](#p-q3-deshmukh-2026) | 末端位姿跟踪策略 · PPO 回报优化 / Tool pose tracking policy · PPO return optimization | 机体加速度、角速度与机械臂关节目标 / Base acceleration, body rates and joint targets |
+| [强化学习（RL） / Reinforcement learning (RL)](#m-rl) | [Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26) | 外环联合策略 · PPO 回报优化 / Outer-loop policy · PPO return optimization | 飞行参考与三个关节的位置目标 / Flight references and three joint position targets |
 
 <a id="families"></a>
 
@@ -164,7 +175,7 @@ The action interface and training embodiment constrain transfer. Test articulate
 
 - [无人机飞行与观测 / UAV flight and observation](#f-flight) · 7 种方法 / methods · 12 篇论文 / papers
 - [机械臂与末端操作 / Arm and end-effector manipulation](#f-arm) · 7 种方法 / methods · 11 篇论文 / papers
-- [机臂协同作业 / Coordinated flight and manipulation](#f-coordination) · 11 种方法 / methods · 19 篇论文 / papers
+- [机臂协同作业 / Coordinated flight and manipulation](#f-coordination) · 10 种方法 / methods · 19 篇论文 / papers
 
 ### 对照阅读 / Comparative reading
 
@@ -172,8 +183,8 @@ The action interface and training embodiment constrain transfer. Test articulate
 
 Start from the information a method uses and the assumptions it makes, then compare the platforms and tasks behind the evidence. These paths link directly to method entries.
 
-- 比较飞行器带夹爪作业时的动作空间，以及加入多关节机械臂后策略需要联合预测的动作。 Compare the actions of a gripper-equipped aircraft with the joint and base actions predicted for an articulated aerial manipulator. [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · [夹爪开闭预测 / Gripper opening and closing](#m-vla-gripper)
-- 从场景中的语言目标追踪到局部机臂动作，比较逐层决策和动作预测各自使用的信息。 Trace a language goal from a scene to local whole-body actions and compare the inputs used at each level. [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph)
+- 保持动作接口一致，比较监督模仿与直接优化任务回报的区别。先看 AeroManip-VLA 的 BC 与 PPO 技能对照。 Hold the action interface fixed and compare imitation with return optimization using AeroManip-VLA’s BC and PPO skills. [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [强化学习（RL） / Reinforcement learning (RL)](#m-rl)
+- 从场景中的语言目标追踪到局部机臂动作，比较逐层决策和动作预测各自使用的信息。 Trace a language goal from a scene to local whole-body actions and compare the inputs used at each level. [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph)
 
 <a id="f-flight"></a>
 
@@ -231,7 +242,7 @@ Check the stop action, arrival tolerance and human supervision. A hover above a 
 - [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view) · **方法对照 / Method comparison**. 一个以到达或停止为目标，另一个同时调节机体与云台以满足构图。 One policy aims to arrive or stop; the other also adjusts the gimbal to achieve a requested composition.
   - 2026 · [AeroVLA：利用前视与下视图像控制目标接近及停止 / AeroVLA: A Vision-Language-Action Model for UAV Navigation via Minimalist End-to-End Control](#p-aerovlaxu26)
   - 2026 · [UAV-CinePilot：用指令驱动飞行与云台协同完成航拍构图 / UAV-CinePilot: Can Embodied Foundation Models Master Autonomous Aerial Cinematography?](#p-cinepilot26)
-- [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · **组合使用 / Used together**. 同一套 π₀ 飞行取放策略在长程实验中连续执行穿门、悬停和夹取。 The same π₀ aerial policy executes traversal, hover and pickup in a compositional mission.
+- [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · **组合使用 / Used together**. 同一套 π₀ 飞行取放策略在长程实验中连续执行穿门、悬停和夹取。 The same π₀ aerial policy executes traversal, hover and pickup in a compositional mission.
   - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
 - [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · **方法对照 / Method comparison**. HUGE 的 Landing 按到达指定悬停位置评价。局部操作交接还要满足操作所需的整机状态。 HUGE Landing measures arrival at a specified hover. Handoff to local manipulation additionally tests the whole-body state required for interaction.
   - 2026 · [HUGE-Bench：低空巡检、测绘和目标接近的高层指令评测 / HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#p-huge2026)
@@ -376,7 +387,7 @@ Compare the role of altitude guidance, its payload indicator and the tracking st
 
 **关联方法 / Related methods**
 
-- [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · **组合使用 / Used together**. π, But Make It Fly 生成飞行和夹爪指令时，使用近期抓取命令与实测开度形成高度引导项。 During joint flight-and-gripper action generation, π, But Make It Fly uses recent grasp commands and measured aperture to guide altitude.
+- [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · **组合使用 / Used together**. π, But Make It Fly 生成飞行和夹爪指令时，使用近期抓取命令与实测开度形成高度引导项。 During joint flight-and-gripper action generation, π, But Make It Fly uses recent grasp commands and measured aperture to guide altitude.
   - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
 - [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics) · **方法对照 / Method comparison**. 前者针对带载后的飞行高度，后者用目标平台的整机跟踪代价引导工具轨迹采样。 The first guides flight altitude after pickup. The second shapes tool trajectories using the deployment platform’s whole-body tracking cost.
   - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
@@ -555,12 +566,10 @@ Distinguish simulated command predictions, real flight localization and closed-l
 - [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · **方法对照 / Method comparison**. 抓取网络估计夹爪应摆到哪里，二值策略判断夹爪此刻应开还是闭。 A grasp network estimates where to place the gripper, while a binary policy decides whether it should open or close now.
   - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
   - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
-- [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · **方法对照 / Method comparison**. DroneVLA 的预测变量只含夹爪开闭；飞行与夹爪联合策略还输出给机体的运动参考。 DroneVLA predicts gripper opening or closing. A joint flight-and-gripper policy also supplies a reference for vehicle motion.
+- [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · **方法对照 / Method comparison**. DroneVLA 只预测夹爪开闭。另两项工作都用示范学习联合动作，π, But Make It Fly 同时控制飞行与夹爪，局部全身 VLA 还控制机械臂关节。 DroneVLA only predicts gripper closure. The two imitation policies also command flight. π, But Make It Fly adds flight to gripper control, while the local whole-body VLA also commands arm joints.
   - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
   - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
-- [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · **方法对照 / Method comparison**. 多关节平台可以联合解码机身、关节及夹爪动作。DroneVLA 的视觉语言策略仅预测夹爪开闭。 An articulated platform can decode base, joint and gripper commands together. DroneVLA’s language-conditioned interface predicts only gripper opening or closing.
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-  - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vla-gripper) · [返回目录 / Families](#families)
 
@@ -732,9 +741,9 @@ Specify how the base is stabilized and measure both force error and base respons
 
 **关联方法 / Related methods**
 
-- 🟠 新增 / Added · [强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl) · **方法对照 / Method comparison**. 比较接触面法向的阻抗参数与飞行、关节、夹爪联合指令。二者的强化学习动作空间和任务终点不同。 Compare learned normal impedance with joint flight, arm and closure commands. The two RL formulations have distinct actions and endpoints.
+- 🟠 新增 / Added · [强化学习（RL） / Reinforcement learning (RL)](#m-rl) · **方法对照 / Method comparison**. 比较学习接触面法向阻抗和用 PPO 跟踪末端位姿。前者调整刚度和阻尼，后者联合给出飞行与关节目标。 Compare learning normal contact impedance with PPO for tool pose tracking. The former adjusts stiffness and damping, while the latter commands the vehicle and arm joints together.
   - 2026 · [基于异策略积分强化学习的空中机械臂接触阻抗控制 / Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning](#p-impedance26)
-  - 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
+  - 2026 · [基于强化学习的欠驱动空中机械臂末端全局位姿控制 / Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](#p-q3-deshmukh-2026)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-force-learning) · [返回目录 / Families](#families)
 
@@ -754,11 +763,10 @@ Determines a joint action, a distribution of motion, a whole-body feasible confi
 - [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active)
 - [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call)
 - [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program)
-- [机身与关节联合预测 / Joint base and arm prediction](#m-vla)
-- [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper)
+- [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il)
 - [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map)
 - [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics)
-- [强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl)
+- [强化学习（RL） / Reinforcement learning (RL)](#m-rl)
 - [执行反馈引导轨迹择优 / Execution-guided trajectory selection](#m-execution-prior)
 - [耦合残差修正全身跟踪 / Residual-adaptive whole-body MPC](#m-residual-mpc)
 
@@ -796,7 +804,7 @@ Check how the map is obtained and distinguish object grounding, feasible arrival
   - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · **组合使用 / Used together**. 场景图解析实体与可交接区域，任务逻辑安排导航、启动局部 VLA 或恢复。 The scene graph grounds an instance and interaction region; mission logic schedules navigation, local VLA execution or recovery.
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-- [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · **组合使用 / Used together**. 场景图先确定交接状态，局部 VLA 在该处向机身、关节和夹爪同时发送动作目标。 The scene graph establishes a handoff state; the local VLA there produces vehicle, joint and gripper targets.
+- [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · **组合使用 / Used together**. 场景图先确定交接状态，局部 VLA 在该处向机身、关节和夹爪同时发送动作目标。 The scene graph establishes a handoff state; the local VLA there produces vehicle, joint and gripper targets.
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-scene-graph) · [返回目录 / Families](#families)
@@ -916,92 +924,58 @@ Distinguish simulated diagnosis from physical execution of the resulting program
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-task-program) · [返回目录 / Families](#families)
 
 <a id="m-vla"></a>
+<a id="m-base-gripper"></a>
+<a id="m-joint-il"></a>
 
-### 机身与关节联合预测 / Joint base and arm prediction
+### 监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)
 
 **归类依据与直接输出 / Decision output and classification**
 
-同一动作决策中的机体运动与机械臂关节目标。
+根据专家或教师提供的动作标签，学习在每个观测状态下如何同时控制飞行与操作。
 
-Vehicle motion and articulated-arm joint targets from one policy decision.
+Learn coordinated flight and manipulation from expert or teacher action targets at each observation.
 
-把指令、观测及本体状态映射为机臂动作。可共同预测，也可先解码手臂，再以其特征生成飞行动作。
+行为克隆（BC）学习复现示范动作。对预训练模型，可用示范做监督微调（SFT）。两者可以同时成立。即使示范来自强化学习教师，只要学生仅根据教师标注学习动作，仍归入本类。
 
-Map language, observations and robot state to base and arm actions jointly or via an arm-conditioned flight decoder.
+Behavior cloning (BC) learns to reproduce demonstrated actions. Supervised fine-tuning (SFT) adapts a pretrained model and can implement BC. A student trained on teacher labels belongs here even when the teacher learned through reinforcement learning.
 
 **比较时关注 / What to compare**
 
-比较动作坐标系、同步方式、底层执行器和用于报告结果的任务集合。
+比较示范来源和覆盖的作业状态。AIR-VLA+ 预测飞行、关节和夹爪动作，π, But Make It Fly 预测飞行与夹爪动作。两者都从示范学习。
 
-Check frames, synchronization, low-level execution and which task set supports the reported results.
+Compare demonstration sources and state coverage. AIR-VLA+ commands flight, arm joints and a gripper. π, But Make It Fly controls flight and a gripper. Both learn from demonstrations.
 
 **代表工作 / Representative studies**
 
 - 2026 · [AIR-VLA+：用级联动作解码器与非对称混合专家协调飞行和机械臂操作 / AIR-VLA+: Decoupling Movement and Manipulation via Cascaded Dual-Action Decoders with Asymmetric MoE for Aerial Robots](#p-airvlaplus)
-- 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
 - 2026 · [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
+- 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+- 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+- 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+- 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
 
 **关联方法 / Related methods**
 
-- [夹爪开闭预测 / Gripper opening and closing](#m-vla-gripper) · **方法对照 / Method comparison**. 多关节平台可以联合解码机身、关节及夹爪动作。DroneVLA 的视觉语言策略仅预测夹爪开闭。 An articulated platform can decode base, joint and gripper commands together. DroneVLA’s language-conditioned interface predicts only gripper opening or closing.
-  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+- [夹爪开闭预测 / Gripper opening and closing](#m-vla-gripper) · **方法对照 / Method comparison**. DroneVLA 只预测夹爪开闭。另两项工作都用示范学习联合动作，π, But Make It Fly 同时控制飞行与夹爪，局部全身 VLA 还控制机械臂关节。 DroneVLA only predicts gripper closure. The two imitation policies also command flight. π, But Make It Fly adds flight to gripper control, while the local whole-body VLA also commands arm joints.
   - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
-- [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · **方法对照 / Method comparison**. 两类接口都控制飞行和操作，只有后者显式给出可独立移动的手臂关节目标。 Both interfaces command flight and manipulation. Only the articulated one explicitly commands independently movable arm joints.
   - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
-  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+- [抓后飞行高度修正 / Payload-aware altitude guidance](#m-payload-flight) · **组合使用 / Used together**. π, But Make It Fly 生成飞行和夹爪指令时，使用近期抓取命令与实测开度形成高度引导项。 During joint flight-and-gripper action generation, π, But Make It Fly uses recent grasp commands and measured aperture to guide altitude.
+  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+- [语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · **组合使用 / Used together**. 同一套 π₀ 飞行取放策略在长程实验中连续执行穿门、悬停和夹取。 The same π₀ aerial policy executes traversal, hover and pickup in a compositional mission.
+  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
 - [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · **组合使用 / Used together**. 场景图先确定交接状态，局部 VLA 在该处向机身、关节和夹爪同时发送动作目标。 The scene graph establishes a handoff state; the local VLA there produces vehicle, joint and gripper targets.
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
 - [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · **方法对照 / Method comparison**. 可先输出工具目标再由控制器分配动作，也可让策略直接给出机体和关节目标。 The controller can allocate motion from tool targets, or the policy can directly predict both vehicle and joint targets.
   - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
   - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-- [强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl) · **方法对照 / Method comparison**. 两类策略都能输出联合动作。一个由语言和图像指定任务，另一个用末端目标与奖励训练姿态跟踪。 Both policies can emit whole-body actions. One conditions on language and images; the other uses a tool target and a tracking reward.
-  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-  - 2026 · [基于强化学习的欠驱动空中机械臂末端全局位姿控制 / Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](#p-q3-deshmukh-2026)
-
-[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vla) · [返回目录 / Families](#families)
-
-<a id="m-base-gripper"></a>
-
-### 飞行与夹爪联合预测 / Joint flight and gripper prediction
-
-**归类依据与直接输出 / Decision output and classification**
-
-同一策略输出飞行参考和夹爪指令。该接口可用于仅带夹爪的飞行器。
-
-One policy outputs both a flight reference and a gripper command, including on gripper-only aircraft.
-
-π, But Make It Fly 同时给出飞行器的相对运动和机腹夹爪动作。AeroManip-VLA 的五维策略接口包含三向飞行速度、偏航角速度和夹爪开度。
-
-π, But Make It Fly predicts relative motion for the vehicle and commands for its underbody gripper. AeroManip-VLA uses a five-dimensional policy interface with three flight velocities, yaw rate and gripper opening.
-
-**比较时关注 / What to compare**
-
-报告机身动作和夹爪动作各自的自由度，另标明平台是否具有可独立控制的手臂关节。
-
-Report the degrees of freedom for flight and grasping, and identify whether the platform has independently controlled arm joints.
-
-**代表工作 / Representative studies**
-
-- 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
-- 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
-
-**关联方法 / Related methods**
-
-- [夹爪开闭预测 / Gripper opening and closing](#m-vla-gripper) · **方法对照 / Method comparison**. DroneVLA 的预测变量只含夹爪开闭；飞行与夹爪联合策略还输出给机体的运动参考。 DroneVLA predicts gripper opening or closing. A joint flight-and-gripper policy also supplies a reference for vehicle motion.
-  - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
-  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
-- [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · **方法对照 / Method comparison**. 两类接口都控制飞行和操作，只有后者显式给出可独立移动的手臂关节目标。 Both interfaces command flight and manipulation. Only the articulated one explicitly commands independently movable arm joints.
-  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+- [强化学习（RL） / Reinforcement learning (RL)](#m-rl) · **方法对照 / Method comparison**. 在相同的飞行与夹爪接口下，AeroManip-VLA 分别训练了模仿专家动作的 BC 技能与优化任务回报的 PPO 技能。另一项抓取研究用 PPO 训练教师，视觉学生仅接受监督更新。分类取决于被考察的策略。 With the same flight and gripper interface, AeroManip-VLA compares BC skills that imitate expert actions with PPO skills optimized for return. A separate grasping study uses PPO for the teacher and supervised updates for the visual student. The classification follows the policy being studied.
   - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
-  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-- [抓后飞行高度修正 / Payload-aware altitude guidance](#m-payload-flight) · **组合使用 / Used together**. π, But Make It Fly 生成飞行和夹爪指令时，使用近期抓取命令与实测开度形成高度引导项。 During joint flight-and-gripper action generation, π, But Make It Fly uses recent grasp commands and measured aperture to guide altitude.
-  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
-- [语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · **组合使用 / Used together**. 同一套 π₀ 飞行取放策略在长程实验中连续执行穿门、悬停和夹取。 The same π₀ aerial policy executes traversal, hover and pickup in a compositional mission.
-  - 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+  - 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
+  - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
 
-[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-base-gripper) · [返回目录 / Families](#families)
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-joint-il) · [返回目录 / Families](#families)
 
 <a id="m-wholebody-map"></a>
 
@@ -1039,11 +1013,11 @@ Evaluate tool reference generation separately from conversion of that reference 
   - 2026 · [机载感知、策略学习与全身控制的户外空中操作 / Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#p-zhanwild)
 - [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics) · **组合使用 / Used together**. 整机控制器的跟踪代价及其梯度被反馈给生成器，改变随后要由机臂执行的轨迹。 The whole-body controller’s tracking cost and its gradient feed back into the generator to change the trajectory to be executed.
   - 2026 · [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
-- [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · **方法对照 / Method comparison**. 可先输出工具目标再由控制器分配动作，也可让策略直接给出机体和关节目标。 The controller can allocate motion from tool targets, or the policy can directly predict both vehicle and joint targets.
+- [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · **方法对照 / Method comparison**. 可先输出工具目标再由控制器分配动作，也可让策略直接给出机体和关节目标。 The controller can allocate motion from tool targets, or the policy can directly predict both vehicle and joint targets.
   - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
   - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-- [强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl) · **方法对照 / Method comparison**. 两条路线都把末端目标落实为机体和关节运动。分别比较整机预测控制和强化策略加动力学估计内环。 Both convert a tool target into base and joint motion. Compare whole-body predictive control with a learned policy and an inner-loop dynamics estimator.
+- [强化学习（RL） / Reinforcement learning (RL)](#m-rl) · **方法对照 / Method comparison**. 两条路线都把末端目标落实为机体和关节运动。分别比较整机预测控制和强化策略加动力学估计内环。 Both convert a tool target into base and joint motion. Compare whole-body predictive control with a learned policy and an inner-loop dynamics estimator.
   - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
   - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
 - 🟠 新增 / Added · [末端位置残差估计 / Tool position residuals](#m-tip-state) · **组合使用 / Used together**. 修正的软臂末端预测用于整机规划，减少夹爪闭合时偏离目标的风险。 Corrected soft-arm tip predictions inform whole-body planning to reduce misalignment at closure.
@@ -1097,41 +1071,41 @@ Compare feasibility with and without whole-body cost feedback for the same actio
 
 <a id="m-rl"></a>
 
-### 强化学习机臂联合控制 / Whole-body reinforcement learning
+### 强化学习（RL） / Reinforcement learning (RL)
 
 **归类依据与直接输出 / Decision output and classification**
 
-任务奖励训练出的联合机体与关节指令。
+根据任务回报优化联合策略，使飞行与操作动作共同改善任务结果。
 
-Vehicle and joint commands jointly learned from task rewards.
+Optimize the joint policy for task return so that flight and manipulation actions improve task outcomes together.
 
-策略将作业目标和当前状态映射为联合动作。实现包括由特权教师向双视角视觉学生蒸馏，以及用内环动力学估计补偿臂运动或载荷造成的跟踪误差。
+例如，近端策略优化（PPO）根据交互轨迹估计动作的优势，更新机体与机械臂的联合策略。若同一策略先模仿示范，再用 PPO 优化，也归入本类。
 
-Policies map the task goal and current state to whole-body actions. Implementations include distilling a privileged teacher into a dual-view visual student and tracking with an inner-loop dynamics estimator that compensates for arm motion or payload effects.
+For example, proximal policy optimization (PPO) estimates action advantages from rollouts to update the joint policy. A policy initialized by imitation and then optimized with PPO belongs here.
 
 **比较时关注 / What to compare**
 
-比较策略的观测、动作接口与内环补偿能力，并单独核查真机载荷条件。
+核对奖励中包含的任务目标和惩罚项，并区分策略学习的收益与低层控制器的补偿效果。仅用奖励筛选示范、训练独立教师或评价结果，不算对当前策略做强化学习。
 
-Compare observations, action interface and inner-loop compensation, then check physical payload tests.
+Inspect the reward terms and separate policy gains from low-level compensation. Filtering demonstrations, training a separate teacher or evaluating rollouts with rewards alone does not place the current policy here.
 
 **代表工作 / Representative studies**
 
 - 2026 · [基于强化学习的欠驱动空中机械臂末端全局位姿控制 / Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](#p-q3-deshmukh-2026)
-- 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
 - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
 
 **关联方法 / Related methods**
 
-- [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · **方法对照 / Method comparison**. 两类策略都能输出联合动作。一个由语言和图像指定任务，另一个用末端目标与奖励训练姿态跟踪。 Both policies can emit whole-body actions. One conditions on language and images; the other uses a tool target and a tracking reward.
-  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-  - 2026 · [基于强化学习的欠驱动空中机械臂末端全局位姿控制 / Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](#p-q3-deshmukh-2026)
+- [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · **方法对照 / Method comparison**. 在相同的飞行与夹爪接口下，AeroManip-VLA 分别训练了模仿专家动作的 BC 技能与优化任务回报的 PPO 技能。另一项抓取研究用 PPO 训练教师，视觉学生仅接受监督更新。分类取决于被考察的策略。 With the same flight and gripper interface, AeroManip-VLA compares BC skills that imitate expert actions with PPO skills optimized for return. A separate grasping study uses PPO for the teacher and supervised updates for the visual student. The classification follows the policy being studied.
+  - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+  - 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
+  - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
 - [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · **方法对照 / Method comparison**. 两条路线都把末端目标落实为机体和关节运动。分别比较整机预测控制和强化策略加动力学估计内环。 Both convert a tool target into base and joint motion. Compare whole-body predictive control with a learned policy and an inner-loop dynamics estimator.
   - 2025 · [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
   - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
-- 🟠 新增 / Added · [接触力与阻抗学习 / Learned contact impedance](#m-force-learning) · **方法对照 / Method comparison**. 比较接触面法向的阻抗参数与飞行、关节、夹爪联合指令。二者的强化学习动作空间和任务终点不同。 Compare learned normal impedance with joint flight, arm and closure commands. The two RL formulations have distinct actions and endpoints.
+- 🟠 新增 / Added · [接触力与阻抗学习 / Learned contact impedance](#m-force-learning) · **方法对照 / Method comparison**. 比较学习接触面法向阻抗和用 PPO 跟踪末端位姿。前者调整刚度和阻尼，后者联合给出飞行与关节目标。 Compare learning normal contact impedance with PPO for tool pose tracking. The former adjusts stiffness and damping, while the latter commands the vehicle and arm joints together.
   - 2026 · [基于异策略积分强化学习的空中机械臂接触阻抗控制 / Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning](#p-impedance26)
-  - 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
+  - 2026 · [基于强化学习的欠驱动空中机械臂末端全局位姿控制 / Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](#p-q3-deshmukh-2026)
 - 🟠 新增 / Added · [耦合残差修正全身跟踪 / Residual-adaptive whole-body MPC](#m-residual-mpc) · **方法对照 / Method comparison**. 比较将学习残差加入预测模型和在联合策略的内环中补偿动力学误差。 Compare adapting the predictive model with compensating dynamics in the inner loop of a joint policy.
   - 2026 · [机臂交叉耦合动力学学习与变工况适配 / Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](#p-coupled26)
   - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
@@ -1205,7 +1179,7 @@ Separate steady tracking from payload-release transients on matched references. 
 - 🟠 新增 / Added · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · **方法对照 / Method comparison**. 全身求解器可以执行末端动作参考。残差适配研究给定参考后，动力学模型随载荷变化如何更新。 One study executes a learned tool reference using whole-body MPC. The other adapts predictive dynamics under load changes given a reference.
   - 2026 · [机臂交叉耦合动力学学习与变工况适配 / Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](#p-coupled26)
   - 2026 · [机载感知、策略学习与全身控制的户外空中操作 / Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#p-zhanwild)
-- 🟠 新增 / Added · [强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl) · **方法对照 / Method comparison**. 比较将学习残差加入预测模型和在联合策略的内环中补偿动力学误差。 Compare adapting the predictive model with compensating dynamics in the inner loop of a joint policy.
+- 🟠 新增 / Added · [强化学习（RL） / Reinforcement learning (RL)](#m-rl) · **方法对照 / Method comparison**. 比较将学习残差加入预测模型和在联合策略的内环中补偿动力学误差。 Compare adapting the predictive model with compensating dynamics in the inner loop of a joint policy.
   - 2026 · [机臂交叉耦合动力学学习与变工况适配 / Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](#p-coupled26)
   - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
 
@@ -1225,7 +1199,7 @@ Compare source demonstrations, pretrained action spaces and target platforms. Ha
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-guided)
 
-[从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics) · [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper)
+[从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics) · [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il)
 
 - [UMI-on-Air：将手持示教技能迁移到空中机械臂 / UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair)
 - [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
@@ -1240,7 +1214,7 @@ A teacher uses simulator observations and a student reproduces its whole-body ac
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-teacher)
 
-[强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl)
+[监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il)
 
 - [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
 
@@ -1254,7 +1228,7 @@ After the policy commands the base and arm together, a dynamics estimator compen
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-residual)
 
-[强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl)
+[强化学习（RL） / Reinforcement learning (RL)](#m-rl)
 
 - [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-loop Dynamics Estimator for Aerial Manipulation under Uncertainty](#p-rlest26)
 
@@ -1268,7 +1242,7 @@ Generate simulated trajectories with scripts or learned subskills and filter usi
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-expert)
 
-[飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map)
+[监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map)
 
 - [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
 - [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
@@ -1283,7 +1257,7 @@ Render camera observations along trajectories in reconstructed scenes. HUGE-Benc
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-digital-twin)
 
-[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [机身与关节联合预测 / Joint base and arm prediction](#m-vla)
+[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il)
 
 - [HUGE-Bench：低空巡检、测绘和目标接近的高层指令评测 / HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#p-huge2026)
 - [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
@@ -1313,7 +1287,7 @@ Evaluate policies on visual, language-conditioned aerial tasks. Record their act
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-vla-evaluation)
 
-[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view) · [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map)
+[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view) · [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map)
 
 - [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
 - [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
@@ -1331,7 +1305,7 @@ Group instructions by spatial, semantic or long-horizon demands, or label events
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-task-metrics)
 
-[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph)
+[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph)
 
 - [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
 - [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
@@ -1530,11 +1504,15 @@ Hardware trials covered cluttered tabletops, approaches through windows, and obj
 
 Rui Huang, Yanlin Mu, Lidong Li, Yucong Wang, Zichen Yan, Lin Zhao · arXiv · Sep · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2609.36915>)
 
+**策略与训练信号 / Policy and training signal** · VLA 策略 · 示范监督微调 / VLA policy · SFT on demonstrations
+
+**动作接口 / Action interface** · 三向飞行速度、偏航角速度和夹爪开度（五维） / Three flight velocities, yaw rate and gripper opening (5D)
+
 **方法 / Method**
 
-并行物理仿真中组合强化学习子技能和专家规则生成示范，随后根据接触、掉落等事件筛选轨迹与分析失败。
+图中归类的是利用示范微调的 VLA。论文另外比较行为克隆和 PPO 技能策略，二者可使用相同的五维动作接口。PPO 更新的是独立技能策略。
 
-Parallel physics simulation combines RL skills with expert rules, then filters trajectories and diagnoses failures from contact and drop events.
+The map classifies the VLA fine-tuned on demonstrations. The study separately compares behavior-cloned and PPO skill policies using the same five-dimensional action interface. PPO updates the separate skill policy.
 
 **实验证据 / Evidence** · 仿真 / Simulation
 
@@ -1542,7 +1520,7 @@ Parallel physics simulation combines RL skills with expert rules, then filters t
 
 Data generation covers an underslung gripper and a front-mounted articulated arm. Reported policy comparisons focus on grocery pick-and-place.
 
-[飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aeromanipvla)
+[监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aeromanipvla)
 
 <a id="p-aeroplaceflow26"></a>
 
@@ -1610,6 +1588,10 @@ The original work compares policies in seen and unseen TravelUAV environments. I
 
 Jianli Sun et al. · arXiv · Jun · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2606.12859>)
 
+**策略与训练信号 / Policy and training signal** · 级联策略 · 专家动作流匹配监督 / Cascaded policy · flow matching on expert actions
+
+**动作接口 / Action interface** · 飞行速度与偏航角速度、关节角、夹爪状态 / Flight velocity, yaw rate, joint angles and gripper state
+
 **方法 / Method**
 
 流匹配架构先解码机械臂运动，再以手臂特征和夹爪相对物体的视觉线索生成飞行动作。
@@ -1622,7 +1604,7 @@ A flow-matching architecture decodes manipulation first, then conditions flight 
 
 The decoder and fusion comparisons are on simulated AIR-VLA tasks. The aggregate benchmark score is distinct from task success.
 
-[机身与关节联合预测 / Joint base and arm prediction](#m-vla) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-airvlaplus)
+[监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-airvlaplus)
 
 <a id="p-airvla"></a>
 
@@ -1630,11 +1612,15 @@ The decoder and fusion comparisons are on simulated AIR-VLA tasks. The aggregate
 
 Sun et al. · ICML · 会议 / Conference · [原文 / Primary source](<https://proceedings.mlr.press/v306/sun26an.html>)
 
+**策略与训练信号 / Policy and training signal** · 评测的 VLA 基线 · 遥操作示范监督 / Evaluated VLA baselines · teleoperation demonstrations
+
+**动作接口 / Action interface** · 飞行、机械臂关节与夹爪 / Flight, arm joints and gripper
+
 **方法 / Method**
 
-建立带语言指令及人工遥操作示范的物理仿真任务，用空间、语义和长程任务分别评估 VLA 与 VLM。
+AIR-VLA 提供带语言指令的物理仿真任务与人工遥操作示范。图中归类的是使用示范训练或微调的联合动作基线。
 
-A physics-based suite with language instructions and human demonstrations evaluates VLA and VLM capabilities across spatial, semantic and long-horizon tasks.
+AIR-VLA provides language-conditioned simulation tasks and human teleoperation data. The map classifies the joint policies trained or fine-tuned on these demonstrations.
 
 **实验证据 / Evidence** · 仿真 / Simulation
 
@@ -1642,7 +1628,7 @@ ICML 论文报告 3,000 条仿真示范，评测覆盖机体运动、操作和�
 
 The ICML paper reports 3,000 simulated demonstrations and evaluations of vehicle motion, manipulation and high-level planning.
 
-[机身与关节联合预测 / Joint base and arm prediction](#m-vla) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-airvla)
+[监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-airvla)
 
 <a id="p-ambench"></a>
 
@@ -1730,6 +1716,10 @@ Paired feedback comparisons span six simulated tasks. Revised programs also exec
 
 Weixiang Guo, Rui Jin et al. · arXiv · Sep · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2609.39670>)
 
+**策略与训练信号 / Policy and training signal** · 局部 π₀.₅ 策略 · 合成示范监督微调 / Local π₀.₅ policy · SFT on synthetic demonstrations
+
+**动作接口 / Action interface** · 机体、机械臂和夹爪的联合动作序列 / Action sequences for the base, arm and gripper
+
 **方法 / Method**
 
 场景图确定作业对象与可接近区域。合成示范训练的 π₀.₅ 同时读取机身和手腕图像，联合预测机体、手臂和夹爪动作，再按实测进度对齐动作段。
@@ -1742,13 +1732,17 @@ A scene graph identifies objects and feasible approach regions. A π₀.₅ poli
 
 The system completed 21/50 simulated multi-site missions and 2/5 physical bottle-to-watering trials using a registered map.
 
-[从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [机身与关节联合预测 / Joint base and arm prediction](#m-vla) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-wholebodyvla2026)
+[从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-wholebodyvla2026)
 
 <a id="p-q3-deshmukh-2026"></a>
 
 ### 2026 · 基于强化学习的欠驱动空中机械臂末端全局位姿控制 / Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning
 
 Shlok Deshmukh, Javier Alonso-Mora, Sihao Sun · IEEE ICRA · 会议 / Conference · [原文 / Primary source](<https://doi.org/10.1109/ICRA57385.2026.11696202>)
+
+**策略与训练信号 / Policy and training signal** · 末端位姿跟踪策略 · PPO 回报优化 / Tool pose tracking policy · PPO return optimization
+
+**动作接口 / Action interface** · 机体加速度、角速度与机械臂关节目标 / Base acceleration, body rates and joint targets
 
 **方法 / Method**
 
@@ -1762,7 +1756,7 @@ A PPO policy supplies base acceleration, body rates and joint targets to an incr
 
 Flight tests on a quadrotor with a differential two-DoF arm cover loaded pose tracking and pushing. Residual pose errors persist under load.
 
-[强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-q3-deshmukh-2026)
+[强化学习（RL） / Reinforcement learning (RL)](#m-rl) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-q3-deshmukh-2026)
 
 <a id="p-huge2026"></a>
 
@@ -1850,6 +1844,10 @@ Hardware uses a cable-suspended magnet and metal plates on the objects. The evid
 
 Shivansh Pratap Singh et al. · arXiv:2606.16621 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2606.16621>)
 
+**策略与训练信号 / Policy and training signal** · 外环联合策略 · PPO 回报优化 / Outer-loop policy · PPO return optimization
+
+**动作接口 / Action interface** · 飞行参考与三个关节的位置目标 / Flight references and three joint position targets
+
 **方法 / Method**
 
 强化学习外环将六自由度末端目标映射为机臂联合指令，内环估计动力学误差并在跟踪时补偿。
@@ -1862,7 +1860,7 @@ An RL outer loop maps six-DoF tool targets to whole-body commands. An inner dyna
 
 A quadrotor with a three-DoF arm was tested under varying loads against RL with PID and RL with INDI plus PID.
 
-[强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-rlest26)
+[强化学习（RL） / Reinforcement learning (RL)](#m-rl) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-rlest26)
 
 <a id="p-softgp26"></a>
 
@@ -1970,11 +1968,15 @@ Simulation and hardware experiments use offboard GPU inference. The authors desc
 
 Jiaye Jin et al. · arXiv:2610.00404 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2610.00404>)
 
+**策略与训练信号 / Policy and training signal** · 视觉学生策略 · 行为克隆与 DAgger 教师标注 / Visual student · BC and DAgger with teacher labels
+
+**动作接口 / Action interface** · 总推力、机体角速度、机械臂关节与夹爪闭合指令 / Thrust, body rates, arm joints and gripper closure
+
 **方法 / Method**
 
-特权状态教师通过奖励学习抓取与提离，再将行为蒸馏到只读取双视角点云、观测历史和本体状态的循环学生策略。
+特权教师用 PPO 学习抓取和提离。图中归类的是视觉学生，它根据双视角点云、观测历史和本体状态模仿教师，先用行为克隆训练，再对学生访问的状态追加教师标注并进行监督更新。
 
-A privileged-state teacher learns grasp and lift by RL. A recurrent student imitates its behavior from dual-view point clouds, history and proprioception.
+A privileged teacher learns grasping and lifting through PPO. The mapped visual student uses dual-view point clouds, history and proprioception. It first clones the teacher, then receives supervised updates using teacher labels at student-visited states.
 
 **实验证据 / Evidence** · 仿真 / Simulation
 
@@ -1982,13 +1984,17 @@ A privileged-state teacher learns grasp and lift by RL. A recurrent student imit
 
 Main trials use virtual latching and a payload model. Additional cross-simulator tests include native contact. Physical retention rates were not reported.
 
-[强化学习机臂联合控制 / Whole-body reinforcement learning](#m-rl) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-partialgrasp26)
+[监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-partialgrasp26)
 
 <a id="p-pifly"></a>
 
 ### 2026 · 让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation
 
 Tucker et al. · arXiv · Mar · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2603.25038>)
+
+**策略与训练信号 / Policy and training signal** · π₀ 策略 · 遥操作与合成数据监督微调 / π₀ policy · SFT on teleoperated and synthetic data
+
+**动作接口 / Action interface** · 机体相对运动与机腹夹爪指令 / Relative vehicle motion and underbody gripper command
 
 **方法 / Method**
 
@@ -2002,7 +2008,7 @@ A ground-pretrained π₀ policy adds navigation training on reconstructed scene
 
 Physical tests use a body-mounted gripper. The transfer concerns a flying gripper without an independently articulated arm.
 
-[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [抓后飞行高度修正 / Payload-aware altitude guidance](#m-payload-flight) · [飞行与夹爪联合预测 / Joint flight and gripper prediction](#m-base-gripper) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-pifly)
+[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [抓后飞行高度修正 / Payload-aware altitude guidance](#m-payload-flight) · [监督模仿学习（BC/SFT） / Supervised imitation (BC/SFT)](#m-joint-il) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-pifly)
 
 <a id="p-flyinghand"></a>
 

@@ -86,6 +86,8 @@ def validate(data):
     require(isinstance(data, dict), "The atlas must be a JSON object.")
     text_fields(data, "updated", "atlas")
     updated = date.fromisoformat(data["updated"])
+    if "taxonomyUpdated" in data:
+        date.fromisoformat(data["taxonomyUpdated"])
     for key in ("methods", "papers", "links"):
         for obj in data[key]:
             if "added" in obj:
@@ -147,6 +149,13 @@ def validate(data):
         members.extend(row["methods"])
     require(len(members) == len(set(members)), "Each coordination method must have exactly one strategy")
     require(set(members) == set(by_family["coordination"]), "Coordination strategies must cover all methods")
+    joint = strategies["joint-policy"]
+    require(set(joint["methods"]) == {"joint-il", "rl"}, "Group joint policies by their training signal")
+    focal = [pid for mid in joint["methods"] for pid in methods[mid]["papers"]]
+    require(len(set(focal)) == len(focal), "Classify each focal policy once within joint action learning")
+    require(sorted(focal) == sorted(joint["papers"]), "Joint policy evidence does not match its branches")
+    for pid in focal:
+        text_fields(papers[pid], "policyZh policyEn interfaceZh interfaceEn", pid)
     q=data.get("coordinationQuestion", {})
     text_fields(q, "zh en questionZh questionEn reasonZh reasonEn classificationZh classificationEn visualZh visualEn skillZh skillEn hypothesisZh hypothesisEn", "scientific question")
     require(q.get("papers") and all(pid in papers for pid in q["papers"]), "Scientific question references must exist")
@@ -214,7 +223,7 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         "or explicitly account for their joint reachability, timing or dynamics. Papers can support multiple methods. The shared index covers training, data and evaluation.", "",
         "默认采用自由展开的分支网络、小字号卡片与曲线连线。拖动节点移动位置，拖动任一连线调整弯曲方向。布局保存在当前浏览器。“适应”调整视野，“恢复默认布局”恢复初始排版，“导出当前布局 SVG”可保存排好的矢量图。", "",
         "The default view uses a freely arranged branching network, compact type and curved connections. Drag nodes to reposition them and drag lines to bend them. The layout is saved in this browser. Fit frames the drawing, Reset layout restores the default, and Export layout as SVG saves your arrangement.", "",
-        f"**{data['updated']}** · {len(families)} 个方法领域 / families · {len(methods)} 种方法 / methods · "
+        f"**{max(data['updated'], data.get('taxonomyUpdated',''))}** · {len(families)} 个方法领域 / families · {len(methods)} 种方法 / methods · "
         f"{len(papers)} 条文献 / publications · {len(data['links'])} 条方法关联 / method connections", "",
         f"文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。"
         f"一篇研究可以在多个环节提供证据，{n_multi} 篇归入多种方法，共形成 {memberships} 条方法与论文的对应关系。", "",
@@ -265,6 +274,13 @@ def markdown(data, families, methods, papers, by_family, by_paper):
                 "**输入 / Inputs**", "", strategy["inputZh"], "", strategy["inputEn"], "",
                 "**待研究的问题 / Research questions**", "", strategy["gapZh"], "", strategy["gapEn"], "",
                 " · ".join(local("m",methods[mid]) for mid in strategy["methods"]), ""]
+        if strategy["id"] == "joint-policy":
+            out += ["| 归类 / Training | 代表工作 / Study | 策略与训练信号 / Policy and training signal | 动作接口 / Action interface |", "| --- | --- | --- | --- |"]
+            for mid in strategy["methods"]:
+                for pid in methods[mid]["papers"]:
+                    p = papers[pid]
+                    out.append(f"| {local('m',methods[mid])} | {local('p',p,escape(p['title']))} | {p['policyZh']} / {p['policyEn']} | {p['interfaceZh']} / {p['interfaceEn']} |")
+            out.append("")
     out += heading(2, "families", "方法目录 / Browse by family")
     for fid, family in families.items():
         distinct = set(pid for mid in by_family[fid] for pid in methods[mid]["papers"])
@@ -274,11 +290,11 @@ def markdown(data, families, methods, papers, by_family, by_paper):
             "从感兴趣的方法出发，先看它用什么信息、要求什么条件，再比较两篇工作的实验平台和实际任务。下列路径可以直接跳转到方法节点。", "",
             "Start from the information a method uses and the assumptions it makes, then compare the platforms and tasks behind the evidence. These paths link directly to method entries.", ""]
     examples = [
-        ("vla", "vla-gripper", "比较飞行器带夹爪作业时的动作空间，以及加入多关节机械臂后策略需要联合预测的动作。",
-         "Compare the actions of a gripper-equipped aircraft with the joint and base actions predicted for an articulated aerial manipulator."),
+        ("joint-il", "rl", "保持动作接口一致，比较监督模仿与直接优化任务回报的区别。先看 AeroManip-VLA 的 BC 与 PPO 技能对照。",
+         "Hold the action interface fixed and compare imitation with return optimization using AeroManip-VLA’s BC and PPO skills."),
         ("vla-flight", "vla-evaluation", "看飞行接近策略如何决定停下，再读基准如何定义成功到达。",
          "Read how an approach policy decides to stop, then check how the benchmark measures arrival."),
-        ("vla", "scene-graph", "从场景中的语言目标追踪到局部机臂动作，比较逐层决策和动作预测各自使用的信息。",
+        ("joint-il", "scene-graph", "从场景中的语言目标追踪到局部机臂动作，比较逐层决策和动作预测各自使用的信息。",
          "Trace a language goal from a scene to local whole-body actions and compare the inputs used at each level."),
     ]
     for a, b, zh, en in examples:
@@ -293,6 +309,9 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         out.append("")
         for mid in by_family[fid]:
             m = methods[mid]
+            for old, replacement in data["legacyMethods"].items():
+                if replacement == [mid] and old in ("vla", "base-gripper"):
+                    out.append(f'<a id="m-{old}"></a>')
             out += heading(3, "m-" + mid, tag(m) + label(m))
             out += ["**归类依据与直接输出 / Decision output and classification**", "", m["outputZh"], "", m["outputEn"], "",
                     m["howZh"], "", m["howEn"], "",
@@ -329,8 +348,11 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         pid = p["id"]
         out += heading(3, "p-" + pid, f"{tag(p)}{p['year']} · {escape(p['zh'])} / {escape(p['title'])}")
         out += [f"{escape(p['authors'])} · {escape(p['venue'])} · {TYPES[p['type']]} · "
-                f"[原文 / Primary source](<{p['url']}>)", "",
-                "**方法 / Method**", "", p["methodZh"], "", p["methodEn"], "",
+                f"[原文 / Primary source](<{p['url']}>)", ""]
+        if "policyZh" in p:
+            out += ["**策略与训练信号 / Policy and training signal** · " + p["policyZh"] + " / " + p["policyEn"], "",
+                    "**动作接口 / Action interface** · " + p["interfaceZh"] + " / " + p["interfaceEn"], ""]
+        out += ["**方法 / Method**", "", p["methodZh"], "", p["methodEn"], "",
                 f"**实验证据 / Evidence** · {SETTINGS[p['setting']]}", "", p["evidenceZh"], "", p["evidenceEn"], "",
                 " · ".join(local("m", methods[mid]) for mid in by_paper[pid]) + " · " + web("p", p), ""]
     out += ["[返回方法目录 / Back to families](#families) · [仓库首页 / Repository home](../)", ""]
