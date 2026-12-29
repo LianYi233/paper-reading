@@ -90,8 +90,9 @@ def validate(data):
         date.fromisoformat(data["taxonomyUpdated"])
     for key in ("methods", "papers", "links"):
         for obj in data[key]:
-            if "added" in obj:
-                require(date.fromisoformat(obj["added"]) <= updated, f"{key}: added after update date")
+            for field in ("added", "jointSince", "revised"):
+                if field in obj:
+                    require(date.fromisoformat(obj[field]) <= updated, f"{key}: {field} after update date")
     families, methods, papers = (indexed(data, key) for key in ("families", "methods", "papers"))
     require(set(families) == {"flight", "arm", "coordination"}, "Expected the three decision families.")
     for f in families.values():
@@ -105,6 +106,8 @@ def validate(data):
         require(p.get("setting") in SETTINGS, f"{pid}: unknown experimental setting")
         require(p.get("type") in TYPES, f"{pid}: unknown publication type")
         canonical = source_key(p["url"])
+        if "evidenceUrl" in p:
+            source_key(p["evidenceUrl"])
         require(canonical not in seen_urls, f"{pid}: same URL as {seen_urls.get(canonical)}")
         seen_urls[canonical] = pid
         title = " ".join(unicodedata.normalize("NFKC", p["title"]).casefold().split())
@@ -127,8 +130,12 @@ def validate(data):
     require(by_family.keys() == families.keys(), f"Families without methods: {sorted(families.keys() - by_family.keys())}")
     require(by_paper.keys() == papers.keys(), f"Unclassified papers: {sorted(papers.keys() - by_paper.keys())}")
 
-    for topic in indexed(data, "shared").values():
+    shared = indexed(data, "shared")
+    for topic in shared.values():
         text_fields(topic, "zh en descZh descEn", topic["id"])
+        for ref in topic.get("external", []):
+            text_fields(ref, "zh en title url", topic["id"])
+            source_key(ref["url"])
         for key, catalog in (("methods", methods), ("papers", papers)):
             ids = topic.get(key)
             require(isinstance(ids, list) and ids and len(ids) == len(set(ids))
@@ -150,12 +157,18 @@ def validate(data):
     require(len(members) == len(set(members)), "Each coordination method must have exactly one strategy")
     require(set(members) == set(by_family["coordination"]), "Coordination strategies must cover all methods")
     joint = strategies["joint-policy"]
-    require(set(joint["methods"]) == {"joint-il", "rl"}, "Group joint policies by their training signal")
+    text_fields(joint, "guideZh guideEn", "joint policy guide")
+    require(all(t in shared for t in joint["relatedTopics"]), "Unknown joint policy reading topic")
+    require("agent-vla" in shared, "Missing agent orchestration topic")
     focal = [pid for mid in joint["methods"] for pid in methods[mid]["papers"]]
     require(len(set(focal)) == len(focal), "Classify each focal policy once within joint action learning")
     require(sorted(focal) == sorted(joint["papers"]), "Joint policy evidence does not match its branches")
     for pid in focal:
         text_fields(papers[pid], "policyZh policyEn interfaceZh interfaceEn", pid)
+        require(papers[pid].get("actuation") in {"arm", "gripper"}, f"{pid}: invalid joint policy interface")
+    for pid, p in papers.items():
+        if "jointSince" in p:
+            require(pid in focal, f"{pid}: new joint policy must be linked to the branch")
     q=data.get("coordinationQuestion", {})
     text_fields(q, "zh en questionZh questionEn reasonZh reasonEn classificationZh classificationEn visualZh visualEn skillZh skillEn hypothesisZh hypothesisEn", "scientific question")
     require(q.get("papers") and all(pid in papers for pid in q["papers"]), "Scientific question references must exist")
@@ -243,6 +256,7 @@ def markdown(data, families, methods, papers, by_family, by_paper):
     def tag(row):
         return "🟠 新增 / Added · " if is_added(row) else ""
 
+    shared = {r["id"]: r for r in data["shared"]}
     additions = [p for p in papers.values() if is_added(p)]
     if additions:
         new_methods = sum(map(is_added, methods.values()))
@@ -257,6 +271,12 @@ def markdown(data, families, methods, papers, by_family, by_paper):
             related = " · ".join(local("m", methods[mid]) for mid in by_paper[p["id"]])
             out.append(f"- {local('p', p, name)} — {related}")
         out.append("")
+        for stamp, title in (("jointSince", "已有论文补入联合分支 / Newly linked to joint policies"),
+                             ("revised", "原文修订 / Revised publication")):
+            rows = [p for p in papers.values() if p.get(stamp) == data["updated"]]
+            if rows:
+                out += ["**" + title + "** · " + " · ".join(local("p", p, escape(p["title"])) for p in rows), ""]
+        out += [local("s", shared["agent-vla"]) + " · " + web("s", shared["agent-vla"]), ""]
     q=data["coordinationQuestion"]
     out += heading(2, "coordination-science", "机臂协同的科学问题与方法 / Science and methods of base–arm coordination")
     out += ["**" + q["zh"] + " / " + q["en"] + "**", "", q["questionZh"], "", q["questionEn"], "",
@@ -275,6 +295,12 @@ def markdown(data, families, methods, papers, by_family, by_paper):
                 "**待研究的问题 / Research questions**", "", strategy["gapZh"], "", strategy["gapEn"], "",
                 " · ".join(local("m",methods[mid]) for mid in strategy["methods"]), ""]
         if strategy["id"] == "joint-policy":
+            n_arm = sum(papers[k]["actuation"] == "arm" for k in strategy["papers"])
+            n_grip = len(strategy["papers"]) - n_arm
+            out += [f"**机体与臂关节 / Base and arm joints · {n_arm}** · "
+                    f"**机体与夹爪 / Base and gripper only · {n_grip}**", "",
+                    strategy["guideZh"], "", strategy["guideEn"], "",
+                    " · ".join(local("s", shared[k]) for k in strategy["relatedTopics"]), ""]
             out += ["| 归类 / Training | 代表工作 / Study | 策略与训练信号 / Policy and training signal | 动作接口 / Action interface |", "| --- | --- | --- | --- |"]
             for mid in strategy["methods"]:
                 for pid in methods[mid]["papers"]:
@@ -340,6 +366,10 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         for pid in topic["papers"]:
             p = papers[pid]
             out.append("- " + local("p", p, escape(p["zh"]) + " / " + escape(p["title"])))
+        if topic.get("external"):
+            out += ["", "**延伸阅读 · 不计入本图篇数 / Further reading outside the paper count**", ""]
+            for ref in topic["external"]:
+                out.append(f"- [{escape(ref['title'])}](<{ref['url']}>) · {ref['zh']} {ref['en']}")
         out.append("")
     out += heading(2, "studies", "论文与实验证据 / Studies and experimental evidence")
     out += ["每篇论文只列一次。方法链接可返回对应的分支，原文链接指向期刊、会议、预印本或作者项目页。", "",
@@ -349,6 +379,8 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         out += heading(3, "p-" + pid, f"{tag(p)}{p['year']} · {escape(p['zh'])} / {escape(p['title'])}")
         out += [f"{escape(p['authors'])} · {escape(p['venue'])} · {TYPES[p['type']]} · "
                 f"[原文 / Primary source](<{p['url']}>)", ""]
+        if p.get("evidenceUrl"):
+            out += [f"[查看正文证据 / Full-text evidence](<{p['evidenceUrl']}>)", ""]
         if "policyZh" in p:
             out += ["**策略与训练信号 / Policy and training signal** · " + p["policyZh"] + " / " + p["policyEn"], "",
                     "**动作接口 / Action interface** · " + p["interfaceZh"] + " / " + p["interfaceEn"], ""]

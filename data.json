@@ -1,7 +1,7 @@
 {
   "titleZh": "低空作业机械臂研究图谱",
   "titleEn": "Low-Altitude Aerial Manipulator Research Atlas",
-  "updated": "2026-12-23",
+  "updated": "2026-12-29",
   "centralQuestion": {
     "id": "core",
     "zh": "低空作业机械臂的机臂协同",
@@ -25,7 +25,10 @@
       "readiness26",
       "coupled26",
       "graspprior26",
-      "px4torque26"
+      "px4torque26",
+      "dive2sky26",
+      "calm26",
+      "swooper26"
     ]
   },
   "groups": [
@@ -180,21 +183,30 @@
       "status": "hypothesis",
       "evidenceBlocks": [
         {
-          "zh": "Flying Hand 把上层末端指令交给全身控制器执行。AM-Bench 可以对照末端与机体／关节接口。两者提供了检验动作表达到底能迁移多少的起点。",
-          "en": "Flying Hand executes tool commands through whole-body control. AM-Bench compares tool and base/joint interfaces. They provide baselines for testing which action representations transfer.",
+          "zh": "Flying Hand 的 ACT 策略在仿真插销入孔任务中采用末端表示时成功 23/50 次，采用机体与关节表示时成功 9/50 次。AM-Bench 的 π₀.₅ 在仿真推滑块任务中采用末端目标与 IK-PID 时也优于直接机臂目标与 PID。动作接口和低层控制器均需单独记录。",
+          "en": "In Flying Hand, ACT completed 23/50 simulated peg insertions using an end-effector representation and 9/50 using base and joint states and actions. In simulated slider pushing on AM-Bench, π₀.₅ also performed better with end-effector targets and IK-PID than with direct base and arm targets and PID. Record both the action interface and the low-level controller.",
           "papers": [
             "flyinghand",
             "ambench"
           ]
         },
         {
-          "zh": "AIR-VLA 和 AIR-VLA+ 在空中操作仿真中评估联合动作；Guo 等还在带多关节臂的真机上执行局部全身策略。要归因于泛化，还需明确留出哪些物体、机位和飞行条件。",
-          "en": "AIR-VLA and AIR-VLA+ evaluate action policies in simulated aerial manipulation. Guo and colleagues also execute local whole-body behaviors on articulated hardware. Generalization requires specifying which objects, poses and flight conditions are held out.",
+          "zh": "AIR-VLA 和 AIR-VLA+ 在仿真中评估联合动作。Jin 等用状态机调用局部全身 VLA，在目标正确、交接可行的实飞条件下，抓取仍仅成功 3/10 次。如何将识别目标后的执行失败与目标识别错误分开，是评估泛化时的关键。",
+          "en": "AIR-VLA and AIR-VLA+ test joint actions in simulation. Jin et al. invoke a local whole-body VLA through a state machine. With the correct target and a feasible handoff, the robot succeeded in 3/10 physical grasps. Evaluating generalization requires separating failures after identification from errors in target selection.",
           "papers": [
             "airvla",
             "airvlaplus",
             "wholebodyvla2026"
           ]
+        },
+        {
+          "zh": "CALM 学习多机协同搬运时每台飞行器与七关节臂的动作，Swooper 学习高速飞行时夹爪的闭合时机。前者测篮筐跟踪误差，后者测实飞抓取率。两者能帮助区分主动关节调节和夹爪时序的贡献。",
+          "en": "CALM trains each aircraft and its seven-joint arm to transport a shared basket. Swooper coordinates gripper closure with fast flight. Basket tracking error in simulation and grasp success in flight address distinct aspects of arm motion and gripper timing.",
+          "papers": [
+            "calm26",
+            "swooper26"
+          ],
+          "added": "2026-12-29"
         },
         {
           "zh": "未知载荷控制和 FlyAware 为变载对照提供依据。固定目标对准、伸臂和带载提离对应不同的误差来源，可以分开统计。",
@@ -279,7 +291,9 @@
         "graspprior26",
         "impedance26",
         "readiness26",
-        "comowm26"
+        "comowm26",
+        "calm26",
+        "swooper26"
       ]
     },
     {
@@ -358,6 +372,14 @@
             "cfcarm26"
           ],
           "added": "2026-12-23"
+        },
+        {
+          "zh": "Dive2Sky 从图像点选出发，在飞近过程中持续修正目标位置，必要时换视角核验操作结果。智能体的等待时间会影响任务能否按时完成，比较主动观测策略时应把推理和执行时间一并计入。",
+          "en": "Dive2Sky updates a target selected in an image throughout the approach and can request another view to verify the outcome. Agent deliberation changes whether the mission meets its deadline. Active viewing comparisons should include both inference and execution time.",
+          "papers": [
+            "dive2sky26"
+          ],
+          "added": "2026-12-29"
         }
       ],
       "papers": [
@@ -377,7 +399,8 @@
         "xiucontact26",
         "softgp26",
         "graspprior26",
-        "cfcarm26"
+        "cfcarm26",
+        "dive2sky26"
       ]
     }
   ],
@@ -386,6 +409,75 @@
     "en": "Two complementary questions support base–arm coordination: arm skill generalization and UAV visual understanding. Distinguish articulated hardware, specialized grippers, simulation and transferable ground or navigation evidence."
   },
   "papers": [
+    {
+      "id": "dive2sky26",
+      "year": 2026,
+      "venue": "arXiv:2612.42826 · 12-26",
+      "type": "preprint",
+      "title": "Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation",
+      "zh": "Dive2Sky：智能体指定目标，机载系统独立完成并核验空中操作",
+      "authors": "Rui Jin, Haoran Zhao, Zekun Yang, Zetong Huang, Lihua Xie",
+      "url": "https://arxiv.org/abs/2612.42826",
+      "added": "2026-12-29",
+      "scope": "aerial",
+      "summaryZh": "智能体在图像上点选目标并请求技能。系统在接近时持续更新目标位置，按旋翼净空筛选机臂姿态，执行后核验结果并返回悬停。证据不足时可请求腕部相机补看。这里调用的是机载技能，论文未将其描述为 VLA 策略。",
+      "summaryEn": "An agent selects an image point and requests a skill. The vehicle updates the target during approach, checks rotor clearance, executes the skill, verifies the outcome and returns to hover. An inconclusive result can trigger another wrist-camera view. The paper describes onboard skills without identifying a VLA executor.",
+      "boundaryZh": "表 II 使用无噪声感知，在 AM-Bench 的四项仿真任务上各试 10 次。计入智能体决策时间后，沿用原时限合计成功 1/40 次，放宽到每次 15 分钟后为 39/40 次。结果依赖时间预算，尚无实飞对照。",
+      "boundaryEn": "Table II uses noise-free sensing and ten simulated trials on each of four AM-Bench tasks. Including agent deliberation, success rose from 1/40 under the original limits to 39/40 with 15 minutes per episode. These results depend on the time budget and lack a flight comparison.",
+      "topics": [
+        "identity",
+        "viewpoint",
+        "geometry"
+      ],
+      "checked": "2026-12-29",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://arxiv.org/html/2612.42826v1#S7.T2"
+    },
+    {
+      "id": "calm26",
+      "year": 2026,
+      "venue": "arXiv:2610.18425 · v1 10-13 → v2 10-29",
+      "type": "preprint",
+      "title": "CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning",
+      "zh": "CALM：多智能体强化学习下的多机协同搬运与机臂联合控制",
+      "authors": "Jiaxi Huo, Petre Ricioppo, Fausto Francesco Lizzio",
+      "url": "https://arxiv.org/abs/2610.18425v2",
+      "added": "2026-12-29",
+      "scope": "aerial",
+      "summaryZh": "三台飞行机械臂共同搬运篮筐并跟踪地面机器人。三机用多智能体近端策略优化（MAPPO）训练共享策略。每机依据本地观测同时输出三轴加速度参考、横滚和俯仰角速度参考及七个臂关节目标。",
+      "summaryEn": "Three aerial manipulators carry a basket while tracking a ground robot. Multi-agent proximal policy optimization (MAPPO) trains a shared policy. Each aircraft uses local observations to command three acceleration references, roll and pitch rate references and seven arm-joint targets.",
+      "boundaryZh": "Isaac Lab 仿真中，六类留出轨迹的篮筐位置和姿态误差汇总值为 7.68 cm 和 3.3°，匹配的机械臂基线为 10.95 cm 和 4.7°。篮筐与臂端已有连接，实验检验协同跟踪，未测量语言指定物体的抓取成功率。",
+      "boundaryEn": "Across six held-out trajectory families in Isaac Lab, aggregate basket position and orientation errors were 7.68 cm and 3.3°, compared with 10.95 cm and 4.7° for the matched arm baseline. The arms were already attached to the basket. The trials test coordinated tracking and leave instructed grasping unmeasured.",
+      "topics": [
+        "robustness"
+      ],
+      "checked": "2026-12-29",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://arxiv.org/html/2610.18425v2#S4.SS3"
+    },
+    {
+      "id": "swooper26",
+      "year": 2026,
+      "venue": "IEEE Robotics and Automation Letters 11(2), 2298–2305 · 02",
+      "type": "journal",
+      "title": "Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper",
+      "zh": "Swooper：四旋翼与机腹夹爪协同的高速空中抓取",
+      "authors": "Ziken Huang, Xinze Niu, Bowen Chai, Renbiao Jin, Danping Zou",
+      "url": "https://doi.org/10.1109/LRA.2025.3643298",
+      "added": "2026-12-29",
+      "scope": "adjacent",
+      "summaryZh": "先用近端策略优化（PPO）学习飞行，再加入抓取奖励联合微调。单一策略同时输出总推力、三轴机体角速度和夹爪开度，协调飞行接近与闭合时机。",
+      "summaryEn": "Proximal policy optimization (PPO) first trains flight and then fine-tunes the policy with grasp rewards. A single policy coordinates approach and closure by commanding collective thrust, three body rates and gripper opening.",
+      "boundaryZh": "表 I 报告五组目标位置与偏航角条件下的实飞结果，25 次中成功 21 次（84%）。系统使用 Vicon 动捕和机载惯性传感器。夹爪固定在机腹，没有独立机械臂关节，结果仅支持飞行与夹爪时序协调。",
+      "boundaryEn": "Table I reports 21 successes in 25 flight trials (84%) across five target position and yaw settings using Vicon motion capture and an onboard IMU. The gripper mounts directly below the vehicle. This tests flight and gripper timing on a platform without independent arm joints.",
+      "topics": [
+        "skills",
+        "transfer"
+      ],
+      "checked": "2026-12-29",
+      "boundaryKind": "editorial",
+      "evidenceUrl": "https://arxiv.org/html/2603.05935v1#S5.T1"
+    },
     {
       "id": "coupled26",
       "year": 2026,
@@ -1427,13 +1519,14 @@
       "zh": "Flying Hand：末端中心的飞行机械臂遥操作及策略学习",
       "url": "https://arxiv.org/abs/2504.10334",
       "authors": "He et al.",
-      "summaryZh": "末端中心接口与全身 MPC 分离任务策略和本体控制。",
-      "summaryEn": "End-effector interface and whole-body MPC separate policy and embodiment control.",
-      "boundaryZh": "全驱六旋翼配四自由度臂。同一末端接口可作为控制变量；在欠驱动机体上可执行的姿态集合需重新评估。",
-      "boundaryEn": "A fully actuated hexarotor carries a four-DoF arm. Hold the end-effector interface fixed for comparison and re-evaluate the pose set on an underactuated platform.",
+      "summaryZh": "全身模型预测控制（MPC）将末端参考分配给飞行基座和机械臂。第 VIII-E1 节还用相同示范轨迹训练两种 ACT 模仿策略。表 V 仿真插销入孔任务中，末端表示成功 23/50 次，直接预测机体位姿和关节角成功 9/50 次。",
+      "summaryEn": "Whole-body model predictive control (MPC) allocates end-effector references to the base and arm. Section VIII-E1 also trains two ACT imitation policies on the same demonstration trajectories. In simulated peg insertion (Table V), the end-effector representation succeeded in 23/50 trials and direct base-pose and joint-angle prediction in 9/50.",
+      "boundaryZh": "实验同时改变策略观测和动作表示。转阀门任务中两种表示均为 50/50，优势随任务而变。真机采用全驱六旋翼和四自由度臂，欠驱动平台的可达位姿需要另行核验。",
+      "boundaryEn": "Both the observations and actions changed. The two representations tied at 50/50 on valve rotation, so results vary by task. The physical platform pairs a fully actuated hexarotor with a four-DoF arm. Underactuated platforms need a separate reachability check.",
       "boundaryKind": "editorial",
-      "checked": "2026-12-07",
-      "scope": "aerial"
+      "checked": "2026-12-29",
+      "scope": "aerial",
+      "evidenceUrl": "https://arxiv.org/html/2504.10334v1#S8.T5"
     },
     {
       "id": "flyaware",
@@ -1535,14 +1628,14 @@
       "zh": "AM-Bench：模块化空中操作策略学习仿真基准",
       "url": "https://ambench.github.io/",
       "authors": "Wang et al.",
-      "summaryZh": "12类任务与独立可配的本体、控制、策略、扰动；用于系统级诊断。",
-      "summaryEn": "Twelve tasks with configurable embodiment, controller, policy and disturbances.",
-      "boundaryZh": "作者明确：单机刚性臂、简化气动与执行器模型，全面 sim-to-real 待扩展。",
-      "boundaryEn": "Authors explicitly limit scope to single rigid-arm platforms and reduced-order dynamics; broader sim-to-real remains.",
-      "boundaryKind": "author-reported",
-      "checked": "2026-12-07",
+      "summaryZh": "在 12 项仿真任务上分别配置本体、控制器、策略和扰动。接口实验比较末端目标与直接预测机体位姿、臂关节和夹爪指令两种方式。表 14 中，多任务微调的 π₀.₅ 推滑块时，末端目标配逆运动学和 PID 的成功率为 100%，直接机臂目标配 PID 为 43.3%，每组 30 次。",
+      "summaryEn": "Twelve simulated tasks vary platform, controller, policy and disturbances. The interface study compares end-effector goals with direct base, joint and gripper targets. In Table 14, a multitask fine-tuned π₀.₅ achieved 100% on Push Slider with end-effector goals and IK-PID and 43.3% with direct targets and PID, over 30 trials per setting.",
+      "boundaryZh": "该接口对照来自单机刚性臂仿真。两组都使用 VLA，差异反映动作表达与控制器的组合，无法据此估计引入语言或采用 VLA 的增益。真机实验另行验证部分物理效应及学习流程。",
+      "boundaryEn": "The interface comparison used a single rigid-arm aircraft in simulation. Both conditions used a VLA, so the contrast concerns action representation and control. It cannot isolate the value of language or a VLA. Hardware trials separately examined selected physical effects and the learning pipeline.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-29",
       "scope": "aerial",
-      "evidenceUrl": "https://arxiv.org/abs/2609.00641"
+      "evidenceUrl": "https://arxiv.org/html/2609.00641v1#A4.T14"
     },
     {
       "id": "activevla",
@@ -1589,20 +1682,20 @@
     {
       "id": "wholebodyvla2026",
       "year": 2026,
-      "venue": "arXiv · Sep",
+      "venue": "arXiv:2609.39670 · v1 09-30 → v2 12-28",
       "type": "preprint",
       "scope": "aerial",
       "title": "From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation",
       "zh": "从局部全身视觉语言动作策略到跨场景作业点的空中操作",
-      "url": "https://arxiv.org/abs/2609.39670",
-      "evidenceUrl": "https://arxiv.org/pdf/2609.39670",
-      "authors": "Weixiang Guo, Rui Jin et al.",
-      "summaryZh": "场景图将语言指令对应到目标实例和可操作区域。局部 π₀.₅ 策略根据机身与腕部图像、本体状态和指令，同步输出机体三维位移、偏航偏移、三个臂关节目标与夹爪指令。轨迹优化器把预测转换为可执行运动，跨作业点取瓶浇花的真机试验成功 2/5 次。",
-      "summaryEn": "A scene graph links language to object instances and feasible interaction regions. Given base and wrist images, proprioception and a local instruction, a π₀.₅ policy jointly predicts base translation and yaw offsets, three arm joint targets and a gripper command. An optimizer makes the motion executable. The physical robot completed the cross-site bottle-grasping and plant-watering mission in 2 of 5 trials.",
-      "boundaryZh": "使用预建场景图、已配准的地图和远端模型推理。五类跨作业点任务合计成功 21/50 次（42%）是仿真结果。论文将在线更新地图、失败后的闭环处理列为后续工作。",
-      "boundaryEn": "The system uses a prebuilt scene graph registered to a map and runs policy inference remotely. The 21 successes in 50 trials (42%) across five cross-site tasks were measured in simulation. Online map updates and closed-loop failure handling remain future work.",
-      "boundaryKind": "author-reported",
-      "checked": "2026-12-07",
+      "url": "https://arxiv.org/abs/2609.39670v2",
+      "evidenceUrl": "https://arxiv.org/html/2609.39670v2#S5.SS1",
+      "authors": "Rui Jin, Weixiang Guo, Haotian Jin, Xinhang Xu, Ruiyang Liu, Haoran Zhao, Yi Wang, Weiqi Gai, Kun Cao, Lihua Xie",
+      "summaryZh": "语言模型依据预建场景图和固定技能库编排导航、调用局部 VLA 和恢复动作。状态机核验交接条件后执行 ExecuteVLA。局部 π₀.₅ 读取机身与腕部图像、本体状态和指令，联合预测机体三维位移、偏航增量、三个臂关节目标和夹爪闭合得分。MPAE 按实测进度衔接动作段。",
+      "summaryEn": "An LLM plans navigation, local VLA calls and recovery using a prebuilt scene graph and a fixed skill library. A state machine checks handoff conditions before ExecuteVLA. Given body and wrist images, proprioception and a local instruction, π₀.₅ predicts base translation, yaw change, three arm-joint targets and a gripper closure score. MPAE aligns action chunks with measured progress.",
+      "boundaryZh": "v2 表 V 中，五类跨点任务的仿真成功次数为分层系统 48/50、整任务 VLA 13/50。差异还包含场景图、导航与交接机制，无法单独归因于语言模型。第 VIII-B 节实飞无对照，给定正确目标与可行交接状态的局部技能成功 9/20 次，其中抓取为 3/10 次。完整的跨点取瓶浇花成功 2/5 次。",
+      "boundaryEn": "In v2 Table V, the hierarchy completed 48/50 simulated multi-site missions across five tasks, versus 13/50 for a whole-task VLA. Scene grounding, navigation and handoffs also differed, so the LLM contribution remains unresolved. Section VIII-B reports no hardware baseline. With a correct target and feasible handoff, local skills succeeded in 9/20 trials, including 3/10 grasps. Full cross-site watering succeeded in 2/5 trials.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-29",
       "topics": [
         "skills",
         "identity",

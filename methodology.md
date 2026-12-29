@@ -8,9 +8,9 @@
 
 ## 收录与核对 · Selection and verification
 
-截至 **2026 年 12 月 23 日**，科学问题图谱共收录 82 篇，按所引版本分为期刊 31 篇、会议 31 篇和预印本 20 篇。按目录年份统计，2024 年 7 篇、2025 年 18 篇、2026 年 46 篇，另有 11 篇较早工作。图谱按科学问题选材，数量仅描述收录样本。
+截至 **2026 年 12 月 29 日**，科学问题图谱共收录 85 篇，按所引版本分为期刊 32 篇、会议 31 篇和预印本 22 篇。按目录年份统计，2024 年 7 篇、2025 年 18 篇、2026 年 49 篇，另有 11 篇较早工作。图谱按科学问题选材，数量仅描述收录样本。
 
-As of **23 December 2026**, the research questions atlas includes 82 records, comprising 31 journal articles, 31 conference papers and 20 preprints by cited version. Indexed years include 7 records from 2024, 18 from 2025, 46 from 2026 and 11 earlier studies. These counts describe a question-driven selection.
+As of **29 December 2026**, the research questions atlas includes 85 records, comprising 32 journal articles, 31 conference papers and 22 preprints by cited version. Indexed years include 7 records from 2024, 18 from 2025, 49 from 2026 and 11 earlier studies. These counts describe a question-driven selection.
 
 | 阅读方向 · Focus | 查找的技术与实验条件 · Concepts and evaluation conditions |
 |---|---|
@@ -22,13 +22,34 @@ As of **23 December 2026**, the research questions atlas includes 82 records, co
 
 Searches followed titles, keywords, project pages and citations, checking the task, embodiment, observations and evaluation endpoint in the original source. An archival publication takes precedence when available. A preprint and its later archival version share one record. The index uses the cited publication year. A conference edition may differ from its proceedings year. For example, OpenVLA appeared at CoRL 2024 and in the 2025 PMLR proceedings. Each record has its own verification date.
 
+<a id="dec29"></a>
+
+## 2026-12-29 机臂联合动作与技能调用 · Joint actions and skill invocation
+
+[本次收录的 3 篇 / Three additions](https://lianyi233.github.io/paper-reading/?new=1) · [联合机臂动作学习 / Joint action learning](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy) · [飞行与操作技能编排 / Skill sequencing](https://lianyi233.github.io/paper-reading/methods/#m-skill-call)
+
+本轮核对近期空中操作论文及既有研究的接口对照。检索词包括 aerial manipulation、aerial grasping、whole-body policy、base and arm joint targets 和 VLA skill。先看同一策略是否同时给出机体动作和关节或夹爪指令，再看训练信号及部署时由谁调用策略。多关节臂与固定夹爪分开标明。收录日、首次发表日和修订日分别记录。
+
+The review covered recent aerial manipulation papers and interface comparisons in earlier work. We checked whether a single policy commands flight and joints or a gripper together, what trains that policy and who invokes it at deployment. The records distinguish articulated arms from fixed grippers, and inclusion dates from publication and revision dates.
+
+| 新收录 / Addition | 核验位置 / Evidence | 适用范围 / Scope |
+| --- | --- | --- |
+| [Dive2Sky](papers.md#paper-dive2sky26) · 12-26 | [技能与时限 / Skills and time limits, Table II](https://arxiv.org/html/2612.42826v1#S7.T2) | 智能体点选目标，机载技能完成操作。实时仿真成功率随时限变化。 / Agent-selected targets and onboard skills. Real-time simulation results depend on the deadline. |
+| [CALM](papers.md#paper-calm26) · 10-13 → 10-29 | [每机动作 / Per-vehicle action, §IV-C](https://arxiv.org/html/2610.18425v2#S4.SS3) | 多机搬运仿真，每机策略联合控制飞行和七个臂关节。 / In simulated transport, each policy commands flight and seven arm joints together. |
+| [Swooper](papers.md#paper-swooper26) · IEEE RA-L 11(2) | [实飞 / Flight trials, Table I](https://arxiv.org/html/2603.05935v1#S5.T1) | 飞行与机腹夹爪协调，实飞使用外部动捕。 / Flight and gripper timing with external motion capture. |
+
+**既有证据更新 / Existing evidence revisited**
+
+- [Jin 等，12-28 修订 / Jin et al., December 28 revision](papers.md#paper-wholebodyvla2026) · [§V-A](https://arxiv.org/html/2609.39670v2#S5.SS1) 给出语言模型编排和状态机调用局部 VLA 的过程。作者顺序与实验沿用 v2，保留原有文献 ID。 / The LLM plans and the state machine invokes a local VLA. The record keeps its original ID and follows v2 for author order and experiments.
+- [Flying Hand 表 V / Table V](https://arxiv.org/html/2504.10334v1#S8.T5) 与 [AM-Bench 表 14 / Table 14](https://arxiv.org/html/2609.00641v1#A4.T14) 均实测直接机臂动作与末端目标接口。两篇沿用已有条目，补充仿真对照。 / Both studies tested direct base and arm commands against end-effector targets. The original records now include those simulated comparisons.
+
 <a id="dec23"></a>
 
 ## 🟠 2026-12-23 新收录的 13 篇 · 13 additions
 
 本轮优先查找 12 月新公开或修订的工作，并补入与机臂耦合、末端估计、接触和视觉对准直接相关的早期论文。补充检索词包括 aerial loco-manipulation、aerial grasping、cross-coupled dynamics、aerial continuum manipulation、aerial transportation、impedance learning 和 vision-language UAV grasping。核对 arXiv 版本记录、出版方页面、论文实验及公开摘要。日期按所引来源标示，v1 为首次提交，后续版本为修订。橙色标记采用图谱收录日。
 
-[学习方法总图](https://lianyi233.github.io/paper-reading/methods/#updates)收录其中 9 篇。另 4 篇分别提供综述、控制基线、视觉中断实验和动力学预测对照，见[科学问题图](https://lianyi233.github.io/paper-reading/?new=1)。对绳悬磁吸装置、软体臂和多关节机械臂，分别标明执行机构与实验条件。图中“方法对照”用于说明输入、输出或机制的区别，原文是否开展同条件比较以各论文卡片为准。
+当时有 9 篇进入方法图谱，另 4 篇为科学问题图谱提供综述、控制基线、视觉中断实验和动力学预测对照。下表链接到各文献卡片。对绳悬磁吸装置、软体臂和多关节机械臂，分别标明执行机构与实验条件。图中“方法对照”用于说明输入、输出或机制的区别，原文是否开展同条件比较以各论文卡片为准。
 
 This round prioritizes December releases and revisions, with earlier work on coupling, tool estimation, contact and visual alignment. The search covered the terms above, arXiv version histories, publisher records, experimental reports and available abstracts. The 9 additions to the methods map belong to these same 13 records. The other 4 provide a review, control baselines, visual interruption experiments or dynamics prediction. Dates below reflect the cited sources. Highlighting tracks inclusion in this atlas. Method comparisons describe technical differences and may span separate studies.
 
@@ -84,7 +105,7 @@ This round prioritizes December releases and revisions, with earlier work on cou
 | 地面臂与手持示范 / Ground arms and hand-held demonstrations | 写明本体、训练域、动作接口和目标平台适配量。地面成功率支持操作策略的迁移方法。飞行中的抓取与跟踪需另有空中记录。 / Record embodiment, training domain, control interface and target-platform data. Aerial tracking and grasping need trials on a flying base. |
 | 空中操作仿真 / Simulated aerial manipulation | 记录物理引擎、接触模型、主动关节、相机及是否提供真值或辅助连接。虚拟锁定的提离和接触物理下的提离分别统计。 / Record contact model, actuated joints, cameras, privileged state and any grasp attachment. Report virtual attachment separately from unconstrained physical contact. |
 | 机腹夹爪、固定工具与主动臂实飞 / Mounted grippers, fixed tools and articulated-arm flight | 记录相机或附加测距、人工监督、外部动捕，以及机体和手臂各自能动的自由度。接触竖直管道、用机腹夹爪抓物、多关节臂抓取分别保留其任务终点。 / Identify sensing, human supervision, external tracking and independent degrees of freedom. Retain the separate endpoints of pipe contact, gripper-only pickup and articulated-arm grasping. |
-| 真机与数字孪生 / Hardware and digital twins | 记录示范来源与测试平台。Weixiang Guo 等报告的 21/50 是仿真跨点任务合计，2/5 是真机取瓶浇花，两者分开呈现。 / Identify the demonstration source and test platform. Guo et al. report 21/50 across simulated cross-site missions and 2/5 on physical cross-site watering trials. [原文 / Paper](https://arxiv.org/abs/2609.39670) |
+| 真机与数字孪生 / Hardware and digital twins | 记录示范来源与测试平台。Jin 等在 v2 中报告分层系统在仿真跨点任务中成功 48/50 次，真机取瓶浇花成功 2/5 次。两类试验的任务集合和对照条件不同。 / Identify the demonstration source and test platform. Jin et al. report 48/50 across simulated multi-site missions and 2/5 on physical cross-site watering trials in v2. Task sets and controls differ. [表 V / Table V](https://arxiv.org/html/2609.39670v2#S7.T5) · [实飞 / Hardware](https://arxiv.org/html/2609.39670v2#S8.SS2) |
 
 数据中 `type` 和 `scope` 分别说明发表状态与证据类型，`boundaryKind` 区分作者说明的限制和编者依据实验条件作出的判断。图谱提出的对照试验尚待实施，文献卡片保留作者报告的条件与指标。修改 `data.json` 后可在仓库根目录重建文献索引并检查引用。 / The fields `type`, `scope` and `boundaryKind` record publication status, evidence scope and attribution of limitations. The paired experiments above are proposed tests. Paper cards describe the original observations and outcomes. Rebuild the exports and check links after changing the source data.
 

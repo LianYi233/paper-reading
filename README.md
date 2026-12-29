@@ -2,11 +2,11 @@
 
 本仓库有两张可独立浏览的中英双语图谱。
 
-> 🟠 **2026-12-23** · [全部新增 13 篇 / All 13 additions](https://lianyi233.github.io/paper-reading/?new=1) · [其中 9 篇进入方法总图 / 9 on the methods map](https://lianyi233.github.io/paper-reading/methods/#updates) · [收录范围与原文 / Sources](methodology.md#dec23)
+> 🟠 **2026-12-29** · [新收录 3 篇 / Three additions](https://lianyi233.github.io/paper-reading/methods/#updates) · [Agent 调用 VLA / Agent orchestration](https://lianyi233.github.io/paper-reading/methods/#s-agent-vla) · [核验记录 / Evidence log](methodology.md#dec29)
 >
-> 方法总图新增 6 个方法节点、11 条关联。橙底表示新方法，橙框表示已有方法补入文献，角标为新增论文数，橙色连线表示新增关联。高亮按本次收录时间标记，论文卡片另列首发、修订或出版信息。
+> CALM 和 Swooper 补入联合策略，Dive2Sky 补入技能编排与可行性筛选。Flying Hand 和 AM-Bench 补挂联合动作对照组，Jin 等的全身 VLA 按 12 月 28 日修订稿更新。后三篇沿用既有条目。
 >
-> Orange fills mark 6 new methods and orange outlines identify existing methods with new evidence. Badges count added papers per method. Orange lines mark 11 new connections. Highlights refer to inclusion in this update. See each record for publication or revision details.
+> CALM and Swooper add joint policies. Dive2Sky contributes skill sequencing and feasibility checks. Existing records now cover the direct-action baselines in Flying Hand and AM-Bench and the December 28 revision of Jin et al.
 
 | 阅读入口 / Atlas | 内容 / Scope |
 | --- | --- |
@@ -22,11 +22,11 @@
 
 机臂协同的 10 种具体方法进一步按决策输出划分为三类，分别是作业条件与阶段协调、参考轨迹驱动的全身控制、联合机臂动作学习。每个方法节点归入一类，一套系统可组合多个模块。[科学问题与三类方法 / Scientific question and three coordination mechanisms](https://lianyi233.github.io/paper-reading/methods/#f-coordination)
 
-**[联合机臂动作学习 / Learning joint base–arm actions](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy) · 2026-12-24**
+**[联合机臂动作学习 / Learning joint base–arm actions](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy) · 2026-12-29**
 
-按同一策略的训练信号分为[监督模仿学习（BC/SFT）](https://lianyi233.github.io/paper-reading/methods/#m-joint-il)和[强化学习（RL）](https://lianyi233.github.io/paper-reading/methods/#m-rl)。若在示范学习后进一步用任务回报优化该策略，归入强化学习。飞行、关节和夹爪指令的组合另列在每篇论文的动作接口中。
+本图以同一策略是否同时给出飞行与操作指令作为收录条件。12 篇中，[监督模仿学习](https://lianyi233.github.io/paper-reading/methods/#m-joint-il) 8 篇，[强化学习](https://lianyi233.github.io/paper-reading/methods/#m-rl) 4 篇。按[动作接口](https://lianyi233.github.io/paper-reading/methods/#s-joint-interfaces)重看，9 篇含独立臂关节输出，3 篇为飞行与夹爪。每篇按所考察的联合策略计一次，另列[训练信号](https://lianyi233.github.io/paper-reading/methods/#s-training-signals)及谁在执行时调用策略。
 
-Joint policies are classified by their training signal. Supervised imitation covers learning from action labels. Direct return optimization, including after imitation, places a policy under reinforcement learning. Flight, joint and gripper outputs are documented separately on each paper card.
+The 12 studies include eight using action supervision and four using direct return optimization. Nine predict arm joint commands alongside flight. Three pair flight with gripper commands alone. Each study counts once by its focal joint policy. Runtime orchestration is indexed separately.
 
 [打开交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/) · [两个子问题与实验 / Questions and experiments](questions.md) · [文献与适用范围 / Literature and scope](papers.md) · [检索方法 / Methods](methodology.md)
 
@@ -61,12 +61,12 @@ flowchart LR
 | **国内 · 机械臂泛化**。复旦、同济等团队的 LIBERO-Plus；上海交大、港大等团队的 RoboTwin 2.0。 / **China · Arm generalization.** | LIBERO-Plus 将视角、臂的初始状态等七项变化分开测试。RoboTwin 2.0 在五种双臂本体、50 项任务上生成数据并评测环境变化。这些地面操作基准能用于设计留出条件。 / LIBERO-Plus isolates seven perturbations. RoboTwin 2.0 covers 50 tasks and five bimanual embodiments. Both inform ground-based controls for an aerial evaluation. [LIBERO-Plus · CVPR 2026](https://sylvestf.github.io/LIBERO-plus/) · [RoboTwin 2.0 · ICML 2026](https://proceedings.mlr.press/v306/chen26j.html) |
 | **国内 · 空中观测与操作**。西北工业大学 MoRe-UAV；北京航空航天大学 CAPTURER。 / **China · Aerial perception and manipulation.** | MoRe-UAV 用航拍视频和指代表达考查移动视角中的目标身份。CAPTURER 在开阔环境中接近目标并调节关节抓取，给出局部感知与机臂动作连接的实飞案例。前者评测给定的视频，后者为预印本；在相似果实间依语言持续辨认目标仍需单独检验。 / MoRe-UAV evaluates referring expressions on moving-camera footage. CAPTURER demonstrates a local approach and grasp on a physical system in open terrain. Selecting among similar objects throughout an approach requires a distinct test. [MoRe-UAV · ACM MM 2026](https://doi.org/10.1145/3767308.3838660) · [CAPTURER · preprint 2026](https://arxiv.org/abs/2610.39119) |
 | **国外 · 技能从示教到空中执行**。卡内基梅隆大学与斯坦福大学 UMI-on-Air；Physical Intelligence 的 π₀.₅。 / **International · Skill transfer.** | UMI-on-Air 用控制器的跟踪代价引导策略，在带四自由度臂的六旋翼上完成五次随机位置柠檬采摘中的四次。一次选中了未熟绿果，提供了可归因于目标选择的失败案例。π₀.₅ 的未见家庭测试则提供跨环境操作的地面对照。 / UMI-on-Air succeeded in four of five real lemon trials. One selected an unripe fruit. The trial series demonstrates transfer and documents a failure of target selection. π₀.₅ tests household manipulation in unseen homes. [UMI-on-Air · ICRA 2026](https://umi-on-air.github.io/) · [π₀.₅ · CoRL 2025](https://proceedings.mlr.press/v305/black25a.html) |
-| **跨国合作 · 场景到局部全身控制**。南洋理工大学、同济大学、北航等。 / **International collaboration · From scene to local whole-body action.** | Guo 等在预建场景图中定位作业点，由局部策略预测机体、三关节臂与夹爪动作。跨点取瓶浇花真机成功 2/5 次；五类跨点任务合计 21/50 次是仿真结果。该系统可对照“目标和交接位姿给定后，是否能把动作执行出来”。 / Guo and colleagues use a scene graph for site selection and a local policy for base, arm and gripper motion. The watering mission succeeded in 2/5 hardware trials. Across five simulated missions, 21/50 trials succeeded. [Whole-body VLA · preprint 2026](https://arxiv.org/abs/2609.39670) |
+| **跨国合作 · 场景到局部全身控制** / **From scene to local whole-body control** | Jin 等由 LLM 编排，状态机核验交接后调用局部 VLA。表 V 的多房间仿真中，分层系统成功 48/50 次，整任务 VLA 为 13/50。真机跨房间浇水为 2/5，未设实机对照。 / An LLM plans and a state machine invokes a local VLA after handoff checks. In multi-room simulation the hierarchy achieved 48/50 versus 13/50 for a whole-task VLA. Physical cross-room watering reached 2/5 without a hardware comparison. [Jin et al. · v2](https://arxiv.org/abs/2609.39670v2) |
 
 **选择基准。** AM-Bench 的柠檬采摘和多种控制接口适合测试机械臂泛化与机臂协同。AIR-VLA 提供空中操作的语言条件仿真示范。HUGE-Bench 的飞行任务可用于评估远景接近，其 Landing 终点为指定高度的悬停；实例身份、抓点和接触成功需要额外的近景标注与操作试验。 / **Benchmarks.** AM-Bench supports aerial grasping and controller comparisons. AIR-VLA provides language-conditioned simulated manipulation. HUGE-Bench is useful for distant approach, with its Landing task ending in a hover. Near-range identity, grasp-site error and physical contact need additional evaluation. [AM-Bench](https://ambench.github.io/) · [AIR-VLA](https://proceedings.mlr.press/v306/sun26an.html) · [HUGE-Bench](https://doi.org/10.1007/978-3-032-37167-6_21)
 
 ## 文献范围与使用 · Coverage and use
 
-截至 **2026 年 12 月 23 日**，科学问题图谱收录 **82 篇**，其中 71 篇的目录年份在 2024–2026 年。按所引版本统计，期刊 31 篇、会议 31 篇、预印本 20 篇。方法图谱独立选取 33 篇研究，按 24 种方法建立 39 条方法关联。两图有交叉，同一研究可支持多个节点。 / **As of 23 December 2026**, the research questions atlas has **82 records**, including 71 indexed in 2024–2026. The cited versions comprise 31 journal articles, 31 conference papers and 20 preprints. The methods atlas maps 33 publications to 24 methods with 39 links. The two selections overlap. [文献索引 / Paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv) · [图谱数据 / Data](data.json)
+截至 **2026 年 12 月 29 日**，科学问题图谱收录 **85 篇**，其中 74 篇的目录年份在 2024–2026 年。按所引版本统计，期刊 32 篇、会议 31 篇、预印本 22 篇。方法图谱独立选取 36 篇研究，按 24 种方法建立 41 条方法关联。两图有交叉，同一研究可支持多个节点。 / **As of 29 December 2026**, the research questions atlas has **85 records**, including 74 indexed in 2024–2026. The cited versions comprise 32 journal articles, 31 conference papers and 22 preprints. The methods atlas maps 36 publications to 24 methods with 41 links. The two selections overlap. [文献索引 / Paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv) · [图谱数据 / Data](data.json)
 
 在仓库目录运行 `python3 -m http.server 8000` 可本地预览交互图，也可以直接阅读静态问题与文献页。 / For a local preview, run `python3 -m http.server 8000` in this directory. GitHub also renders the static questions and literature pages. [本地预览 / Local preview](http://localhost:8000/) · [交互形式参考 / Atlas design reference](https://xwangrs.github.io/robot-arm-research-atlas/)

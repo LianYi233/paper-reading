@@ -120,6 +120,11 @@ h1, h2, h3, h4, p { margin: 0; }
 #detail-content .detail-link { display: block; min-width: 0; text-align: left; line-height: 1.5; }
 #detail-content .source-link { display: inline-block; border-radius: 5px; background: #36756b; color: #fff; padding: 6px 10px; text-decoration: none; }
 #detail-content .source-link:hover { background: #285d56; }
+#detail-content .full-evidence { display:inline-block; margin: 5px 0 5px 8px; font-size:12px; }
+.interface-select { display:block; margin:5px 0; width:100%; padding:7px; background:#f4f9f7; border:1px solid #b7cfc8; border-radius:6px; }
+.training-guide { color:#315b59; background:#edf6f2; padding:8px 10px; margin-top:9px; border-radius:6px; }
+.training-guide summary { font-weight:600; cursor:pointer; }
+.training-guide[open] summary { margin-bottom:6px; }
 #detail-content button { margin-right: 4px; font-size: 12px; }
 .site-foot { justify-content: space-between; max-width: 2000px; margin: 0 auto; padding: 5px clamp(14px,2vw,32px) 16px; color: var(--muted); font-size: 11px; }
 .noscript { padding: 16px; background: #fff; }

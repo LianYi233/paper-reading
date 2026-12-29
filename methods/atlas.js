@@ -23,12 +23,18 @@ const words = {
   scientific:["核心科学问题","Core scientific question"], rationale:["问题的来源","Why coordination is difficult"],
   classify:["分类依据","Classification criterion"], inputs:["输入","Inputs"], outputs:["输出与协同机制","Outputs and coordination"],
   training:["策略与训练信号","Policy and training signal"], actions:["动作接口","Action interface"],
+  jointAdded:["已有论文补入联合分支","Existing studies newly linked to joint policies"],
+  revision:["原文修订","Revised publication"], fullEvidence:["查看正文证据 ↗","Full-text evidence ↗"],
+  extended:["延伸阅读 · 不计入本图篇数","Further reading · outside the paper count"],
+  guide:["怎样区分学习方法","Reading the training signal"],
+  arm:["机体＋臂关节","Base + arm joints"], gripper:["机体＋夹爪","Base + gripper"],
+  chooseOutput:["按策略输出筛选","Filter by policy output"], allOutput:["全部","All"],
   frontier:["待研究的问题","Research questions"], visualQuestion:["视觉理解的研究接口","Connection to visual understanding"],
   skillQuestion:["操作技能的研究接口","Connection to skill transfer"], candidate:["拟研究方向","Candidate direction"],
   evidencePapers:["支持这条关联的论文","Evidence for this connection"], linked:["连接的方法","Connected methods"],
   familyLinks:["分支间关联","Connections between families"], within:["本分支内的方法关联","Connections within this family"],
   returnNode:["返回所选节点","Back to selected node"], relation:["方法关联","Method connection"],
-  comparisons:["对照论文","Comparative evidence"], resources:["相关研究","Related research"],
+  comparisons:["专题对照","Compare approaches"], resources:["相关研究","Related research"],
   cross: ["显示方法之间的联系", "Show related methods"], detail: ["节点详情", "Node details"],
   mapTitle: ["低空作业机械臂", "Aerial manipulation"],
   graphHeading: ["深度学习与具身智能方法总图", "Deep learning and embodied AI methods"],
@@ -231,12 +237,16 @@ function getMatches() {
     p.policyZh,p.policyEn,p.interfaceZh,p.interfaceEn,
     ...paperMethods.get(p.id).flatMap(m => [m.en,m.zh,families.get(m.family).en,families.get(m.family).zh])
   ]));
+  const selectedTopics = tokens.length && page!=="updates" ? data.shared.filter(s =>
+    s.papers.some(id=>allowed.has(id)) && matches([s.id,s.zh,s.en,s.descZh,s.descEn,
+      ...(s.external||[]).flatMap(r=>[r.title,r.zh,r.en])])) : [];
   const ids = new Set([...selectedMethods,...selectedPapers].map(row => row.id));
   for (const p of selectedPapers) for (const m of paperMethods.get(p.id)) {ids.add(m.id);ids.add(m.family);}
   for (const m of selectedMethods) ids.add(m.family);
+  for (const topic of selectedTopics) for (const id of topic.methods) ids.add(id);
   const selectedFamilies = exactFamilies.filter(f => familyMethods.get(f.id).some(m => m.papers.some(id => allowed.has(id))));
   for (const f of selectedFamilies) ids.add(f.id);
-  return {families:selectedFamilies, methods:selectedMethods, papers:selectedPapers, ids};
+  return {families:selectedFamilies, methods:selectedMethods, papers:selectedPapers, topics:selectedTopics, ids};
 }
 function sidebar() {
   const results = $("search-results");
@@ -247,11 +257,11 @@ function sidebar() {
   $("clear").hidden = results.hidden;
   if (results.hidden) return;
   results.append(element("h3","",t("match")));
-  if (!filtered.families.length && !filtered.methods.length && !filtered.papers.length) {
+  if (!filtered.families.length && !filtered.methods.length && !filtered.papers.length && !filtered.topics.length) {
     results.append(element("p","muted",t("none")));
     return;
   }
-  for (const [kind,key,items] of [["family","families",filtered.families],["method","methods",filtered.methods],["paper","publications",filtered.papers]]) {
+  for (const [kind,key,items] of [["family","families",filtered.families],["technique","shared",filtered.topics],["method","methods",filtered.methods],["paper","publications",filtered.papers]]) {
     if (!items.length) continue;
     results.append(element("h4","",t(key)+" · "+items.length));
     for (const obj of items) results.append(itemLink(kind,obj,current.methodId,"sidebar-result"));
@@ -285,7 +295,7 @@ function pMeta(p) {
 }
 function allPapers(items,via) {
   return listing([...items].sort(collatePapers),p => {
-    const row=[itemLink("paper",p,via),pMeta(p)];
+    const row=[itemLink("paper",p,typeof via==="function" ? via(p) : via),pMeta(p)];
     if(p.policyZh) row.push(element("small","meta policy-info",translated(p,"policy")),
       element("small","meta",t("actions")+" · "+translated(p,"interface")));
     return row;
@@ -317,6 +327,8 @@ function overviewCard(parent) {
   }
   parent.append(numbers);
   if(addedWorks().length)parent.append(link("#updates",data.updated+"  ·  "+t("updates")+" "+addedWorks().length+"  →","update-note"));
+  addSection(parent,t("comparisons"),listing([itemLink("strategy",strategies.get("joint-policy")),
+    itemLink("technique",techniques.get("agent-vla"))],a=>[a]));
   const directory = listing(data.families, f => [itemLink("family", f)]);
   directory.id = "family-list";
   addSection(parent,t("families"),directory);
@@ -345,18 +357,56 @@ function familyCard(parent,f) {
   const intra=data.links.filter(row=>methods.get(row.a).family===f.id && methods.get(row.b).family===f.id);
   if (intra.length) addSection(parent,t("within")+" · "+intra.length,listing(intra,row=>[relationAnchor(row),element("small","meta",t(row.kind))]));
 }
+function jointPapers(parent,s) {
+  const items=s.papers.map(id=>papers.get(id));
+  const picker=element("select","interface-select");
+  picker.id="interface-filter";
+  const caption=element("label","",t("chooseOutput"));
+  caption.htmlFor=picker.id;
+  const result=element("div","interface-list");
+  result.id="joint-studies";
+  picker.setAttribute("aria-controls",result.id);
+  for (const key of ["allOutput","arm","gripper"]) {
+    const count=items.filter(p=>key==="allOutput"||p.actuation===key).length;
+    picker.add(new Option(t(key)+" · "+count,key));
+  }
+  const render=()=>{
+    const selected=items.filter(p=>picker.value==="allOutput"||p.actuation===picker.value);
+    result.replaceChildren(allPapers(selected,p=>s.methods.find(k=>methods.get(k).papers.includes(p.id))));
+  };
+  picker.addEventListener("change",render);
+  render();
+  const block=element("div");
+  block.append(caption,picker,result);
+  addSection(parent,t("sources")+" · "+items.length,block);
+}
 function strategyCard(parent,s) {
   detailHeader(parent,"strategy",label(s),otherLabel(s));
   parent.append(element("p","",translated(s,"desc")));
-  addSection(parent,t("inputs"),translated(s,"input"));
-  addSection(parent,t("outputs"),translated(s,"output"));
+  if(s.id!=="joint-policy") {
+    addSection(parent,t("inputs"),translated(s,"input"));
+    addSection(parent,t("outputs"),translated(s,"output"));
+  }
   addSection(parent,t("methods"),listing(s.methods.map(id=>methods.get(id)),m=>{
     const row=[itemLink("method",m)];
     if(s.id==="joint-policy") row.push(element("small","meta",m.papers.length+" "+t("publications")+" · "+translated(m,"output")));
     return row;
   }));
+  if(s.relatedTopics) addSection(parent,t("comparisons"),listing(s.relatedTopics,id=>[itemLink("technique",techniques.get(id))]));
+  if(s.guideZh) {
+    const note=element("details","training-guide");
+    note.append(element("summary","",t("guide")),element("p","",translated(s,"guide")));
+    parent.append(note);
+  }
+  if(s.id==="joint-policy") {
+    const note=element("details","training-guide");
+    note.append(element("summary","",t("inputs")+" · "+t("outputs")),
+      element("p","",translated(s,"input")),element("p","",translated(s,"output")));
+    parent.append(note);
+    jointPapers(parent,s);
+  }
+  else addSection(parent,t("sources"),allPapers(s.papers.map(id=>papers.get(id)),null));
   addSection(parent,t("frontier"),translated(s,"gap"));
-  addSection(parent,t("sources"),allPapers(s.papers.map(id=>papers.get(id)),null));
 }
 function relationAnchor(row, caption, base) {
   const pairName=caption || [label(methods.get(row.a)),label(methods.get(row.b))].join(" ↔ ");
@@ -410,6 +460,11 @@ function paperCard(parent,p) {
   parent.append(pMeta(p),element("p","muted",author(p)+" · "+t(p.type)));
   const source = link(p.url,t("original"),"source-link");source.target="_blank";source.rel="noopener noreferrer";
   parent.append(source);
+  if(p.evidenceUrl) {
+    const evidence=link(p.evidenceUrl,t("fullEvidence"),"full-evidence");
+    evidence.target="_blank"; evidence.rel="noopener noreferrer";
+    parent.append(evidence);
+  }
   if(p.policyZh) {
     addSection(parent,t("training"),translated(p,"policy"));
     addSection(parent,t("actions"),translated(p,"interface"));
@@ -429,6 +484,11 @@ function groupedMethodLinks(parent, ids) {
 function techniqueCard(parent, row) {
   detailHeader(parent,"sharedEntry",label(row),otherLabel(row));
   parent.append(element("p","",translated(row,"desc")));
+  if(row.external) addSection(parent,t("extended"),listing(row.external,r=>{
+    const a=link(r.url,r.title+" ↗","detail-link");
+    a.target="_blank";a.rel="noopener noreferrer";
+    return [a,element("p","muted",label(r))];
+  }));
   groupedMethodLinks(parent,row.methods);
   addSection(parent,t("sources"),allPapers(row.papers.map(id=>papers.get(id)),null));
 }
@@ -442,8 +502,17 @@ function drawInspector(resetScroll) {
     const subset=filtered.papers;
     const refs=new Set(subset.map(p=>p.id));
     const freshMethods=data.methods.filter(m=>isNew(m)&&m.papers.some(id=>refs.has(id)));
-    const links=data.links.filter(row=>isNew(row)&&row.refs.some(id=>refs.has(id)));
+    const unfiltered=!$("search").value.trim() && !$("setting").value;
+    const links=data.links.filter(row=>isNew(row)&&(unfiltered||row.refs.some(id=>refs.has(id))));
     addSection(fragment,t("publications")+" · "+subset.length,subset.length ? listing(subset,p=>[itemLink("paper",p),pMeta(p)]) : t("none"));
+    if(unfiltered) {
+      for(const [field,key] of [["jointSince","jointAdded"],["revised","revision"]]){
+        const rows=data.papers.filter(p=>p[field]===data.updated);
+        if(rows.length)addSection(fragment,t(key),listing(rows,p=>[itemLink("paper",p,"joint-il"),pMeta(p)]));
+      }
+      addSection(fragment,t("comparisons"),listing([itemLink("strategy",strategies.get("joint-policy")),
+        itemLink("technique",techniques.get("agent-vla"))],a=>[a]));
+    }
     if(freshMethods.length)addSection(fragment,t("freshMethod")+" · "+freshMethods.length,listing(freshMethods,m=>[itemLink("method",m)]));
     if(links.length)addSection(fragment,t("freshLink")+" · "+links.length,listing(links,r=>[relationAnchor(r)]));
     fragment.append(link("../?new=1",t("updateOther"),"update-note"));
@@ -498,7 +567,7 @@ function draw(resetScroll = false) {
   const family = families.get(current.familyId);
   const method = methods.get(current.methodId);
   const trail=[t("overview"),family && label(family),method && label(method)].filter(Boolean);
-  $("graph-foot").textContent = filtered ? t("matched")+" · "+t("methods")+" "+filtered.methods.length+" · "+t("publications")+" "+filtered.papers.length
+  $("graph-foot").textContent = filtered ? t("matched")+" · "+t("methods")+" "+filtered.methods.length+" · "+t("publications")+" "+filtered.papers.length+(filtered.topics.length?" · "+t("shared")+" "+filtered.topics.length:"")
     : (trail.length>1 ? trail.join(" › ") : data.families.length+" "+t("families")+" · "+data.methods.length+" "+t("methods")+" · "+data.papers.length+" "+t("publications"));
 }
 function scrollToPanel(id) {
@@ -520,7 +589,7 @@ function go(href,userSelected=true) {
     const replacement = [...document.querySelectorAll("#search-results a")].find(a => a.hash === href);
     replacement?.focus({preventScroll:true});
   }
-  if (userSelected && (page==="index" || page==="techniques" || page==="updates" || current.kind==="paper")) mobileDetails();
+  if (userSelected && (page!=="map" || current.kind!=="root")) mobileDetails();
 }
 function setFull(active) {
   expandedFallback = active;
@@ -601,7 +670,7 @@ fetch("field.json",{cache:"no-cache"}).then(response=>{
   data=value;indexes();
   graph=new MethodGraph.Graph($("graph"),(kind,id)=>go(urlFor(kind,id,current.methodId),kind!=="root"),selectRelation);
   translateShell();draw();
-  if (page==="index") mobileDetails();
+  if (page!=="map" || current.kind!=="root") mobileDetails();
 }).catch(()=>{
   $("detail-content").replaceChildren(element("p","",t("failed")),link(docsUrl,t("docs")));
   $("graph-foot").textContent=t("failed");
