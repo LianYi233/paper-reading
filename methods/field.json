@@ -449,8 +449,8 @@
       "outputEn": "One VLA predicts both flight and manipulation targets.",
       "howZh": "看策略输出端。若已含机体和臂关节或夹爪动作，低层仍可用飞控跟踪目标，也可在模型内分两阶段解码。",
       "howEn": "Inspect the action interface. A policy can decode base and arm or gripper targets in stages, with flight controllers tracking the predictions.",
-      "readZh": "AM-Bench 只计直接接口配置。π, But Make It Fly 使用夹爪。这里的端到端指从观测到联合目标，仍有低层控制。",
-      "readEn": "Only the direct AM-Bench configuration belongs here. π, But Make It Fly uses a gripper. End-to-end refers to the mapping from observations to joint targets, with separate low-level control.",
+      "readZh": "AM-Bench 的直接接口配 PID。AIR-VLA 的仿真脚本对动作做死区过滤，属于接口级混合。AIR-VLA+ 的级联解码器属于模型内部，未据此推定有独立控制模块。",
+      "readEn": "Direct AM-Bench commands use PID. AIR-VLA adds dead-zone filtering at the simulator interface. Cascaded decoding inside AIR-VLA+ does not establish an external control module.",
       "papers": [
         "airvlaplus",
         "airvla",
@@ -463,17 +463,33 @@
     {
       "id": "vla-base",
       "family": "coordination",
-      "zh": "VLA + Base 分配运动",
+      "zh": "VLA + Base 混合系统",
       "en": "VLA + Base",
-      "outputZh": "VLA 管局部操作，独立模块决定机体运动。",
-      "outputEn": "A VLA handles local manipulation. A separate module decides base motion.",
-      "howZh": "Base 指独立的底座规划或机臂分配模块。AM-Bench 的 π₀.₅ 输出末端参考后，由求解器分配飞行和关节运动。仅跟踪 VLA 已给定的机体目标不计入。",
-      "howEn": "Base means separate base planning or whole-body allocation. In AM-Bench a solver allocates π₀.₅ tool references to base and joints. Tracking a base target already predicted by a VLA is insufficient.",
-      "readZh": "AM-Bench 表 14 的另一组 π₀.₅ 直接预测联合动作。DroneVLA 仅作边界案例，独立导航配夹爪开闭预测，论文未验证两者实飞闭环。",
-      "readEn": "Another π₀.₅ configuration in AM-Bench Table 14 predicts joint commands directly. DroneVLA is a boundary case with separate navigation and gripper prediction, without an integrated flight test.",
+      "outputZh": "VLA 与传统模块或基础策略配合执行任务。",
+      "outputEn": "A VLA works with a conventional module or a base policy.",
+      "howZh": "Base 泛指与 VLA 配合的传统模块或基础策略，涵盖感知、规划、控制、规则核验、动作原语和恢复策略。以下逐篇标出具体模块。仅用于生成训练示范的专家另记。",
+      "howEn": "Base covers conventional modules or base policies used alongside a VLA, including perception, planning, control, verification rules, primitives and recovery policies. Each entry identifies the component. Teachers used only to generate demonstrations are recorded separately.",
+      "readZh": "标签可重叠。AM-Bench 的直接输出接 PID，也可输出末端参考接 IK 或 MPC。PLAMI 由 Agent 调度 VLA 和直接控制工具。DroneVLA 是分模块验证的边界案例。",
+      "readEn": "Tags overlap. AM-Bench combines direct commands with PID or tool references with IK or MPC. In PLAMI an agent invokes a VLA and direct control tools. DroneVLA is a boundary case with separate component tests.",
       "papers": [
         "ambench",
-        "dronevla26"
+        "pifly",
+        "aeromanipvla",
+        "wholebodyvla2026",
+        "airvla",
+        "dronevla26",
+        "plami",
+        "vlas-as-tools",
+        "crackmobile26",
+        "volo26",
+        "ape26",
+        "fitmac26",
+        "flare26",
+        "vifailback26",
+        "failsafe26",
+        "saver26",
+        "reflex26",
+        "vlacorrector26"
       ],
       "added": "2026-12-30"
     },
@@ -725,7 +741,16 @@
       "interfaceZh": "三向飞行速度、偏航角速度和夹爪开度（五维）",
       "interfaceEn": "Three flight velocities, yaw rate and gripper opening (5D)",
       "actuation": "gripper",
-      "training": "il"
+      "training": "il",
+      "baseZh": "级联速度与姿态飞控，配合载荷补偿。",
+      "baseEn": "Cascaded velocity and attitude control with payload compensation.",
+      "readings": [
+        {
+          "zh": "配套模块与策略",
+          "en": "Companion module or policy",
+          "url": "https://arxiv.org/html/2609.36915v1#S3.SS2"
+        }
+      ]
     },
     {
       "id": "aeroplaceflow26",
@@ -812,7 +837,16 @@
       "interfaceZh": "飞行、机械臂关节与夹爪",
       "interfaceEn": "Flight, arm joints and gripper",
       "actuation": "arm",
-      "training": "il"
+      "training": "il",
+      "baseZh": "仅接口级。公开仿真评测脚本对机体增量做死区过滤和坐标变换，对夹爪做阈值判定，未据此认定有独立飞控。",
+      "baseEn": "Interface only. The simulation evaluator filters small base commands, transforms coordinates and thresholds gripper output. This does not establish a separate flight controller.",
+      "readings": [
+        {
+          "zh": "仿真动作处理代码",
+          "en": "Simulation action processing",
+          "url": "https://github.com/SpencerSon2001/AIR-VLA/blob/1176e04bfa7278e6402b019eec6a644336c67c16/scripts/vla_evaluator.py#L653-L695"
+        }
+      ]
     },
     {
       "id": "ambench",
@@ -835,7 +869,9 @@
       "evidenceUrl": "https://arxiv.org/html/2609.00641v1#A4.T14",
       "jointSince": "2026-12-29",
       "actuation": "arm",
-      "training": "il"
+      "training": "il",
+      "baseZh": "直接目标接 PID，末端参考接 IK-PID 或全身 MPC。",
+      "baseEn": "PID tracks direct targets. IK-PID or whole-body MPC tracks tool references."
     },
     {
       "id": "dronevla26",
@@ -850,7 +886,10 @@
       "methodEn": "A lightweight policy reads an onboard RGB frame and target instruction and predicts an open or close command for a belly-mounted one-DoF gripper. Separate perception, planning and control modules handle positioning and approach.",
       "evidenceZh": "Unity 中的 10 次测试均预测对夹爪开闭。真实飞行评估了定位与导航；作者明确夹爪 VLA 未接入实机飞控闭环，此处没有实飞抓取或人机递交成功率。",
       "evidenceEn": "The binary command was correct in ten Unity checks. Physical trials assessed localization and navigation. The authors state that the gripper VLA was outside the real flight loop, so no closed-loop physical grasp or handover rate was measured.",
-      "setting": "mixed"
+      "setting": "mixed",
+      "baseZh": "A* 规划与视觉伺服。夹爪 VLA 尚未接入实飞闭环。",
+      "baseEn": "A* planning and visual servoing. The gripper VLA was tested separately from physical flight.",
+      "evidenceUrl": "https://arxiv.org/html/2601.13809v1#S3.SS2"
     },
     {
       "id": "flybycode",
@@ -890,7 +929,16 @@
       "revised": "2026-12-29",
       "evidenceUrl": "https://arxiv.org/html/2609.39670v2#S5.SS1",
       "actuation": "arm",
-      "training": "il"
+      "training": "il",
+      "baseZh": "场景导航与状态机负责交接，实测进度用于动作段衔接。",
+      "baseEn": "Scene navigation, state-machine handoff and progress-based action chunk alignment.",
+      "readings": [
+        {
+          "zh": "按进度衔接动作与同步夹爪",
+          "en": "Progress alignment and gripper synchronization",
+          "url": "https://arxiv.org/html/2609.39670v2#S4.SS3"
+        }
+      ]
     },
     {
       "id": "q3-deshmukh-2026",
@@ -1020,7 +1068,16 @@
       "interfaceZh": "机体相对运动与机腹夹爪指令",
       "interfaceEn": "Relative vehicle motion and underbody gripper command",
       "actuation": "gripper",
-      "training": "il"
+      "training": "il",
+      "baseZh": "低层飞控配合载荷约束引导的动作采样。",
+      "baseEn": "Low-level flight control and payload-guided action sampling.",
+      "readings": [
+        {
+          "zh": "配套模块与策略",
+          "en": "Companion module or policy",
+          "url": "https://arxiv.org/html/2603.25038v1#S3.SS4"
+        }
+      ]
     },
     {
       "id": "flyinghand",
@@ -1430,7 +1487,9 @@
           "zh": "真机控制与人工批准",
           "en": "Hardware control and operator approval"
         }
-      ]
+      ],
+      "baseZh": "冻结 VLA 与感知、运动规划和直接控制工具配合。",
+      "baseEn": "Frozen VLA with perception, motion planning and direct control tools."
     },
     {
       "id": "vlas-as-tools",
@@ -1450,7 +1509,16 @@
       "evidenceZh": "仿真与 Franka 真机均有对照。三项真机任务在匹配数据量与训练预算下，平均成功率从 16.7% 提高到 58.3%。该指标衡量任务完成。",
       "evidenceEn": "Simulation and Franka tests include matched baselines. Under matched data and training budgets, mean success on three physical tasks rose from 16.7% to 58.3%. This measures task completion.",
       "trainZh": "监督适配组合行为克隆与进度回归，另测按单次工具调用成功与否奖励的 GRPO。",
-      "trainEn": "Supervised adaptation combines behavior cloning with progress regression. A separate GRPO variant rewards successful invocations."
+      "trainEn": "Supervised adaptation combines behavior cloning with progress regression. A separate GRPO variant rewards successful invocations.",
+      "baseZh": "进度阈值、连续样本和停滞检测决定继续、切换或重规划。",
+      "baseEn": "Progress thresholds, consecutive samples and stagnation checks govern continuation, switching or replanning.",
+      "readings": [
+        {
+          "zh": "配套模块与策略",
+          "en": "Companion module or policy",
+          "url": "https://arxiv.org/html/2605.13119v2#A1"
+        }
+      ]
     },
     {
       "id": "reflect23",
@@ -1530,7 +1598,9 @@
       "transfer": true,
       "trainZh": "基座 VLA 每项任务以 1,000 条成功轨迹微调。辅助 VLM 用经仿真验证的失败与纠正动作对做指令微调。",
       "trainEn": "Base VLAs are fine-tuned with 1,000 successful trajectories per task. The assistant uses instruction tuning on verified failure and correction pairs.",
-      "added": "2026-12-30"
+      "added": "2026-12-30",
+      "baseZh": "基础 VLA 正常执行，每十步进行检查，必要时切换至纠正动作。",
+      "baseEn": "The base VLA executes by default. Every ten steps a check may trigger corrective actions."
     },
     {
       "id": "vifailback26",
@@ -1550,7 +1620,9 @@
       "transfer": true,
       "trainZh": "诊断器用问答数据做 LoRA 微调。π₀.₅ 每项任务有 20 条专家示范，符号跟随组另加标记运动数据。",
       "trainEn": "The diagnostic model uses LoRA on question-answer data. π₀.₅ uses 20 demonstrations per task. The symbol-following variant adds labeled motions.",
-      "added": "2026-12-30"
+      "added": "2026-12-30",
+      "baseZh": "点位控制组使用点位控制器干预 π₀.₅，论文另测策略纠正。",
+      "baseEn": "The point-control variant intervenes on π₀.₅ using a point controller. Policy correction is also evaluated."
     },
     {
       "id": "ape26",
@@ -1570,7 +1642,9 @@
       "transfer": true,
       "trainZh": "表 2 的智能体核验与恢复无需新增训练，主策略冻结。另有离线 AWR 微调实验。",
       "trainEn": "The Table 2 monitoring and recovery system adds no training to a frozen policy. Offline AWR fine-tuning is a separate experiment.",
-      "added": "2026-12-30"
+      "added": "2026-12-30",
+      "baseZh": "预设修复技能处理报警后子任务，然后交还 GR00T。",
+      "baseEn": "Scripted recovery skills repair a subtask before handing back to GR00T."
     },
     {
       "id": "fitmac26",
@@ -1590,7 +1664,9 @@
       "transfer": true,
       "trainZh": "冻结已有 VLA，在推理时增加核验与定向干预。",
       "trainEn": "Existing VLA weights stay frozen. Verification and intervention run at inference time.",
-      "added": "2026-12-30"
+      "added": "2026-12-30",
+      "baseZh": "任务状态检查与受限抓放控制器辅助 VLA。",
+      "baseEn": "Task checks and a bounded pick-and-place controller support the VLA."
     },
     {
       "id": "flare26",
@@ -1610,7 +1686,9 @@
       "transfer": true,
       "trainZh": "用增强示范在共享 VLA 上分别训练任务和复位 LoRA 适配器。监督模仿指执行策略。",
       "trainEn": "Augmented demonstrations train separate task and reset LoRA adapters on a shared VLA. Imitation applies to the execution policies.",
-      "added": "2026-12-30"
+      "added": "2026-12-30",
+      "baseZh": "任务策略与复位策略按监控结果切换。",
+      "baseEn": "A monitor switches between a task policy and a reset policy."
     },
     {
       "id": "crackmobile26",
@@ -1630,7 +1708,9 @@
       "transfer": true,
       "trainZh": "RoboCasa365 原子任务及复合任务片段示范监督训练子任务 VLA。比较各智能体配置时保持策略固定。",
       "trainEn": "RoboCasa365 atomic and segmented composite demonstrations supervise the subtask VLA. Agent configurations keep this policy fixed.",
-      "added": "2026-12-30"
+      "added": "2026-12-30",
+      "baseZh": "底盘重定位和末端微调工具辅助固定的子任务 VLA。",
+      "baseEn": "Base repositioning and end-effector adjustments support the fixed subtask VLA."
     },
     {
       "id": "contextrecovery26",
@@ -1670,7 +1750,9 @@
       "transfer": true,
       "trainZh": "从成功轨迹合成不一致样本训练诊断器，原 VLA 不重训。",
       "trainEn": "Synthetic inconsistencies from successful trials train the detector. The original VLA is not retrained.",
-      "added": "2026-12-30"
+      "added": "2026-12-30",
+      "baseZh": "约束规划器按诊断结果局部修复，再交回 VLA。",
+      "baseEn": "A constrained planner repairs the affected motion and hands back to the VLA."
     },
     {
       "id": "bayesianrua26",
@@ -1730,7 +1812,9 @@
       "transfer": true,
       "trainZh": "在源任务自然失败上监督训练风险监控器。新任务只用离线示范校准阈值，执行策略保持冻结。",
       "trainEn": "Natural failures on source tasks supervise the risk monitor. Offline target demonstrations calibrate the threshold. The execution policy stays frozen.",
-      "added": "2026-12-30"
+      "added": "2026-12-30",
+      "baseZh": "风险阈值触发 RGB-D 位姿校正与示范轨迹回放。",
+      "baseEn": "A risk threshold triggers RGB-D pose correction and demonstration replay."
     },
     {
       "id": "rescue26",
@@ -1777,7 +1861,9 @@
           "zh": "作者代码",
           "en": "Author code"
         }
-      ]
+      ],
+      "baseZh": "完整系统按需切换 VLA 与抓取、放置原语。移除 VLA 的消融另列。",
+      "baseEn": "The full agent switches between a VLA and grasp or place primitives. The no-VLA ablation is indexed separately."
     },
     {
       "id": "vlacorrector26",
@@ -1797,7 +1883,9 @@
       "evidenceZh": "图 5 的三项真机任务各 40 次，执行中人为改变目标位置。冻结基线与所提方法的平均执行成功率分别为 82.5% 和 88.3%。",
       "evidenceEn": "Figure 5 covers three physical tasks with 40 trials each and a target moved during execution. Mean execution success was 82.5% for the frozen baseline and 88.3% with correction.",
       "trainZh": "监督训练的是风险与阶段验证器，执行策略冻结。恢复提示可以按阶段选择，无须开放式推理。",
-      "trainEn": "Risk and stage labels train a verifier. The action policy stays frozen. A stage selects a prompt without open-ended reasoning."
+      "trainEn": "Risk and stage labels train a verifier. The action policy stays frozen. A stage selects a prompt without open-ended reasoning.",
+      "baseZh": "阈值、时序确认和阶段提示共同引导冻结的 π₀.₅。",
+      "baseEn": "Thresholds, temporal confirmation and stage-specific prompts guide frozen π₀.₅."
     }
   ],
   "links": [
@@ -2302,12 +2390,12 @@
     {
       "a": "vla-direct",
       "b": "vla-base",
-      "kind": "comparison",
+      "kind": "combined",
       "refs": [
         "ambench"
       ],
-      "zh": "AM-Bench 表 14 在同一任务中对照直接机臂输出与末端参考再分配。",
-      "en": "AM-Bench Table 14 compares direct commands and allocation from a tool reference on the same task.",
+      "zh": "AM-Bench 表 14 的直接输出配 PID，同时属于两类。末端参考配 IK-PID 或全身 MPC 也属于 VLA + Base。",
+      "en": "In AM-Bench Table 14 direct commands with PID fit both tags. Tool references with IK-PID or whole-body MPC also qualify as VLA + Base.",
       "added": "2026-12-30"
     },
     {
@@ -2395,6 +2483,19 @@
       "zh": "比较由视觉几何给定的抓取部位与语言分解查询后筛选的抓姿。",
       "en": "Compare vision-based geometry with grasp selection after language query decomposition.",
       "added": "2026-12-30"
+    },
+    {
+      "a": "vla-base",
+      "b": "agent-stack",
+      "kind": "combined",
+      "refs": [
+        "wholebodyvla2026",
+        "plami",
+        "volo26"
+      ],
+      "added": "2026-12-30",
+      "zh": "上层可调度 VLA，也可安排导航、规划或预设抓放技能。同一系统可以同时属于这两个分支。",
+      "en": "An agent can dispatch a VLA alongside navigation, planning or grasp and place primitives. The same system can carry both tags."
     }
   ],
   "shared": [
@@ -2411,7 +2512,8 @@
         "policy-monitor",
         "vlm-skills",
         "visual-policy",
-        "task-program"
+        "task-program",
+        "vla-base"
       ],
       "papers": [
         "dive2sky26",
@@ -2553,7 +2655,8 @@
         "scene-graph",
         "vla-view",
         "task-program",
-        "failure-recovery"
+        "failure-recovery",
+        "vla-base"
       ]
     },
     {
@@ -3003,8 +3106,8 @@
       "family": "coordination",
       "zh": "联合机臂学习",
       "en": "Joint base–arm learning",
-      "descZh": "按系统架构浏览，区分 VLA 如何输出、如何被调用和谁在失败时接管。另列语言规划与非语言对照。同一研究可有多种配置。",
-      "descEn": "Browse by architecture. Compare direct prediction, separate base allocation and agent invocation, then monitoring, language planning and non-language controls. A study may report multiple configurations.",
+      "descZh": "按系统架构浏览。直接输出看动作接口，Base 看与 VLA 配合的传统模块或基础策略，Agent 看谁发起调用。标签可重叠，另列监控接管和两类无 VLA 对照。",
+      "descEn": "Direct prediction describes the action interface. Base identifies a conventional module or base policy paired with a VLA. Agent identifies the caller. Tags overlap. The map also covers takeover and two comparison groups without VLAs.",
       "inputZh": "视觉与本体观测、任务目标，以及模型支持的语言条件。",
       "inputEn": "Visual and proprioceptive observations, task goals, and language conditioning where supported.",
       "outputZh": "区分谁调用策略、谁决定机体运动、谁在失败时接管。只有同一策略同时输出飞行与操作指令的空中配置计入直接联合输出。",
@@ -3025,17 +3128,17 @@
         "pifly",
         "aeromanipvla",
         "ambench",
-        "dronevla26",
         "wholebodyvla2026",
+        "dronevla26",
         "plami",
         "vlas-as-tools",
         "crackmobile26",
         "volo26",
         "ape26",
         "fitmac26",
-        "failsafe26",
-        "vifailback26",
         "flare26",
+        "vifailback26",
+        "failsafe26",
         "saver26",
         "reflex26",
         "vlacorrector26",
@@ -3168,6 +3271,10 @@
       "geometry": {
         "zh": "几何抓取目标",
         "en": "Geometric grasp target"
+      },
+      "jaw": {
+        "zh": "仅夹爪开闭",
+        "en": "Gripper only"
       }
     },
     "architecture": {
@@ -3175,37 +3282,37 @@
         "zh": "End-to-end VLA 直接输出",
         "en": "End-to-end VLA"
       },
-      "hierarchy": {
-        "zh": "分层调用局部 VLA",
-        "en": "Hierarchical VLA"
+      "base": {
+        "zh": "VLA + Base 混合系统",
+        "en": "VLA + Base"
       },
       "agent": {
         "zh": "Agent + VLA 调用",
         "en": "Agent + VLA"
       },
+      "monitor": {
+        "zh": "VLA + 监控与接管",
+        "en": "VLA + monitoring"
+      },
       "skills": {
         "zh": "VLM／Agent + 规划与技能",
         "en": "VLM or agent + skills"
-      },
-      "control": {
-        "zh": "VLA + 模型约束",
-        "en": "VLA + model constraints"
       },
       "policy": {
         "zh": "非语言策略与控制",
         "en": "Non-language policy or control"
       },
+      "hierarchy": {
+        "zh": "分层调用局部 VLA",
+        "en": "Hierarchical VLA"
+      },
+      "control": {
+        "zh": "VLA + 模型约束",
+        "en": "VLA + model constraints"
+      },
       "mpc": {
         "zh": "全身控制分配",
         "en": "Whole-body allocation"
-      },
-      "base": {
-        "zh": "VLA + Base 独立分配",
-        "en": "VLA + Base"
-      },
-      "monitor": {
-        "zh": "VLA + 监控与接管",
-        "en": "VLA + monitoring"
       }
     },
     "rows": [
@@ -3228,7 +3335,8 @@
         "action": "arm",
         "architecture": [
           "agent",
-          "hierarchy"
+          "hierarchy",
+          "base"
         ],
         "zh": "高层规划，状态机检查交接后调用局部 VLA。每步同时输出飞行、臂关节与夹爪目标。",
         "en": "A state machine checks the handoff before invoking a local VLA. Each step commands flight, arm joints and gripper together.",
@@ -3240,7 +3348,8 @@
         "training": "il",
         "action": "call",
         "architecture": [
-          "agent"
+          "agent",
+          "base"
         ],
         "zh": "地面真机。π₀.₅ 用遥操作示范微调，运行时冻结。这里记录智能体的调用接口，底层策略输出六个关节与夹爪目标。",
         "en": "On a physical UR5, π₀.₅ is fine-tuned on demonstrations and frozen at runtime. This row shows the agent call. The policy commands six joints and a gripper.",
@@ -3252,7 +3361,8 @@
         "training": "il",
         "action": "call",
         "architecture": [
-          "agent"
+          "agent",
+          "base"
         ],
         "zh": "地面操作。智能体选择工具并传入子指令。监督适配用动作克隆与进度回归。",
         "en": "Ground manipulation. The agent selects a tool and issues a subinstruction. Supervised adaptation uses action cloning and progress regression.",
@@ -3264,7 +3374,8 @@
         "training": "rl",
         "action": "call",
         "architecture": [
-          "agent"
+          "agent",
+          "base"
         ],
         "zh": "同一研究单独评测了 GRPO 适配，奖励来自单次调用的成败。",
         "en": "The same study separately evaluates GRPO adaptation with a binary success reward per invocation.",
@@ -3288,7 +3399,8 @@
         "training": "il",
         "action": "arm",
         "architecture": [
-          "direct"
+          "direct",
+          "base"
         ],
         "zh": "选取用遥操作示范训练的联合 VLA 基线。",
         "en": "This row covers the joint VLA baseline learned from teleoperation.",
@@ -3301,7 +3413,8 @@
         "action": "gripper",
         "architecture": [
           "direct",
-          "control"
+          "control",
+          "base"
         ],
         "zh": "机腹装有夹爪，载荷约束引导动作采样。",
         "en": "Payload constraints guide action sampling for flight with a belly-mounted gripper.",
@@ -3313,7 +3426,8 @@
         "training": "il",
         "action": "gripper",
         "architecture": [
-          "direct"
+          "direct",
+          "base"
         ],
         "zh": "选取五维 VLA。PPO 用于训练生成示范的技能。",
         "en": "The five-dimensional VLA learns from demonstrations generated by separate PPO skills.",
@@ -3337,7 +3451,8 @@
         "training": "il",
         "action": "arm",
         "architecture": [
-          "direct"
+          "direct",
+          "base"
         ],
         "zh": "表 14 直接预测机体与关节目标的配置，PID 跟踪指令。",
         "en": "Table 14. PID tracks predicted base and joint targets.",
@@ -3461,7 +3576,8 @@
         "training": "runtime",
         "action": "call",
         "architecture": [
-          "agent"
+          "agent",
+          "base"
         ],
         "zh": "动作执行时继续核验，选错物体或放错位置可中断并修复。真机另有无 VLA 的智能体对照。",
         "en": "The agent monitors ongoing actions and can interrupt and repair wrong-object picks or misplaced drops. A physical ablation removes the VLA."
@@ -3473,7 +3589,8 @@
         "training": "diagnosis",
         "action": "alert",
         "architecture": [
-          "monitor"
+          "monitor",
+          "base"
         ],
         "zh": "监控器识别异常阶段后附加固定提示。可用来检验只改提示能解决哪些故障。",
         "en": "The monitor appends a predefined prompt for the affected stage. It provides a control for prompt-only intervention."
@@ -3497,7 +3614,8 @@
         "training": "il",
         "action": "call",
         "architecture": [
-          "agent"
+          "agent",
+          "base"
         ],
         "zh": "依据失败分析设计底盘与末端干预。在线规划器可以回看历史图像并重新选择位置。",
         "en": "Prior failure analysis motivates base and tool interventions. The online planner can retrieve past views and reposition."
@@ -3509,7 +3627,8 @@
         "training": "frozen",
         "action": "decision",
         "architecture": [
-          "monitor"
+          "monitor",
+          "base"
         ],
         "zh": "多视角核验失败时刻、类型和恢复起点。之前是否抓住过目标影响重新接近还是重新抓取的选择。",
         "en": "VLM checks establish failure timing, type and re-entry point. Prior engagement determines whether to re-approach or regrasp."
@@ -3521,7 +3640,8 @@
         "training": "frozen",
         "action": "decision",
         "architecture": [
-          "monitor"
+          "monitor",
+          "base"
         ],
         "zh": "区分选错物体和动作失误。前者重新绑定目标，后者保留目标并局部纠偏。",
         "en": "Separate target-binding errors from local failures. Rebind the object for the former and preserve the target for the latter."
@@ -3533,7 +3653,8 @@
         "training": "il",
         "action": "ground",
         "architecture": [
-          "monitor"
+          "monitor",
+          "base"
         ],
         "zh": "区分原地重试与环境复位。当场景已偏离主策略能力范围时调用单独学习的复位技能。",
         "en": "Separate a retry from a reset. Invoke a learned reset skill when the scene leaves the task policy’s operating range."
@@ -3545,7 +3666,8 @@
         "training": "il",
         "action": "ground",
         "architecture": [
-          "monitor"
+          "monitor",
+          "base"
         ],
         "zh": "诊断和执行可以分开。两组都从 VLA 开始，纠正阶段分别采用符号跟随策略与点位控制器。",
         "en": "Both variants start with a VLA. Correction uses either a symbol-following policy or a point controller."
@@ -3557,7 +3679,8 @@
         "training": "il",
         "action": "ground",
         "architecture": [
-          "monitor"
+          "monitor",
+          "base"
         ],
         "zh": "控制通常由 VLA 承担，辅助模型周期性介入。论文未把它定义为长任务技能调度器。",
         "en": "The VLA controls normal execution. A periodic supervisor intervenes locally without scheduling long-horizon skills."
@@ -3569,7 +3692,8 @@
         "training": "diagnosis",
         "action": "alert",
         "architecture": [
-          "monitor"
+          "monitor",
+          "base"
         ],
         "zh": "识别轨迹、旋转或夹爪偏差。保留已完成步骤，优先修复受影响的物理因素。",
         "en": "Detect trajectory, orientation and gripper deviations. Repair affected factors while preserving completed steps."
@@ -3581,7 +3705,8 @@
         "training": "diagnosis",
         "action": "alert",
         "architecture": [
-          "monitor"
+          "monitor",
+          "base"
         ],
         "zh": "风险阈值触发轨迹适配。这个对照能检验显式失败归因是否比直接接管更有用。",
         "en": "A risk threshold triggers trajectory adaptation. This baseline tests whether explicit attribution adds value over direct takeover."
@@ -3633,6 +3758,18 @@
         ],
         "zh": "真机表 3 的消融配置，移除 VLA，保留智能体与动作原语。",
         "en": "Table 3 hardware ablation with an agent and action primitives, excluding the VLA."
+      },
+      {
+        "id": "dronevla26",
+        "paper": "dronevla26",
+        "name": "DroneVLA · Unity",
+        "training": "unknown",
+        "action": "jaw",
+        "architecture": [
+          "base"
+        ],
+        "zh": "图像与指令用于预测夹爪开闭。独立规划与飞控模块分开验证，未报告实飞联合执行。",
+        "en": "Images and instructions predict gripper state. Separate flight planning and control tests do not establish integrated execution in flight."
       }
     ]
   },

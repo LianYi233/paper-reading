@@ -33,15 +33,15 @@ The methods atlas contains 61 papers, including 25 added today. A 22-study guide
 | 系统架构 / Architecture | 分类依据 / Criterion |
 | --- | --- |
 | [End-to-end VLA](https://lianyi233.github.io/paper-reading/methods/#m-vla-direct) | 策略同时给出飞行与操作目标。 / Joint flight and manipulation targets. |
-| [VLA + Base](https://lianyi233.github.io/paper-reading/methods/#m-vla-base) | 局部操作与机体规划或运动分配分开。 / Separate local policy and base planner or whole-body allocator. |
+| [VLA + Base](https://lianyi233.github.io/paper-reading/methods/#m-vla-base) | VLA 与传统模块或基础策略配合，含飞控、规划、规则、动作原语与复位策略。 / A VLA works with conventional modules or base policies such as controllers, planners, rules, primitives and reset policies. |
 | [Agent + VLA](https://lianyi233.github.io/paper-reading/methods/#m-agent-stack) | 上层调度局部 VLA。 / A planner dispatches a VLA. |
 | [VLA + 监控与接管 / Monitoring](https://lianyi233.github.io/paper-reading/methods/#m-policy-monitor) | VLA 正常执行，异常时干预。 / A monitor intervenes during VLA execution. |
 | [VLM／Agent + 规划与技能 / Planning and skills](https://lianyi233.github.io/paper-reading/methods/#m-vlm-skills) | 语言模块选技能或约束，显式模块执行。 / Language specifies skills or constraints for explicit execution. |
 | [非语言策略与控制 / Non-language control](https://lianyi233.github.io/paper-reading/methods/#m-visual-policy) | 视觉或本体反馈驱动动作。 / Vision or proprioception drives motion. |
 
-六类共 40 篇去重研究，空中与地面对照各 20 篇。论文可跨多个配置。[直接联合输出的空中子集](https://lianyi233.github.io/paper-reading/methods/#compare?scope=joint) 单独计数，12 篇中 [IL](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy?training=il) 8 篇，[RL](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy?training=rl) 4 篇。9 篇有独立臂关节输出，3 篇只有飞行与夹爪。
+六类共 40 篇去重研究，空中与地面对照各 20 篇。标签可重叠。例如 PLAMI 既属于 Agent + VLA，也属于 VLA + Base。[直接联合输出的空中子集](https://lianyi233.github.io/paper-reading/methods/#compare?scope=joint) 单独计数，12 篇中 [IL](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy?training=il) 8 篇，[RL](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy?training=rl) 4 篇。9 篇有独立臂关节输出，3 篇只有飞行与夹爪。
 
-The six branches cover 20 aerial studies and 20 ground comparisons. A paper may report multiple configurations. Of 12 aerial studies with direct joint outputs, eight use action supervision and four optimize task returns. Nine output arm joints and three command only flight and a gripper.
+The six branches cover 20 aerial studies and 20 ground comparisons. Tags overlap. PLAMI is both Agent + VLA and VLA + Base. Of 12 aerial studies with direct joint outputs, eight use action supervision and four optimize task returns. Nine output arm joints and three command only flight and a gripper.
 
 [打开交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/) · [两个子问题与实验 / Questions and experiments](questions.md) · [文献与适用范围 / Literature and scope](papers.md) · [检索方法 / Methods](methodology.md)
 

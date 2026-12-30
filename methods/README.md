@@ -14,25 +14,25 @@ Each method belongs to one family according to the decision it makes. Flight and
 
 The default view uses a freely arranged branching network, compact type and curved connections. Drag nodes to reposition them and drag lines to bend them. The layout is saved in this browser. Fit frames the drawing, Reset layout restores the default, and Export layout as SVG saves your arrangement.
 
-**2026-12-30** · 3 个方法领域 / families · 31 种方法 / methods · 61 条文献 / publications · 53 条方法关联 / method connections
+**2026-12-30** · 3 个方法领域 / families · 31 种方法 / methods · 61 条文献 / publications · 54 条方法关联 / method connections
 
 其中 38 篇研究空中作业，涵盖仿真、分系统和整机实验。另有 23 篇标为“地面对照”，供比较语言理解、纠错和执行方式，不计入飞行验证。
 
 The 38 aerial studies include simulations, subsystem tests and integrated experiments. The 23 studies marked “Ground comparison” illustrate language use, recovery and execution. They do not count as flight validation.
 
-文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。一篇研究可以在多个环节提供证据，38 篇归入多种方法，共形成 125 条方法与论文的对应关系。
+文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。一篇研究可以在多个环节提供证据，41 篇归入多种方法，共形成 141 条方法与论文的对应关系。
 
-Sources are original publications and author project pages. Years follow the cited records. Each paper card identifies publication type and experimental setting. 38 studies contribute to more than one method, giving 125 method–paper assignments.
+Sources are original publications and author project pages. Years follow the cited records. Each paper card identifies publication type and experimental setting. 41 studies contribute to more than one method, giving 141 method–paper assignments.
 
-图谱有 34 条同分支方法连线和 19 条跨分支方法连线。“组合使用”表示论文把两种做法用在同一系统或流程中。“方法对照”指出两种做法在输入、输出或求解方式上的区别。每条线都附有说明和论文卡片，可据此核对原文是否做过直接实验比较。
+图谱有 35 条同分支方法连线和 19 条跨分支方法连线。“组合使用”表示论文把两种做法用在同一系统或流程中。“方法对照”指出两种做法在输入、输出或求解方式上的区别。每条线都附有说明和论文卡片，可据此核对原文是否做过直接实验比较。
 
-The graph contains 34 within-family and 19 cross-family method links. “Used together” connects approaches combined in a reported system or workflow. “Method comparison” identifies a difference in inputs, outputs or procedure. Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.
+The graph contains 35 within-family and 19 cross-family method links. “Used together” connects approaches combined in a reported system or workflow. “Method comparison” identifies a difference in inputs, outputs or procedure. Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.
 
 <a id="updates"></a>
 
 ## 🟠 2026-12-30 · 本次新增 / New additions
 
-[在总图中查看 / Show on map](https://lianyi233.github.io/paper-reading/methods/#updates) · 25 篇论文 / papers · 9 个方法 / methods · 12 条关联 / links
+[在总图中查看 / Show on map](https://lianyi233.github.io/paper-reading/methods/#updates) · 25 篇论文 / papers · 9 个方法 / methods · 13 条关联 / links
 
 橙底为新增方法，橙框为补入文献的已有方法。角标统计每个方法本次新增的论文。橙色连线为新增关联。日期对应收录时间，出版或修订信息见各论文卡片。
 
@@ -44,25 +44,25 @@ Orange fills mark new methods, outlines flag additional evidence, badges count a
 - 地面对照 / Ground comparison · [ATAP：主动补看被遮挡的功能部位 / Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#p-atap26) — [视角选择与主动补看 / Choosing the next view](#m-next-view) · [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · [任务部位与路径约束 / Part and path constraints](#m-task-constraints) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills)
 - 地面对照 / Ground comparison · [CLARiM：依据空间关系核验和修正选物 / CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](#p-clarim26) — [视角选择与主动补看 / Choosing the next view](#m-next-view) · [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills)
 - 地面对照 / Ground comparison · [AP-VLM：通过视角选择获取问答证据 / Scene Exploration by Vision-Language Models](#p-apvlm) — [视角选择与主动补看 / Choosing the next view](#m-next-view) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills)
-- 地面对照 / Ground comparison · [PLAMI：长程操作中的高效机器人智能体 / PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](#p-plami) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack)
-- 地面对照 / Ground comparison · [VLAs-as-Tools：将视觉语言动作模型作为长程操作工具 / Towards Long-horizon Embodied Agents with Tool-Aligned Vision-Language-Action Models](#p-vlas-as-tools) — [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack)
+- 地面对照 / Ground comparison · [PLAMI：长程操作中的高效机器人智能体 / PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](#p-plami) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack)
+- 地面对照 / Ground comparison · [VLAs-as-Tools：将视觉语言动作模型作为长程操作工具 / Towards Long-horizon Embodied Agents with Tool-Aligned Vision-Language-Action Models](#p-vlas-as-tools) — [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack)
 - 地面对照 / Ground comparison · [REFLECT：从多传感器执行历史解释失败并修订计划 / REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction](#p-reflect23) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
 - 地面对照 / Ground comparison · [DoReMi：持续监测计划约束并在执行偏离时重规划 / DoReMi: Grounding Language Model by Detecting and Recovering from Plan-Execution Misalignment](#p-doremi24) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills)
 - 地面对照 / Ground comparison · [AHA：利用合成失败轨迹训练视觉语言诊断模型 / AHA: A Vision-Language-Model for Detecting and Reasoning Over Failures in Robotic Manipulation](#p-aha25) — [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
-- 地面对照 / Ground comparison · [FailSafe：视觉语言模型定期接管并修正 VLA 动作 / FailSafe: Reasoning and Recovery from Failures in Vision-Language-Action Models](#p-failsafe26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
-- 地面对照 / Ground comparison · [ViFailback：用图像标记和文本引导操作纠错 / Diagnose, Correct, and Learn from Manipulation Failures via Visual Symbols](#p-vifailback26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
-- 地面对照 / Ground comparison · [APE：多视角核验失败时刻、类型和恢复起点 / Agentic Progress Estimation for Robotic Tasks](#p-ape26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
-- 地面对照 / Ground comparison · [FIT-MAC：区分选错物体和动作失误 / FIT-MAC: A Closed-Loop Multi-Agent Framework for Robust Vision-Language-Action Models](#p-fitmac26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
-- 地面对照 / Ground comparison · [FLARE：区分原地重试与环境复位 / FLARE: A Failure-Aware Framework for Autonomous Correction and Recovery in Visual-Language Robotic Manipulation](#p-flare26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
-- 地面对照 / Ground comparison · [Cracking Mobile Manipulation：依据失败分析设计底盘与末端干预 / Cracking Mobile Manipulation: From Failure Diagnosis to Agentic Robot System](#p-crackmobile26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack)
+- 地面对照 / Ground comparison · [FailSafe：视觉语言模型定期接管并修正 VLA 动作 / FailSafe: Reasoning and Recovery from Failures in Vision-Language-Action Models](#p-failsafe26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
+- 地面对照 / Ground comparison · [ViFailback：用图像标记和文本引导操作纠错 / Diagnose, Correct, and Learn from Manipulation Failures via Visual Symbols](#p-vifailback26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
+- 地面对照 / Ground comparison · [APE：多视角核验失败时刻、类型和恢复起点 / Agentic Progress Estimation for Robotic Tasks](#p-ape26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
+- 地面对照 / Ground comparison · [FIT-MAC：区分选错物体和动作失误 / FIT-MAC: A Closed-Loop Multi-Agent Framework for Robust Vision-Language-Action Models](#p-fitmac26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
+- 地面对照 / Ground comparison · [FLARE：区分原地重试与环境复位 / FLARE: A Failure-Aware Framework for Autonomous Correction and Recovery in Visual-Language Robotic Manipulation](#p-flare26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
+- 地面对照 / Ground comparison · [Cracking Mobile Manipulation：依据失败分析设计底盘与末端干预 / Cracking Mobile Manipulation: From Failure Diagnosis to Agentic Robot System](#p-crackmobile26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack)
 - 地面对照 / Ground comparison · [Context-Aware Failure Recovery：将计划违规与物理执行失败交给同一决策模型 / Context-Aware Failure Recovery for Long-Horizon Agentic Robot Task Execution](#p-contextrecovery26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills)
-- 地面对照 / Ground comparison · [SAVER：识别轨迹、旋转或夹爪偏差 / SAVER: Leveraging Successful Demonstrations for Anomaly Diagnosis and Factor-Guided VLA Execution Recovery](#p-saver26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
+- 地面对照 / Ground comparison · [SAVER：识别轨迹、旋转或夹爪偏差 / SAVER: Leveraging Successful Demonstrations for Anomaly Diagnosis and Factor-Guided VLA Execution Recovery](#p-saver26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
 - 地面对照 / Ground comparison · [Bayesian-RUA：根据失败证据选择腕部核验或局部搜索 / Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents](#p-bayesianrua26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
 - 地面对照 / Ground comparison · [LEAF：区分当场修复和重置后重试的评测基准 / LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures?](#p-leaf26) — [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
-- 地面对照 / Ground comparison · [ReFlex：多模态风险报警后按当前位姿调整示范轨迹 / ReFlex: Real-Time Failure Monitoring and Pose-Adaptive Recovery Across Tasks](#p-reflex26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
+- 地面对照 / Ground comparison · [ReFlex：多模态风险报警后按当前位姿调整示范轨迹 / ReFlex: Real-Time Failure Monitoring and Pose-Adaptive Recovery Across Tasks](#p-reflex26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
 - 地面对照 / Ground comparison · [RESCUE：用仿真分支检验报警后干预是否值得 / RESCUE: Is This Alarm Worth Acting On? Counterfactual Evaluation of VLA Runtime Monitors](#p-rescue26) — [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis)
-- 地面对照 / Ground comparison · [VoLoAgent：持续监测并中断长程操作工具 / VoLo: A Physical Orchestrator for Open-Vocabulary Long-Horizon Manipulation](#p-volo26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills)
-- 地面对照 / Ground comparison · [VLA-Corrector：按阶段选择恢复提示，纠正冻结策略 / VLA-Corrector: Stage-Aware Observable State Understanding for Prompt-Based Closed-Loop Recovery of Vision-Language-Action Policies](#p-vlacorrector26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor)
+- 地面对照 / Ground comparison · [VoLoAgent：持续监测并中断长程操作工具 / VoLo: A Physical Orchestrator for Open-Vocabulary Long-Horizon Manipulation](#p-volo26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills)
+- 地面对照 / Ground comparison · [VLA-Corrector：按阶段选择恢复提示，纠正冻结策略 / VLA-Corrector: Stage-Aware Observable State Understanding for Prompt-Based Closed-Loop Recovery of Vision-Language-Action Policies](#p-vlacorrector26) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor)
 
 [Agent 调用 VLA 与技能编排 / Agents invoking VLAs and other skills](#s-agent-vla) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-agent-vla)
 
@@ -162,9 +162,9 @@ Reusable manipulation trajectories must match the aerial platform's tracking cap
 
 ### 联合机臂学习 / Joint base–arm learning
 
-按系统架构浏览，区分 VLA 如何输出、如何被调用和谁在失败时接管。另列语言规划与非语言对照。同一研究可有多种配置。
+按系统架构浏览。直接输出看动作接口，Base 看与 VLA 配合的传统模块或基础策略，Agent 看谁发起调用。标签可重叠，另列监控接管和两类无 VLA 对照。
 
-Browse by architecture. Compare direct prediction, separate base allocation and agent invocation, then monitoring, language planning and non-language controls. A study may report multiple configurations.
+Direct prediction describes the action interface. Base identifies a conventional module or base policy paired with a VLA. Agent identifies the caller. Tags overlap. The map also covers takeover and two comparison groups without VLAs.
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy)
 
@@ -189,7 +189,7 @@ The 20 aerial studies and 20 ground comparisons can each cover multiple architec
 | 架构 / Architecture | 空中 / Aerial | 地面对照 / Ground | 直接联合输出 / Direct joint outputs |
 | --- | ---: | ---: | ---: |
 | [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) | 5 | 0 | 5 |
-| [VLA + Base 分配运动 / VLA + Base](#m-vla-base) | 2 | 0 | 1 |
+| [VLA + Base 混合系统 / VLA + Base](#m-vla-base) | 6 | 12 | 5 |
 | [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) | 1 | 4 | 1 |
 | [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) | 0 | 8 | 0 |
 | [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) | 5 | 9 | 0 |
@@ -239,17 +239,17 @@ Each row is a configuration. Architecture tags may overlap. Training refers to t
 | 配置 / Configuration | 训练信号 / Training | 动作接口 / Action | 系统架构 / Architecture | 分类依据 / Rationale |
 | --- | --- | --- | --- | --- |
 | [Dive2Sky](https://lianyi233.github.io/paper-reading/methods/#compare?case=dive2sky26)<br>[论文 / Paper](#p-dive2sky26) | 无需专门训练策略 / No task policy training | 技能 + 像素 / Skill + pixel | VLM／Agent + 规划与技能 / VLM or agent + skills | 智能体选技能和目标，机载系统用显式规划决定机体与关节怎样动。这里展示智能体的请求接口。<br>The agent requests a skill and a target. Explicit onboard planning determines the base and arm motion. The interface here is the agent request. |
-| ★ [Jin et al. · π₀.₅](https://lianyi233.github.io/paper-reading/methods/#compare?case=wholebodyvla2026)<br>[论文 / Paper](#p-wholebodyvla2026) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | Agent + VLA 调用 / Agent + VLA<br>分层调用局部 VLA / Hierarchical VLA | 高层规划，状态机检查交接后调用局部 VLA。每步同时输出飞行、臂关节与夹爪目标。<br>A state machine checks the handoff before invoking a local VLA. Each step commands flight, arm joints and gripper together. |
-| [PLAMI · UR5](https://lianyi233.github.io/paper-reading/methods/#compare?case=plami)<br>地面对照 / Ground comparison · [论文 / Paper](#p-plami) | 模仿学习 IL / Imitation · IL | 策略调用 + 指令 / Policy call + instruction | Agent + VLA 调用 / Agent + VLA | 地面真机。π₀.₅ 用遥操作示范微调，运行时冻结。这里记录智能体的调用接口，底层策略输出六个关节与夹爪目标。<br>On a physical UR5, π₀.₅ is fine-tuned on demonstrations and frozen at runtime. This row shows the agent call. The policy commands six joints and a gripper. |
-| [VLAs-as-Tools · BC](https://lianyi233.github.io/paper-reading/methods/#compare?case=vlas-as-tools)<br>地面对照 / Ground comparison · [论文 / Paper](#p-vlas-as-tools) | 模仿学习 IL / Imitation · IL | 策略调用 + 指令 / Policy call + instruction | Agent + VLA 调用 / Agent + VLA | 地面操作。智能体选择工具并传入子指令。监督适配用动作克隆与进度回归。<br>Ground manipulation. The agent selects a tool and issues a subinstruction. Supervised adaptation uses action cloning and progress regression. |
-| [VLAs-as-Tools · GRPO](https://lianyi233.github.io/paper-reading/methods/#compare?case=vlas-as-tools-rl)<br>地面对照 / Ground comparison · [论文 / Paper](#p-vlas-as-tools) | 回报优化 RL / Return · RL | 策略调用 + 指令 / Policy call + instruction | Agent + VLA 调用 / Agent + VLA | 同一研究单独评测了 GRPO 适配，奖励来自单次调用的成败。<br>The same study separately evaluates GRPO adaptation with a binary success reward per invocation. |
+| ★ [Jin et al. · π₀.₅](https://lianyi233.github.io/paper-reading/methods/#compare?case=wholebodyvla2026)<br>[论文 / Paper](#p-wholebodyvla2026) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | Agent + VLA 调用 / Agent + VLA<br>分层调用局部 VLA / Hierarchical VLA<br>VLA + Base 混合系统 / VLA + Base | 高层规划，状态机检查交接后调用局部 VLA。每步同时输出飞行、臂关节与夹爪目标。<br>A state machine checks the handoff before invoking a local VLA. Each step commands flight, arm joints and gripper together. |
+| [PLAMI · UR5](https://lianyi233.github.io/paper-reading/methods/#compare?case=plami)<br>地面对照 / Ground comparison · [论文 / Paper](#p-plami) | 模仿学习 IL / Imitation · IL | 策略调用 + 指令 / Policy call + instruction | Agent + VLA 调用 / Agent + VLA<br>VLA + Base 混合系统 / VLA + Base | 地面真机。π₀.₅ 用遥操作示范微调，运行时冻结。这里记录智能体的调用接口，底层策略输出六个关节与夹爪目标。<br>On a physical UR5, π₀.₅ is fine-tuned on demonstrations and frozen at runtime. This row shows the agent call. The policy commands six joints and a gripper. |
+| [VLAs-as-Tools · BC](https://lianyi233.github.io/paper-reading/methods/#compare?case=vlas-as-tools)<br>地面对照 / Ground comparison · [论文 / Paper](#p-vlas-as-tools) | 模仿学习 IL / Imitation · IL | 策略调用 + 指令 / Policy call + instruction | Agent + VLA 调用 / Agent + VLA<br>VLA + Base 混合系统 / VLA + Base | 地面操作。智能体选择工具并传入子指令。监督适配用动作克隆与进度回归。<br>Ground manipulation. The agent selects a tool and issues a subinstruction. Supervised adaptation uses action cloning and progress regression. |
+| [VLAs-as-Tools · GRPO](https://lianyi233.github.io/paper-reading/methods/#compare?case=vlas-as-tools-rl)<br>地面对照 / Ground comparison · [论文 / Paper](#p-vlas-as-tools) | 回报优化 RL / Return · RL | 策略调用 + 指令 / Policy call + instruction | Agent + VLA 调用 / Agent + VLA<br>VLA + Base 混合系统 / VLA + Base | 同一研究单独评测了 GRPO 适配，奖励来自单次调用的成败。<br>The same study separately evaluates GRPO adaptation with a binary success reward per invocation. |
 | ★ [AIR-VLA+](https://lianyi233.github.io/paper-reading/methods/#compare?case=airvlaplus)<br>[论文 / Paper](#p-airvlaplus) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | End-to-end VLA 直接输出 / End-to-end VLA | 级联解码先生成臂动作，再引导飞行动作。流匹配描述动作生成方式。<br>A cascaded decoder predicts arm motion first, then guides flight. Flow matching describes how actions are generated. |
-| ★ [AIR-VLA](https://lianyi233.github.io/paper-reading/methods/#compare?case=airvla)<br>[论文 / Paper](#p-airvla) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | End-to-end VLA 直接输出 / End-to-end VLA | 选取用遥操作示范训练的联合 VLA 基线。<br>This row covers the joint VLA baseline learned from teleoperation. |
-| ★ [π, But Make It Fly](https://lianyi233.github.io/paper-reading/methods/#compare?case=pifly)<br>[论文 / Paper](#p-pifly) | 模仿学习 IL / Imitation · IL | 机体 + 夹爪 / Base + gripper | End-to-end VLA 直接输出 / End-to-end VLA<br>VLA + 模型约束 / VLA + model constraints | 机腹装有夹爪，载荷约束引导动作采样。<br>Payload constraints guide action sampling for flight with a belly-mounted gripper. |
-| ★ [AeroManip-VLA](https://lianyi233.github.io/paper-reading/methods/#compare?case=aeromanipvla)<br>[论文 / Paper](#p-aeromanipvla) | 模仿学习 IL / Imitation · IL | 机体 + 夹爪 / Base + gripper | End-to-end VLA 直接输出 / End-to-end VLA | 选取五维 VLA。PPO 用于训练生成示范的技能。<br>The five-dimensional VLA learns from demonstrations generated by separate PPO skills. |
+| ★ [AIR-VLA](https://lianyi233.github.io/paper-reading/methods/#compare?case=airvla)<br>[论文 / Paper](#p-airvla) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | End-to-end VLA 直接输出 / End-to-end VLA<br>VLA + Base 混合系统 / VLA + Base | 选取用遥操作示范训练的联合 VLA 基线。<br>This row covers the joint VLA baseline learned from teleoperation. |
+| ★ [π, But Make It Fly](https://lianyi233.github.io/paper-reading/methods/#compare?case=pifly)<br>[论文 / Paper](#p-pifly) | 模仿学习 IL / Imitation · IL | 机体 + 夹爪 / Base + gripper | End-to-end VLA 直接输出 / End-to-end VLA<br>VLA + 模型约束 / VLA + model constraints<br>VLA + Base 混合系统 / VLA + Base | 机腹装有夹爪，载荷约束引导动作采样。<br>Payload constraints guide action sampling for flight with a belly-mounted gripper. |
+| ★ [AeroManip-VLA](https://lianyi233.github.io/paper-reading/methods/#compare?case=aeromanipvla)<br>[论文 / Paper](#p-aeromanipvla) | 模仿学习 IL / Imitation · IL | 机体 + 夹爪 / Base + gripper | End-to-end VLA 直接输出 / End-to-end VLA<br>VLA + Base 混合系统 / VLA + Base | 选取五维 VLA。PPO 用于训练生成示范的技能。<br>The five-dimensional VLA learns from demonstrations generated by separate PPO skills. |
 | ★ [Partial Visual Grasping](https://lianyi233.github.io/paper-reading/methods/#compare?case=partialgrasp26)<br>[论文 / Paper](#p-partialgrasp26) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | 非语言策略与控制 / Non-language policy or control | 学生在自己访问的状态上模仿 PPO 教师。DAgger 使用教师动作监督。<br>The student imitates a PPO teacher on states it visits. DAgger supplies teacher actions. |
-| ★ [AM-Bench · π₀.₅ + PID](https://lianyi233.github.io/paper-reading/methods/#compare?case=ambench)<br>[论文 / Paper](#p-ambench) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | End-to-end VLA 直接输出 / End-to-end VLA | 表 14 直接预测机体与关节目标的配置，PID 跟踪指令。<br>Table 14. PID tracks predicted base and joint targets. |
-| [AM-Bench · π₀.₅ + MPC](https://lianyi233.github.io/paper-reading/methods/#compare?case=ambench-tool)<br>[论文 / Paper](#p-ambench) | 模仿学习 IL / Imitation · IL | 末端目标 / End-effector target | VLA + Base 独立分配 / VLA + Base<br>VLA + 模型约束 / VLA + model constraints<br>全身控制分配 / Whole-body allocation | 表 14 的另一种配置。策略预测末端目标，全身 MPC 分配机臂运动。<br>Another configuration in Table 14. Whole-body MPC allocates a tool target predicted by the policy. |
+| ★ [AM-Bench · π₀.₅ + PID](https://lianyi233.github.io/paper-reading/methods/#compare?case=ambench)<br>[论文 / Paper](#p-ambench) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | End-to-end VLA 直接输出 / End-to-end VLA<br>VLA + Base 混合系统 / VLA + Base | 表 14 直接预测机体与关节目标的配置，PID 跟踪指令。<br>Table 14. PID tracks predicted base and joint targets. |
+| [AM-Bench · π₀.₅ + MPC](https://lianyi233.github.io/paper-reading/methods/#compare?case=ambench-tool)<br>[论文 / Paper](#p-ambench) | 模仿学习 IL / Imitation · IL | 末端目标 / End-effector target | VLA + Base 混合系统 / VLA + Base<br>VLA + 模型约束 / VLA + model constraints<br>全身控制分配 / Whole-body allocation | 表 14 的另一种配置。策略预测末端目标，全身 MPC 分配机臂运动。<br>Another configuration in Table 14. Whole-body MPC allocates a tool target predicted by the policy. |
 | ★ [Flying Hand · ACT (joint)](https://lianyi233.github.io/paper-reading/methods/#compare?case=flyinghand)<br>[论文 / Paper](#p-flyinghand) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | 非语言策略与控制 / Non-language policy or control | 表 V 的关节空间对照组，直接学习机体和臂关节动作。<br>The joint-space comparator in Table V learns base and arm targets directly. |
 | [Flying Hand · ACT (EE)](https://lianyi233.github.io/paper-reading/methods/#compare?case=flyinghand-tool)<br>[论文 / Paper](#p-flyinghand) | 模仿学习 IL / Imitation · IL | 末端目标 / End-effector target | 非语言策略与控制 / Non-language policy or control<br>全身控制分配 / Whole-body allocation | 表 V 的末端空间 ACT。由控制器求解机体与各关节的分工。<br>The tool-space ACT in Table V relies on the controller to assign base and joint motion. |
 | ★ [Deshmukh et al.](https://lianyi233.github.io/paper-reading/methods/#compare?case=q3-deshmukh-2026)<br>[论文 / Paper](#p-q3-deshmukh-2026) | 回报优化 RL / Return · RL | 机体 + 臂关节 / Base + arm joints | 非语言策略与控制 / Non-language policy or control | 末端位姿是跟踪目标，策略输出机体和臂关节指令。<br>The tool pose is the tracking objective. The policy commands the base and joints. |
@@ -258,21 +258,22 @@ Each row is a configuration. Architecture tags may overlap. Training refers to t
 | ★ [Swooper](https://lianyi233.github.io/paper-reading/methods/#compare?case=swooper26)<br>[论文 / Paper](#p-swooper26) | 回报优化 RL / Return · RL | 机体 + 夹爪 / Base + gripper | 非语言策略与控制 / Non-language policy or control | PPO 先学飞行再加入抓取回报，策略同时输出推力、角速度与夹爪开度。<br>After flight training, PPO adds grasp rewards. Outputs are thrust, rates and jaw opening. |
 | [CAMFlow](https://lianyi233.github.io/paper-reading/methods/#compare?case=camflow)<br>[外部 / External](<https://doi.org/10.1109/IROS61738.2026.11776240>) | 待核实 / Unverified | 末端 + 机臂相对状态 / Tool + relative state | 全身控制分配 / Whole-body allocation | 根据摘要，末端与相对状态共同引导分层全身 MPC。训练细节待核实。<br>The abstract describes a tool target and relative state guiding hierarchical whole-body MPC. Training details need verification. |
 | [GRAPE](https://lianyi233.github.io/paper-reading/methods/#compare?case=grape)<br>[外部 / External](<https://arxiv.org/abs/2411.19309v2>) | 偏好学习 / Preference learning | 地面操作动作 / Ground manipulation | End-to-end VLA 直接输出 / End-to-end VLA | 地面操作。用策略似然、关键点代价和任务成败构造轨迹偏好，进一步对齐已监督微调的 OpenVLA。<br>Ground manipulation. Policy likelihood, keypoint costs and task success determine trajectory preferences for alignment after OpenVLA fine-tuning. |
-| [VoLoAgent](https://lianyi233.github.io/paper-reading/methods/#compare?case=volo26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-volo26) | 推理时编排 / Runtime orchestration | 策略调用 + 指令 / Policy call + instruction | Agent + VLA 调用 / Agent + VLA | 动作执行时继续核验，选错物体或放错位置可中断并修复。真机另有无 VLA 的智能体对照。<br>The agent monitors ongoing actions and can interrupt and repair wrong-object picks or misplaced drops. A physical ablation removes the VLA. |
-| [VLA-Corrector](https://lianyi233.github.io/paper-reading/methods/#compare?case=vlacorrector26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-vlacorrector26) | 诊断或决策监督 / Diagnosis or decision labels | 诊断或报警 / Diagnosis or alarm | VLA + 监控与接管 / VLA + monitoring | 监控器识别异常阶段后附加固定提示。可用来检验只改提示能解决哪些故障。<br>The monitor appends a predefined prompt for the affected stage. It provides a control for prompt-only intervention. |
+| [VoLoAgent](https://lianyi233.github.io/paper-reading/methods/#compare?case=volo26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-volo26) | 推理时编排 / Runtime orchestration | 策略调用 + 指令 / Policy call + instruction | Agent + VLA 调用 / Agent + VLA<br>VLA + Base 混合系统 / VLA + Base | 动作执行时继续核验，选错物体或放错位置可中断并修复。真机另有无 VLA 的智能体对照。<br>The agent monitors ongoing actions and can interrupt and repair wrong-object picks or misplaced drops. A physical ablation removes the VLA. |
+| [VLA-Corrector](https://lianyi233.github.io/paper-reading/methods/#compare?case=vlacorrector26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-vlacorrector26) | 诊断或决策监督 / Diagnosis or decision labels | 诊断或报警 / Diagnosis or alarm | VLA + 监控与接管 / VLA + monitoring<br>VLA + Base 混合系统 / VLA + Base | 监控器识别异常阶段后附加固定提示。可用来检验只改提示能解决哪些故障。<br>The monitor appends a predefined prompt for the affected stage. It provides a control for prompt-only intervention. |
 | [AERMANI-VLM](https://lianyi233.github.io/paper-reading/methods/#compare?case=aermanivlm26)<br>[论文 / Paper](#p-aermanivlm26) | 无需专门训练策略 / No task policy training | 离散技能 / Discrete skills | VLM／Agent + 规划与技能 / VLM or agent + skills | 每轮把成功、失败、超时和感知摘要交给 VLM 重选技能。实验未单独统计未见故障恢复率。<br>A VLM uses success, failure, timeout and perceptual feedback to reselect skills. No recovery rate for unseen fault types is isolated. |
-| [Cracking Mobile Manipulation](https://lianyi233.github.io/paper-reading/methods/#compare?case=crackmobile26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-crackmobile26) | 模仿学习 IL / Imitation · IL | 策略调用 + 指令 / Policy call + instruction | Agent + VLA 调用 / Agent + VLA | 依据失败分析设计底盘与末端干预。在线规划器可以回看历史图像并重新选择位置。<br>Prior failure analysis motivates base and tool interventions. The online planner can retrieve past views and reposition. |
-| [APE](https://lianyi233.github.io/paper-reading/methods/#compare?case=ape26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-ape26) | 冻结策略，推理时干预 / Frozen policy with intervention | 恢复决策 / Recovery decision | VLA + 监控与接管 / VLA + monitoring | 多视角核验失败时刻、类型和恢复起点。之前是否抓住过目标影响重新接近还是重新抓取的选择。<br>VLM checks establish failure timing, type and re-entry point. Prior engagement determines whether to re-approach or regrasp. |
-| [FIT-MAC](https://lianyi233.github.io/paper-reading/methods/#compare?case=fitmac26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-fitmac26) | 冻结策略，推理时干预 / Frozen policy with intervention | 恢复决策 / Recovery decision | VLA + 监控与接管 / VLA + monitoring | 区分选错物体和动作失误。前者重新绑定目标，后者保留目标并局部纠偏。<br>Separate target-binding errors from local failures. Rebind the object for the former and preserve the target for the latter. |
-| [FLARE](https://lianyi233.github.io/paper-reading/methods/#compare?case=flare26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-flare26) | 模仿学习 IL / Imitation · IL | 地面操作动作 / Ground manipulation | VLA + 监控与接管 / VLA + monitoring | 区分原地重试与环境复位。当场景已偏离主策略能力范围时调用单独学习的复位技能。<br>Separate a retry from a reset. Invoke a learned reset skill when the scene leaves the task policy’s operating range. |
-| [ViFailback](https://lianyi233.github.io/paper-reading/methods/#compare?case=vifailback26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-vifailback26) | 模仿学习 IL / Imitation · IL | 地面操作动作 / Ground manipulation | VLA + 监控与接管 / VLA + monitoring | 诊断和执行可以分开。两组都从 VLA 开始，纠正阶段分别采用符号跟随策略与点位控制器。<br>Both variants start with a VLA. Correction uses either a symbol-following policy or a point controller. |
-| [FailSafe](https://lianyi233.github.io/paper-reading/methods/#compare?case=failsafe26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-failsafe26) | 模仿学习 IL / Imitation · IL | 地面操作动作 / Ground manipulation | VLA + 监控与接管 / VLA + monitoring | 控制通常由 VLA 承担，辅助模型周期性介入。论文未把它定义为长任务技能调度器。<br>The VLA controls normal execution. A periodic supervisor intervenes locally without scheduling long-horizon skills. |
-| [SAVER](https://lianyi233.github.io/paper-reading/methods/#compare?case=saver26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-saver26) | 诊断或决策监督 / Diagnosis or decision labels | 诊断或报警 / Diagnosis or alarm | VLA + 监控与接管 / VLA + monitoring | 识别轨迹、旋转或夹爪偏差。保留已完成步骤，优先修复受影响的物理因素。<br>Detect trajectory, orientation and gripper deviations. Repair affected factors while preserving completed steps. |
-| [ReFlex](https://lianyi233.github.io/paper-reading/methods/#compare?case=reflex26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-reflex26) | 诊断或决策监督 / Diagnosis or decision labels | 诊断或报警 / Diagnosis or alarm | VLA + 监控与接管 / VLA + monitoring | 风险阈值触发轨迹适配。这个对照能检验显式失败归因是否比直接接管更有用。<br>A risk threshold triggers trajectory adaptation. This baseline tests whether explicit attribution adds value over direct takeover. |
+| [Cracking Mobile Manipulation](https://lianyi233.github.io/paper-reading/methods/#compare?case=crackmobile26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-crackmobile26) | 模仿学习 IL / Imitation · IL | 策略调用 + 指令 / Policy call + instruction | Agent + VLA 调用 / Agent + VLA<br>VLA + Base 混合系统 / VLA + Base | 依据失败分析设计底盘与末端干预。在线规划器可以回看历史图像并重新选择位置。<br>Prior failure analysis motivates base and tool interventions. The online planner can retrieve past views and reposition. |
+| [APE](https://lianyi233.github.io/paper-reading/methods/#compare?case=ape26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-ape26) | 冻结策略，推理时干预 / Frozen policy with intervention | 恢复决策 / Recovery decision | VLA + 监控与接管 / VLA + monitoring<br>VLA + Base 混合系统 / VLA + Base | 多视角核验失败时刻、类型和恢复起点。之前是否抓住过目标影响重新接近还是重新抓取的选择。<br>VLM checks establish failure timing, type and re-entry point. Prior engagement determines whether to re-approach or regrasp. |
+| [FIT-MAC](https://lianyi233.github.io/paper-reading/methods/#compare?case=fitmac26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-fitmac26) | 冻结策略，推理时干预 / Frozen policy with intervention | 恢复决策 / Recovery decision | VLA + 监控与接管 / VLA + monitoring<br>VLA + Base 混合系统 / VLA + Base | 区分选错物体和动作失误。前者重新绑定目标，后者保留目标并局部纠偏。<br>Separate target-binding errors from local failures. Rebind the object for the former and preserve the target for the latter. |
+| [FLARE](https://lianyi233.github.io/paper-reading/methods/#compare?case=flare26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-flare26) | 模仿学习 IL / Imitation · IL | 地面操作动作 / Ground manipulation | VLA + 监控与接管 / VLA + monitoring<br>VLA + Base 混合系统 / VLA + Base | 区分原地重试与环境复位。当场景已偏离主策略能力范围时调用单独学习的复位技能。<br>Separate a retry from a reset. Invoke a learned reset skill when the scene leaves the task policy’s operating range. |
+| [ViFailback](https://lianyi233.github.io/paper-reading/methods/#compare?case=vifailback26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-vifailback26) | 模仿学习 IL / Imitation · IL | 地面操作动作 / Ground manipulation | VLA + 监控与接管 / VLA + monitoring<br>VLA + Base 混合系统 / VLA + Base | 诊断和执行可以分开。两组都从 VLA 开始，纠正阶段分别采用符号跟随策略与点位控制器。<br>Both variants start with a VLA. Correction uses either a symbol-following policy or a point controller. |
+| [FailSafe](https://lianyi233.github.io/paper-reading/methods/#compare?case=failsafe26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-failsafe26) | 模仿学习 IL / Imitation · IL | 地面操作动作 / Ground manipulation | VLA + 监控与接管 / VLA + monitoring<br>VLA + Base 混合系统 / VLA + Base | 控制通常由 VLA 承担，辅助模型周期性介入。论文未把它定义为长任务技能调度器。<br>The VLA controls normal execution. A periodic supervisor intervenes locally without scheduling long-horizon skills. |
+| [SAVER](https://lianyi233.github.io/paper-reading/methods/#compare?case=saver26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-saver26) | 诊断或决策监督 / Diagnosis or decision labels | 诊断或报警 / Diagnosis or alarm | VLA + 监控与接管 / VLA + monitoring<br>VLA + Base 混合系统 / VLA + Base | 识别轨迹、旋转或夹爪偏差。保留已完成步骤，优先修复受影响的物理因素。<br>Detect trajectory, orientation and gripper deviations. Repair affected factors while preserving completed steps. |
+| [ReFlex](https://lianyi233.github.io/paper-reading/methods/#compare?case=reflex26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-reflex26) | 诊断或决策监督 / Diagnosis or decision labels | 诊断或报警 / Diagnosis or alarm | VLA + 监控与接管 / VLA + monitoring<br>VLA + Base 混合系统 / VLA + Base | 风险阈值触发轨迹适配。这个对照能检验显式失败归因是否比直接接管更有用。<br>A risk threshold triggers trajectory adaptation. This baseline tests whether explicit attribution adds value over direct takeover. |
 | [Context-Aware Failure Recovery](https://lianyi233.github.io/paper-reading/methods/#compare?case=contextrecovery26)<br>地面对照 / Ground comparison · [论文 / Paper](#p-contextrecovery26) | 诊断或决策监督 / Diagnosis or decision labels | 恢复决策 / Recovery decision | VLM／Agent + 规划与技能 / VLM or agent + skills | 将计划违规与物理执行失败交给同一决策模型。执行动作由技能库完成。<br>One model selects recovery for planning violations and physical failures. A skill library performs the actions. |
 | [REFLECT](https://lianyi233.github.io/paper-reading/methods/#compare?case=reflect23)<br>地面对照 / Ground comparison · [论文 / Paper](#p-reflect23) | 无需专门训练策略 / No task policy training | 离散技能 / Discrete skills | VLM／Agent + 规划与技能 / VLM or agent + skills | 语言模型根据多模态历史解释失败并修订计划。修复动作从失败后的状态开始。<br>The language model explains a failure from multimodal history and replans from the post-failure state. |
 | [Avocado harvesting](https://lianyi233.github.io/paper-reading/methods/#compare?case=avocado)<br>[论文 / Paper](#p-avocado) | 无需专门训练策略 / No task policy training | 几何抓取目标 / Geometric grasp target | 非语言策略与控制 / Non-language policy or control | 检测后按果实位姿和固定偏移安排双臂。整机试验由人驾驶，未给出自主故障恢复对照。<br>The arms use fruit pose and a fixed offset. The integrated trial was piloted and did not compare autonomous recovery. |
 | [VoLoAgent · No VLA](https://lianyi233.github.io/paper-reading/methods/#compare?case=volo26-tools)<br>地面对照 / Ground comparison · [论文 / Paper](#p-volo26) | 推理时编排 / Runtime orchestration | 离散技能 / Discrete skills | VLM／Agent + 规划与技能 / VLM or agent + skills | 真机表 3 的消融配置，移除 VLA，保留智能体与动作原语。<br>Table 3 hardware ablation with an agent and action primitives, excluding the VLA. |
+| [DroneVLA · Unity](https://lianyi233.github.io/paper-reading/methods/#compare?case=dronevla26)<br>[论文 / Paper](#p-dronevla26) | 待核实 / Unverified | 仅夹爪开闭 / Gripper only | VLA + Base 混合系统 / VLA + Base | 图像与指令用于预测夹爪开闭。独立规划与飞控模块分开验证，未报告实飞联合执行。<br>Images and instructions predict gripper state. Separate flight planning and control tests do not establish integrated execution in flight. |
 
 <a id="roles"></a>
 
@@ -337,7 +338,7 @@ Tags may overlap. Separate replanning from policy switching and offline revision
 
 Start from the information a method uses and the assumptions it makes, then compare the platforms and tasks behind the evidence. These paths link directly to method entries.
 
-- 比较 VLA 直接给出的动作与底层控制器负责的动作。 Compare the actions issued by the VLA with those assigned to a low-level controller. [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 分配运动 / VLA + Base](#m-vla-base)
+- 比较 VLA 直接给出的动作与底层控制器负责的动作。 Compare the actions issued by the VLA with those assigned to a low-level controller. [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base)
 - 失败后系统如何调整计划？追踪修订后的指令由 VLA 还是技能库执行。 After a failure, follow a revised plan to the VLA or skill library that executes it. [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills)
 
 <a id="f-flight"></a>
@@ -971,7 +972,7 @@ Determines a joint action, a distribution of motion, a whole-body feasible confi
 - [耦合残差修正全身跟踪 / Residual-adaptive whole-body MPC](#m-residual-mpc)
 - [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery)
 - [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct)
-- [VLA + Base 分配运动 / VLA + Base](#m-vla-base)
+- [VLA + Base 混合系统 / VLA + Base](#m-vla-base)
 - [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack)
 - [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor)
 - [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills)
@@ -1195,7 +1196,7 @@ Evaluate tool reference generation separately from conversion of that reference 
 - [耦合残差修正全身跟踪 / Residual-adaptive whole-body MPC](#m-residual-mpc) · **方法对照 / Method comparison**. 全身求解器可以执行末端动作参考。残差适配研究给定参考后，动力学模型随载荷变化如何更新。 One study executes a learned tool reference using whole-body MPC. The other adapts predictive dynamics under load changes given a reference.
   - 2026 · [机臂交叉耦合动力学学习与变工况适配 / Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](#p-coupled26)
   - 2026 · [机载感知、策略学习与全身控制的户外空中操作 / Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#p-zhanwild)
-- 🟠 新增 / Added · [VLA + Base 分配运动 / VLA + Base](#m-vla-base) · **组合使用 / Used together**. 全身 MPC 将 π₀.₅ 的末端目标分配给机体与关节。 Whole-body MPC allocates the π₀.₅ tool target to the vehicle and joints.
+- 🟠 新增 / Added · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · **组合使用 / Used together**. 全身 MPC 将 π₀.₅ 的末端目标分配给机体与关节。 Whole-body MPC allocates the π₀.₅ tool target to the vehicle and joints.
   - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-wholebody-map) · [返回目录 / Families](#families)
@@ -1389,9 +1390,9 @@ Inspect the action interface. A policy can decode base and arm or gripper target
 
 **比较时关注 / What to compare**
 
-AM-Bench 只计直接接口配置。π, But Make It Fly 使用夹爪。这里的端到端指从观测到联合目标，仍有低层控制。
+AM-Bench 的直接接口配 PID。AIR-VLA 的仿真脚本对动作做死区过滤，属于接口级混合。AIR-VLA+ 的级联解码器属于模型内部，未据此推定有独立控制模块。
 
-Only the direct AM-Bench configuration belongs here. π, But Make It Fly uses a gripper. End-to-end refers to the mapping from observations to joint targets, with separate low-level control.
+Direct AM-Bench commands use PID. AIR-VLA adds dead-zone filtering at the simulator interface. Cascaded decoding inside AIR-VLA+ does not establish an external control module.
 
 **代表工作 / Representative studies**
 
@@ -1419,42 +1420,80 @@ Only the direct AM-Bench configuration belongs here. π, But Make It Fly uses a 
   - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
   - 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
   - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-Loop Dynamics Estimator for Aerial Manipulation Under Uncertainty](#p-rlest26)
-- 🟠 新增 / Added · [VLA + Base 分配运动 / VLA + Base](#m-vla-base) · **方法对照 / Method comparison**. AM-Bench 表 14 在同一任务中对照直接机臂输出与末端参考再分配。 AM-Bench Table 14 compares direct commands and allocation from a tool reference on the same task.
+- 🟠 新增 / Added · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · **组合使用 / Used together**. AM-Bench 表 14 的直接输出配 PID，同时属于两类。末端参考配 IK-PID 或全身 MPC 也属于 VLA + Base。 In AM-Bench Table 14 direct commands with PID fit both tags. Tool references with IK-PID or whole-body MPC also qualify as VLA + Base.
   - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vla-direct) · [返回目录 / Families](#families)
 
 <a id="m-vla-base"></a>
 
-### 🟠 新增 / Added · VLA + Base 分配运动 / VLA + Base
+### 🟠 新增 / Added · VLA + Base 混合系统 / VLA + Base
 
 **归类依据与直接输出 / Decision output and classification**
 
-VLA 管局部操作，独立模块决定机体运动。
+VLA 与传统模块或基础策略配合执行任务。
 
-A VLA handles local manipulation. A separate module decides base motion.
+A VLA works with a conventional module or a base policy.
 
-Base 指独立的底座规划或机臂分配模块。AM-Bench 的 π₀.₅ 输出末端参考后，由求解器分配飞行和关节运动。仅跟踪 VLA 已给定的机体目标不计入。
+Base 泛指与 VLA 配合的传统模块或基础策略，涵盖感知、规划、控制、规则核验、动作原语和恢复策略。以下逐篇标出具体模块。仅用于生成训练示范的专家另记。
 
-Base means separate base planning or whole-body allocation. In AM-Bench a solver allocates π₀.₅ tool references to base and joints. Tracking a base target already predicted by a VLA is insufficient.
+Base covers conventional modules or base policies used alongside a VLA, including perception, planning, control, verification rules, primitives and recovery policies. Each entry identifies the component. Teachers used only to generate demonstrations are recorded separately.
 
 **比较时关注 / What to compare**
 
-AM-Bench 表 14 的另一组 π₀.₅ 直接预测联合动作。DroneVLA 仅作边界案例，独立导航配夹爪开闭预测，论文未验证两者实飞闭环。
+标签可重叠。AM-Bench 的直接输出接 PID，也可输出末端参考接 IK 或 MPC。PLAMI 由 Agent 调度 VLA 和直接控制工具。DroneVLA 是分模块验证的边界案例。
 
-Another π₀.₅ configuration in AM-Bench Table 14 predicts joint commands directly. DroneVLA is a boundary case with separate navigation and gripper prediction, without an integrated flight test.
+Tags overlap. AM-Bench combines direct commands with PID or tool references with IK or MPC. In PLAMI an agent invokes a VLA and direct control tools. DroneVLA is a boundary case with separate component tests.
 
 **代表工作 / Representative studies**
 
 - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
+  - 直接目标接 PID，末端参考接 IK-PID 或全身 MPC。 / PID tracks direct targets. IK-PID or whole-body MPC tracks tool references.
+- 2026 · [让π飞起来：物理引导的VLA空中迁移 / π, But Make It Fly: Physics-Guided Transfer of VLA Models to Aerial Manipulation](#p-pifly)
+  - 低层飞控配合载荷约束引导的动作采样。 / Low-level flight control and payload-guided action sampling.
+- 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
+  - 级联速度与姿态飞控，配合载荷补偿。 / Cascaded velocity and attitude control with payload compensation.
+- 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+  - 场景导航与状态机负责交接，实测进度用于动作段衔接。 / Scene navigation, state-machine handoff and progress-based action chunk alignment.
+- 2026 · [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
+  - 仅接口级。公开仿真评测脚本对机体增量做死区过滤和坐标变换，对夹爪做阈值判定，未据此认定有独立飞控。 / Interface only. The simulation evaluator filters small base commands, transforms coordinates and thresholds gripper output. This does not establish a separate flight controller.
 - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
+  - A* 规划与视觉伺服。夹爪 VLA 尚未接入实飞闭环。 / A* planning and visual servoing. The gripper VLA was tested separately from physical flight.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [PLAMI：长程操作中的高效机器人智能体 / PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](#p-plami)
+  - 冻结 VLA 与感知、运动规划和直接控制工具配合。 / Frozen VLA with perception, motion planning and direct control tools.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [VLAs-as-Tools：将视觉语言动作模型作为长程操作工具 / Towards Long-horizon Embodied Agents with Tool-Aligned Vision-Language-Action Models](#p-vlas-as-tools)
+  - 进度阈值、连续样本和停滞检测决定继续、切换或重规划。 / Progress thresholds, consecutive samples and stagnation checks govern continuation, switching or replanning.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [Cracking Mobile Manipulation：依据失败分析设计底盘与末端干预 / Cracking Mobile Manipulation: From Failure Diagnosis to Agentic Robot System](#p-crackmobile26)
+  - 底盘重定位和末端微调工具辅助固定的子任务 VLA。 / Base repositioning and end-effector adjustments support the fixed subtask VLA.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [VoLoAgent：持续监测并中断长程操作工具 / VoLo: A Physical Orchestrator for Open-Vocabulary Long-Horizon Manipulation](#p-volo26)
+  - 完整系统按需切换 VLA 与抓取、放置原语。移除 VLA 的消融另列。 / The full agent switches between a VLA and grasp or place primitives. The no-VLA ablation is indexed separately.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [APE：多视角核验失败时刻、类型和恢复起点 / Agentic Progress Estimation for Robotic Tasks](#p-ape26)
+  - 预设修复技能处理报警后子任务，然后交还 GR00T。 / Scripted recovery skills repair a subtask before handing back to GR00T.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [FIT-MAC：区分选错物体和动作失误 / FIT-MAC: A Closed-Loop Multi-Agent Framework for Robust Vision-Language-Action Models](#p-fitmac26)
+  - 任务状态检查与受限抓放控制器辅助 VLA。 / Task checks and a bounded pick-and-place controller support the VLA.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [FLARE：区分原地重试与环境复位 / FLARE: A Failure-Aware Framework for Autonomous Correction and Recovery in Visual-Language Robotic Manipulation](#p-flare26)
+  - 任务策略与复位策略按监控结果切换。 / A monitor switches between a task policy and a reset policy.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [ViFailback：用图像标记和文本引导操作纠错 / Diagnose, Correct, and Learn from Manipulation Failures via Visual Symbols](#p-vifailback26)
+  - 点位控制组使用点位控制器干预 π₀.₅，论文另测策略纠正。 / The point-control variant intervenes on π₀.₅ using a point controller. Policy correction is also evaluated.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [FailSafe：视觉语言模型定期接管并修正 VLA 动作 / FailSafe: Reasoning and Recovery from Failures in Vision-Language-Action Models](#p-failsafe26)
+  - 基础 VLA 正常执行，每十步进行检查，必要时切换至纠正动作。 / The base VLA executes by default. Every ten steps a check may trigger corrective actions.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [SAVER：识别轨迹、旋转或夹爪偏差 / SAVER: Leveraging Successful Demonstrations for Anomaly Diagnosis and Factor-Guided VLA Execution Recovery](#p-saver26)
+  - 约束规划器按诊断结果局部修复，再交回 VLA。 / A constrained planner repairs the affected motion and hands back to the VLA.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [ReFlex：多模态风险报警后按当前位姿调整示范轨迹 / ReFlex: Real-Time Failure Monitoring and Pose-Adaptive Recovery Across Tasks](#p-reflex26)
+  - 风险阈值触发 RGB-D 位姿校正与示范轨迹回放。 / A risk threshold triggers RGB-D pose correction and demonstration replay.
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [VLA-Corrector：按阶段选择恢复提示，纠正冻结策略 / VLA-Corrector: Stage-Aware Observable State Understanding for Prompt-Based Closed-Loop Recovery of Vision-Language-Action Policies](#p-vlacorrector26)
+  - 阈值、时序确认和阶段提示共同引导冻结的 π₀.₅。 / Thresholds, temporal confirmation and stage-specific prompts guide frozen π₀.₅.
 
 **关联方法 / Related methods**
 
-- 🟠 新增 / Added · [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · **方法对照 / Method comparison**. AM-Bench 表 14 在同一任务中对照直接机臂输出与末端参考再分配。 AM-Bench Table 14 compares direct commands and allocation from a tool reference on the same task.
+- 🟠 新增 / Added · [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · **组合使用 / Used together**. AM-Bench 表 14 的直接输出配 PID，同时属于两类。末端参考配 IK-PID 或全身 MPC 也属于 VLA + Base。 In AM-Bench Table 14 direct commands with PID fit both tags. Tool references with IK-PID or whole-body MPC also qualify as VLA + Base.
   - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
 - 🟠 新增 / Added · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · **组合使用 / Used together**. 全身 MPC 将 π₀.₅ 的末端目标分配给机体与关节。 Whole-body MPC allocates the π₀.₅ tool target to the vehicle and joints.
   - 2026 · [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
+- 🟠 新增 / Added · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · **组合使用 / Used together**. 上层可调度 VLA，也可安排导航、规划或预设抓放技能。同一系统可以同时属于这两个分支。 An agent can dispatch a VLA alongside navigation, planning or grasp and place primitives. The same system can carry both tags.
+  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+  - 2026 · 地面对照 / Ground comparison · [PLAMI：长程操作中的高效机器人智能体 / PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](#p-plami)
+  - 2026 · 地面对照 / Ground comparison · [VoLoAgent：持续监测并中断长程操作工具 / VoLo: A Physical Orchestrator for Open-Vocabulary Long-Horizon Manipulation](#p-volo26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vla-base) · [返回目录 / Families](#families)
 
@@ -1499,6 +1538,10 @@ The first is an aerial hierarchy gated by a state machine. The four ground compa
   - 2026 · 地面对照 / Ground comparison · [PLAMI：长程操作中的高效机器人智能体 / PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](#p-plami)
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
   - 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
+  - 2026 · 地面对照 / Ground comparison · [VoLoAgent：持续监测并中断长程操作工具 / VoLo: A Physical Orchestrator for Open-Vocabulary Long-Horizon Manipulation](#p-volo26)
+- 🟠 新增 / Added · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · **组合使用 / Used together**. 上层可调度 VLA，也可安排导航、规划或预设抓放技能。同一系统可以同时属于这两个分支。 An agent can dispatch a VLA alongside navigation, planning or grasp and place primitives. The same system can carry both tags.
+  - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+  - 2026 · 地面对照 / Ground comparison · [PLAMI：长程操作中的高效机器人智能体 / PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](#p-plami)
   - 2026 · 地面对照 / Ground comparison · [VoLoAgent：持续监测并中断长程操作工具 / VoLo: A Physical Orchestrator for Open-Vocabulary Long-Horizon Manipulation](#p-volo26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-agent-stack) · [返回目录 / Families](#families)
@@ -1711,7 +1754,7 @@ Separate detection, attribution, intervention and resumption. Check whether rese
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-recovery-evidence)
 
-[操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) · [非语言策略与控制 / Policies and control without language](#m-visual-policy) · [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program)
+[操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) · [非语言策略与控制 / Policies and control without language](#m-visual-policy) · [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base)
 
 | 论文 / Study | 诊断与恢复方法 / Diagnosis and recovery | 训练信号 / Training signal | 原文 / Source |
 | --- | --- | --- | --- |
@@ -1777,7 +1820,7 @@ PLAMI and VLAs-as-Tools invoke VLAs directly. Jin et al. use a state machine to 
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-agent-vla)
 
-[Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view) · [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program) · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery)
+[Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view) · [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program) · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base)
 
 - [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
 - [ActiveFly-Bench：为回答问题而规划观察视角及机体与云台动作 / ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](#p-activefly26)
@@ -1800,7 +1843,7 @@ Flying Hand Table V and AM-Bench Table 14 test direct joint commands. On simulat
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-joint-interfaces)
 
-[End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · [VLA + Base 分配运动 / VLA + Base](#m-vla-base) · [非语言策略与控制 / Policies and control without language](#m-visual-policy)
+[End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [非语言策略与控制 / Policies and control without language](#m-visual-policy)
 
 - [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
 - [Flying Hand：末端中心的飞行机械臂遥操作及策略学习 / Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
@@ -1819,7 +1862,7 @@ Check each target. Demonstration-trained π₀.₅ is imitation. AHA learns expl
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-training-signals)
 
-[End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 分配运动 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) · [非语言策略与控制 / Policies and control without language](#m-visual-policy)
+[End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) · [非语言策略与控制 / Policies and control without language](#m-visual-policy)
 
 - [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
 - [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
@@ -1889,7 +1932,7 @@ Generate simulated trajectories with scripts or learned subskills and filter usi
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-expert)
 
-[End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [VLA + Base 分配运动 / VLA + Base](#m-vla-base)
+[End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base)
 
 - [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
 - [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
@@ -1920,7 +1963,7 @@ Hold the task fixed and vary the embodiment, controller or policy independently 
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-modular)
 
-[末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 分配运动 / VLA + Base](#m-vla-base)
+[末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base)
 
 - [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
 
@@ -1934,7 +1977,7 @@ Evaluate policies on visual, language-conditioned aerial tasks. Record their act
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-vla-evaluation)
 
-[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view) · [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [VLA + Base 分配运动 / VLA + Base](#m-vla-base)
+[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view) · [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base)
 
 - [AM-Bench：模块化空中操作策略学习仿真基准 / AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench)
 - [AIR-VLA：面向空中操作的视觉语言动作系统 / AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#p-airvla)
@@ -2183,9 +2226,15 @@ Hardware tests cover tabletops, windows and shelves. Table III reports 80% colli
 
 Rui Huang, Yanlin Mu, Lidong Li, Yucong Wang, Zichen Yan, Lin Zhao · arXiv · Sep · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2609.36915>)
 
+**证据与相关资源 / Evidence and resources**
+
+- [配套模块与策略 / Companion module or policy](<https://arxiv.org/html/2609.36915v1#S3.SS2>)
+
 **策略与训练信号 / Policy and training signal** · VLA 策略 · 示范监督微调 / VLA policy · SFT on demonstrations
 
 **动作接口 / Action interface** · 三向飞行速度、偏航角速度和夹爪开度（五维） / Three flight velocities, yaw rate and gripper opening (5D)
+
+**配套模块或策略 / Companion module or policy** · 级联速度与姿态飞控，配合载荷补偿。 / Cascaded velocity and attitude control with payload compensation.
 
 **方法 / Method**
 
@@ -2199,7 +2248,7 @@ The map classifies the VLA fine-tuned on demonstrations. The study separately co
 
 Data generation covers an underslung gripper and a front-mounted articulated arm. Reported policy comparisons focus on grocery pick-and-place.
 
-[End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aeromanipvla)
+[End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aeromanipvla)
 
 <a id="p-aeroplaceflow26"></a>
 
@@ -2271,6 +2320,8 @@ Minha Lee, Jonghoon Lee, Byungwoo Jeon, Seong Hyeon Park, Jinwoo Shin · arXiv �
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2612.13848v1#S3.T2>)
 
+**配套模块或策略 / Companion module or policy** · 预设修复技能处理报警后子任务，然后交还 GR00T。 / Scripted recovery skills repair a subtask before handing back to GR00T.
+
 **训练信号 / Training signal**
 
 表 2 的智能体核验与恢复无需新增训练，主策略冻结。另有离线 AWR 微调实验。
@@ -2289,7 +2340,7 @@ Three VLM agents inspect gripper motion, object state and contact. APE estimates
 
 Table 2 reports end-to-end success from 24.3% to 41.4% for counter-to-cabinet transfer and from 0% to 15% on ArrangeTea in RoboCasa365. Each rollout permits one intervention at the first alarm.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-ape26)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-ape26)
 
 <a id="p-airvlaplus"></a>
 
@@ -2321,9 +2372,15 @@ The decoder and fusion comparisons are on simulated AIR-VLA tasks. The aggregate
 
 Sun et al. · ICML · 会议 / Conference · [原文 / Primary source](<https://proceedings.mlr.press/v306/sun26an.html>)
 
+**证据与相关资源 / Evidence and resources**
+
+- [仿真动作处理代码 / Simulation action processing](<https://github.com/SpencerSon2001/AIR-VLA/blob/1176e04bfa7278e6402b019eec6a644336c67c16/scripts/vla_evaluator.py#L653-L695>)
+
 **策略与训练信号 / Policy and training signal** · 评测的 VLA 基线 · 遥操作示范监督 / Evaluated VLA baselines · teleoperation demonstrations
 
 **动作接口 / Action interface** · 飞行、机械臂关节与夹爪 / Flight, arm joints and gripper
+
+**配套模块或策略 / Companion module or policy** · 仅接口级。公开仿真评测脚本对机体增量做死区过滤和坐标变换，对夹爪做阈值判定，未据此认定有独立飞控。 / Interface only. The simulation evaluator filters small base commands, transforms coordinates and thresholds gripper output. This does not establish a separate flight controller.
 
 **方法 / Method**
 
@@ -2337,7 +2394,7 @@ ICML 论文报告 3,000 条仿真示范，评测覆盖机体运动、操作和�
 
 The ICML paper reports 3,000 simulated demonstrations and evaluations of vehicle motion, manipulation and high-level planning.
 
-[End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-airvla)
+[End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-airvla)
 
 <a id="p-ambench"></a>
 
@@ -2351,6 +2408,8 @@ Wang et al. · CoRL · 会议 / Conference · [原文 / Primary source](<https:/
 
 **动作接口 / Action interface** · 直接接口输出机体位姿、臂关节角和夹爪指令，另测末端参考接口 / Direct base pose, arm joint angles and gripper command, compared with tool targets
 
+**配套模块或策略 / Companion module or policy** · 直接目标接 PID，末端参考接 IK-PID 或全身 MPC。 / PID tracks direct targets. IK-PID or whole-body MPC tracks tool references.
+
 **方法 / Method**
 
 四种平台、12 项任务。第 4.2 节和附录 D.2 比较两种接口。直接预测机体与臂关节目标的实验归入联合策略，预测末端目标后交给逆运动学或全身 MPC 的实验归入显式分配。
@@ -2363,7 +2422,7 @@ Four platforms and 12 tasks. Section 4.2 and Appendix D.2 compare direct base an
 
 Table 14 reports 30 simulated slider pushes per configuration with multitask π₀.₅. Direct base and joint targets with PID reached 43.3%. Tool targets with IK-PID or MPC each reached 100%. This compares control pipelines, leaving the language contribution untested. Hardware used a separate tool policy.
 
-[末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 分配运动 / VLA + Base](#m-vla-base) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-ambench)
+[末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-ambench)
 
 <a id="p-bayesianrua26"></a>
 
@@ -2511,6 +2570,8 @@ Zixuan Wang, Jia-Ning Li, Yinzhou Tang, Yanzhao Yu, Biao Wu, Meng Fang, Xin Li, 
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2610.19600v1#S6.T1>)
 
+**配套模块或策略 / Companion module or policy** · 底盘重定位和末端微调工具辅助固定的子任务 VLA。 / Base repositioning and end-effector adjustments support the fixed subtask VLA.
+
 **训练信号 / Training signal**
 
 RoboCasa365 原子任务及复合任务片段示范监督训练子任务 VLA。比较各智能体配置时保持策略固定。
@@ -2529,7 +2590,7 @@ Offline attribution of planning, base-positioning and manipulation errors inform
 
 Table 1 compares matched planning and retry budgets on held-out RoboCasa365 seeds. Harness VLA achieved 18% and the proposed system 49%. Physical trials gave 5/20 and 13/20. Simulator states used for offline attribution were withheld from the online agent.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-crackmobile26)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-crackmobile26)
 
 <a id="p-vifailback26"></a>
 
@@ -2540,6 +2601,8 @@ Xianchao Zeng, Xinyu Zhou, Youcheng Li, Jiayou Shi, Tianle Li, Liangming Chen, L
 [语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=vifailback26)
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2512.02787v3#S4.T4>)
+
+**配套模块或策略 / Companion module or policy** · 点位控制组使用点位控制器干预 π₀.₅，论文另测策略纠正。 / The point-control variant intervenes on π₀.₅ using a point controller. Policy correction is also evaluated.
 
 **训练信号 / Training signal**
 
@@ -2559,7 +2622,7 @@ On ALOHA, π₀.₅ starts execution. Every six action chunks a supervisor inspe
 
 Table 4 tests three hardware tasks with 21 trials each. Symbol-guided correction raises task success for the symbol-trained policy from 52.4% to 73.0%. The base policy with point correction reaches 74.6%. Training differs between paths.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-vifailback26)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-vifailback26)
 
 <a id="p-dive2sky26"></a>
 
@@ -2604,6 +2667,10 @@ Simulation only. Table II tests four AM-Bench tasks ten times each. At the origi
 
 Fawad Mehboob, MoniJesu Wonders James, Amir Atef Habel, Jeffrin Sam, Miguel Altamirano Cabrera, Dzmitry Tsetserukou · HRI Companion 2026, 1135–1139 · 会议 / Conference · [原文 / Primary source](<https://doi.org/10.1145/3776734.3794572>)
 
+[查看正文证据 / Full-text evidence](<https://arxiv.org/html/2601.13809v1#S3.SS2>)
+
+**配套模块或策略 / Companion module or policy** · A* 规划与视觉伺服。夹爪 VLA 尚未接入实飞闭环。 / A* planning and visual servoing. The gripper VLA was tested separately from physical flight.
+
 **方法 / Method**
 
 机载 RGB 图像和目标指令输入轻量策略，由它预测机腹单自由度夹爪的开或闭。空间定位、接近航迹及面向人的运动另由感知与规划控制模块处理。
@@ -2616,7 +2683,7 @@ Unity 中的 10 次测试均预测对夹爪开闭。真实飞行评估了定位�
 
 The binary command was correct in ten Unity checks. Physical trials assessed localization and navigation. The authors state that the gripper VLA was outside the real flight loop, so no closed-loop physical grasp or handover rate was measured.
 
-[夹爪开闭预测 / Gripper opening and closing](#m-vla-gripper) · [VLA + Base 分配运动 / VLA + Base](#m-vla-base) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-dronevla26)
+[夹爪开闭预测 / Gripper opening and closing](#m-vla-gripper) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-dronevla26)
 
 <a id="p-failsafe26"></a>
 
@@ -2627,6 +2694,8 @@ Zijun Lin, Jiafei Duan, Haoquan Fang, Dieter Fox, Ranjay Krishna, Cheston Tan, B
 [语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=failsafe26)
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2510.01642v4#S4.T2>)
+
+**配套模块或策略 / Companion module or policy** · 基础 VLA 正常执行，每十步进行检查，必要时切换至纠正动作。 / The base VLA executes by default. Every ten steps a check may trigger corrective actions.
 
 **训练信号 / Training signal**
 
@@ -2646,7 +2715,7 @@ Every ten steps the monitor checks an image and task instruction. It diagnoses i
 
 In Table II, OpenVLA mean success across three ManiSkill tasks rises from 14.7% to 37.3%. Section V limits recovery to motion errors. Wrong-object mistakes remain unresolved.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-failsafe26)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-failsafe26)
 
 <a id="p-fitmac26"></a>
 
@@ -2657,6 +2726,8 @@ Jiatong Li, Jisheng Dang, Qiangqiang Ma, Bimei Wang, Jingwen Zhao, Wenjun Ma, Ju
 [语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=fitmac26)
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2610.28109v1#S4.T3>)
+
+**配套模块或策略 / Companion module or policy** · 任务状态检查与受限抓放控制器辅助 VLA。 / Task checks and a bounded pick-and-place controller support the VLA.
 
 **训练信号 / Training signal**
 
@@ -2676,7 +2747,7 @@ Planning, grounding, verification and correction share an execution state. Targe
 
 Table 3 on LIBERO-PRO reports average episode success of 78.7% with OpenVLA and FIT-MAC, 73.5% without target correction and 54.7% without execution correction.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-fitmac26)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-fitmac26)
 
 <a id="p-flare26"></a>
 
@@ -2687,6 +2758,8 @@ Ganlong Zhao, Zijia Tang, Xingping Chen, Zhanghui Kuang, Ye Tian, Guanbin Li · 
 [语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=flare26)
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2608.26645v1#S4.T2>)
+
+**配套模块或策略 / Companion module or policy** · 任务策略与复位策略按监控结果切换。 / A monitor switches between a task policy and a reset policy.
 
 **训练信号 / Training signal**
 
@@ -2706,7 +2779,7 @@ Offline multimodal analysis of failed trajectories informs retry data and reset 
 
 Table 2 evaluates 40 physical trials per task. Compared with π₀.₅, task success rose from 62.5% to 75% on stacking three blocks and from 45% to 55% on U-shaped block insertion.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-flare26)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-flare26)
 
 <a id="p-flybycode"></a>
 
@@ -2746,9 +2819,15 @@ Rui Jin, Weixiang Guo, Haotian Jin, Xinhang Xu, Ruiyang Liu, Haoran Zhao, Yi Wan
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2609.39670v2#S5.SS1>)
 
+**证据与相关资源 / Evidence and resources**
+
+- [按进度衔接动作与同步夹爪 / Progress alignment and gripper synchronization](<https://arxiv.org/html/2609.39670v2#S4.SS3>)
+
 **策略与训练信号 / Policy and training signal** · 局部 π₀.₅ 策略 · 合成示范监督微调 / Local π₀.₅ policy · SFT on synthetic demonstrations
 
 **动作接口 / Action interface** · 每步 8 维，机体三维位移和偏航增量、三个臂关节目标、夹爪闭合得分 / 8D per step, with 3D base translation and yaw offsets, three joint targets and a gripper closure score
+
+**配套模块或策略 / Companion module or policy** · 场景导航与状态机负责交接，实测进度用于动作段衔接。 / Scene navigation, state-machine handoff and progress-based action chunk alignment.
 
 **方法 / Method**
 
@@ -2762,7 +2841,7 @@ v2 表 V 的多房间仿真中，分层系统为 48/50，整任务 VLA 为 13/50
 
 In v2 Table V, the hierarchy completed 48/50 multi-room simulations versus 13/50 for a whole-task VLA. Both used MPAE. Grounding, navigation and handoffs also differed. Physical cross-room watering succeeded in 2/5 trials without a hardware baseline (§VIII-B).
 
-[从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-wholebodyvla2026)
+[从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-wholebodyvla2026)
 
 <a id="p-q3-deshmukh-2026"></a>
 
@@ -2903,6 +2982,8 @@ Sara Pieri, Paul Pacaud, Josef Sivic, Shizhe Chen, Cordelia Schmid · arXiv · v
 - [策略调用与检查 / Policy invocation and monitoring](<https://arxiv.org/html/2612.19034v1#S3.SS2>)
 - [真机控制与人工批准 / Hardware control and operator approval](<https://arxiv.org/html/2612.19034v1#A4.SS4>)
 
+**配套模块或策略 / Companion module or policy** · 冻结 VLA 与感知、运动规划和直接控制工具配合。 / Frozen VLA with perception, motion planning and direct control tools.
+
 **训练信号 / Training signal**
 
 真机 π₀.₅ 在四项任务各 50 条遥操作示范上监督微调，部署时冻结。模仿学习标签适用于该动作策略。
@@ -2921,7 +3002,7 @@ The agent issues subinstructions with run_policy and inspects keyframes and grip
 
 RoboCasa365 Table 12 reports 62/150 successes with VLA alone, 102/150 with agent tools alone and 120/150 together. The latter two achieve 42/50 and 40/50 on unseen composites. Direct control on the physical UR5 requires operator approval.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-plami)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-plami)
 
 <a id="p-graspprior26"></a>
 
@@ -2973,6 +3054,8 @@ Tuyun Shang, Lei Zhang, Zeyu Zhang, Bo Yue, Yan Ding, Wei Zhai, Yang Cao, Zheng-
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2612.42731v1#S3.T1>)
 
+**配套模块或策略 / Companion module or policy** · 风险阈值触发 RGB-D 位姿校正与示范轨迹回放。 / A risk threshold triggers RGB-D pose correction and demonstration replay.
+
 **训练信号 / Training signal**
 
 在源任务自然失败上监督训练风险监控器。新任务只用离线示范校准阈值，执行策略保持冻结。
@@ -2991,7 +3074,7 @@ A monitor estimates risk from multiview video, proprioception, instructions and 
 
 Table I reports 66.6% task success for π₀.₅, 68.3% for retry after alarm and 83.8% for ReFlex over 560 LIBERO-Object episodes at 800 steps. On LIBERO-PRO Spatial Swaps truncated to 230 steps, success fell from 51.2% to 50.3%.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-reflex26)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-reflex26)
 
 <a id="p-rlest26"></a>
 
@@ -3059,6 +3142,8 @@ Boxiang Wang, Huizhi Chen, Zhiquan Wang, Zhaolin Yuan, Chao Yao · arXiv · 10 D
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2612.16278v1#S4.T3>)
 
+**配套模块或策略 / Companion module or policy** · 约束规划器按诊断结果局部修复，再交回 VLA。 / A constrained planner repairs the affected motion and hands back to the VLA.
+
 **训练信号 / Training signal**
 
 从成功轨迹合成不一致样本训练诊断器，原 VLA 不重训。
@@ -3077,7 +3162,7 @@ A separate monitor learns cross-modal consistency from successful trajectories t
 
 Table 3 reports 84.13% factor attribution accuracy under controlled injections. Mean LIBERO-10 task success rose from 85.46% for π₀ to 92.24% in Table 1. The authors also tested a physical PiPER arm.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-saver26)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [操作失败诊断与评测 / Failure diagnosis and evaluation](#m-failure-diagnosis) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-saver26)
 
 <a id="p-softgp26"></a>
 
@@ -3155,6 +3240,12 @@ Zixing Lei, Changxing Liu, Yichen Xiong, Minhao Xiong, Yuanzhuo Ding, Zhipeng Zh
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2605.13119v2#S4.SS2.SSS3>)
 
+**证据与相关资源 / Evidence and resources**
+
+- [配套模块与策略 / Companion module or policy](<https://arxiv.org/html/2605.13119v2#A1>)
+
+**配套模块或策略 / Companion module or policy** · 进度阈值、连续样本和停滞检测决定继续、切换或重规划。 / Progress thresholds, consecutive samples and stagnation checks govern continuation, switching or replanning.
+
 **训练信号 / Training signal**
 
 监督适配组合行为克隆与进度回归，另测按单次工具调用成功与否奖励的 GRPO。
@@ -3173,7 +3264,7 @@ A VLM selects a specialized VLA tool using the task and history. It sends a subi
 
 Simulation and Franka tests include matched baselines. Under matched data and training budgets, mean success on three physical tasks rose from 16.7% to 58.3%. This measures task completion.
 
-[Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-vlas-as-tools)
+[VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-vlas-as-tools)
 
 <a id="p-cinepilot26"></a>
 
@@ -3275,6 +3366,8 @@ Chang Song, Bin Qian, Yan Feng, Zhijie Song · arXiv · v1 · 预印本 / Prepri
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2609.06508v1#Sx6.F5>)
 
+**配套模块或策略 / Companion module or policy** · 阈值、时序确认和阶段提示共同引导冻结的 π₀.₅。 / Thresholds, temporal confirmation and stage-specific prompts guide frozen π₀.₅.
+
 **训练信号 / Training signal**
 
 监督训练的是风险与阶段验证器，执行策略冻结。恢复提示可以按阶段选择，无须开放式推理。
@@ -3293,7 +3386,7 @@ A verifier estimates risk and task stage from visual, proprioceptive and action 
 
 Figure 5 covers three physical tasks with 40 trials each and a target moved during execution. Mean execution success was 82.5% for the frozen baseline and 88.3% with correction.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-vlacorrector26)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [VLA + 监控与接管 / VLA + monitoring and takeover](#m-policy-monitor) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-vlacorrector26)
 
 <a id="p-volo26"></a>
 
@@ -3308,6 +3401,8 @@ Siyi Chen, Hugo Hadfield, Alex Zook, Mikaela Angelina Uy, Chan Hee Song, Erwin C
 **证据与相关资源 / Evidence and resources**
 
 - [作者代码 / Author code](<https://github.com/NVlabs/VoLoAgent>)
+
+**配套模块或策略 / Companion module or policy** · 完整系统按需切换 VLA 与抓取、放置原语。移除 VLA 的消融另列。 / The full agent switches between a VLA and grasp or place primitives. The no-VLA ablation is indexed separately.
 
 **训练信号 / Training signal**
 
@@ -3327,7 +3422,7 @@ A VLM monitors the scene during execution. It can interrupt a VLA, revise instru
 
 Table 3 covers 14 Franka FR3 tasks with three trials per task and configuration. Standalone π₀.₅ reached 14.3%, agent without VLA 45.2%, agent with VLA only 40.5% and the full agent 42.9%. Confidence intervals for the agent variants overlap substantially.
 
-[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-volo26)
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [Agent + VLA 分层调用 / Agent + VLA](#m-agent-stack) · [VLM／Agent + 规划与技能 / VLM or agent + planning and skills](#m-vlm-skills) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-volo26)
 
 <a id="p-partialgrasp26"></a>
 
@@ -3361,9 +3456,15 @@ Main trials use virtual latching and a payload model. Additional cross-simulator
 
 Tucker et al. · arXiv · Mar · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2603.25038>)
 
+**证据与相关资源 / Evidence and resources**
+
+- [配套模块与策略 / Companion module or policy](<https://arxiv.org/html/2603.25038v1#S3.SS4>)
+
 **策略与训练信号 / Policy and training signal** · π₀ 策略 · 遥操作与合成数据监督微调 / π₀ policy · SFT on teleoperated and synthetic data
 
 **动作接口 / Action interface** · 机体相对运动与机腹夹爪指令 / Relative vehicle motion and underbody gripper command
+
+**配套模块或策略 / Companion module or policy** · 低层飞控配合载荷约束引导的动作采样。 / Low-level flight control and payload-guided action sampling.
 
 **方法 / Method**
 
@@ -3377,7 +3478,7 @@ A ground-pretrained π₀ policy adds navigation training on reconstructed scene
 
 Physical tests use a body-mounted gripper. The transfer concerns a flying gripper without an independently articulated arm.
 
-[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [抓后飞行高度修正 / Payload-aware altitude guidance](#m-payload-flight) · [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-pifly)
+[语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [抓后飞行高度修正 / Payload-aware altitude guidance](#m-payload-flight) · [End-to-end VLA 直接输出 / End-to-end VLA](#m-vla-direct) · [VLA + Base 混合系统 / VLA + Base](#m-vla-base) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-pifly)
 
 <a id="p-aha25"></a>
 

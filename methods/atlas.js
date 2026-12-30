@@ -39,6 +39,7 @@ const words = {
   jointAdded:["已有论文补入联合分支","Existing studies newly linked to joint policies"],
   revision:["原文修订","Revised publication"], fullEvidence:["查看正文证据 ↗","Full-text evidence ↗"],
   extended:["延伸阅读 · 不计入本图篇数","Further reading · outside the paper count"],
+  companion:["配套模块或策略","Companion module or policy"],
   architectureTitle:["按系统架构浏览","Browse by architecture"],
   directSubset:["直接联合输出的空中研究","Aerial studies with direct joint outputs"],
   directNote:["以下只统计同一策略输出飞行和操作目标的空中主配置，每篇计一次。","This subset counts one aerial configuration per study where a single policy predicts flight and manipulation targets."],
@@ -253,7 +254,7 @@ function getMatches() {
   });
   const selectedPapers = settingPapers.filter(p => matches([
     p.id,p.year,p.title,p.zh,p.authors,p.venue,p.type,p.setting,p.methodZh,p.methodEn,p.evidenceZh,p.evidenceEn,
-    p.trainZh,p.trainEn,p.training,p.policyZh,p.policyEn,p.interfaceZh,p.interfaceEn,
+    p.baseZh,p.baseEn,p.trainZh,p.trainEn,p.training,p.policyZh,p.policyEn,p.interfaceZh,p.interfaceEn,
     ...(p.transfer?words.ground:words.air),...data.roles.rows.filter(r=>r.id===p.id).flatMap(r=>[
       r.name,r.zh,r.en,...caseAxes.roles.flatMap(k=>r[k].flatMap(v=>[data.roles[k][v].en,data.roles[k][v].zh]))
     ]),
@@ -318,6 +319,7 @@ function pMeta(p) {
 function allPapers(items,via) {
   return listing([...items].sort(collatePapers),p => {
     const row=[itemLink("paper",p,typeof via==="function" ? via(p) : via),pMeta(p)];
+    if(via==="vla-base" && p.baseZh) row.push(element("p","muted",translated(p,"base")));
     if(p.policyZh) row.push(element("small","meta policy-info",label(data.comparison.training[p.training])+" · "+translated(p,"policy")),
       element("small","meta",t("actions")+" · "+translated(p,"interface")));
     return row;
@@ -496,6 +498,7 @@ function methodCard(parent,m) {
   addSection(parent,t("output"),translated(m,"output"));
   addSection(parent,t("how"),translated(m,"how"));
   addSection(parent,t("read"),translated(m,"read"));
+  if(m.id==="vla-base")parent.append(link("#compare?architecture=base",t("toCompare"),"compare-link"));
   const sources=m.papers.map(id=>papers.get(id));
   addSection(parent,t("sources")+" · "+sources.length,allPapers(sources,m.id));
   const tags=data.shared.filter(x=>x.methods.includes(m.id));
@@ -525,6 +528,7 @@ function paperCard(parent,p) {
     addSection(parent,t("training"),translated(p,"policy"));
     addSection(parent,t("actions"),translated(p,"interface"));
   }
+  if(p.baseZh) addSection(parent,t("companion"),translated(p,"base"));
   if(p.trainZh) addSection(parent,t("training"),translated(p,"train"));
   addSection(parent,t("approach"),translated(p,"method"));
   addSection(parent,t("evidence"),translated(p,"evidence"));
@@ -682,6 +686,7 @@ function caseDetails(row) {
     addSection(parent,t("training"),translated(p,"policy"));
     addSection(parent,t("actions"),translated(p,"interface"));
   }
+  if(p.baseZh && (page==="roles" || row.architecture?.includes("base"))) addSection(parent,t("companion"),translated(p,"base"));
   if(p.trainZh) addSection(parent,t("training"),translated(p,"train"));
   addSection(parent,t("approach"),translated(p,"method"));
   addSection(parent,t("evidence"),translated(p,"evidence"));
@@ -898,7 +903,7 @@ document.addEventListener("webkitfullscreenchange",onFull);
 document.addEventListener("keydown",e=>{if(e.key==="Escape" && expandedFallback){setFull(false);onFull();}});
 window.addEventListener("hashchange",()=>draw(true));
 translateShell();
-fetch("field.json?v=20261230c",{cache:"no-cache"}).then(response=>{
+fetch("field.json?v=20261230d",{cache:"no-cache"}).then(response=>{
   if (!response.ok) throw Error("HTTP "+response.status);
   return response.json();
 }).then(value=>{

@@ -244,6 +244,11 @@ def validate(data):
         require(not papers[pid].get("transfer"), f"{pid}: ground study in aerial policy count")
         require(papers[pid].get("actuation") in {"arm", "gripper"}, f"{pid}: invalid joint policy interface")
         require(papers[pid].get("training") in {"il", "rl"}, f"{pid}: invalid direct policy training signal")
+    companions = set(methods["vla-base"]["papers"])
+    require(companions == {pid for pid,p in papers.items() if "baseZh" in p or "baseEn" in p},
+            "Every VLA + Base study must identify its companion module or policy")
+    for pid in companions:
+        text_fields(papers[pid], "baseZh baseEn", pid)
     refs = external_references(data)
     validate_comparison(data, papers, focal, refs)
     validate_roles(data, papers, refs)
@@ -560,6 +565,8 @@ def markdown(data, families, methods, papers, by_family, by_paper):
             for pid in m["papers"]:
                 p = papers[pid]
                 out.append(f"- {tag(p)}{p['year']} · {local('p', p, escape(p['zh']) + ' / ' + escape(p['title']))}")
+                if mid == "vla-base":
+                    out.append("  - " + p["baseZh"] + " / " + p["baseEn"])
             connections = [k for k in data["links"] if mid in (k["a"], k["b"])]
             if connections:
                 out += ["", "**关联方法 / Related methods**", ""]
@@ -609,6 +616,8 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         if "policyZh" in p:
             out += ["**策略与训练信号 / Policy and training signal** · " + p["policyZh"] + " / " + p["policyEn"], "",
                     "**动作接口 / Action interface** · " + p["interfaceZh"] + " / " + p["interfaceEn"], ""]
+        if "baseZh" in p:
+            out += ["**配套模块或策略 / Companion module or policy** · " + p["baseZh"] + " / " + p["baseEn"], ""]
         if "trainZh" in p:
             out += ["**训练信号 / Training signal**", "", p["trainZh"], "", p["trainEn"], ""]
         out += ["**方法 / Method**", "", p["methodZh"], "", p["methodEn"], "",
