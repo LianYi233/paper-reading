@@ -8,9 +8,9 @@
 
 ## 收录与核对 · Selection and verification
 
-截至 **2026 年 12 月 30 日**，科学问题图谱共收录 90 篇，按所引版本分为期刊 32 篇、会议 33 篇和预印本 25 篇。按目录年份统计，2024 年 7 篇、2025 年 20 篇、2026 年 52 篇，另有 11 篇较早工作。图谱按科学问题选材，数量仅描述收录样本。
+截至 **2026 年 12 月 30 日**，科学问题图谱共收录 93 篇，按所引版本分为期刊 32 篇、会议 33 篇和预印本 28 篇。按目录年份统计，2024 年 7 篇、2025 年 20 篇、2026 年 55 篇，另有 11 篇较早工作。图谱按科学问题选材，数量仅描述收录样本。
 
-As of **30 December 2026**, the research questions atlas includes 90 records, comprising 32 journal articles, 33 conference papers and 25 preprints by cited version. Indexed years include 7 records from 2024, 20 from 2025, 52 from 2026 and 11 earlier studies. These counts describe a question-driven selection.
+As of **30 December 2026**, the research questions atlas includes 93 records, comprising 32 journal articles, 33 conference papers and 28 preprints by cited version. Indexed years include 7 records from 2024, 20 from 2025, 55 from 2026 and 11 earlier studies. These counts describe a question-driven selection.
 
 | 阅读方向 · Focus | 查找的技术与实验条件 · Concepts and evaluation conditions |
 |---|---|
@@ -26,11 +26,15 @@ Searches followed titles, keywords, project pages and citations, checking the ta
 
 ## 2026-12-30 语言、观测与纠错 · Language, observation and correction
 
-[科学问题图谱新增 5 篇 / Five additions to Research Questions](https://lianyi233.github.io/paper-reading/?new=1) · [分工对照 / Compare system roles](https://lianyi233.github.io/paper-reading/methods/#roles) · [跨视角理解 / Cross-view understanding](questions.md#question-q2)
+[科学问题图谱新增 8 篇 / Eight additions to Research Questions](https://lianyi233.github.io/paper-reading/?new=1) · [诊断与恢复证据 / Diagnosis and recovery](https://lianyi233.github.io/paper-reading/methods/#s-recovery-evidence) · [分工对照 / Compare system roles](https://lianyi233.github.io/paper-reading/methods/#roles) · [跨视角理解 / Cross-view understanding](questions.md#question-q2)
 
 按原文区分语言何时参与决策、什么信号触发重新观察、哪些动作由控制器完成。执行中更新位置、抓取前修正目标和掉物后恢复有不同的评价终点。地面试验只提供方法与对照设计的参考。
 
 For each study, we checked when language informs a decision, what triggers a new view and which actions the controller executes. Updating a pose, correcting target identity before contact and recovering after a drop have distinct endpoints. Ground studies inform methods and comparison designs.
+
+以 rotor downwash、depth drift、failure recovery 和 unseen skill combinations 补查执行偏差的来源及泛化条件。仅收录与抓点几何或技能泛化直接相关的对照。按任务试次统计的成功率和以失败事件为分母的恢复率分别记录。
+
+The follow-up search covered rotor downwash, depth drift, failure recovery and unseen skill combinations. Comparisons here address grasp geometry or skill generalization. Overall task success and recovery conditional on a recorded failure have different denominators.
 
 | 科学问题图谱新收录 / Addition | 核验位置 / Evidence | 适用范围 / Scope |
 | --- | --- | --- |
@@ -39,6 +43,9 @@ For each study, we checked when language informs a decision, what triggers a new
 | [AP-VLM](papers.md#paper-apvlm) | [§III](https://arxiv.org/html/2409.17641v2#S3) | 用机械臂换视角回答问题。 / An arm changes view to answer a visual question. |
 | [ATAP](papers.md#paper-atap26) | [表 III / Table III](https://arxiv.org/html/2609.23504v1#S5.T3) | 普通抓取率与抓对功能部位的比例分别统计。 / Object grasp and functional-site grasp are scored separately. |
 | [CLARiM](papers.md#paper-clarim26) | [表 II / Table II](https://arxiv.org/html/2612.42007v1#S4.T2) | 抓取前核验空间关系，失败后修正候选。 / A failed relation check revises candidates before grasping. |
+| [空中拾取 / Aerial litter collection](papers.md#paper-litter26) | [图 4 / Figure 4](https://arxiv.org/html/2612.38032v1#S4.F4) | 实测散落物首次受下洗影响移动时的飞行高度。 / Flight height at first displacement of loose items. |
+| [Bayesian-RUA](papers.md#paper-bayesianrua26) | [表 1 / Table 1](https://arxiv.org/html/2612.22791v1#S4.T1) | 地面仿真对深度偏差的校正与抓点复查。 / Depth correction and grasp verification in ground simulation. |
+| [PLAMI](papers.md#paper-plami) | [表 12 / Table 12](https://arxiv.org/html/2612.19034v1#A2.T12) | 汇总未见组合的五行，单列技能组合泛化。 / Five unseen composite rows are pooled to examine skill composition. |
 
 [AeroGrab](papers.md#paper-singh2026aerograb) 更新为 IROS 正式记录及 v2 实时感知消融。[牛油果采摘 / Avocado harvesting](papers.md#paper-avocado) 补记果园固定机体和人工操纵实飞的区别。两篇沿用已有条目。 / AeroGrab now cites the IROS record and v2 ablation on real-time updates. The avocado study distinguishes stationary orchard trials from manually piloted flight. Both retain their original records.
 

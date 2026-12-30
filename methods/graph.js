@@ -50,7 +50,7 @@
   // A short deterministic collision pass gives longer translated labels room.
   const landmarks={
     "root:":[425,285],"family:flight":[245,175],"family:arm":[275,460],"family:coordination":[650,305],
-    "strategy:task-coordination":[710,135],"strategy:ee-allocation":[615,510],"strategy:joint-policy":[960,390],
+    "strategy:task-coordination":[710,135],"strategy:ee-allocation":[615,510],"strategy:joint-policy":[985,399],
     "method:visual-align":[52,135],"method:arm-rejection":[440,193],
     "method:tip-state":[310,376],"method:force-learning":[505,535],
     "method:execution-prior":[748,714],"method:residual-mpc":[835,455],
@@ -60,7 +60,10 @@
     "method:object-flow":[160,605],"method:scene-graph":[650,45],"method:active":[875,65],
     "method:task-constraints":[95,686],"method:failure-recovery":[1105,65],
     "method:skill-call":[960,160],"method:task-program":[875,250],"method:wholebody-map":[760,610],
-    "method:physics":[550,625],"method:joint-il":[1083,290],"method:rl":[1092,515]
+    "method:physics":[550,625],"method:failure-diagnosis":[982,-15],
+    "method:vla-direct":[1155,166],"method:vla-base":[1225,250],
+    "method:agent-stack":[1250,345],"method:policy-monitor":[1245,443],
+    "method:vlm-skills":[1200,547],"method:visual-policy":[1100,641]
   };
   function hash(text) {let n=2166136261;for(const c of text)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}
   function layoutMap(data,groupMethods,en) {
@@ -181,11 +184,12 @@
     const x=centered ? n.w/2 : 10, step=fontSize+3;
     rows.forEach((row,i)=>lines.append(svgEl("tspan",{x,y:n.h/2-(rows.length-1)*step/2+fontSize*.33+i*step},row)));
     g.append(lines);
+    if(n.newMethod)g.classList.add("mg-new");
     if(n.newCount){
       const message=n.label+(n.newMethod?(en?" · New method":" · 新增方法"):"")+(en?" · Papers added: ":" · 本次新增论文 ")+n.newCount;
       g.querySelector("title").textContent=message;
       g.setAttribute("aria-label",message);
-      g.classList.add(n.newMethod?"mg-new":"mg-updated");
+      if(!n.newMethod)g.classList.add("mg-updated");
       const badge=svgEl("g",{class:"mg-count","pointer-events":"none",transform:"translate("+(n.w-16)+",-7)"});
       badge.append(svgEl("rect",{width:22,height:14,rx:6}),svgEl("text",{x:11,y:10.45,"font-size":10,"text-anchor":"middle","font-weight":700},"+"+n.newCount));
       g.append(badge);

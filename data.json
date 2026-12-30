@@ -265,6 +265,14 @@
             "comowm26"
           ],
           "added": "2026-12-23"
+        },
+        {
+          "zh": "PLAMI 在地面仿真的 15 项消融任务中总体优于仅用完整工具集的智能体，但在其中 5 项未见技能组合上分别成功 40/50、42/50 次。跨技能组合、跨目标和跨机位的泛化需要分开检验。",
+          "en": "PLAMI outperformed the full-toolset agent alone overall on 15 simulated tasks, but scored 40/50 versus 42/50 on the five unseen composites. Evaluate transfer across skill combinations, target objects and aerial base poses separately.",
+          "papers": [
+            "plami"
+          ],
+          "added": "2026-12-30"
         }
       ],
       "papers": [
@@ -293,7 +301,8 @@
         "readiness26",
         "comowm26",
         "calm26",
-        "swooper26"
+        "swooper26",
+        "plami"
       ]
     },
     {
@@ -400,6 +409,15 @@
             "clarim26"
           ],
           "added": "2026-12-30"
+        },
+        {
+          "zh": "抓点偏移有两种可区分的来源。三款无人机的下洗实测显示，接近本身可能移动轻质目标。Bayesian-RUA 在地面仿真中人为加入深度偏差，考察多视角校正。用独立的物体位置记录区分真实位移与定位误差，才能判断原抓点何时失效。",
+          "en": "An apparent grasp-site shift has at least two possible sources. Downwash measurements on three UAVs show that approach can move loose targets. Bayesian-RUA studies multi-view correction under injected depth bias in ground simulation. Independent target tracking can separate physical displacement from localization error.",
+          "papers": [
+            "litter26",
+            "bayesianrua26"
+          ],
+          "added": "2026-12-30"
         }
       ],
       "papers": [
@@ -426,7 +444,9 @@
         "apvlm",
         "atap26",
         "rekep",
-        "clarim26"
+        "clarim26",
+        "litter26",
+        "bayesianrua26"
       ]
     }
   ],
@@ -546,6 +566,73 @@
       "summaryEn": "An agent selects candidate targets and reference objects from a spatial instruction. Geometry guides joint viewing. When a relation fails verification, the agent uses a local scene graph and failure history to revise candidates and the region to inspect.",
       "boundaryZh": "表 II 中，保留空间指代与选视角时，无反馈组抓取成功 17/27，完整系统为 20/27。地面移动操作的反馈用于抓取前纠错，空中掉物后的恢复仍需独立验证。",
       "boundaryEn": "In Table II, with spatial grounding and view selection enabled, grasps succeeded in 17/27 trials without feedback and 20/27 with the full system. Feedback corrected decisions before grasping on a mobile ground platform. Recovery from a dropped object in flight remains a separate test.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-30",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "litter26",
+      "year": 2026,
+      "venue": "arXiv:2612.38032v1",
+      "type": "preprint",
+      "scope": "adjacent",
+      "title": "Towards End-to-End Aerial Robotic Litter Collection",
+      "zh": "无人机拾取散落垃圾的接近条件与下洗气流实测",
+      "authors": "Dylan Seychell, Stefania Livori, Luca Abela, Michael Saliba, Carl J. Debono, Gabriel Hili, Saviour Formosa, Matthew Montebello, Konstantinos Makantasis, Matthias Bartolo",
+      "url": "https://arxiv.org/abs/2612.38032v1",
+      "evidenceUrl": "https://arxiv.org/html/2612.38032v1#S4.F4",
+      "topics": [
+        "geometry"
+      ],
+      "summaryZh": "作者记录三款四旋翼接近时各类散落垃圾首次移动的飞行高度。图 4 中，Matrice 400 在距地面 5–6 米时已使受测物品开始移动，另两款机型的起动高度为 1–3.5 米。此前定位正确的抓点可能在接近中失效。",
+      "summaryEn": "Figure 4 records the flight height at which rotor downwash first displaced loose litter. Motion began at 5–6 m for the Matrice 400 and 1–3.5 m for the two smaller aircraft. A previously accurate grasp location can become stale during approach.",
+      "boundaryZh": "实测量是物品开始移动时的飞行高度。Isaac Lab 拾取场景未模拟下洗，吊挂夹爪仍属设计方案。这些高度不能直接用于固定枝果或推算多关节臂的恢复成功率。",
+      "boundaryEn": "The measured endpoint is height at first displacement. The Isaac Lab collection setup omits downwash and the suspended gripper is a design proposal. These heights do not establish thresholds for attached fruit or recovery rates for articulated arms.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-30",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "bayesianrua26",
+      "year": 2026,
+      "venue": "arXiv:2612.22791v1",
+      "type": "preprint",
+      "scope": "transfer",
+      "title": "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents",
+      "zh": "Bayesian-RUA：用多视角深度校准和失败证据决定是否复查抓点",
+      "authors": "Xiaojun Wu, Cehao Yang, Chengjin Xu, Jia Li, Jian Guo",
+      "url": "https://arxiv.org/abs/2612.22791v1",
+      "evidenceUrl": "https://arxiv.org/html/2612.22791v1#S4.T1",
+      "topics": [
+        "geometry",
+        "viewpoint"
+      ],
+      "summaryZh": "多视角观测用于估计深度偏差。抓取失败后，系统更新对遮挡、抓点偏移等原因的判断，按需用腕部视角复查并搜索附近抓点。表 1 中，27B-RL 在 +6 厘米深度偏差下的 24 组配对仿真任务中，基线、免训练校正和追加训练的成功率分别为 45.8%、70.8%、79.2%。",
+      "summaryEn": "The agent estimates depth bias across views and updates failure hypotheses to guide wrist-camera verification and local grasp search. In Table 1, across 24 paired LIBERO-PRO simulation trials with +6 cm depth drift, the 27B-RL baseline, training-free correction and subsequent adaptation reach 45.8%, 70.8% and 79.2% task success.",
+      "boundaryZh": "表 1 衡量地面仿真的任务完成率。多项干预共同改变，无法单独归因于腕相机复查。注入的深度偏差与飞行接近时物体真实移动应分开验证。",
+      "boundaryEn": "Table 1 measures simulated ground manipulation. Multiple interventions change together, so it does not isolate wrist verification. Injected depth drift and actual target motion during flight require distinct tests.",
+      "boundaryKind": "editorial",
+      "checked": "2026-12-30",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "plami",
+      "year": 2026,
+      "venue": "arXiv:2612.19034v1",
+      "type": "preprint",
+      "scope": "transfer",
+      "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+      "zh": "PLAMI：智能体调用冻结的操作策略并根据执行反馈选择重试或纠正",
+      "authors": "Sara Pieri, Paul Pacaud, Josef Sivic, Shizhe Chen, Cordelia Schmid",
+      "url": "https://arxiv.org/abs/2612.19034v1",
+      "evidenceUrl": "https://arxiv.org/html/2612.19034v1#A2.T12",
+      "topics": [
+        "skills"
+      ],
+      "summaryZh": "智能体把子任务交给冻结的 VLA，再依据执行报告和关键画面决定重试或直接干预。汇总 RoboCasa365 表 12 所列 15 个任务，独立策略、使用完整工具集的独立智能体和 PLAMI 分别成功 62/150、102/150、120/150 次。其中五项未见技能组合分别成功 10/50、42/50、40/50 次。",
+      "summaryEn": "The agent delegates subtasks to a frozen VLA, reviews execution summaries and keyframes, then retries or intervenes directly. In the 15 RoboCasa365 ablation tasks in Table 12, policy alone, full-toolset agent alone and PLAMI succeed in 62/150, 102/150 and 120/150 trials. Summing the five unseen composites gives 10/50, 42/50 and 40/50.",
+      "boundaryZh": "未见组合指训练中没有出现的技能序列。这里的分母是地面仿真的全部任务试次，不能解读为失败后的条件恢复率。论文另有 UR5 真机实验，未检验飞行机位变化。",
+      "boundaryEn": "Unseen composites contain skill combinations absent from policy training. The denominators include all trials in each simulation subset. Conditional recovery after failure requires a separate denominator. The additional physical UR5 trials do not test changes in aerial base pose.",
       "boundaryKind": "editorial",
       "checked": "2026-12-30",
       "added": "2026-12-30"

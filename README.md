@@ -2,11 +2,11 @@
 
 本仓库有两张可独立浏览的中英双语图谱。
 
-> 🟠 **2026-12-30** · [科学问题图谱新增 5 篇 / Five additions to Research Questions](https://lianyi233.github.io/paper-reading/?new=1) · [语言、决策与恢复 / Language, decisions and recovery](https://lianyi233.github.io/paper-reading/methods/#roles) · [核验记录 / Evidence log](methodology.md#dec30)
+> 🟠 **2026-12-30** · [科学问题图谱新增 8 篇 / Eight additions to Research Questions](https://lianyi233.github.io/paper-reading/?new=1) · [语言、决策与恢复 / Language, decisions and recovery](https://lianyi233.github.io/paper-reading/methods/#roles) · [核验记录 / Evidence log](methodology.md#dec30)
 >
-> AERMANI-VLM 展示空中技能选择。四项地面研究分别提供视角选择、操作约束、部位验证和抓前纠错的对照。AeroGrab 与牛油果采摘沿用已有条目，更新实验证据。
+> 新增空中技能编排与地面对照，补充下洗导致目标位移、深度偏差和未见技能组合的证据。
 >
-> AERMANI-VLM demonstrates aerial skill selection. Four ground studies cover view selection, manipulation constraints, functional-site verification and corrections before grasping. Updated evidence for AeroGrab and avocado harvesting remains in the original records.
+> Added aerial orchestration and ground comparisons, including evidence on downwash-driven target displacement, depth errors and unseen skill combinations.
 
 | 阅读入口 / Atlas | 内容 / Scope |
 | --- | --- |
@@ -15,24 +15,33 @@
 
 [![低空作业机械臂的深度学习、具身智能与 VLA 方法总图](methods/overview.svg)](https://lianyi233.github.io/paper-reading/methods/)
 
-[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles) · [任务部位与路径约束 / Part and path constraints](https://lianyi233.github.io/paper-reading/methods/#m-task-constraints) · [失败核验与恢复决策 / Failure checks and recovery](https://lianyi233.github.io/paper-reading/methods/#m-failure-recovery)
+[多模态失败诊断与自主恢复 / Multimodal diagnosis and recovery](https://lianyi233.github.io/paper-reading/methods/#s-recovery-evidence) · [诊断与评测 / Diagnosis and evaluation](https://lianyi233.github.io/paper-reading/methods/#m-failure-diagnosis) · [恢复决策 / Recovery decisions](https://lianyi233.github.io/paper-reading/methods/#m-failure-recovery)
 
-方法图谱新增 6 篇，其中 2 篇涉及空中作业，4 篇提供地面对照。语言与恢复专题可按语言参与环节、纠错方式与执行模块筛选。两张图的收录范围和新增计数各自独立。
+方法图谱共 61 篇，当日新增 25 篇。诊断与恢复专题按问题整理 22 篇，区分同一回合内恢复、重置后重试、监测器与评测基准。两张图按各自范围独立统计。
 
-The methods atlas adds two aerial studies and four ground comparisons. Filter by language use, correction strategy and execution. Each atlas tracks its own scope and additions.
+The methods atlas contains 61 papers, including 25 added today. A 22-study guide separates same-episode repair, retries after reset, monitors and benchmarks. The two atlases have distinct scopes and counts.
 
 **核心问题 · 低空作业机械臂的机臂协同**  
 在飞行与伸臂共同改变目标观测和动作可执行性的条件下，如何根据任务需求与执行反馈，选择并调整机体—机械臂的运动组合，使已学操作技能在新机位、新目标上可靠完成？
 
 **Base–arm coordination in low-altitude aerial manipulation.** When flight and arm motion alter target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?
 
-机臂协同的 11 种具体方法进一步按决策输出划分为三类，分别是作业条件与阶段协调、参考轨迹驱动的全身控制、联合机臂动作学习。每个方法节点归入一类，一套系统可组合多个模块。[科学问题与三类方法 / Scientific question and three coordination mechanisms](https://lianyi233.github.io/paper-reading/methods/#f-coordination)
+[机臂协同 / Coordination](https://lianyi233.github.io/paper-reading/methods/#f-coordination) 按作业阶段与故障决策、全身控制、联合机臂学习组织。一套系统可组合多个模块。 / Browse task and fault decisions, whole-body control and joint learning. A system may combine several modules.
 
-**[联合机臂动作学习 / Learning joint base–arm actions](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy) · 2026-12-29**
+**[联合机臂学习 / Joint base–arm learning](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy) · 2026-12-30**
 
-本图以同一策略是否同时给出飞行与操作指令作为收录条件。12 篇中，[监督模仿学习](https://lianyi233.github.io/paper-reading/methods/#m-joint-il) 8 篇，[强化学习](https://lianyi233.github.io/paper-reading/methods/#m-rl) 4 篇。按[动作接口](https://lianyi233.github.io/paper-reading/methods/#s-joint-interfaces)重看，9 篇含独立臂关节输出，3 篇为飞行与夹爪。每篇按所考察的联合策略计一次，另列[训练信号](https://lianyi233.github.io/paper-reading/methods/#s-training-signals)及谁在执行时调用策略。
+| 系统架构 / Architecture | 分类依据 / Criterion |
+| --- | --- |
+| [End-to-end VLA](https://lianyi233.github.io/paper-reading/methods/#m-vla-direct) | 策略同时给出飞行与操作目标。 / Joint flight and manipulation targets. |
+| [VLA + Base](https://lianyi233.github.io/paper-reading/methods/#m-vla-base) | 局部操作与机体规划或运动分配分开。 / Separate local policy and base planner or whole-body allocator. |
+| [Agent + VLA](https://lianyi233.github.io/paper-reading/methods/#m-agent-stack) | 上层调度局部 VLA。 / A planner dispatches a VLA. |
+| [VLA + 监控与接管 / Monitoring](https://lianyi233.github.io/paper-reading/methods/#m-policy-monitor) | VLA 正常执行，异常时干预。 / A monitor intervenes during VLA execution. |
+| [VLM／Agent + 规划与技能 / Planning and skills](https://lianyi233.github.io/paper-reading/methods/#m-vlm-skills) | 语言模块选技能或约束，显式模块执行。 / Language specifies skills or constraints for explicit execution. |
+| [非语言策略与控制 / Non-language control](https://lianyi233.github.io/paper-reading/methods/#m-visual-policy) | 视觉或本体反馈驱动动作。 / Vision or proprioception drives motion. |
 
-The 12 studies include eight using action supervision and four using direct return optimization. Nine predict arm joint commands alongside flight. Three pair flight with gripper commands alone. Each study counts once by its focal joint policy. Runtime orchestration is indexed separately.
+六类共 40 篇去重研究，空中与地面对照各 20 篇。论文可跨多个配置。[直接联合输出的空中子集](https://lianyi233.github.io/paper-reading/methods/#compare?scope=joint) 单独计数，12 篇中 [IL](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy?training=il) 8 篇，[RL](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy?training=rl) 4 篇。9 篇有独立臂关节输出，3 篇只有飞行与夹爪。
+
+The six branches cover 20 aerial studies and 20 ground comparisons. A paper may report multiple configurations. Of 12 aerial studies with direct joint outputs, eight use action supervision and four optimize task returns. Nine output arm joints and three command only flight and a gripper.
 
 [打开交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/) · [两个子问题与实验 / Questions and experiments](questions.md) · [文献与适用范围 / Literature and scope](papers.md) · [检索方法 / Methods](methodology.md)
 
@@ -73,6 +82,6 @@ flowchart LR
 
 ## 文献范围与使用 · Coverage and use
 
-截至 **2026 年 12 月 30 日**，科学问题图谱收录 **90 篇**，其中 79 篇的目录年份在 2024–2026 年。按所引版本统计，期刊 32 篇、会议 33 篇、预印本 25 篇。两图按各自范围收录，同一研究可支持多个节点。 / **As of 30 December 2026**, the research questions atlas has **90 records**, including 79 indexed in 2024–2026. The cited versions comprise 32 journal articles, 33 conference papers and 25 preprints. Each atlas has its own scope. A study can inform several nodes. [文献索引 / Paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv) · [图谱数据 / Data](data.json)
+截至 **2026 年 12 月 30 日**，科学问题图谱收录 **93 篇**，其中 82 篇的目录年份在 2024–2026 年。按所引版本统计，期刊 32 篇、会议 33 篇、预印本 28 篇。两图按各自范围收录，同一研究可支持多个节点。 / **As of 30 December 2026**, the research questions atlas has **93 records**, including 82 indexed in 2024–2026. The cited versions comprise 32 journal articles, 33 conference papers and 28 preprints. Each atlas has its own scope. A study can inform several nodes. [文献索引 / Paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv) · [图谱数据 / Data](data.json)
 
 在仓库目录运行 `python3 -m http.server 8000` 可本地预览交互图，也可以直接阅读静态问题与文献页。 / For a local preview, run `python3 -m http.server 8000` in this directory. GitHub also renders the static questions and literature pages. [本地预览 / Local preview](http://localhost:8000/) · [交互形式参考 / Atlas design reference](https://xwangrs.github.io/robot-arm-research-atlas/)

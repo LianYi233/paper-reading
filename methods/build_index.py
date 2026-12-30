@@ -30,6 +30,9 @@ RELATION_KINDS = {
     "comparison": "方法对照 / Method comparison",
 }
 ROLE_AXES = ("language", "recovery", "executor")
+JOINT_ARCHITECTURES = {
+    "vla-direct", "vla-base", "agent-stack", "policy-monitor", "vlm-skills", "visual-policy",
+}
 GROUND = "地面对照 / Ground comparison"
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 CJK = re.compile(r"[\u3400-\u9fff]")
@@ -118,7 +121,7 @@ def validate_roles(data, papers, refs):
                     and len(tags) == len(set(tags)), f"roles.{rid}: invalid {axis} tags")
 
 
-def validate_comparison(data, papers, methods, joint, refs):
+def validate_comparison(data, papers, focal, refs):
     comp = data.get("comparison")
     require(isinstance(comp, dict), "Missing comparison")
     text_fields(comp.get("guide", {}), "zh en", "comparison guide")
@@ -141,13 +144,11 @@ def validate_comparison(data, papers, methods, joint, refs):
         require(isinstance(tags, list) and tags and
                 all(isinstance(t, str) and t in comp["architecture"] for t in tags)
                 and len(tags) == len(set(tags)), f"{cid}: invalid architecture tags")
-    for mid in joint["methods"]:
-        training = {"joint-il": "il", "rl": "rl"}[mid]
-        for pid in methods[mid]["papers"]:
-            case = cases.get(pid, {})
-            require(case.get("paper") == pid, f"{pid}: missing primary joint configuration")
-            require(case["training"] == training, f"{pid}: training disagrees with {mid}")
-            require(case["action"] == papers[pid]["actuation"], f"{pid}: action disagrees with actuation")
+    for pid in focal:
+        case = cases.get(pid, {})
+        require(case.get("paper") == pid, f"{pid}: missing primary joint configuration")
+        require(case["training"] == papers[pid]["training"], f"{pid}: training disagrees with primary policy")
+        require(case["action"] == papers[pid]["actuation"], f"{pid}: action disagrees with actuation")
 
 
 def validate(data):
@@ -170,6 +171,8 @@ def validate(data):
     seen_titles = {}
     for pid, p in papers.items():
         text_fields(p, "title zh authors venue url methodZh methodEn evidenceZh evidenceEn", pid)
+        if "trainZh" in p or "trainEn" in p:
+            text_fields(p, "trainZh trainEn", pid)
         require(type(p.get("year")) is int, f"{pid}: expected an integer year")
         require(isinstance(p.get("transfer", False), bool), f"{pid}: expected a boolean transfer flag")
         require(p.get("setting") in SETTINGS, f"{pid}: unknown experimental setting")
@@ -229,16 +232,33 @@ def validate(data):
     text_fields(joint, "guideZh guideEn", "joint policy guide")
     require(all(t in shared for t in joint["relatedTopics"]), "Unknown joint policy reading topic")
     require("agent-vla" in shared, "Missing agent orchestration topic")
-    focal = [pid for mid in joint["methods"] for pid in methods[mid]["papers"]]
-    require(len(set(focal)) == len(focal), "Classify each focal policy once within joint action learning")
-    require(sorted(focal) == sorted(joint["papers"]), "Joint policy evidence does not match its branches")
+    require(set(joint["methods"]) == JOINT_ARCHITECTURES, "Expected the six base–arm architectures")
+    coverage = {pid for mid in joint["methods"] for pid in methods[mid]["papers"]}
+    require(len(joint["papers"]) == len(coverage) and set(joint["papers"]) == coverage,
+            "Joint evidence must list the union of the architecture studies exactly once")
+    focal = joint.get("focal")
+    require(isinstance(focal, list) and focal and all(isinstance(pid, str) and pid in coverage for pid in focal)
+            and len(focal) == len(set(focal)), "Expected unique direct joint policies within the architecture studies")
     for pid in focal:
         text_fields(papers[pid], "policyZh policyEn interfaceZh interfaceEn", pid)
         require(not papers[pid].get("transfer"), f"{pid}: ground study in aerial policy count")
         require(papers[pid].get("actuation") in {"arm", "gripper"}, f"{pid}: invalid joint policy interface")
+        require(papers[pid].get("training") in {"il", "rl"}, f"{pid}: invalid direct policy training signal")
     refs = external_references(data)
-    validate_comparison(data, papers, methods, joint, refs)
+    validate_comparison(data, papers, focal, refs)
     validate_roles(data, papers, refs)
+    require("recovery-evidence" in shared, "Missing failure diagnosis and recovery topic")
+    role_ids = {row["id"] for row in data["roles"]["rows"]}
+    for pid in shared["recovery-evidence"]["papers"]:
+        require(pid in role_ids, f"{pid}: missing language and recovery row")
+    topic = shared["recovery-evidence"]
+    groups = topic.get("groups")
+    require(isinstance(groups, list) and groups, "Expected recovery reading groups")
+    for group in groups:
+        text_fields(group, "zh en", "recovery group")
+        require(isinstance(group.get("papers"), list) and group["papers"], "Empty recovery group")
+    require([pid for group in groups for pid in group["papers"]] == topic["papers"],
+            "Recovery groups must cover the topic in reading order without duplicates")
     for pid, p in papers.items():
         if "readings" in p:
             require(isinstance(p["readings"], list) and p["readings"], f"{pid}: invalid readings")
@@ -297,16 +317,71 @@ def heading(level, anchor, title):
     return [f'<a id="{anchor}"></a>', "", f"{'#' * level} {title}", ""]
 
 
+def table_row(cells):
+    return "| " + " | ".join(c.replace("|", r"\|") for c in cells) + " |"
+
+
+def joint_tables(data, joint, methods, papers, shared):
+    focal = joint["focal"]
+    n_ground = sum(bool(papers[pid].get("transfer")) for pid in joint["papers"])
+    n_air = len(joint["papers"]) - n_ground
+    n_arm = sum(papers[pid]["actuation"] == "arm" for pid in focal)
+    n_grip = len(focal) - n_arm
+    out = [f"**架构覆盖 / Architecture coverage · {len(joint['papers'])}**", "",
+           f"去重后共 {n_air} 篇空中作业、{n_ground} 篇地面对照。同一论文可涉及多种架构，各行篇数有重叠。", "",
+           f"The {n_air} aerial studies and {n_ground} ground comparisons can each cover multiple architectures. Row counts overlap.", "",
+           "| 架构 / Architecture | 空中 / Aerial | 地面对照 / Ground | 直接联合输出 / Direct joint outputs |",
+           "| --- | ---: | ---: | ---: |"]
+    for mid in joint["methods"]:
+        m = methods[mid]
+        ids = m["papers"]
+        ground = sum(bool(papers[pid].get("transfer")) for pid in ids)
+        direct = sum(pid in focal for pid in ids)
+        out.append(table_row([local("m", m), str(len(ids) - ground), str(ground), str(direct)]))
+    out += ["", f"**直接联合输出子集 / Direct joint outputs · {len(focal)}**", "",
+            f"机体与臂关节 / Base and arm joints · {n_arm} · 机体与夹爪 / Base and gripper only · {n_grip}", "",
+            joint["guideZh"], "", joint["guideEn"], "",
+            f"[三维对照 / Compare configurations](#compare) · [仅看直接联合输出 / Direct joint outputs only]({LIVE}#compare?scope=joint)", "",
+            " · ".join(local("s", shared[tid]) for tid in joint["relatedTopics"]), "",
+            "| 训练 / Training | 代表工作 / Study | 策略与训练信号 / Policy and training signal | 动作接口 / Action interface |",
+            "| --- | --- | --- | --- |"]
+    for pid in focal:
+        p = papers[pid]
+        out.append(table_row([label(data["comparison"]["training"][p["training"]]),
+                              local("p", p, escape(p["title"])),
+                              p["policyZh"] + "<br>" + p["policyEn"],
+                              p["interfaceZh"] + "<br>" + p["interfaceEn"]]))
+    return out + [""]
+
+
+def recovery_table(data, topic, papers):
+    rows = {row["id"]: row for row in data["roles"]["rows"]}
+    headings = {g["papers"][0]: label(g) for g in topic["groups"]}
+    out = ["| 论文 / Study | 诊断与恢复方法 / Diagnosis and recovery | 训练信号 / Training signal | 原文 / Source |",
+           "| --- | --- | --- | --- |"]
+    for pid in topic["papers"]:
+        p = papers[pid]
+        if pid in headings:
+            out.append(table_row(["**" + headings[pid] + "**", "", "", ""]))
+        study = local("p", p, escape(rows[pid]["name"]))
+        train = p["trainZh"] + "<br>" + p["trainEn"] if "trainZh" in p else ""
+        url = p.get("evidenceUrl") or rows[pid].get("evidenceUrl") or p["url"]
+        out.append(table_row([study + "<br>" + SETTINGS[p["setting"]],
+                              p["methodZh"] + "<br>" + p["methodEn"], train,
+                              f"[证据 / Evidence](<{url}>)"]))
+    return out
+
+
 def comparison_table(data, papers):
     comp = data["comparison"]
     refs = external_references(data)
-    focal = next(s["papers"] for s in data["strategies"] if s["id"] == "joint-policy")
+    focal = next(s["focal"] for s in data["strategies"] if s["id"] == "joint-policy")
     out = heading(2, "compare", "训练信号、动作接口与系统架构 / Training signals, actions and architectures")
     out += [comp["guide"]["zh"], "", comp["guide"]["en"], "",
             f"[全部配置 / All configurations]({LIVE}#compare) · "
-            f"[联合分支 / Joint policies]({LIVE}#compare?scope=joint)", "",
-            "★ 表示联合分支的主配置。其他配置和外部引文均不增加图谱篇数。", "",
-            "★ marks the primary configuration of each joint policy. Alternate configurations and external references do not add to the paper count.", "",
+            f"[直接联合输出 / Direct joint outputs]({LIVE}#compare?scope=joint)", "",
+            f"★ 标记直接输出飞行与操作动作的 {len(focal)} 篇论文的主配置。替代配置和外部引用不另计篇数。", "",
+            f"★ marks the primary configurations of {len(focal)} studies that directly predict both flight and manipulation actions. Alternate configurations and external references add no papers.", "",
             "| 配置 / Configuration | 训练信号 / Training | 动作接口 / Action | 系统架构 / Architecture | 分类依据 / Rationale |",
             "| --- | --- | --- | --- | --- |"]
     for case in comp["rows"]:
@@ -320,7 +395,7 @@ def comparison_table(data, papers):
                  label(comp["training"][case["training"]]), label(comp["action"][case["action"]]),
                  "<br>".join(label(comp["architecture"][t]) for t in case["architecture"]),
                  escape(case["zh"]) + "<br>" + escape(case["en"])]
-        out.append("| " + " | ".join(c.replace("|", r"\|") for c in cells) + " |")
+        out.append(table_row(cells))
     return out + [""]
 
 
@@ -346,7 +421,7 @@ def roles_table(data, papers):
         cells = [f"[{escape(row['name'])}]({LIVE}#roles?case={rid})<br>{source}"]
         cells.extend("<br>".join(label(roles[axis][tag]) for tag in row[axis]) for axis in ROLE_AXES)
         cells.append(escape(row["zh"]) + "<br>" + escape(row["en"]))
-        out.append("| " + " | ".join(c.replace("|", r"\|") for c in cells) + " |")
+        out.append(table_row(cells))
     return out + [""]
 
 
@@ -361,6 +436,7 @@ def markdown(data, families, methods, papers, by_family, by_paper):
     out = [
         "# 低空作业机械臂方法图谱 / Aerial Manipulation Method Atlas", "",
         f"[交互图谱 / Interactive atlas]({LIVE}) · [仓库首页 / Repository home](../) · "
+        "[联合机臂学习 / Base–arm learning](#g-joint-policy) · [失败诊断与自主恢复 / Failure diagnosis and recovery](#s-recovery-evidence) · "
         "[三维对照 / Compare configurations](#compare) · [语言与恢复 / Language and recovery](#roles) · "
         "[方法目录 / Browse families](#families) · [共用技术 / Shared techniques](#techniques) · [论文索引 / Paper index](#studies)", "",
         f"[![低空作业机械臂学习方法总图 / Learning methods for aerial manipulation](overview.svg)]({LIVE})", "",
@@ -429,25 +505,18 @@ def markdown(data, families, methods, papers, by_family, by_paper):
             "**拟研究方向 / Candidate direction**", "", q["hypothesisZh"], "", q["hypothesisEn"], "",
             " · ".join(local("p",papers[pid],escape(papers[pid]["title"])) for pid in q["papers"]), ""]
     for strategy in data["strategies"]:
+        if strategy["id"] == "joint-policy":
+            for old in ("joint-il", "rl", "vla", "base-gripper"):
+                if old in ("joint-il", "rl") or len(data["legacyMethods"].get(old, [])) != 1:
+                    out.append(f'<a id="m-{old}"></a>')
         out += heading(3, "g-"+strategy["id"], label(strategy))
         out += [strategy["descZh"], "", strategy["descEn"], "", web("g",strategy), "",
                 "**输入 / Inputs**", "", strategy["inputZh"], "", strategy["inputEn"], "",
-                "**待研究的问题 / Research questions**", "", strategy["gapZh"], "", strategy["gapEn"], "",
-                " · ".join(local("m",methods[mid]) for mid in strategy["methods"]), ""]
+                "**待研究的问题 / Research questions**", "", strategy["gapZh"], "", strategy["gapEn"], ""]
         if strategy["id"] == "joint-policy":
-            n_arm = sum(papers[k]["actuation"] == "arm" for k in strategy["papers"])
-            n_grip = len(strategy["papers"]) - n_arm
-            out += [f"**机体与臂关节 / Base and arm joints · {n_arm}** · "
-                    f"**机体与夹爪 / Base and gripper only · {n_grip}**", "",
-                    strategy["guideZh"], "", strategy["guideEn"], "",
-                    f"[三维对照 / Compare configurations](#compare) · [仅看联合分支 / Joint policies only]({LIVE}#compare?scope=joint)", "",
-                    " · ".join(local("s", shared[k]) for k in strategy["relatedTopics"]), ""]
-            out += ["| 归类 / Training | 代表工作 / Study | 策略与训练信号 / Policy and training signal | 动作接口 / Action interface |", "| --- | --- | --- | --- |"]
-            for mid in strategy["methods"]:
-                for pid in methods[mid]["papers"]:
-                    p = papers[pid]
-                    out.append(f"| {local('m',methods[mid])} | {local('p',p,escape(p['title']))} | {p['policyZh']} / {p['policyEn']} | {p['interfaceZh']} / {p['interfaceEn']} |")
-            out.append("")
+            out += joint_tables(data, strategy, methods, papers, shared)
+        else:
+            out += [" · ".join(local("m", methods[mid]) for mid in strategy["methods"]), ""]
     out += comparison_table(data, papers)
     out += roles_table(data, papers)
     out += heading(2, "families", "方法目录 / Browse by family")
@@ -461,12 +530,12 @@ def markdown(data, families, methods, papers, by_family, by_paper):
             "从感兴趣的方法出发，先看它用什么信息、要求什么条件，再比较两篇工作的实验平台和实际任务。下列路径可以直接跳转到方法节点。", "",
             "Start from the information a method uses and the assumptions it makes, then compare the platforms and tasks behind the evidence. These paths link directly to method entries.", ""]
     examples = [
-        ("joint-il", "rl", "保持动作接口一致，比较监督模仿与直接优化任务回报的区别。先看 AeroManip-VLA 的 BC 与 PPO 技能对照。",
-         "Hold the action interface fixed and compare imitation with return optimization using AeroManip-VLA’s BC and PPO skills."),
+        ("vla-direct", "vla-base", "比较 VLA 直接给出的动作与底层控制器负责的动作。",
+         "Compare the actions issued by the VLA with those assigned to a low-level controller."),
         ("vla-flight", "vla-evaluation", "看飞行接近策略如何决定停下，再读基准如何定义成功到达。",
          "Read how an approach policy decides to stop, then check how the benchmark measures arrival."),
-        ("joint-il", "scene-graph", "从场景中的语言目标追踪到局部机臂动作，比较逐层决策和动作预测各自使用的信息。",
-         "Trace a language goal from a scene to local whole-body actions and compare the inputs used at each level."),
+        ("agent-stack", "vlm-skills", "失败后系统如何调整计划？追踪修订后的指令由 VLA 还是技能库执行。",
+         "After a failure, follow a revised plan to the VLA or skill library that executes it."),
     ]
     for a, b, zh, en in examples:
         if a in methods and b in methods:
@@ -508,9 +577,12 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         out += heading(3, "s-" + topic["id"], label(topic))
         out += [topic["descZh"], "", topic["descEn"], "", web("s", topic), "",
                 " · ".join(local("m", methods[mid]) for mid in topic["methods"]), ""]
-        for pid in topic["papers"]:
-            p = papers[pid]
-            out.append("- " + local("p", p, escape(p["zh"]) + " / " + escape(p["title"])))
+        if topic["id"] == "recovery-evidence":
+            out += recovery_table(data, topic, papers)
+        else:
+            for pid in topic["papers"]:
+                p = papers[pid]
+                out.append("- " + local("p", p, escape(p["zh"]) + " / " + escape(p["title"])))
         if topic.get("external"):
             out += ["", "**延伸阅读 · 不计入本图篇数 / Further reading outside the paper count**", ""]
             for ref in topic["external"]:
@@ -537,6 +609,8 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         if "policyZh" in p:
             out += ["**策略与训练信号 / Policy and training signal** · " + p["policyZh"] + " / " + p["policyEn"], "",
                     "**动作接口 / Action interface** · " + p["interfaceZh"] + " / " + p["interfaceEn"], ""]
+        if "trainZh" in p:
+            out += ["**训练信号 / Training signal**", "", p["trainZh"], "", p["trainEn"], ""]
         out += ["**方法 / Method**", "", p["methodZh"], "", p["methodEn"], "",
                 f"**实验证据 / Evidence** · {SETTINGS[p['setting']]}", "", p["evidenceZh"], "", p["evidenceEn"], "",
                 " · ".join(local("m", methods[mid]) for mid in by_paper[pid]) + " · " + web("p", p), ""]

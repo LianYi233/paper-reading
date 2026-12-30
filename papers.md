@@ -4,13 +4,16 @@
 
 Two complementary questions support base–arm coordination: arm skill generalization and UAV visual understanding. Distinguish articulated hardware, specialized grippers, simulation and transferable ground or navigation evidence.
 
-## 2026-12-30 本次新增 / Added to the atlas (5)
+## 2026-12-30 本次新增 / Added to the atlas (8)
 
 - [AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#paper-aermanivlm26) (2026) · AERMANI-VLM：视觉语言模型根据观测与执行历史选择飞行和取放技能
 - [ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](#paper-rekep) (2025) · ReKep：从语言与视觉关键点生成分阶段的操作约束
 - [Scene Exploration by Vision-Language Models](#paper-apvlm) (2025) · AP-VLM：视觉语言模型引导机械臂改变观察位置和朝向
 - [Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#paper-atap26) (2026) · ATAP：主动换视角验证遮挡下的任务相关抓取部位
 - [CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](#paper-clarim26) (2026) · CLARiM：空间关系核验失败后重新选目标和视角
+- [Towards End-to-End Aerial Robotic Litter Collection](#paper-litter26) (2026) · 无人机拾取散落垃圾的接近条件与下洗气流实测
+- [Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents](#paper-bayesianrua26) (2026) · Bayesian-RUA：用多视角深度校准和失败证据决定是否复查抓点
+- [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](#paper-plami) (2026) · PLAMI：智能体调用冻结的操作策略并根据执行反馈选择重试或纠正
 
 ## 按研究分支查找 / Find papers by branch
 
@@ -39,6 +42,7 @@ Branch membership includes topic assignments and explicit question citations. Th
 | [AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#paper-airvla) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1) |
 | [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#paper-ambench) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning](#paper-se3) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
+| **新增 / Added** [Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents](#paper-bayesianrua26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](#paper-calm26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [CAPTURER: A Dexterous Aerial Manipulator for Dynamic and Precise Grasping across Diverse Environments](#paper-capturer26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | **新增 / Added** [CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](#paper-clarim26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
@@ -58,6 +62,7 @@ Branch membership includes topic assignments and explicit question citations. Th
 | [LIBERO-Plus: A Progressive Robustness Benchmark for Visual-Language-Action Models](#paper-liberoplus) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Mapping canopy foliar functional traits in a mixed temperate forest using imaging spectroscopy](#paper-gravel2026) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [MoRe-UAV: A Large-Scale Benchmark for Motion-Aware Visual Grounding in UAV Videos](#paper-moreuav26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| **新增 / Added** [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](#paper-plami) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Prior Evolution and Task Alignment for Aerial Grasping](#paper-graspprior26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) |
 | [Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation](#paper-prompt2fly26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [RoboTwin 2.0: A Scalable Data Generator and Benchmark with Strong Domain Randomization for Robust Bimanual Robotic Manipulation](#paper-robotwin2) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
@@ -67,6 +72,7 @@ Branch membership includes topic assignments and explicit question citations. Th
 | [Strain-Parameterized Coupled Dynamics and Dual-Camera Visual Servoing for Aerial Continuum Manipulators](#paper-amiri2026) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](#paper-swooper26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Temporal Learning for End-Effector Position Estimation under Aerodynamic Disturbances in Aerial Continuum Manipulation](#paper-cfcarm26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) |
+| **新增 / Added** [Towards End-to-End Aerial Robotic Litter Collection](#paper-litter26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#paper-umionair) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#paper-avocado) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping](#paper-casevlm26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
@@ -499,6 +505,30 @@ Two-stage planning jointly selects the omnidirectional base pose and arm configu
 With identity allocation weights, rotors 2 and 5 approached saturation at 90° hover. The authors identify unknown or moving obstacles and feasible wrenches under heavy loads as future work.
 
 [原始记录 / Publication record](https://doi.org/10.1177/02783649251378195)
+
+<a id="paper-bayesianrua26"></a>
+
+### Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents
+
+**新增 / Added** Bayesian-RUA：用多视角深度校准和失败证据决定是否复查抓点
+
+Xiaojun Wu, Cehao Yang, Chengjin Xu, Jia Li, Jian Guo · 2026 · arXiv:2612.22791v1
+
+预印本 / Preprint · 可迁移方法 / Transfer method · ID `bayesianrua26`
+
+主题 / Topics · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp · 为看清操作部位选择视角 / Selecting a view of the grasp site
+
+多视角观测用于估计深度偏差。抓取失败后，系统更新对遮挡、抓点偏移等原因的判断，按需用腕部视角复查并搜索附近抓点。表 1 中，27B-RL 在 +6 厘米深度偏差下的 24 组配对仿真任务中，基线、免训练校正和追加训练的成功率分别为 45.8%、70.8%、79.2%。
+
+The agent estimates depth bias across views and updates failure hypotheses to guide wrist-camera verification and local grasp search. In Table 1, across 24 paired LIBERO-PRO simulation trials with +6 cm depth drift, the 27B-RL baseline, training-free correction and subsequent adaptation reach 45.8%, 70.8% and 79.2% task success.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+表 1 衡量地面仿真的任务完成率。多项干预共同改变，无法单独归因于腕相机复查。注入的深度偏差与飞行接近时物体真实移动应分开验证。
+
+Table 1 measures simulated ground manipulation. Multiple interventions change together, so it does not isolate wrist verification. Injected depth drift and actual target motion during flight require distinct tests.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2612.22791v1) · [补充来源 / Supporting source](https://arxiv.org/html/2612.22791v1#S4.T1)
 
 <a id="paper-calm26"></a>
 
@@ -956,6 +986,30 @@ The benchmark supplies recorded views. Evaluating active perception for manipula
 
 [原始记录 / Publication record](https://doi.org/10.1145/3767308.3838660) · [补充来源 / Supporting source](https://more-uav.github.io/)
 
+<a id="paper-plami"></a>
+
+### PLAMI: Efficient Robot Agents for Long-Horizon Manipulation
+
+**新增 / Added** PLAMI：智能体调用冻结的操作策略并根据执行反馈选择重试或纠正
+
+Sara Pieri, Paul Pacaud, Josef Sivic, Shizhe Chen, Cordelia Schmid · 2026 · arXiv:2612.19034v1
+
+预印本 / Preprint · 可迁移方法 / Transfer method · ID `plami`
+
+主题 / Topics · 跨目标的抓取技能 / Grasp skills across objects
+
+智能体把子任务交给冻结的 VLA，再依据执行报告和关键画面决定重试或直接干预。汇总 RoboCasa365 表 12 所列 15 个任务，独立策略、使用完整工具集的独立智能体和 PLAMI 分别成功 62/150、102/150、120/150 次。其中五项未见技能组合分别成功 10/50、42/50、40/50 次。
+
+The agent delegates subtasks to a frozen VLA, reviews execution summaries and keyframes, then retries or intervenes directly. In the 15 RoboCasa365 ablation tasks in Table 12, policy alone, full-toolset agent alone and PLAMI succeed in 62/150, 102/150 and 120/150 trials. Summing the five unseen composites gives 10/50, 42/50 and 40/50.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+未见组合指训练中没有出现的技能序列。这里的分母是地面仿真的全部任务试次，不能解读为失败后的条件恢复率。论文另有 UR5 真机实验，未检验飞行机位变化。
+
+Unseen composites contain skill combinations absent from policy training. The denominators include all trials in each simulation subset. Conditional recovery after failure requires a separate denominator. The additional physical UR5 trials do not test changes in aerial base pose.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2612.19034v1) · [补充来源 / Supporting source](https://arxiv.org/html/2612.19034v1#A2.T12)
+
 <a id="paper-graspprior26"></a>
 
 ### Prior Evolution and Task Alignment for Aerial Grasping
@@ -1171,6 +1225,30 @@ A strain-based kinematic model gives the nominal tip position. A closed-form con
 Real rotor-off and hover measurements. Test RMSE was 22.00 ± 1.70 mm over five seeds. The endpoint is position estimation. Closed-loop grasp success was not tested.
 
 [原始记录 / Publication record](https://arxiv.org/abs/2609.28716)
+
+<a id="paper-litter26"></a>
+
+### Towards End-to-End Aerial Robotic Litter Collection
+
+**新增 / Added** 无人机拾取散落垃圾的接近条件与下洗气流实测
+
+Dylan Seychell, Stefania Livori, Luca Abela, Michael Saliba, Carl J. Debono, Gabriel Hili, Saviour Formosa, Matthew Montebello, Konstantinos Makantasis, Matthias Bartolo · 2026 · arXiv:2612.38032v1
+
+预印本 / Preprint · 相关领域 / Adjacent work · ID `litter26`
+
+主题 / Topics · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp
+
+作者记录三款四旋翼接近时各类散落垃圾首次移动的飞行高度。图 4 中，Matrice 400 在距地面 5–6 米时已使受测物品开始移动，另两款机型的起动高度为 1–3.5 米。此前定位正确的抓点可能在接近中失效。
+
+Figure 4 records the flight height at which rotor downwash first displaced loose litter. Motion began at 5–6 m for the Matrice 400 and 1–3.5 m for the two smaller aircraft. A previously accurate grasp location can become stale during approach.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+实测量是物品开始移动时的飞行高度。Isaac Lab 拾取场景未模拟下洗，吊挂夹爪仍属设计方案。这些高度不能直接用于固定枝果或推算多关节臂的恢复成功率。
+
+The measured endpoint is height at first displacement. The Isaac Lab collection setup omits downwash and the suspended gripper is a design proposal. These heights do not establish thresholds for attached fruit or recovery rates for articulated arms.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2612.38032v1) · [补充来源 / Supporting source](https://arxiv.org/html/2612.38032v1#S4.F4)
 
 <a id="paper-umionair"></a>
 

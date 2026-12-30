@@ -325,28 +325,6 @@
     },
     {
       "family": "coordination",
-      "id": "joint-il",
-      "zh": "监督模仿学习（IL）",
-      "en": "Supervised imitation (IL)",
-      "outputZh": "根据专家或教师提供的动作标签，学习在每个观测状态下如何同时控制飞行与操作。",
-      "outputEn": "Learn coordinated flight and manipulation from expert or teacher action targets at each observation.",
-      "howZh": "行为克隆（BC）学习复现示范动作。对预训练模型，可用示范做监督微调（SFT）。两者可以同时成立。即使示范来自强化学习教师，只要学生仅根据教师标注学习动作，仍归入本类。",
-      "howEn": "Behavior cloning (BC) learns to reproduce demonstrated actions. Supervised fine-tuning (SFT) adapts a pretrained model and can implement BC. A student trained on teacher labels belongs here even when the teacher learned through reinforcement learning.",
-      "readZh": "对照组也可直接预测机臂动作。Flying Hand 的关节空间 ACT 和 AM-Bench 的直接接口组属于此类。两篇论文中的末端目标路径另归全身控制。",
-      "readEn": "Direct joint-action baselines include joint-space ACT in Flying Hand and direct interfaces in AM-Bench. The tool-target pipelines in both papers are also indexed under whole-body control.",
-      "papers": [
-        "airvlaplus",
-        "airvla",
-        "wholebodyvla2026",
-        "pifly",
-        "aeromanipvla",
-        "partialgrasp26",
-        "ambench",
-        "flyinghand"
-      ]
-    },
-    {
-      "family": "coordination",
       "id": "wholebody-map",
       "zh": "末端运动的机臂分配",
       "en": "Allocating tool motion to base and arm",
@@ -378,24 +356,6 @@
       "readEn": "Compare feasibility with and without whole-body cost feedback for the same action prior.",
       "papers": [
         "umionair"
-      ]
-    },
-    {
-      "family": "coordination",
-      "id": "rl",
-      "zh": "强化学习（RL）",
-      "en": "Reinforcement learning (RL)",
-      "outputZh": "根据任务回报优化联合策略，使飞行与操作动作共同改善任务结果。",
-      "outputEn": "Optimize the joint policy for task return so that flight and manipulation actions improve task outcomes together.",
-      "howZh": "PPO 利用任务回报更新动作策略。Swooper 先学飞行，再用抓取奖励联合微调。CALM 用 MAPPO 学习多机协同运载，每架飞行器各自控制机体和机械臂。",
-      "howEn": "PPO uses task returns to update a policy. Swooper learns flight first and then fine-tunes with grasp rewards. CALM uses MAPPO for cooperative transport. Each aircraft controls its own base and arm.",
-      "readZh": "核对奖励中包含的任务目标和惩罚项，并区分策略学习的收益与低层控制器的补偿效果。仅用奖励筛选示范、训练独立教师或评价结果，不算对当前策略做强化学习。",
-      "readEn": "Inspect the reward terms and separate policy gains from low-level compensation. Filtering demonstrations, training a separate teacher or evaluating rollouts with rewards alone does not place the current policy here.",
-      "papers": [
-        "q3-deshmukh-2026",
-        "rlest26",
-        "calm26",
-        "swooper26"
       ]
     },
     {
@@ -454,14 +414,188 @@
       "en": "Failure checks and recovery",
       "outputZh": "根据执行反馈决定重试、退回、补看或改换技能。",
       "outputEn": "A retry, retreat, new observation or skill change based on execution feedback.",
-      "howZh": "传感器和规则可触发已知故障回退。AERMANI-VLM 根据技能状态续选动作。Dive2Sky 在机上报告掉落后由智能体重新寻找目标。",
-      "howEn": "Sensors and rules trigger fallbacks for known faults. AERMANI-VLM selects skills using execution status. In Dive2Sky the agent searches after an onboard loss report.",
+      "howZh": "空中系统可按接触信号回退，或由智能体根据掉落报告搜索重抓。地面系统另有核验后局部修复、调整底座、接管 VLA 和复位后交还等路径。",
+      "howEn": "Aerial systems can fall back on contact signals or search and regrasp after a loss report. Ground systems illustrate local repair, base adjustment, VLA takeover and handback after reset.",
       "readZh": "分开记录谁发现异常、谁修订计划、谁执行。一次恢复演示无法估计未见故障上的成功率。",
       "readEn": "Identify who detects the fault, who changes the plan and who executes it. A single demonstration cannot estimate recovery on unseen failures.",
       "papers": [
         "fault21",
         "aermanivlm26",
-        "dive2sky26"
+        "dive2sky26",
+        "volo26",
+        "vlacorrector26",
+        "plami",
+        "reflect23",
+        "doremi24",
+        "ape26",
+        "crackmobile26",
+        "contextrecovery26",
+        "saver26",
+        "reflex26",
+        "flare26",
+        "fitmac26",
+        "failsafe26",
+        "vifailback26",
+        "bayesianrua26"
+      ],
+      "added": "2026-12-30"
+    },
+    {
+      "id": "vla-direct",
+      "family": "coordination",
+      "zh": "End-to-end VLA 直接输出",
+      "en": "End-to-end VLA",
+      "outputZh": "同一 VLA 给出飞行和操作目标。",
+      "outputEn": "One VLA predicts both flight and manipulation targets.",
+      "howZh": "看策略输出端。若已含机体和臂关节或夹爪动作，低层仍可用飞控跟踪目标，也可在模型内分两阶段解码。",
+      "howEn": "Inspect the action interface. A policy can decode base and arm or gripper targets in stages, with flight controllers tracking the predictions.",
+      "readZh": "AM-Bench 只计直接接口配置。π, But Make It Fly 使用夹爪。这里的端到端指从观测到联合目标，仍有低层控制。",
+      "readEn": "Only the direct AM-Bench configuration belongs here. π, But Make It Fly uses a gripper. End-to-end refers to the mapping from observations to joint targets, with separate low-level control.",
+      "papers": [
+        "airvlaplus",
+        "airvla",
+        "pifly",
+        "aeromanipvla",
+        "ambench"
+      ],
+      "added": "2026-12-30"
+    },
+    {
+      "id": "vla-base",
+      "family": "coordination",
+      "zh": "VLA + Base 分配运动",
+      "en": "VLA + Base",
+      "outputZh": "VLA 管局部操作，独立模块决定机体运动。",
+      "outputEn": "A VLA handles local manipulation. A separate module decides base motion.",
+      "howZh": "Base 指独立的底座规划或机臂分配模块。AM-Bench 的 π₀.₅ 输出末端参考后，由求解器分配飞行和关节运动。仅跟踪 VLA 已给定的机体目标不计入。",
+      "howEn": "Base means separate base planning or whole-body allocation. In AM-Bench a solver allocates π₀.₅ tool references to base and joints. Tracking a base target already predicted by a VLA is insufficient.",
+      "readZh": "AM-Bench 表 14 的另一组 π₀.₅ 直接预测联合动作。DroneVLA 仅作边界案例，独立导航配夹爪开闭预测，论文未验证两者实飞闭环。",
+      "readEn": "Another π₀.₅ configuration in AM-Bench Table 14 predicts joint commands directly. DroneVLA is a boundary case with separate navigation and gripper prediction, without an integrated flight test.",
+      "papers": [
+        "ambench",
+        "dronevla26"
+      ],
+      "added": "2026-12-30"
+    },
+    {
+      "id": "agent-stack",
+      "family": "coordination",
+      "zh": "Agent + VLA 分层调用",
+      "en": "Agent + VLA",
+      "outputZh": "上层决定何时调用哪个 VLA 及其子任务。",
+      "outputEn": "A planner selects when to invoke a VLA and specifies its subtask.",
+      "howZh": "核对执行接口是否真的调用动作模型。Jin 等用 LLM 编排，状态机核验后调用局部 VLA。PLAMI 的智能体能在运行时检查进度、改指令或直接控制。",
+      "howEn": "Check the actual policy call. In Jin et al. an LLM plans and a state machine dispatches a local VLA. In PLAMI the agent can inspect progress, change instructions and take direct control.",
+      "readZh": "前者为受状态机约束的空中分层系统。另四篇为地面操作。VoLoAgent 可中断执行，另有移除 VLA 的消融。",
+      "readEn": "The first is an aerial hierarchy gated by a state machine. The four ground comparisons include VoLoAgent, which can interrupt a running tool.",
+      "papers": [
+        "wholebodyvla2026",
+        "plami",
+        "vlas-as-tools",
+        "crackmobile26",
+        "volo26"
+      ],
+      "added": "2026-12-30"
+    },
+    {
+      "id": "policy-monitor",
+      "family": "coordination",
+      "zh": "VLA + 监控与接管",
+      "en": "VLA + monitoring and takeover",
+      "outputZh": "VLA 常规执行，监控器决定是否干预。",
+      "outputEn": "A VLA runs by default. A monitor decides whether to intervene.",
+      "howZh": "APE 定位失败后调用技能再交回策略。ViFailback 用视频和视觉标记纠错。FLARE 在线切换任务和复位策略，离线分析失败。",
+      "howEn": "APE locates failures and hands control back after skill repair. ViFailback uses video and visual cues. FLARE analyzes failures offline and switches between task and reset policies online.",
+      "readZh": "SAVER 与 ReFlex 提供非智能体对照。分别检查输出的是异常因素、风险分数、纠正动作还是重规划指令。此组均为地面对照。",
+      "readEn": "SAVER and ReFlex are non-agent controls. Distinguish fault factors, risk scores, corrective actions and replanning commands. These are ground comparisons.",
+      "papers": [
+        "ape26",
+        "fitmac26",
+        "failsafe26",
+        "vifailback26",
+        "flare26",
+        "saver26",
+        "reflex26",
+        "vlacorrector26"
+      ],
+      "added": "2026-12-30"
+    },
+    {
+      "id": "vlm-skills",
+      "family": "coordination",
+      "zh": "VLM／Agent + 规划与技能",
+      "en": "VLM or agent + planning and skills",
+      "outputZh": "语言模块给出目标、约束或技能，显式模块执行。",
+      "outputEn": "Language specifies goals, constraints or skills for explicit execution.",
+      "howZh": "Dive2Sky 与 AERMANI-VLM 请求机载技能。AeroGrab 由 LLM 分解查询后按几何条件筛选抓姿。地面研究另含视角选择、约束监测和失败后重规划。",
+      "howEn": "Dive2Sky and AERMANI-VLM request onboard skills. AeroGrab decomposes queries with an LLM and checks geometric feasibility. Ground work includes view selection, constraint monitoring and replanning.",
+      "readZh": "未据此认定执行器调用 VLA。AP-VLM 只测主动问答，Fly-by-Code 在仿真试次间修订程序。地面对照与空中实飞分开记录。",
+      "readEn": "These examples do not establish a VLA call. AP-VLM tests active question answering. Fly-by-Code revises programs between simulated trials. Ground evidence is labeled separately.",
+      "papers": [
+        "dive2sky26",
+        "aermanivlm26",
+        "singh2026aerograb",
+        "flybycode",
+        "aermaniplace26",
+        "rekep",
+        "apvlm",
+        "atap26",
+        "clarim26",
+        "reflect23",
+        "doremi24",
+        "contextrecovery26",
+        "bayesianrua26",
+        "volo26"
+      ],
+      "added": "2026-12-30"
+    },
+    {
+      "id": "visual-policy",
+      "family": "coordination",
+      "zh": "非语言策略与控制",
+      "en": "Policies and control without language",
+      "outputZh": "视觉或本体状态驱动策略、规划器或控制规则。",
+      "outputEn": "Vision or proprioception drives policies, planners or control rules.",
+      "howZh": "视觉学生用 BC 与 DAgger 模仿教师。Flying Hand 的联合接口使用关节空间 ACT。另有基于任务回报训练的联合策略。",
+      "howEn": "A visual student imitates a teacher using BC and DAgger. Flying Hand tests joint-space ACT. Other joint policies learn from task returns.",
+      "readZh": "牛油果采摘和基于接触信号的故障回退提供传统控制对照。二者不计入直接联合输出的学习策略。",
+      "readEn": "Avocado harvesting and contact-triggered fallbacks provide classical comparisons. They are excluded from the direct learned policy count.",
+      "papers": [
+        "partialgrasp26",
+        "flyinghand",
+        "q3-deshmukh-2026",
+        "rlest26",
+        "calm26",
+        "swooper26",
+        "avocado",
+        "fault21"
+      ],
+      "added": "2026-12-30"
+    },
+    {
+      "id": "failure-diagnosis",
+      "family": "coordination",
+      "zh": "操作失败诊断与评测",
+      "en": "Failure diagnosis and evaluation",
+      "outputZh": "给出异常时刻、证据与可能原因，或评估干预价值。",
+      "outputEn": "Identify fault timing, evidence and likely causes or assess the value of intervention.",
+      "howZh": "REFLECT 汇总视觉、声音与历史。AHA 解释失败。APE 检查夹爪、物体与接触。ReFlex 只需估计风险即可触发接管。",
+      "howEn": "REFLECT summarizes vision, audio and history. AHA explains failures. APE examines gripper, object and contact. ReFlex uses a risk estimate to trigger takeover.",
+      "readZh": "LEAF 区分回合内修复和重置后重试。RESCUE 从仿真快照分支评估是否还可恢复。二者用于评测，不计作在线恢复智能体。",
+      "readEn": "LEAF separates same-episode repair from retry after reset. RESCUE branches from simulator snapshots. Both are evaluations and are excluded from online agent counts.",
+      "papers": [
+        "reflect23",
+        "aha25",
+        "ape26",
+        "fitmac26",
+        "flare26",
+        "failsafe26",
+        "vifailback26",
+        "saver26",
+        "reflex26",
+        "bayesianrua26",
+        "leaf26",
+        "rescue26"
       ],
       "added": "2026-12-30"
     }
@@ -525,7 +659,9 @@
       "methodEn": "An image editor marks the instructed placement location. Depth lifts the marker to metric coordinates, local collision checks refine it, and a top-down approach releases the object. The model specifies a release point rather than a full tool orientation.",
       "evidenceZh": "100 个室内任务评估放置点预测，作者报告成功率 87%。四自由度臂四旋翼在 25 次实体放置中完成 18 次；两组实验的分母和评价阶段不同。",
       "evidenceEn": "The authors report 87% placement success on a 100-task indoor test set. A quadrotor with a four-DoF arm completed 18 of 25 physical placements. The two figures refer to separate evaluations.",
-      "setting": "hardware"
+      "setting": "hardware",
+      "trainZh": "此处收录语言或视觉模块在定位、约束或观测中的作用，未据此认定机臂联合策略接受动作示范监督。",
+      "trainEn": "This entry concerns grounding, constraints or observation. It does not establish action supervision for a joint base–arm policy."
     },
     {
       "id": "aermanivlm26",
@@ -541,7 +677,9 @@
       "evidenceZh": "仿真与真机取放。第 II-E 节把成功、失败或超时及感知摘要送回下一轮提示。模型可重新选技能。表 VII 在各组都保留语言，无法据此判断故障恢复是否需要语言。",
       "evidenceEn": "Simulation and hardware pick-and-place. Section II-E feeds success, failure or timeout and perceptual cues back to the model for skill selection. All variants in Table VII receive language, so this comparison cannot isolate its role in recovery.",
       "setting": "mixed",
-      "evidenceUrl": "https://arxiv.org/html/2511.01472v2#S2.SS5"
+      "evidenceUrl": "https://arxiv.org/html/2511.01472v2#S2.SS5",
+      "trainZh": "预训练 VLM 根据技能表和历史选技能，无联合动作模仿训练证据。",
+      "trainEn": "The pretrained VLM selects skills from a list and history. Joint action imitation is unreported."
     },
     {
       "id": "singh2026aerograb",
@@ -564,7 +702,9 @@
           "en": "Project page · Grasp and view-selection pipeline",
           "url": "https://aerograb.github.io/"
         }
-      ]
+      ],
+      "trainZh": "此处收录语言或视觉模块在定位、约束或观测中的作用，未据此认定机臂联合策略接受动作示范监督。",
+      "trainEn": "This entry concerns grounding, constraints or observation. It does not establish action supervision for a joint base–arm policy."
     },
     {
       "id": "aeromanipvla",
@@ -584,7 +724,8 @@
       "policyEn": "VLA policy · SFT on demonstrations",
       "interfaceZh": "三向飞行速度、偏航角速度和夹爪开度（五维）",
       "interfaceEn": "Three flight velocities, yaw rate and gripper opening (5D)",
-      "actuation": "gripper"
+      "actuation": "gripper",
+      "training": "il"
     },
     {
       "id": "aeroplaceflow26",
@@ -649,7 +790,8 @@
       "policyEn": "Cascaded policy · flow matching on expert actions",
       "interfaceZh": "飞行速度与偏航角速度、关节角、夹爪状态",
       "interfaceEn": "Flight velocity, yaw rate, joint angles and gripper state",
-      "actuation": "arm"
+      "actuation": "arm",
+      "training": "il"
     },
     {
       "id": "airvla",
@@ -669,7 +811,8 @@
       "policyEn": "Evaluated VLA baselines · teleoperation demonstrations",
       "interfaceZh": "飞行、机械臂关节与夹爪",
       "interfaceEn": "Flight, arm joints and gripper",
-      "actuation": "arm"
+      "actuation": "arm",
+      "training": "il"
     },
     {
       "id": "ambench",
@@ -691,7 +834,8 @@
       "interfaceEn": "Direct base pose, arm joint angles and gripper command, compared with tool targets",
       "evidenceUrl": "https://arxiv.org/html/2609.00641v1#A4.T14",
       "jointSince": "2026-12-29",
-      "actuation": "arm"
+      "actuation": "arm",
+      "training": "il"
     },
     {
       "id": "dronevla26",
@@ -721,7 +865,9 @@
       "methodEn": "A coding agent generates a task program and separate simulated viewing or probing programs, then revises the task program from the additional evidence.",
       "evidenceZh": "六项仿真任务有成组反馈对照，经修订的程序还在实机演示了多阶段操作。",
       "evidenceEn": "Paired feedback comparisons span six simulated tasks. Revised programs also execute multistage interactions on hardware.",
-      "setting": "mixed"
+      "setting": "mixed",
+      "trainZh": "利用仿真执行历史修订程序，无联合动作模仿训练证据。",
+      "trainEn": "The program is revised using simulated execution history. Joint action imitation is unreported."
     },
     {
       "id": "wholebodyvla2026",
@@ -743,7 +889,8 @@
       "interfaceEn": "8D per step, with 3D base translation and yaw offsets, three joint targets and a gripper closure score",
       "revised": "2026-12-29",
       "evidenceUrl": "https://arxiv.org/html/2609.39670v2#S5.SS1",
-      "actuation": "arm"
+      "actuation": "arm",
+      "training": "il"
     },
     {
       "id": "q3-deshmukh-2026",
@@ -763,7 +910,8 @@
       "policyEn": "Tool pose tracking policy · PPO return optimization",
       "interfaceZh": "机体加速度、角速度与机械臂关节目标",
       "interfaceEn": "Base acceleration, body rates and joint targets",
-      "actuation": "arm"
+      "actuation": "arm",
+      "training": "rl"
     },
     {
       "id": "huge2026",
@@ -799,7 +947,8 @@
       "interfaceZh": "飞行参考与三个关节的位置目标",
       "interfaceEn": "Flight references and three joint position targets",
       "evidenceUrl": "https://arxiv.org/html/2606.16621v1",
-      "actuation": "arm"
+      "actuation": "arm",
+      "training": "rl"
     },
     {
       "id": "cinepilot26",
@@ -849,7 +998,8 @@
       "policyEn": "Visual student · BC and DAgger with teacher labels",
       "interfaceZh": "总推力、机体角速度、机械臂关节与夹爪闭合指令",
       "interfaceEn": "Thrust, body rates, arm joints and gripper closure",
-      "actuation": "arm"
+      "actuation": "arm",
+      "training": "il"
     },
     {
       "id": "pifly",
@@ -869,7 +1019,8 @@
       "policyEn": "π₀ policy · SFT on teleoperated and synthetic data",
       "interfaceZh": "机体相对运动与机腹夹爪指令",
       "interfaceEn": "Relative vehicle motion and underbody gripper command",
-      "actuation": "gripper"
+      "actuation": "gripper",
+      "training": "il"
     },
     {
       "id": "flyinghand",
@@ -891,7 +1042,8 @@
       "interfaceEn": "The baseline predicts base pose and arm joint angles. The main policy predicts tool targets",
       "evidenceUrl": "https://arxiv.org/html/2504.10334v1#S8.T5",
       "jointSince": "2026-12-29",
-      "actuation": "arm"
+      "actuation": "arm",
+      "training": "il"
     },
     {
       "id": "coupled26",
@@ -1057,7 +1209,8 @@
       "evidenceEn": "On held-out simulated paths, mean basket position and orientation errors were 7.68 cm and 3.3° versus 10.95 cm and 4.7° for the matched arm baseline. Agents here are cooperating aerial robots. The task involves neither language grounding nor VLA calls.",
       "added": "2026-12-29",
       "evidenceUrl": "https://arxiv.org/html/2610.18425v2#S4.SS3",
-      "actuation": "arm"
+      "actuation": "arm",
+      "training": "rl"
     },
     {
       "id": "swooper26",
@@ -1079,7 +1232,8 @@
       "evidenceEn": "After simulation training, the policy succeeded in 21 of 25 physical trials (84%) using Vicon and IMU state inputs. This tests flight and gripper timing. Arm allocation and language transfer were outside the experiment.",
       "added": "2026-12-29",
       "evidenceUrl": "https://arxiv.org/html/2603.05935v1",
-      "actuation": "gripper"
+      "actuation": "gripper",
+      "training": "rl"
     },
     {
       "id": "dive2sky26",
@@ -1118,7 +1272,9 @@
           "en": "Open benchmark · AM-Bench provides tasks and baselines. The full Dive2Sky system is separate.",
           "url": "https://github.com/ambench/ambench"
         }
-      ]
+      ],
+      "trainZh": "智能体请求机载技能，未报告用机臂动作示范训练联合策略。",
+      "trainEn": "The agent requests onboard skills. Training a joint policy on action demonstrations is unreported."
     },
     {
       "id": "avocado",
@@ -1135,7 +1291,9 @@
       "methodEn": "Segmentation and depth give a fruit pose. A fixed offset locates the peduncle. One arm stabilizes it as the other twists the fruit.",
       "evidenceZh": "第 4.3 节果园试验固定机体，检测后不再更新果实位姿。第 4.4 节整机由人驾驶接近并悬停，操作人造果实。",
       "evidenceEn": "The aircraft stayed fixed in orchard tests (§4.3), with no fruit pose updates after detection. A pilot flew and hovered for the integrated test on an artificial avocado (§4.4).",
-      "added": "2026-12-30"
+      "added": "2026-12-30",
+      "trainZh": "果实分割属于感知训练。根据几何关系规划双臂，未报告机臂动作模仿。",
+      "trainEn": "Fruit segmentation is a perception task. Dual-arm motion follows geometry. Imitation of base and arm commands is unreported."
     },
     {
       "id": "fault21",
@@ -1158,7 +1316,9 @@
           "en": "Earlier technical report, Fig. 8 · Backtracking and retry after tracking loss. Cited for the recovery logic only.",
           "url": "https://asco.lcsr.jhu.edu/wp-content/uploads/2018/10/framework-reliable-aerial-1.pdf#page=6"
         }
-      ]
+      ],
+      "trainZh": "接触信号和预设回退规则，无动作模仿训练证据。",
+      "trainEn": "Contact sensing and programmed fallbacks. Action imitation is unreported."
     },
     {
       "id": "rekep",
@@ -1176,7 +1336,9 @@
       "evidenceZh": "地面移动单臂与固定双臂。表 2 的预设外扰试验中，自动生成约束完成 8/30，人工约束完成 14/30。计数是整项任务完成次数。",
       "evidenceEn": "Mobile single arm and fixed dual arms on the ground. In Table 2 under prescribed disturbances, generated constraints completed 8/30 tasks and hand-written constraints 14/30. These are whole-task outcomes.",
       "added": "2026-12-30",
-      "transfer": true
+      "transfer": true,
+      "trainZh": "此处收录语言或视觉模块在定位、约束或观测中的作用，未据此认定机臂联合策略接受动作示范监督。",
+      "trainEn": "This entry concerns grounding, constraints or observation. It does not establish action supervision for a joint base–arm policy."
     },
     {
       "id": "atap26",
@@ -1194,7 +1356,9 @@
       "evidenceZh": "仿真和地面 FR3。表 III 的完整方法在 20 次杯子试验中有 13 次抓住杯柄，评测的是抓前观察与功能部位抓取。",
       "evidenceEn": "Simulation and a ground-based FR3. The full method grasped the handle in 13/20 mug trials in Table III. These trials test pre-grasp observation and functional grasping.",
       "added": "2026-12-30",
-      "transfer": true
+      "transfer": true,
+      "trainZh": "此处收录语言或视觉模块在定位、约束或观测中的作用，未据此认定机臂联合策略接受动作示范监督。",
+      "trainEn": "This entry concerns grounding, constraints or observation. It does not establish action supervision for a joint base–arm policy."
     },
     {
       "id": "clarim26",
@@ -1212,7 +1376,9 @@
       "evidenceZh": "地面移动操作。表 II 中完整方法抓取成功 20/27，去掉反馈后 17/27。反馈用于抓前消歧，未单独检验接触故障恢复。",
       "evidenceEn": "Ground mobile manipulation. Table II reports 20/27 successful grasps with feedback versus 17/27 without. Feedback resolves pre-grasp ambiguity. Recovery from contact faults was not isolated.",
       "added": "2026-12-30",
-      "transfer": true
+      "transfer": true,
+      "trainZh": "此处收录语言或视觉模块在定位、约束或观测中的作用，未据此认定机臂联合策略接受动作示范监督。",
+      "trainEn": "This entry concerns grounding, constraints or observation. It does not establish action supervision for a joint base–arm policy."
     },
     {
       "id": "apvlm",
@@ -1230,7 +1396,408 @@
       "evidenceZh": "在 UR5 和 Franka Panda 上验证主动视觉问答。未评测抓取或掉落恢复。",
       "evidenceEn": "Active visual question answering on UR5 and Franka Panda. Grasping and drop recovery were outside the evaluation.",
       "added": "2026-12-30",
-      "transfer": true
+      "transfer": true,
+      "trainZh": "此处收录语言或视觉模块在定位、约束或观测中的作用，未据此认定机臂联合策略接受动作示范监督。",
+      "trainEn": "This entry concerns grounding, constraints or observation. It does not establish action supervision for a joint base–arm policy."
+    },
+    {
+      "id": "plami",
+      "year": 2026,
+      "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+      "zh": "PLAMI：长程操作中的高效机器人智能体",
+      "authors": "Sara Pieri, Paul Pacaud, Josef Sivic, Shizhe Chen, Cordelia Schmid",
+      "venue": "arXiv · v1",
+      "type": "preprint",
+      "setting": "mixed",
+      "url": "https://arxiv.org/abs/2612.19034v1",
+      "evidenceUrl": "https://arxiv.org/html/2612.19034v1#A2.T12",
+      "transfer": true,
+      "added": "2026-12-30",
+      "methodZh": "智能体通过 run_policy 下发子指令，借助 check_policy 查看关键帧和夹爪事件。它能重新调用冻结的 VLA，也能改用感知与直接控制工具。",
+      "methodEn": "The agent issues subinstructions with run_policy and inspects keyframes and gripper events with check_policy. It can invoke the frozen VLA again or use perception and direct control tools.",
+      "evidenceZh": "表 12 中，RoboCasa365 任务成功次数为单用 VLA 62/150、智能体只用其他工具 102/150、组合使用 120/150。未见组合子集后两者为 42/50 与 40/50。真机 UR5 另有人工批准直接控制的步骤。",
+      "evidenceEn": "RoboCasa365 Table 12 reports 62/150 successes with VLA alone, 102/150 with agent tools alone and 120/150 together. The latter two achieve 42/50 and 40/50 on unseen composites. Direct control on the physical UR5 requires operator approval.",
+      "trainZh": "真机 π₀.₅ 在四项任务各 50 条遥操作示范上监督微调，部署时冻结。模仿学习标签适用于该动作策略。",
+      "trainEn": "The hardware π₀.₅ policy is fine-tuned on 50 teleoperated demonstrations per task across four tasks and frozen at deployment. The imitation label applies to this policy.",
+      "readings": [
+        {
+          "url": "https://arxiv.org/html/2612.19034v1#S3.SS2",
+          "zh": "策略调用与检查",
+          "en": "Policy invocation and monitoring"
+        },
+        {
+          "url": "https://arxiv.org/html/2612.19034v1#A4.SS4",
+          "zh": "真机控制与人工批准",
+          "en": "Hardware control and operator approval"
+        }
+      ]
+    },
+    {
+      "id": "vlas-as-tools",
+      "year": 2026,
+      "title": "Towards Long-horizon Embodied Agents with Tool-Aligned Vision-Language-Action Models",
+      "zh": "VLAs-as-Tools：将视觉语言动作模型作为长程操作工具",
+      "authors": "Zixing Lei, Changxing Liu, Yichen Xiong, Minhao Xiong, Yuanzhuo Ding, Zhipeng Zhang, Weixin Li, Siheng Chen",
+      "venue": "arXiv · v2",
+      "type": "preprint",
+      "setting": "mixed",
+      "url": "https://arxiv.org/abs/2605.13119v2",
+      "evidenceUrl": "https://arxiv.org/html/2605.13119v2#S4.SS2.SSS3",
+      "transfer": true,
+      "added": "2026-12-30",
+      "methodZh": "高层 VLM 根据任务与历史选择专用 VLA 工具并发送子指令。策略执行局部动作并返回进度，智能体据此继续编排。",
+      "methodEn": "A VLM selects a specialized VLA tool using the task and history. It sends a subinstruction and receives progress feedback to sequence the next call.",
+      "evidenceZh": "仿真与 Franka 真机均有对照。三项真机任务在匹配数据量与训练预算下，平均成功率从 16.7% 提高到 58.3%。该指标衡量任务完成。",
+      "evidenceEn": "Simulation and Franka tests include matched baselines. Under matched data and training budgets, mean success on three physical tasks rose from 16.7% to 58.3%. This measures task completion.",
+      "trainZh": "监督适配组合行为克隆与进度回归，另测按单次工具调用成功与否奖励的 GRPO。",
+      "trainEn": "Supervised adaptation combines behavior cloning with progress regression. A separate GRPO variant rewards successful invocations."
+    },
+    {
+      "id": "reflect23",
+      "year": 2023,
+      "title": "REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction",
+      "zh": "REFLECT：从多传感器执行历史解释失败并修订计划",
+      "authors": "Zeyi Liu, Arpit Bahety, Shuran Song",
+      "venue": "CoRL 2023 · PMLR 229",
+      "type": "conference",
+      "setting": "mixed",
+      "url": "https://proceedings.mlr.press/v229/liu23g.html",
+      "evidenceUrl": "https://proceedings.mlr.press/v229/liu23g/liu23g.pdf#page=6",
+      "methodZh": "把视觉、声音与动作历史转为分层事件摘要。语言模型定位失败步骤并解释原因，再从失败后的状态生成可执行的修复计划。RoboFail 是该文构建的数据集。",
+      "methodEn": "Hierarchical summaries encode vision, sound and action history. An LLM locates the failed step, explains it and plans corrective actions from the resulting state. RoboFail is the accompanying dataset.",
+      "evidenceZh": "表 1 中执行失败后的仿真任务完成率为 79.1%，去掉解释后为 41.9%。表 2 的真机记录用于核验定位与解释，未给出对应的实机恢复率。",
+      "evidenceEn": "Table 1 reports 79.1% simulated task completion after execution failures versus 41.9% without explanations. Table 2 measures localization and explanation on real recordings, with no corresponding hardware recovery rate.",
+      "transfer": true,
+      "trainZh": "提示驱动的推理和规划，未报告模仿训练联合动作策略。",
+      "trainEn": "Prompted reasoning and planning. No joint-action imitation training is reported.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "doremi24",
+      "year": 2024,
+      "title": "DoReMi: Grounding Language Model by Detecting and Recovering from Plan-Execution Misalignment",
+      "zh": "DoReMi：持续监测计划约束并在执行偏离时重规划",
+      "authors": "Yanjiang Guo, Yen-Jen Wang, Lihan Zha, Jianyu Chen",
+      "venue": "IEEE/RSJ IROS 2024",
+      "type": "conference",
+      "setting": "simulation",
+      "url": "https://arxiv.org/abs/2307.00329v4",
+      "evidenceUrl": "https://arxiv.org/pdf/2307.00329v4#page=5",
+      "methodZh": "语言模型为当前技能生成需要持续满足的约束。视觉语言模型监测是否违约，发现偏差时可中断技能并把反馈送回规划器。",
+      "methodEn": "An LLM plans a skill and specifies conditions that should remain true. A VLM checks them during execution. Violations can interrupt the skill and trigger replanning.",
+      "evidenceZh": "表 I 的机械臂仿真中，按序堆叠同时施加 2 cm 放置噪声上限与每秒 0.1 的掉落概率，任务成功率为 92%，Inner Monologue 为 79%。结果包含未发生掉落的回合。",
+      "evidenceEn": "In Table I, simulated ordered stacking with up to 2 cm placement noise and 0.1 drop probability per second succeeds in 92% of trials versus 79% for Inner Monologue. Trials without a drop are included.",
+      "transfer": true,
+      "trainZh": "表 I 的机械臂使用预训练抓放原语和零样本 BLIP-2 监测。DoReMi-FT 微调的是另一组实验里的视觉检测器。",
+      "trainEn": "Table I uses pretrained pick and place primitives and zero-shot BLIP-2 monitoring. DoReMi-FT adapts the detector in a separate experiment.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "aha25",
+      "year": 2025,
+      "title": "AHA: A Vision-Language-Model for Detecting and Reasoning Over Failures in Robotic Manipulation",
+      "zh": "AHA：利用合成失败轨迹训练视觉语言诊断模型",
+      "authors": "Jiafei Duan, Wilbert Pumacay, Nishanth Kumar, Yi Ru Wang, Shulin Tian, Wentao Yuan, Ranjay Krishna, Dieter Fox, Ajay Mandlekar, Yijie Guo",
+      "venue": "ICLR 2025",
+      "type": "conference",
+      "setting": "mixed",
+      "url": "https://aha-vlm.github.io/",
+      "evidenceUrl": "https://arxiv.org/html/2410.00371v1#S5.SS3",
+      "methodZh": "FailGen 对成功示范施加扰动以构造失败问答。AHA 检查子任务是否完成并给出文字解释，下游规划器可以利用解释修订程序。",
+      "methodEn": "FailGen perturbs successful demonstrations to generate failure questions and answers. AHA verifies subtasks and explains failures in text. A downstream planner can use this feedback to revise programs.",
+      "evidenceZh": "第 5 节含仿真与 UR5 真实失败记录。第 5.3 节在 PRoC3S 中核验模拟计划并触发修订。诊断准确率不能换算为真机恢复率。",
+      "evidenceEn": "Section 5 covers simulations and recorded UR5 failures. Section 5.3 checks simulated plans in PRoC3S and prompts revisions. Diagnostic accuracy does not estimate real-robot recovery.",
+      "transfer": true,
+      "trainZh": "对诊断问答做指令微调。动作示范用于生成失败样本，监督目标是解释与判断。",
+      "trainEn": "Instruction tuning targets failure judgments and explanations. Demonstrations seed synthetic examples.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "failsafe26",
+      "year": 2026,
+      "title": "FailSafe: Reasoning and Recovery from Failures in Vision-Language-Action Models",
+      "zh": "FailSafe：视觉语言模型定期接管并修正 VLA 动作",
+      "authors": "Zijun Lin, Jiafei Duan, Haoquan Fang, Dieter Fox, Ranjay Krishna, Cheston Tan, Bihan Wen",
+      "venue": "IEEE/RSJ IROS 2026 · arXiv v4",
+      "type": "conference",
+      "setting": "simulation",
+      "url": "https://arxiv.org/abs/2510.01642v4",
+      "evidenceUrl": "https://arxiv.org/html/2510.01642v4#S4.T2",
+      "methodZh": "每 10 步检查一次当前图像和指令。监控模型识别潜在运动偏差，必要时给出七维纠正增量，然后将控制交还原 VLA。",
+      "methodEn": "Every ten steps the monitor checks an image and task instruction. It diagnoses impending motion errors, emits a seven-dimensional corrective delta if needed and returns control to the original VLA.",
+      "evidenceZh": "表 II 中 OpenVLA 在 ManiSkill 三项任务上的平均成功率由 14.7% 升至 37.3%。第 V 节将纠正范围限定在运动层面，选错物体仍是局限。",
+      "evidenceEn": "In Table II, OpenVLA mean success across three ManiSkill tasks rises from 14.7% to 37.3%. Section V limits recovery to motion errors. Wrong-object mistakes remain unresolved.",
+      "transfer": true,
+      "trainZh": "基座 VLA 每项任务以 1,000 条成功轨迹微调。辅助 VLM 用经仿真验证的失败与纠正动作对做指令微调。",
+      "trainEn": "Base VLAs are fine-tuned with 1,000 successful trajectories per task. The assistant uses instruction tuning on verified failure and correction pairs.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "vifailback26",
+      "year": 2026,
+      "title": "Diagnose, Correct, and Learn from Manipulation Failures via Visual Symbols",
+      "zh": "ViFailback：用图像标记和文本引导操作纠错",
+      "authors": "Xianchao Zeng, Xinyu Zhou, Youcheng Li, Jiayou Shi, Tianle Li, Liangming Chen, Lei Ren, Yong-Lu Li",
+      "venue": "CVPR 2026",
+      "type": "conference",
+      "setting": "hardware",
+      "url": "https://arxiv.org/abs/2512.02787v3",
+      "evidenceUrl": "https://arxiv.org/html/2512.02787v3#S4.T4",
+      "methodZh": "ALOHA 双臂由 π₀.₅ 启动作业。每六个动作块，诊断模型查看过去五秒的视频，生成文本与视觉标记。纠错可由适配后的 π₀.₅ 或点位控制器执行。",
+      "methodEn": "On ALOHA, π₀.₅ starts execution. Every six action chunks a supervisor inspects five seconds of video and generates text and visual symbols. An adapted π₀.₅ or a point controller can execute the correction.",
+      "evidenceZh": "表 4 的三项真机任务各测 21 次。加入视觉符号纠错后，符号训练策略从 52.4% 升至 73.0%。基础策略配点位纠错为 74.6%。统计的是整项任务成功率，两条路径的训练不同。",
+      "evidenceEn": "Table 4 tests three hardware tasks with 21 trials each. Symbol-guided correction raises task success for the symbol-trained policy from 52.4% to 73.0%. The base policy with point correction reaches 74.6%. Training differs between paths.",
+      "transfer": true,
+      "trainZh": "诊断器用问答数据做 LoRA 微调。π₀.₅ 每项任务有 20 条专家示范，符号跟随组另加标记运动数据。",
+      "trainEn": "The diagnostic model uses LoRA on question-answer data. π₀.₅ uses 20 demonstrations per task. The symbol-following variant adds labeled motions.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "ape26",
+      "year": 2026,
+      "title": "Agentic Progress Estimation for Robotic Tasks",
+      "zh": "APE：多视角核验失败时刻、类型和恢复起点",
+      "authors": "Minha Lee, Jonghoon Lee, Byungwoo Jeon, Seong Hyeon Park, Jinwoo Shin",
+      "venue": "arXiv · 8 Dec 2026",
+      "type": "preprint",
+      "setting": "simulation",
+      "url": "https://arxiv.org/abs/2612.13848",
+      "evidenceUrl": "https://arxiv.org/html/2612.13848v1#S3.T2",
+      "methodZh": "三个视觉语言智能体分别检查夹爪运动、物体状态和接触证据。系统据此定位失败时刻，区分抓空和掉落，选定恢复起点，由预设技能修复后交回冻结的 GR00T N1.5。",
+      "methodEn": "Three VLM agents inspect gripper motion, object state and contact. APE estimates failure timing, distinguishes missed grasps from drops and selects a re-entry point. Rule-based skills repair the subtask before handing control back to frozen GR00T N1.5.",
+      "evidenceZh": "表 2 在 RoboCasa365 的台面到橱柜任务中将整段成功率由 24.3% 提高到 41.4%，摆茶具由 0% 提高到 15%。每回合只在首次报警时干预一次。",
+      "evidenceEn": "Table 2 reports end-to-end success from 24.3% to 41.4% for counter-to-cabinet transfer and from 0% to 15% on ArrangeTea in RoboCasa365. Each rollout permits one intervention at the first alarm.",
+      "transfer": true,
+      "trainZh": "表 2 的智能体核验与恢复无需新增训练，主策略冻结。另有离线 AWR 微调实验。",
+      "trainEn": "The Table 2 monitoring and recovery system adds no training to a frozen policy. Offline AWR fine-tuning is a separate experiment.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "fitmac26",
+      "year": 2026,
+      "title": "FIT-MAC: A Closed-Loop Multi-Agent Framework for Robust Vision-Language-Action Models",
+      "zh": "FIT-MAC：区分选错物体和动作失误",
+      "authors": "Jiatong Li, Jisheng Dang, Qiangqiang Ma, Bimei Wang, Jingwen Zhao, Wenjun Ma, Juncheng Li, Hong Peng, Bin Hu",
+      "venue": "arXiv · 20 Oct 2026",
+      "type": "preprint",
+      "setting": "simulation",
+      "url": "https://arxiv.org/abs/2610.28109",
+      "evidenceUrl": "https://arxiv.org/html/2610.28109v1#S4.T3",
+      "methodZh": "规划、定位、核验和纠错四个模块共享目标状态。选错实例时重新定位并更新提示，执行偏差触发有界抓放控制器。正常阶段由冻结的 VLA 生成动作。",
+      "methodEn": "Planning, grounding, verification and correction share an execution state. Target errors trigger rebinding and a revised prompt, while local execution failures activate bounded pick or place controllers. A frozen VLA supplies nominal actions.",
+      "evidenceZh": "表 3 在 LIBERO-PRO 上对 OpenVLA 做消融。完整系统平均任务成功率 78.7%，去掉目标纠正为 73.5%，去掉执行纠正为 54.7%。这是全回合成绩。",
+      "evidenceEn": "Table 3 on LIBERO-PRO reports average episode success of 78.7% with OpenVLA and FIT-MAC, 73.5% without target correction and 54.7% without execution correction.",
+      "transfer": true,
+      "trainZh": "冻结已有 VLA，在推理时增加核验与定向干预。",
+      "trainEn": "Existing VLA weights stay frozen. Verification and intervention run at inference time.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "flare26",
+      "year": 2026,
+      "title": "FLARE: A Failure-Aware Framework for Autonomous Correction and Recovery in Visual-Language Robotic Manipulation",
+      "zh": "FLARE：区分原地重试与环境复位",
+      "authors": "Ganlong Zhao, Zijia Tang, Xingping Chen, Zhanghui Kuang, Ye Tian, Guanbin Li",
+      "venue": "IEEE/CVF CVPR · 2026",
+      "type": "conference",
+      "setting": "mixed",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhao_FLARE_A_Failure-Aware_Framework_for_Autonomous_Correction_and_Recovery_in_CVPR_2026_paper.pdf",
+      "evidenceUrl": "https://arxiv.org/html/2608.26645v1#S4.T2",
+      "methodZh": "多模态大模型离线分析失败视频，构造可重试的任务示范与环境复位技能。在线监控器判断主策略能否继续，必要时切换到复位策略。",
+      "methodEn": "Offline multimodal analysis of failed trajectories informs retry data and reset skills. A multimodal monitor arbitrates between the main VLA and reset policies during execution.",
+      "evidenceZh": "表 2 真机任务各 40 次。相对 π₀.₅，堆叠三块积木从 62.5% 提高到 75%，插入 U 形块从 45% 提高到 55%。两项均为任务成功率。",
+      "evidenceEn": "Table 2 evaluates 40 physical trials per task. Compared with π₀.₅, task success rose from 62.5% to 75% on stacking three blocks and from 45% to 55% on U-shaped block insertion.",
+      "transfer": true,
+      "trainZh": "用增强示范在共享 VLA 上分别训练任务和复位 LoRA 适配器。监督模仿指执行策略。",
+      "trainEn": "Augmented demonstrations train separate task and reset LoRA adapters on a shared VLA. Imitation applies to the execution policies.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "crackmobile26",
+      "year": 2026,
+      "title": "Cracking Mobile Manipulation: From Failure Diagnosis to Agentic Robot System",
+      "zh": "Cracking Mobile Manipulation：依据失败分析设计底盘与末端干预",
+      "authors": "Zixuan Wang, Jia-Ning Li, Yinzhou Tang, Yanzhao Yu, Biao Wu, Meng Fang, Xin Li, Yiwu Zhong",
+      "venue": "arXiv · 14 Oct 2026",
+      "type": "preprint",
+      "setting": "mixed",
+      "url": "https://arxiv.org/abs/2610.19600",
+      "evidenceUrl": "https://arxiv.org/html/2610.19600v1#S6.T1",
+      "methodZh": "作者离线归因规划、底盘定位和局部操作失败，据此设计在线工具。高层智能体可查视觉记忆、调整底盘使目标可达、微调末端，并调用固定子任务 VLA。",
+      "methodEn": "Offline attribution of planning, base-positioning and manipulation errors informs online tools. A planner queries visual memory, adjusts the base for reachability, refines end-effector positions and calls a fixed subtask VLA.",
+      "evidenceZh": "表 1 在 RoboCasa365 留出种子上对比相同规划与重试预算。Harness VLA 成功率 18%，完整方法 49%。作者另报告真机 5/20 与 13/20。在线智能体不读取用于离线归因的仿真真值。",
+      "evidenceEn": "Table 1 compares matched planning and retry budgets on held-out RoboCasa365 seeds. Harness VLA achieved 18% and the proposed system 49%. Physical trials gave 5/20 and 13/20. Simulator states used for offline attribution were withheld from the online agent.",
+      "transfer": true,
+      "trainZh": "RoboCasa365 原子任务及复合任务片段示范监督训练子任务 VLA。比较各智能体配置时保持策略固定。",
+      "trainEn": "RoboCasa365 atomic and segmented composite demonstrations supervise the subtask VLA. Agent configurations keep this policy fixed.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "contextrecovery26",
+      "year": 2026,
+      "title": "Context-Aware Failure Recovery for Long-Horizon Agentic Robot Task Execution",
+      "zh": "Context-Aware Failure Recovery：将计划违规与物理执行失败交给同一决策模型",
+      "authors": "Gyuree Kang, David Hyunchul Shim",
+      "venue": "arXiv · 3 Dec 2026",
+      "type": "preprint",
+      "setting": "mixed",
+      "url": "https://arxiv.org/abs/2612.06597",
+      "evidenceUrl": "https://arxiv.org/html/2612.06597v1#S5.T2",
+      "methodZh": "VLM 规划任务，符号检查器验证前提，动作原语执行操作。独立恢复模型读取计划和失败上下文，选择修补、重规划或终止，再对候选动作参数排序。",
+      "methodEn": "A VLM plans, a symbolic critic validates preconditions and primitives execute actions. A separate model reads plan and failure context, selects repair, replanning or termination and ranks corrective parameters.",
+      "evidenceZh": "表 II 的三项移动操作真机试验中，规划阶段纠错 59/60，执行阶段正确选择应对措施 28/30。分母是各阶段的恢复事件数。",
+      "evidenceEn": "Across three physical mobile manipulation tasks in Table II, the system corrected 59/60 planning failures and selected appropriate responses for 28/30 execution failures. The denominators count recovery events.",
+      "transfer": true,
+      "trainZh": "用标注的恢复策略、纠正动作和参数进行监督训练。未报告模仿连续机臂动作。",
+      "trainEn": "Recovery-strategy labels, corrective actions and parameter candidates supervise the model. Continuous base–arm imitation is not reported.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "saver26",
+      "year": 2026,
+      "title": "SAVER: Leveraging Successful Demonstrations for Anomaly Diagnosis and Factor-Guided VLA Execution Recovery",
+      "zh": "SAVER：识别轨迹、旋转或夹爪偏差",
+      "authors": "Boxiang Wang, Huizhi Chen, Zhiquan Wang, Zhaolin Yuan, Chao Yao",
+      "venue": "arXiv · 10 Dec 2026",
+      "type": "preprint",
+      "setting": "mixed",
+      "url": "https://arxiv.org/abs/2612.16278",
+      "evidenceUrl": "https://arxiv.org/html/2612.16278v1#S4.T3",
+      "methodZh": "独立监测器根据成功轨迹学习跨模态一致性，区分轨迹、旋转和夹爪异常。约束规划器针对异常因素局部修复，条件满足后交还 VLA。此处作为无需语言智能体在线诊断的对照。",
+      "methodEn": "A separate monitor learns cross-modal consistency from successful trajectories to attribute path, rotation and gripper anomalies. Constrained planning repairs affected factors before returning to the VLA. The diagnostic layer operates without a language agent.",
+      "evidenceZh": "表 3 的受控异常注入中，因素归因准确率为 84.13%。表 1 的 LIBERO-10 平均任务成功率由 π₀ 的 85.46% 提高到 92.24%。另有 PiPER 实机试验。",
+      "evidenceEn": "Table 3 reports 84.13% factor attribution accuracy under controlled injections. Mean LIBERO-10 task success rose from 85.46% for π₀ to 92.24% in Table 1. The authors also tested a physical PiPER arm.",
+      "transfer": true,
+      "trainZh": "从成功轨迹合成不一致样本训练诊断器，原 VLA 不重训。",
+      "trainEn": "Synthetic inconsistencies from successful trials train the detector. The original VLA is not retrained.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "bayesianrua26",
+      "year": 2026,
+      "title": "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents",
+      "zh": "Bayesian-RUA：根据失败证据选择腕部核验或局部搜索",
+      "authors": "Xiaojun Wu, Cehao Yang, Chengjin Xu, Jia Li, Jian Guo",
+      "venue": "arXiv · 14 Dec 2026",
+      "type": "preprint",
+      "setting": "simulation",
+      "url": "https://arxiv.org/abs/2612.22791",
+      "evidenceUrl": "https://arxiv.org/html/2612.22791v1#S4.T1",
+      "methodZh": "视觉语言智能体调用感知和动作工具。贝叶斯控制器先用多视角图像校准深度，再根据执行反馈更新五种状态的概率。失败后可移动腕部核验或局部搜索抓点，回合内不重置环境。",
+      "methodEn": "A vision-language agent calls perception and motion tools. A Bayesian controller calibrates depth across views and updates a five-mode belief from execution feedback. After failure it can request wrist verification or search locally for a grasp without resetting the episode.",
+      "evidenceZh": "表 1 在 LIBERO-PRO 的 +6 cm 深度漂移条件下，每组 24 回合。Fast-RUA 27B-RL、加免训练控制层、再做后训练的任务成功率依次为 45.8%、70.8%、79.2%。",
+      "evidenceEn": "Table 1 reports 24 LIBERO-PRO episodes per condition with +6 cm depth drift. Task success was 45.8% for Fast-RUA 27B-RL, 70.8% with the training-free layer and 79.2% after additional training.",
+      "transfer": true,
+      "trainZh": "第一阶段冻结智能体。可选第二阶段用带 KL 约束的优势加权回归适配模型。",
+      "trainEn": "Phase 1 freezes the agent. Optional Phase 2 adapts the model using KL-anchored advantage-weighted regression.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "leaf26",
+      "year": 2026,
+      "title": "LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures?",
+      "zh": "LEAF：区分当场修复和重置后重试的评测基准",
+      "authors": "Yuxiang Xie, Chenyu Zhang, Ho-Jui Fang, Enqiao Lu, Yu-Chiao Huang, Xuanting Ding, Jiaxin Fang, Junqi Jing, Pingyue Sheng, Weikang Wan, Yuxiang Gao, Mengdi Xu",
+      "venue": "arXiv · 26 Nov 2026",
+      "type": "preprint",
+      "setting": "simulation",
+      "url": "https://arxiv.org/abs/2611.36670",
+      "evidenceUrl": "https://arxiv.org/html/2611.36670v1#A2.SS3",
+      "methodZh": "40 个带隐藏障碍的操作任务分别记录无错完成、首次尝试内修复、跨尝试恢复和最终失败。可重置任务另设无记忆重试，对照保留历史的作用。智能体与独立动作策略分别受测。",
+      "methodEn": "Across 40 manipulation tasks with hidden traps, the benchmark separates clean success, in-attempt repair, cross-attempt recovery and failure. Memory-free retries on resettable tasks isolate the value of history. Agents and standalone action policies are tested separately.",
+      "evidenceZh": "附录表 S4 在 34 个可重置任务中选取 Opus 5.5 首次失败的 57 个实例。再给两次尝试，保留完整历史恢复 36/57，仅保留图像恢复 22/57，无记忆恢复 14/57。场景会重置。",
+      "evidenceEn": "Appendix Table S4 covers 57 initial Opus 5.5 failures on 34 resettable tasks. With up to two further attempts after scene resets, full history recovered 36/57, images only 22/57 and memory-free retries 14/57.",
+      "transfer": true,
+      "trainZh": "基准不规定统一训练方法。LEAF-Lite 只改提示，独立 VLA 和世界动作模型是另行测试的对照。",
+      "trainEn": "The benchmark prescribes no shared training recipe. LEAF-Lite changes prompts only. Standalone VLAs and world action models are separate comparisons.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "reflex26",
+      "year": 2026,
+      "title": "ReFlex: Real-Time Failure Monitoring and Pose-Adaptive Recovery Across Tasks",
+      "zh": "ReFlex：多模态风险报警后按当前位姿调整示范轨迹",
+      "authors": "Tuyun Shang, Lei Zhang, Zeyu Zhang, Bo Yue, Yan Ding, Wei Zhai, Yang Cao, Zheng-Jun Zha",
+      "venue": "arXiv · 26 Dec 2026",
+      "type": "preprint",
+      "setting": "simulation",
+      "url": "https://arxiv.org/abs/2612.42731",
+      "evidenceUrl": "https://arxiv.org/html/2612.42731v1#S3.T1",
+      "methodZh": "监控器结合多视角视频、本体状态、任务指令和候选动作估计失败风险。超过阈值后暂停冻结的 π₀.₅，控制器根据 RGB-D 平移示范轨迹并一次执行至结束。报警输出是风险分数。",
+      "methodEn": "A monitor estimates risk from multiview video, proprioception, instructions and proposed actions. At threshold crossing, a controller takes over from frozen π₀.₅, translates demonstration segments using RGB-D and runs them once to completion. The monitor outputs a score.",
+      "evidenceZh": "表 I 在 LIBERO-Object 的 560 回合、800 步预算下，π₀.₅、报警后重试、ReFlex 的任务成功率为 66.6%、68.3%、83.8%。LIBERO-PRO 空间交换在 230 步截断下从 51.2% 降至 50.3%。",
+      "evidenceEn": "Table I reports 66.6% task success for π₀.₅, 68.3% for retry after alarm and 83.8% for ReFlex over 560 LIBERO-Object episodes at 800 steps. On LIBERO-PRO Spatial Swaps truncated to 230 steps, success fell from 51.2% to 50.3%.",
+      "transfer": true,
+      "trainZh": "在源任务自然失败上监督训练风险监控器。新任务只用离线示范校准阈值，执行策略保持冻结。",
+      "trainEn": "Natural failures on source tasks supervise the risk monitor. Offline target demonstrations calibrate the threshold. The execution policy stays frozen.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "rescue26",
+      "year": 2026,
+      "title": "RESCUE: Is This Alarm Worth Acting On? Counterfactual Evaluation of VLA Runtime Monitors",
+      "zh": "RESCUE：用仿真分支检验报警后干预是否值得",
+      "authors": "David Ahmedt-Aristizabal, Abdelwahed Khamis, Mohammad Ali Armin, Lars Petersson",
+      "venue": "arXiv · 9 Oct 2026",
+      "type": "preprint",
+      "setting": "simulation",
+      "url": "https://arxiv.org/abs/2610.13516",
+      "evidenceUrl": "https://arxiv.org/html/2610.13516v1#S4.SS2",
+      "methodZh": "评测框架恢复仿真器和策略快照，用相同剩余步数比较继续执行与先运行固定恢复脚本再交回策略。另用成本模型分析停机重置。分支试验在评测时进行。",
+      "methodEn": "This evaluation framework restores simulator and policy snapshots to compare continuation against scripted recovery followed by policy resumption under the same remaining budget. A separate cost model assesses stopping and resetting. Branches run during evaluation.",
+      "evidenceZh": "第 IV-B 节在 OpenVLA-OFT 与 LIBERO-Plus 的 66 条失败轨迹上设可恢复阈值为 0.5。只允许继续时有 14 条存在合格检查点，允许继续或脚本干预时为 34 条。这是检查点覆盖量，不能解读成在线恢复率。",
+      "evidenceEn": "Section IV-B uses a 0.5 recoverability threshold for 66 OpenVLA-OFT failures on LIBERO-Plus. A qualifying checkpoint existed for 14 trajectories under continuation and 34 under the union of continuation and scripted recovery. These counts measure checkpoint coverage, not online recovery.",
+      "transfer": true,
+      "trainZh": "评测既有 VLA 和监控器，比较固定恢复脚本与原策略，未训练新的恢复智能体。",
+      "trainEn": "Existing VLAs and monitors are evaluated with a fixed recovery script and continued execution. No new recovery agent is trained.",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "volo26",
+      "year": 2026,
+      "title": "VoLo: A Physical Orchestrator for Open-Vocabulary Long-Horizon Manipulation",
+      "zh": "VoLoAgent：持续监测并中断长程操作工具",
+      "authors": "Siyi Chen, Hugo Hadfield, Alex Zook, Mikaela Angelina Uy, Chan Hee Song, Erwin Coumans, Xuning Yang, Faisal Ladhak, Qing Qu, Stan Birchfield, Jonathan Tremblay, Valts Blukis",
+      "venue": "arXiv · v1",
+      "type": "preprint",
+      "setting": "mixed",
+      "url": "https://arxiv.org/abs/2606.07723v1",
+      "evidenceUrl": "https://arxiv.org/html/2606.07723v1#S5.T3",
+      "transfer": true,
+      "added": "2026-12-30",
+      "methodZh": "VLM 在动作执行期间继续监视场景。它能中断 VLA、改写指令或调用抓放原语。论文还测试了移除 VLA 的工具组合。",
+      "methodEn": "A VLM monitors the scene during execution. It can interrupt a VLA, revise instructions or invoke grasp and place primitives. An ablation removes the VLA.",
+      "evidenceZh": "表 3 的真机 Franka FR3 共 14 项任务，每配置每任务 3 次。π₀.₅ 单用为 14.3%，智能体不用 VLA 为 45.2%，智能体只用 VLA 为 40.5%，完整系统为 42.9%。后三者置信区间高度重叠。",
+      "evidenceEn": "Table 3 covers 14 Franka FR3 tasks with three trials per task and configuration. Standalone π₀.₅ reached 14.3%, agent without VLA 45.2%, agent with VLA only 40.5% and the full agent 42.9%. Confidence intervals for the agent variants overlap substantially.",
+      "trainZh": "本条考察推理期工具编排。调用已有动作策略不能证明编排器由动作示范训练。",
+      "trainEn": "This entry concerns runtime orchestration. Invoking an existing policy does not establish action imitation by the orchestrator.",
+      "readings": [
+        {
+          "url": "https://github.com/NVlabs/VoLoAgent",
+          "zh": "作者代码",
+          "en": "Author code"
+        }
+      ]
+    },
+    {
+      "id": "vlacorrector26",
+      "year": 2026,
+      "title": "VLA-Corrector: Stage-Aware Observable State Understanding for Prompt-Based Closed-Loop Recovery of Vision-Language-Action Policies",
+      "zh": "VLA-Corrector：按阶段选择恢复提示，纠正冻结策略",
+      "authors": "Chang Song, Bin Qian, Yan Feng, Zhijie Song",
+      "venue": "arXiv · v1",
+      "type": "preprint",
+      "setting": "mixed",
+      "url": "https://arxiv.org/abs/2609.06508v1",
+      "evidenceUrl": "https://arxiv.org/html/2609.06508v1#Sx6.F5",
+      "transfer": true,
+      "added": "2026-12-30",
+      "methodZh": "验证器根据视觉、本体和动作历史预测风险与任务阶段，经阈值和时序确认后追加阶段提示。原 π₀.₅ 执行纠正动作，随后恢复原始指令。",
+      "methodEn": "A verifier estimates risk and task stage from visual, proprioceptive and action histories. Thresholding and temporal checks trigger a stage prompt for π₀.₅. The original instruction is then restored.",
+      "evidenceZh": "图 5 的三项真机任务各 40 次，执行中人为改变目标位置。冻结基线与所提方法的平均执行成功率分别为 82.5% 和 88.3%。",
+      "evidenceEn": "Figure 5 covers three physical tasks with 40 trials each and a target moved during execution. Mean execution success was 82.5% for the frozen baseline and 88.3% with correction.",
+      "trainZh": "监督训练的是风险与阶段验证器，执行策略冻结。恢复提示可以按阶段选择，无须开放式推理。",
+      "trainEn": "Risk and stage labels train a verifier. The action policy stays frozen. A stage selects a prompt without open-ended reasoning."
     }
   ],
   "links": [
@@ -1340,7 +1907,7 @@
       ]
     },
     {
-      "a": "joint-il",
+      "a": "vla-direct",
       "b": "vla-gripper",
       "zh": "DroneVLA 只预测夹爪开闭。另两项工作都用示范学习联合动作，π, But Make It Fly 同时控制飞行与夹爪，局部全身 VLA 还控制机械臂关节。",
       "en": "DroneVLA only predicts gripper closure. The two imitation policies also command flight. π, But Make It Fly adds flight to gripper control, while the local whole-body VLA also commands arm joints.",
@@ -1353,7 +1920,7 @@
     },
     {
       "a": "payload-flight",
-      "b": "joint-il",
+      "b": "vla-direct",
       "zh": "π, But Make It Fly 生成飞行和夹爪指令时，使用近期抓取命令与实测开度形成高度引导项。",
       "en": "During joint flight-and-gripper action generation, π, But Make It Fly uses recent grasp commands and measured aperture to guide altitude.",
       "kind": "combined",
@@ -1374,7 +1941,7 @@
     },
     {
       "a": "vla-flight",
-      "b": "joint-il",
+      "b": "vla-direct",
       "zh": "同一套 π₀ 飞行取放策略在长程实验中连续执行穿门、悬停和夹取。",
       "en": "The same π₀ aerial policy executes traversal, hover and pickup in a compositional mission.",
       "kind": "combined",
@@ -1448,7 +2015,7 @@
     },
     {
       "a": "scene-graph",
-      "b": "joint-il",
+      "b": "agent-stack",
       "zh": "场景图先确定交接状态，局部 VLA 在该处向机身、关节和夹爪同时发送动作目标。",
       "en": "The scene graph establishes a handoff state; the local VLA there produces vehicle, joint and gripper targets.",
       "kind": "combined",
@@ -1489,7 +2056,7 @@
     },
     {
       "a": "wholebody-map",
-      "b": "joint-il",
+      "b": "vla-direct",
       "zh": "Flying Hand 表 V 与 AM-Bench 表 14 实测两类动作接口。前者还改变了观测中的状态表示。Jin 等提供了直接预测机臂目标后再约束执行的实例。",
       "en": "Flying Hand Table V and AM-Bench Table 14 compare both interfaces. Flying Hand also changes the observed state representation. Jin et al. apply execution constraints to predicted base and arm targets.",
       "kind": "comparison",
@@ -1500,8 +2067,8 @@
       ]
     },
     {
-      "a": "joint-il",
-      "b": "rl",
+      "a": "vla-direct",
+      "b": "visual-policy",
       "zh": "在相同的飞行与夹爪接口下，AeroManip-VLA 分别训练了模仿专家动作的 BC 技能与优化任务回报的 PPO 技能。另一项抓取研究用 PPO 训练教师，视觉学生仅接受监督更新。分类取决于被考察的策略。",
       "en": "With the same flight and gripper interface, AeroManip-VLA compares BC skills that imitate expert actions with PPO skills optimized for return. A separate grasping study uses PPO for the teacher and supervised updates for the visual student. The classification follows the policy being studied.",
       "kind": "comparison",
@@ -1513,7 +2080,7 @@
     },
     {
       "a": "wholebody-map",
-      "b": "rl",
+      "b": "visual-policy",
       "zh": "两条路线都把末端目标落实为机体和关节运动。分别比较整机预测控制和强化策略加动力学估计内环。",
       "en": "Both convert a tool target into base and joint motion. Compare whole-body predictive control with a learned policy and an inner-loop dynamics estimator.",
       "kind": "comparison",
@@ -1606,7 +2173,7 @@
     },
     {
       "a": "force-learning",
-      "b": "rl",
+      "b": "visual-policy",
       "zh": "比较学习接触面法向阻抗和用 PPO 跟踪末端位姿。前者调整刚度和阻尼，后者联合给出飞行与关节目标。",
       "en": "Compare learning normal contact impedance with PPO for tool pose tracking. The former adjusts stiffness and damping, while the latter commands the vehicle and arm joints together.",
       "kind": "comparison",
@@ -1653,7 +2220,7 @@
     },
     {
       "a": "residual-mpc",
-      "b": "rl",
+      "b": "visual-policy",
       "zh": "比较将学习残差加入预测模型和在联合策略的内环中补偿动力学误差。",
       "en": "Compare adapting the predictive model with compensating dynamics in the inner loop of a joint policy.",
       "kind": "comparison",
@@ -1665,7 +2232,7 @@
     },
     {
       "a": "skill-call",
-      "b": "joint-il",
+      "b": "agent-stack",
       "kind": "combined",
       "zh": "LLM 选定局部技能。确定性状态机检验交接条件后调用 ExecuteVLA，由监督微调的 π₀.₅ 联合预测飞行、关节和夹爪动作。",
       "en": "An LLM selects a local skill. After checking the handoff, a state machine calls ExecuteVLA. The supervised π₀.₅ policy predicts flight, joint and gripper actions.",
@@ -1731,9 +2298,206 @@
       "zh": "Fly-by-Code 在仿真中修订程序。Dive2Sky 在同一回合内根据掉落报告改换请求。",
       "en": "Fly-by-Code revises programs in simulation. Dive2Sky changes requests within an episode after a drop report.",
       "added": "2026-12-30"
+    },
+    {
+      "a": "vla-direct",
+      "b": "vla-base",
+      "kind": "comparison",
+      "refs": [
+        "ambench"
+      ],
+      "zh": "AM-Bench 表 14 在同一任务中对照直接机臂输出与末端参考再分配。",
+      "en": "AM-Bench Table 14 compares direct commands and allocation from a tool reference on the same task.",
+      "added": "2026-12-30"
+    },
+    {
+      "a": "vla-base",
+      "b": "wholebody-map",
+      "kind": "combined",
+      "refs": [
+        "ambench"
+      ],
+      "zh": "全身 MPC 将 π₀.₅ 的末端目标分配给机体与关节。",
+      "en": "Whole-body MPC allocates the π₀.₅ tool target to the vehicle and joints.",
+      "added": "2026-12-30"
+    },
+    {
+      "a": "agent-stack",
+      "b": "policy-monitor",
+      "kind": "comparison",
+      "refs": [
+        "plami",
+        "ape26"
+      ],
+      "zh": "PLAMI 主动下发子任务并检查策略，APE 在执行失败时定位错误并调用恢复技能。",
+      "en": "PLAMI dispatches and checks subtasks. APE locates execution errors and invokes recovery skills.",
+      "added": "2026-12-30"
+    },
+    {
+      "a": "agent-stack",
+      "b": "vlm-skills",
+      "kind": "comparison",
+      "refs": [
+        "plami",
+        "wholebodyvla2026",
+        "dive2sky26",
+        "volo26"
+      ],
+      "zh": "对照局部 VLA 和机载运动技能。VoLoAgent 表 3 另有移除 VLA 的地面消融。",
+      "en": "Compare local VLAs and onboard skills. VoLoAgent Table 3 includes a ground ablation without VLA.",
+      "added": "2026-12-30"
+    },
+    {
+      "a": "failure-diagnosis",
+      "b": "failure-recovery",
+      "kind": "combined",
+      "refs": [
+        "ape26",
+        "reflect23",
+        "saver26"
+      ],
+      "zh": "失败时刻、物体状态或异常动作分量决定下一步修复。",
+      "en": "Fault timing, object state or the affected action component guides repair.",
+      "added": "2026-12-30"
+    },
+    {
+      "a": "policy-monitor",
+      "b": "failure-diagnosis",
+      "kind": "combined",
+      "refs": [
+        "vifailback26",
+        "reflex26"
+      ],
+      "zh": "ViFailback 给出带视觉标记的诊断，ReFlex 根据风险阈值接管。",
+      "en": "ViFailback supplies visual cues with its diagnosis. ReFlex uses a risk threshold to take over.",
+      "added": "2026-12-30"
+    },
+    {
+      "a": "vlm-skills",
+      "b": "failure-recovery",
+      "kind": "combined",
+      "refs": [
+        "dive2sky26",
+        "bayesianrua26"
+      ],
+      "zh": "掉落后搜索重抓与抓取失败后主动核验分别提供空中和地面对照。",
+      "en": "Search and regrasp after a drop and active verification after a failed pick illustrate aerial and ground recovery.",
+      "added": "2026-12-30"
+    },
+    {
+      "a": "vlm-skills",
+      "b": "visual-policy",
+      "kind": "comparison",
+      "refs": [
+        "avocado",
+        "singh2026aerograb"
+      ],
+      "zh": "比较由视觉几何给定的抓取部位与语言分解查询后筛选的抓姿。",
+      "en": "Compare vision-based geometry with grasp selection after language query decomposition.",
+      "added": "2026-12-30"
     }
   ],
   "shared": [
+    {
+      "id": "recovery-evidence",
+      "zh": "多模态失败诊断与自主恢复",
+      "en": "Multimodal failure diagnosis and autonomous recovery",
+      "descZh": "先区分检测异常、解释原因、选择干预和重新执行，再看实验是否允许重置。空中对照含规则回退、反馈后选技能和试次间修订。地面研究包含诊断器、闭环系统和评测基准。任务成功率和发生故障后的条件恢复率分开读。",
+      "descEn": "Separate detection, attribution, intervention and resumption. Check whether resets are allowed. Aerial comparisons include fixed fallback, skill selection and between-trial revision. Ground evidence covers diagnostics, closed loops and benchmarks. Distinguish task success from recovery conditional on failure.",
+      "methods": [
+        "failure-diagnosis",
+        "failure-recovery",
+        "agent-stack",
+        "policy-monitor",
+        "vlm-skills",
+        "visual-policy",
+        "task-program"
+      ],
+      "papers": [
+        "dive2sky26",
+        "aermanivlm26",
+        "fault21",
+        "flybycode",
+        "reflect23",
+        "doremi24",
+        "aha25",
+        "contextrecovery26",
+        "bayesianrua26",
+        "plami",
+        "volo26",
+        "crackmobile26",
+        "ape26",
+        "fitmac26",
+        "failsafe26",
+        "vifailback26",
+        "flare26",
+        "saver26",
+        "reflex26",
+        "vlacorrector26",
+        "leaf26",
+        "rescue26"
+      ],
+      "groups": [
+        {
+          "zh": "空中系统与对照",
+          "en": "Aerial systems and controls",
+          "papers": [
+            "dive2sky26",
+            "aermanivlm26",
+            "fault21",
+            "flybycode"
+          ]
+        },
+        {
+          "zh": "事件诊断、约束检查与计划修复",
+          "en": "Events, constraints and plan repair",
+          "papers": [
+            "reflect23",
+            "doremi24",
+            "aha25",
+            "contextrecovery26"
+          ]
+        },
+        {
+          "zh": "主动核验与工具调用",
+          "en": "Active verification and tool calls",
+          "papers": [
+            "bayesianrua26",
+            "plami",
+            "volo26",
+            "crackmobile26"
+          ]
+        },
+        {
+          "zh": "监控 VLA 与执行纠错",
+          "en": "Monitoring and correcting a VLA",
+          "papers": [
+            "ape26",
+            "fitmac26",
+            "failsafe26",
+            "vifailback26",
+            "flare26"
+          ]
+        },
+        {
+          "zh": "无需开放式推理的干预对照",
+          "en": "Controls without open-ended reasoning",
+          "papers": [
+            "saver26",
+            "reflex26",
+            "vlacorrector26"
+          ]
+        },
+        {
+          "zh": "评测与可恢复性分析",
+          "en": "Evaluation and recoverability",
+          "papers": [
+            "leaf26",
+            "rescue26"
+          ]
+        }
+      ]
+    },
     {
       "id": "language-feedback",
       "zh": "语言介入与失败恢复",
@@ -1745,7 +2509,10 @@
         "task-constraints",
         "skill-call",
         "failure-recovery",
-        "joint-il"
+        "agent-stack",
+        "vlm-skills",
+        "policy-monitor",
+        "visual-policy"
       ],
       "papers": [
         "fault21",
@@ -1764,38 +2531,29 @@
       "id": "agent-vla",
       "zh": "Agent 调用 VLA 与技能编排",
       "en": "Agents invoking VLAs and other skills",
-      "descZh": "核对实际执行器。Jin 等的 LLM 编排任务，状态机检查交接条件后用 ExecuteVLA 调用局部 π₀.₅。ActiveFly 的 VLA 只控制飞行与云台。Dive2Sky 请求机载技能，Fly-by-Code 调用感知和运动接口。后两者展示了 Agent 编排，但未证明调用 VLA。",
-      "descEn": "Trace the executor. In Jin et al., an LLM plans and a state machine invokes local π₀.₅ via ExecuteVLA after handoff checks. ActiveFly uses a VLA for flight and gimbal control only. Dive2Sky requests onboard skills and Fly-by-Code uses perception and motion APIs. These last two illustrate orchestration without establishing a VLA call.",
+      "descZh": "PLAMI 和 VLAs-as-Tools 主动调用 VLA，Jin 等经状态机调用局部 π₀.₅。APE 在异常时介入。Dive2Sky 和 AERMANI-VLM 调用机载技能，ActiveFly 只控制飞行与云台。",
+      "descEn": "PLAMI and VLAs-as-Tools invoke VLAs directly. Jin et al. use a state machine to dispatch π₀.₅. APE intervenes on failures. Dive2Sky and AERMANI-VLM request onboard skills. ActiveFly controls flight and gimbal only.",
       "papers": [
         "wholebodyvla2026",
         "activefly26",
         "dive2sky26",
         "flybycode",
-        "aermanivlm26"
+        "aermanivlm26",
+        "plami",
+        "vlas-as-tools",
+        "crackmobile26",
+        "volo26",
+        "ape26"
       ],
       "methods": [
+        "agent-stack",
+        "policy-monitor",
+        "vlm-skills",
         "skill-call",
         "scene-graph",
-        "joint-il",
         "vla-view",
         "task-program",
         "failure-recovery"
-      ],
-      "external": [
-        {
-          "title": "PLAMI · 2026-12-11",
-          "url": "https://arxiv.org/html/2612.19034v1#S3.SS2",
-          "zh": "地面操作。智能体调用冻结的 VLA，检查关键帧和夹爪事件后能重试或直接控制。表 12 另比较保留工具但不调用 VLA 的智能体。",
-          "en": "Ground manipulation. The agent invokes a frozen VLA and inspects keyframes and gripper events to retry or intervene. Table 12 also tests the agent with tools but without a VLA.",
-          "id": "plami"
-        },
-        {
-          "title": "VLAs-as-Tools · v2 2026-10-12",
-          "url": "https://arxiv.org/html/2605.13119v2#S4.SS2.SSS3",
-          "zh": "地面操作。高层 VLM 选择专门的 VLA 工具、发送子指令并接收执行进度。",
-          "en": "Ground manipulation. A VLM selects a specialized VLA tool, passes a subinstruction and receives progress feedback.",
-          "id": "vlas-as-tools"
-        }
       ]
     },
     {
@@ -1809,9 +2567,11 @@
         "flyinghand"
       ],
       "methods": [
-        "joint-il",
+        "vla-direct",
         "wholebody-map",
-        "imitation"
+        "imitation",
+        "vla-base",
+        "visual-policy"
       ],
       "external": [
         {
@@ -1827,17 +2587,27 @@
       "id": "training-signals",
       "zh": "动作监督、任务回报与偏好对齐",
       "en": "Action labels, task returns and preferences",
-      "descZh": "本图按焦点策略计数，每篇只在联合分支计一次。AeroManip-VLA 的 PPO 技能用于生成示范，焦点 VLA 接受监督。部分观测抓取用 BC 和 DAgger 训练视觉学生。CALM 用团队回报直接优化各机共享的策略。其他领域还可从轨迹偏好学习，当前联合分支尚未收录这种直接证据。",
-      "descEn": "Each study counts once by its focal joint policy. In AeroManip-VLA, PPO skills generate data for supervised VLA training. Partial-observation grasping trains the visual student with BC and DAgger. CALM directly optimizes team returns. Trajectory preferences are another signal in related work, with no direct example in this branch yet.",
+      "descZh": "检查每个模块学什么。用示范动作监督的 π₀.₅ 可归入模仿学习。AHA 学故障解释，FLARE 的动作适配器学示范，VLAs-as-Tools 分别测行为克隆和回报优化。推理时调用技能不自动归入任何训练方式。",
+      "descEn": "Check each target. Demonstration-trained π₀.₅ is imitation. AHA learns explanations. FLARE trains action adapters on demonstrations. VLAs-as-Tools tests cloning and return optimization separately. Skill calls alone do not imply any training method.",
       "papers": [
         "aeromanipvla",
         "partialgrasp26",
         "calm26",
-        "swooper26"
+        "swooper26",
+        "plami",
+        "vlas-as-tools",
+        "aha25",
+        "flare26",
+        "contextrecovery26",
+        "dive2sky26"
       ],
       "methods": [
-        "joint-il",
-        "rl"
+        "vla-direct",
+        "vla-base",
+        "agent-stack",
+        "policy-monitor",
+        "vlm-skills",
+        "visual-policy"
       ],
       "external": [
         {
@@ -1862,7 +2632,7 @@
       "methods": [
         "imitation",
         "physics",
-        "joint-il"
+        "vla-direct"
       ]
     },
     {
@@ -1875,7 +2645,7 @@
         "partialgrasp26"
       ],
       "methods": [
-        "joint-il"
+        "visual-policy"
       ]
     },
     {
@@ -1888,7 +2658,7 @@
         "rlest26"
       ],
       "methods": [
-        "rl"
+        "visual-policy"
       ]
     },
     {
@@ -1902,8 +2672,9 @@
         "ambench"
       ],
       "methods": [
-        "joint-il",
-        "wholebody-map"
+        "vla-direct",
+        "wholebody-map",
+        "vla-base"
       ]
     },
     {
@@ -1919,7 +2690,8 @@
       ],
       "methods": [
         "vla-flight",
-        "joint-il"
+        "vla-direct",
+        "agent-stack"
       ]
     },
     {
@@ -1933,7 +2705,8 @@
       ],
       "methods": [
         "wholebody-map",
-        "joint-il"
+        "vla-direct",
+        "vla-base"
       ]
     },
     {
@@ -1952,8 +2725,9 @@
       "methods": [
         "vla-flight",
         "vla-view",
-        "joint-il",
-        "wholebody-map"
+        "vla-direct",
+        "wholebody-map",
+        "vla-base"
       ]
     },
     {
@@ -1970,8 +2744,9 @@
       ],
       "methods": [
         "vla-flight",
-        "joint-il",
-        "scene-graph"
+        "vla-direct",
+        "scene-graph",
+        "agent-stack"
       ]
     },
     {
@@ -2023,14 +2798,14 @@
       "payload-flight"
     ],
     "rl": [
-      "rl"
+      "visual-policy"
     ],
     "vla": [
-      "joint-il"
+      "vla-direct"
     ],
     "vla-gripper": [
       "vla-gripper",
-      "joint-il"
+      "vla-direct"
     ],
     "vla-flight": [
       "vla-flight"
@@ -2041,21 +2816,21 @@
     "guided": [
       "imitation",
       "physics",
-      "joint-il"
+      "vla-direct"
     ],
     "teacher": [
-      "joint-il"
+      "visual-policy"
     ],
     "residual": [
-      "rl"
+      "visual-policy"
     ],
     "expert": [
-      "joint-il",
+      "vla-direct",
       "wholebody-map"
     ],
     "digital-twin": [
       "vla-flight",
-      "joint-il"
+      "vla-direct"
     ],
     "modular": [
       "wholebody-map"
@@ -2063,16 +2838,21 @@
     "vla-evaluation": [
       "vla-flight",
       "vla-view",
-      "joint-il",
+      "vla-direct",
       "wholebody-map"
     ],
     "task-metrics": [
       "vla-flight",
-      "joint-il",
+      "vla-direct",
       "scene-graph"
     ],
     "base-gripper": [
-      "joint-il"
+      "vla-direct"
+    ],
+    "joint-il": [
+      "vla-direct",
+      "agent-stack",
+      "visual-policy"
     ]
   },
   "legacyFamilies": {
@@ -2091,20 +2871,20 @@
     "demonstration": [
       "imitation",
       "physics",
-      "joint-il",
+      "vla-direct",
       "payload-flight"
     ],
     "learning": [
-      "rl"
+      "visual-policy"
     ],
     "aerial-vla": [
-      "joint-il",
+      "vla-direct",
       "vla-gripper",
       "vla-flight",
       "vla-view"
     ],
     "evaluation": [
-      "joint-il",
+      "vla-direct",
       "wholebody-map",
       "vla-flight",
       "vla-view",
@@ -2118,8 +2898,8 @@
     "questionEn": "When flight and arm motion alter both target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?",
     "reasonZh": "同一夹爪轨迹可由不同的机体与关节运动实现。这些实现会留下不同的目标可见性、臂展余量和飞行状态，因此当前末端对准程度不足以决定后续操作能否成功。",
     "reasonEn": "Different combinations of base and joint motion can realize the same tool trajectory. They leave different target visibility, arm reach and flight states, so current tool alignment alone does not determine whether the next interaction will succeed.",
-    "classificationZh": "先按谁决定机臂分工来分。任务规划器安排作业条件与阶段，显式求解器根据参考轨迹分配运动，联合策略直接给出飞行与操作指令。联合策略再按训练信号细分，具体动作接口见论文卡片。",
-    "classificationEn": "Group methods by how coordination is decided. Task planners set conditions and stages, explicit solvers allocate motion from a reference, and joint policies predict flight and manipulation commands directly. Joint policies are subdivided by training signal. Paper cards report their action interfaces.",
+    "classificationZh": "作业协调描述阶段与故障决策，全身控制描述运动分配，联合机臂学习按系统架构分支。同一系统可跨层关联，训练信号与动作接口另作标签。",
+    "classificationEn": "Task coordination covers stage and fault decisions. Whole-body control covers motion allocation. Joint learning branches by architecture. A system can span layers. Training signal and action interface are separate tags.",
     "visualZh": "判断哪个观察或接近位置能提供足够的目标证据，并使后续抓取可执行。可用多视角目标、遮挡和相对空间关系形成任务相关状态。",
     "visualEn": "Determine which observation or approach position provides sufficient target evidence and supports an executable grasp, using multiview target, occlusion and relative spatial information.",
     "skillZh": "判断可复用的末端技能在当前机位还能执行多少，何时需要移机、调整关节或改变动作时序，并用实际执行反馈更新分配。",
@@ -2157,6 +2937,7 @@
         "active",
         "skill-call",
         "task-program",
+        "failure-diagnosis",
         "failure-recovery"
       ],
       "papers": [
@@ -2167,7 +2948,25 @@
         "prompt2fly26",
         "softgp26",
         "dive2sky26",
-        "fault21"
+        "fault21",
+        "reflect23",
+        "aha25",
+        "ape26",
+        "fitmac26",
+        "flare26",
+        "failsafe26",
+        "vifailback26",
+        "saver26",
+        "reflex26",
+        "bayesianrua26",
+        "leaf26",
+        "rescue26",
+        "volo26",
+        "vlacorrector26",
+        "plami",
+        "doremi24",
+        "crackmobile26",
+        "contextrecovery26"
       ]
     },
     {
@@ -2202,21 +3001,75 @@
     {
       "id": "joint-policy",
       "family": "coordination",
-      "zh": "联合机臂动作学习",
-      "en": "Learning joint base–arm actions",
-      "descZh": "先核对同一策略是否同时给出飞行与操作指令，再看该策略用什么信号训练。当前样本分为示范或教师动作监督、任务回报优化两组。一个系统可以在上层调用 VLA，在下层用控制器执行。",
-      "descEn": "Check whether one policy commands flight and manipulation together, then identify its training signal. The current sample uses action supervision or direct return optimization. A planner can invoke a VLA that relies on a controller for execution.",
+      "zh": "联合机臂学习",
+      "en": "Joint base–arm learning",
+      "descZh": "按系统架构浏览，区分 VLA 如何输出、如何被调用和谁在失败时接管。另列语言规划与非语言对照。同一研究可有多种配置。",
+      "descEn": "Browse by architecture. Compare direct prediction, separate base allocation and agent invocation, then monitoring, language planning and non-language controls. A study may report multiple configurations.",
       "inputZh": "视觉与本体观测、任务目标，以及模型支持的语言条件。",
       "inputEn": "Visual and proprioceptive observations, task goals, and language conditioning where supported.",
-      "outputZh": "区分飞行与独立臂关节共同输出、飞行只配夹爪两类接口。仅预测末端目标并由求解器分配动作的策略归入全身控制。",
-      "outputEn": "Separate flight with arm joint targets from flight with a gripper alone. A solver allocating a tool target belongs to reference-based whole-body control.",
-      "gapZh": "在同样的观测、示范与时间预算下，指令歧义和遮挡如何影响两种接口的相对表现？对比直接机臂目标与末端参考时，应分别测量选对目标、成功接触和稳定提起。",
-      "gapEn": "How do ambiguous instructions and occlusion affect interface choice under matched observations, demonstrations and time budgets? Measure target choice, contact and stable lift separately for direct joint targets and tool references.",
+      "outputZh": "区分谁调用策略、谁决定机体运动、谁在失败时接管。只有同一策略同时输出飞行与操作指令的空中配置计入直接联合输出。",
+      "outputEn": "Identify who invokes the policy, decides base motion and intervenes. Direct joint outputs count only aerial policies that command flight and manipulation together.",
+      "gapZh": "匹配感知、执行器与时间预算后，哪些异常需要主动核验？何时简单回退、几何重规划或智能体干预更有效？",
+      "gapEn": "With perception, executors and time matched, which faults require active verification? When do fixed fallbacks, geometric replanning or agent intervention work best?",
       "methods": [
-        "joint-il",
-        "rl"
+        "vla-direct",
+        "vla-base",
+        "agent-stack",
+        "policy-monitor",
+        "vlm-skills",
+        "visual-policy"
       ],
       "papers": [
+        "airvlaplus",
+        "airvla",
+        "pifly",
+        "aeromanipvla",
+        "ambench",
+        "dronevla26",
+        "wholebodyvla2026",
+        "plami",
+        "vlas-as-tools",
+        "crackmobile26",
+        "volo26",
+        "ape26",
+        "fitmac26",
+        "failsafe26",
+        "vifailback26",
+        "flare26",
+        "saver26",
+        "reflex26",
+        "vlacorrector26",
+        "dive2sky26",
+        "aermanivlm26",
+        "singh2026aerograb",
+        "flybycode",
+        "aermaniplace26",
+        "rekep",
+        "apvlm",
+        "atap26",
+        "clarim26",
+        "reflect23",
+        "doremi24",
+        "contextrecovery26",
+        "bayesianrua26",
+        "partialgrasp26",
+        "flyinghand",
+        "q3-deshmukh-2026",
+        "rlest26",
+        "calm26",
+        "swooper26",
+        "avocado",
+        "fault21"
+      ],
+      "guideZh": "以具体模块的监督目标为准。用专家或教师动作拟合策略属于监督模仿学习。SFT 是微调方式，标签若是失败解释、风险或进度，只说明有监督训练。单独标注 Agent 的调用机制。原联合机臂动作学习子集按每篇主配置计一次。",
+      "guideEn": "Inspect the training target for each module. Fitting expert or teacher actions is supervised imitation. SFT describes fine-tuning. Explanation, risk and progress labels establish supervision for those tasks. Agent invocation is recorded separately. Count one primary configuration per direct joint study.",
+      "relatedTopics": [
+        "agent-vla",
+        "recovery-evidence",
+        "joint-interfaces",
+        "training-signals"
+      ],
+      "focal": [
         "airvlaplus",
         "airvla",
         "wholebodyvla2026",
@@ -2229,20 +3082,13 @@
         "rlest26",
         "calm26",
         "swooper26"
-      ],
-      "guideZh": "BC 用示范拟合动作，SFT 描述在预训练模型上做监督微调，两者可以重合。PPO 训练教师、学生只模仿时，学生计为 IL。同一策略先模仿、再用任务回报更新，计为 RL。扩散和流匹配描述怎样生成动作。Agent 编排描述谁在何时调用它。",
-      "guideEn": "BC fits demonstrated actions. SFT adapts pretrained weights with supervision and can implement BC. A student copying a PPO teacher counts as IL. An imitated policy later optimized for return counts as RL. Diffusion and flow matching describe action generation. Agent orchestration specifies who invokes a policy and when.",
-      "relatedTopics": [
-        "agent-vla",
-        "joint-interfaces",
-        "training-signals"
       ]
     }
   ],
   "comparison": {
     "guide": {
-      "zh": "看策略从什么反馈中学习、输出什么动作、由谁调用和执行。涉及智能体的配置展示调用接口，具体执行器见详情。每行对应一种配置，架构标签可重叠。联合分支每篇只计一次。",
-      "en": "Compare how policies learn, what they output and who invokes them. Agent rows show the call interface. Select a row for the executor. Each row is one configuration, architecture tags can overlap, and each joint study counts once."
+      "zh": "每行对应一项配置，架构标签可重叠。训练列按该行考察的模块填写。直接联合输出只统计同一策略给出飞行与操作目标的空中主配置。",
+      "en": "Each row is a configuration. Architecture tags may overlap. Training refers to the selected module. Direct joint outputs count one primary aerial configuration per study commanding flight and manipulation together."
     },
     "training": {
       "il": {
@@ -2264,6 +3110,18 @@
       "unknown": {
         "zh": "待核实",
         "en": "Unverified"
+      },
+      "runtime": {
+        "zh": "推理时编排",
+        "en": "Runtime orchestration"
+      },
+      "diagnosis": {
+        "zh": "诊断或决策监督",
+        "en": "Diagnosis or decision labels"
+      },
+      "frozen": {
+        "zh": "冻结策略，推理时干预",
+        "en": "Frozen policy with intervention"
       }
     },
     "action": {
@@ -2294,36 +3152,60 @@
       "ground": {
         "zh": "地面操作动作",
         "en": "Ground manipulation"
+      },
+      "decision": {
+        "zh": "恢复决策",
+        "en": "Recovery decision"
+      },
+      "skill": {
+        "zh": "离散技能",
+        "en": "Discrete skills"
+      },
+      "alert": {
+        "zh": "诊断或报警",
+        "en": "Diagnosis or alarm"
+      },
+      "geometry": {
+        "zh": "几何抓取目标",
+        "en": "Geometric grasp target"
       }
     },
     "architecture": {
       "direct": {
-        "zh": "VLA 直接输出动作",
-        "en": "Direct VLA"
+        "zh": "End-to-end VLA 直接输出",
+        "en": "End-to-end VLA"
       },
       "hierarchy": {
         "zh": "分层调用局部 VLA",
         "en": "Hierarchical VLA"
       },
       "agent": {
-        "zh": "智能体调用 VLA",
-        "en": "Agent → VLA"
+        "zh": "Agent + VLA 调用",
+        "en": "Agent + VLA"
       },
       "skills": {
-        "zh": "智能体调用机载技能",
-        "en": "Agent → onboard skills"
+        "zh": "VLM／Agent + 规划与技能",
+        "en": "VLM or agent + skills"
       },
       "control": {
         "zh": "VLA + 模型约束",
         "en": "VLA + model constraints"
       },
       "policy": {
-        "zh": "非语言策略",
-        "en": "Non-language policy"
+        "zh": "非语言策略与控制",
+        "en": "Non-language policy or control"
       },
       "mpc": {
         "zh": "全身控制分配",
         "en": "Whole-body allocation"
+      },
+      "base": {
+        "zh": "VLA + Base 独立分配",
+        "en": "VLA + Base"
+      },
+      "monitor": {
+        "zh": "VLA + 监控与接管",
+        "en": "VLA + monitoring"
       }
     },
     "rows": [
@@ -2345,6 +3227,7 @@
         "training": "il",
         "action": "arm",
         "architecture": [
+          "agent",
           "hierarchy"
         ],
         "zh": "高层规划，状态机检查交接后调用局部 VLA。每步同时输出飞行、臂关节与夹爪目标。",
@@ -2361,7 +3244,7 @@
         ],
         "zh": "地面真机。π₀.₅ 用遥操作示范微调，运行时冻结。这里记录智能体的调用接口，底层策略输出六个关节与夹爪目标。",
         "en": "On a physical UR5, π₀.₅ is fine-tuned on demonstrations and frozen at runtime. This row shows the agent call. The policy commands six joints and a gripper.",
-        "ref": "plami"
+        "paper": "plami"
       },
       {
         "id": "vlas-as-tools",
@@ -2373,7 +3256,7 @@
         ],
         "zh": "地面操作。智能体选择工具并传入子指令。监督适配用动作克隆与进度回归。",
         "en": "Ground manipulation. The agent selects a tool and issues a subinstruction. Supervised adaptation uses action cloning and progress regression.",
-        "ref": "vlas-as-tools"
+        "paper": "vlas-as-tools"
       },
       {
         "id": "vlas-as-tools-rl",
@@ -2385,7 +3268,7 @@
         ],
         "zh": "同一研究单独评测了 GRPO 适配，奖励来自单次调用的成败。",
         "en": "The same study separately evaluates GRPO adaptation with a binary success reward per invocation.",
-        "ref": "vlas-as-tools"
+        "paper": "vlas-as-tools"
       },
       {
         "id": "airvlaplus",
@@ -2466,6 +3349,7 @@
         "training": "il",
         "action": "tool",
         "architecture": [
+          "base",
           "control",
           "mpc"
         ],
@@ -2569,6 +3453,186 @@
         "zh": "地面操作。用策略似然、关键点代价和任务成败构造轨迹偏好，进一步对齐已监督微调的 OpenVLA。",
         "en": "Ground manipulation. Policy likelihood, keypoint costs and task success determine trajectory preferences for alignment after OpenVLA fine-tuning.",
         "ref": "grape"
+      },
+      {
+        "id": "volo26",
+        "paper": "volo26",
+        "name": "VoLoAgent",
+        "training": "runtime",
+        "action": "call",
+        "architecture": [
+          "agent"
+        ],
+        "zh": "动作执行时继续核验，选错物体或放错位置可中断并修复。真机另有无 VLA 的智能体对照。",
+        "en": "The agent monitors ongoing actions and can interrupt and repair wrong-object picks or misplaced drops. A physical ablation removes the VLA."
+      },
+      {
+        "id": "vlacorrector26",
+        "paper": "vlacorrector26",
+        "name": "VLA-Corrector",
+        "training": "diagnosis",
+        "action": "alert",
+        "architecture": [
+          "monitor"
+        ],
+        "zh": "监控器识别异常阶段后附加固定提示。可用来检验只改提示能解决哪些故障。",
+        "en": "The monitor appends a predefined prompt for the affected stage. It provides a control for prompt-only intervention."
+      },
+      {
+        "id": "aermanivlm26",
+        "paper": "aermanivlm26",
+        "name": "AERMANI-VLM",
+        "training": "none",
+        "action": "skill",
+        "architecture": [
+          "skills"
+        ],
+        "zh": "每轮把成功、失败、超时和感知摘要交给 VLM 重选技能。实验未单独统计未见故障恢复率。",
+        "en": "A VLM uses success, failure, timeout and perceptual feedback to reselect skills. No recovery rate for unseen fault types is isolated."
+      },
+      {
+        "id": "crackmobile26",
+        "paper": "crackmobile26",
+        "name": "Cracking Mobile Manipulation",
+        "training": "il",
+        "action": "call",
+        "architecture": [
+          "agent"
+        ],
+        "zh": "依据失败分析设计底盘与末端干预。在线规划器可以回看历史图像并重新选择位置。",
+        "en": "Prior failure analysis motivates base and tool interventions. The online planner can retrieve past views and reposition."
+      },
+      {
+        "id": "ape26",
+        "paper": "ape26",
+        "name": "APE",
+        "training": "frozen",
+        "action": "decision",
+        "architecture": [
+          "monitor"
+        ],
+        "zh": "多视角核验失败时刻、类型和恢复起点。之前是否抓住过目标影响重新接近还是重新抓取的选择。",
+        "en": "VLM checks establish failure timing, type and re-entry point. Prior engagement determines whether to re-approach or regrasp."
+      },
+      {
+        "id": "fitmac26",
+        "paper": "fitmac26",
+        "name": "FIT-MAC",
+        "training": "frozen",
+        "action": "decision",
+        "architecture": [
+          "monitor"
+        ],
+        "zh": "区分选错物体和动作失误。前者重新绑定目标，后者保留目标并局部纠偏。",
+        "en": "Separate target-binding errors from local failures. Rebind the object for the former and preserve the target for the latter."
+      },
+      {
+        "id": "flare26",
+        "paper": "flare26",
+        "name": "FLARE",
+        "training": "il",
+        "action": "ground",
+        "architecture": [
+          "monitor"
+        ],
+        "zh": "区分原地重试与环境复位。当场景已偏离主策略能力范围时调用单独学习的复位技能。",
+        "en": "Separate a retry from a reset. Invoke a learned reset skill when the scene leaves the task policy’s operating range."
+      },
+      {
+        "id": "vifailback26",
+        "paper": "vifailback26",
+        "name": "ViFailback",
+        "training": "il",
+        "action": "ground",
+        "architecture": [
+          "monitor"
+        ],
+        "zh": "诊断和执行可以分开。两组都从 VLA 开始，纠正阶段分别采用符号跟随策略与点位控制器。",
+        "en": "Both variants start with a VLA. Correction uses either a symbol-following policy or a point controller."
+      },
+      {
+        "id": "failsafe26",
+        "paper": "failsafe26",
+        "name": "FailSafe",
+        "training": "il",
+        "action": "ground",
+        "architecture": [
+          "monitor"
+        ],
+        "zh": "控制通常由 VLA 承担，辅助模型周期性介入。论文未把它定义为长任务技能调度器。",
+        "en": "The VLA controls normal execution. A periodic supervisor intervenes locally without scheduling long-horizon skills."
+      },
+      {
+        "id": "saver26",
+        "paper": "saver26",
+        "name": "SAVER",
+        "training": "diagnosis",
+        "action": "alert",
+        "architecture": [
+          "monitor"
+        ],
+        "zh": "识别轨迹、旋转或夹爪偏差。保留已完成步骤，优先修复受影响的物理因素。",
+        "en": "Detect trajectory, orientation and gripper deviations. Repair affected factors while preserving completed steps."
+      },
+      {
+        "id": "reflex26",
+        "paper": "reflex26",
+        "name": "ReFlex",
+        "training": "diagnosis",
+        "action": "alert",
+        "architecture": [
+          "monitor"
+        ],
+        "zh": "风险阈值触发轨迹适配。这个对照能检验显式失败归因是否比直接接管更有用。",
+        "en": "A risk threshold triggers trajectory adaptation. This baseline tests whether explicit attribution adds value over direct takeover."
+      },
+      {
+        "id": "contextrecovery26",
+        "paper": "contextrecovery26",
+        "name": "Context-Aware Failure Recovery",
+        "training": "diagnosis",
+        "action": "decision",
+        "architecture": [
+          "skills"
+        ],
+        "zh": "将计划违规与物理执行失败交给同一决策模型。执行动作由技能库完成。",
+        "en": "One model selects recovery for planning violations and physical failures. A skill library performs the actions."
+      },
+      {
+        "id": "reflect23",
+        "paper": "reflect23",
+        "name": "REFLECT",
+        "training": "none",
+        "action": "skill",
+        "architecture": [
+          "skills"
+        ],
+        "zh": "语言模型根据多模态历史解释失败并修订计划。修复动作从失败后的状态开始。",
+        "en": "The language model explains a failure from multimodal history and replans from the post-failure state."
+      },
+      {
+        "id": "avocado",
+        "paper": "avocado",
+        "name": "Avocado harvesting",
+        "training": "none",
+        "action": "geometry",
+        "architecture": [
+          "policy"
+        ],
+        "zh": "检测后按果实位姿和固定偏移安排双臂。整机试验由人驾驶，未给出自主故障恢复对照。",
+        "en": "The arms use fruit pose and a fixed offset. The integrated trial was piloted and did not compare autonomous recovery."
+      },
+      {
+        "id": "volo26-tools",
+        "paper": "volo26",
+        "name": "VoLoAgent · No VLA",
+        "training": "runtime",
+        "action": "skill",
+        "architecture": [
+          "skills"
+        ],
+        "zh": "真机表 3 的消融配置，移除 VLA，保留智能体与动作原语。",
+        "en": "Table 3 hardware ablation with an agent and action primitives, excluding the VLA."
       }
     ]
   },
@@ -2578,8 +3642,8 @@
       "en": "A model can select skills, a sensor can detect a drop, and a planner can execute a regrasp. Select a study to inspect signals, decisions and evidence."
     },
     "boundary": {
-      "zh": "语言标签可重叠。抓前补看、预设回退、智能体改计划分开记录。标记“未检验”表示所列实验没有单独测试操作故障恢复。空中研究包括仿真与分系统实验，地面对照不计作飞行验证。",
-      "en": "Language roles can overlap. Distinguish gathering evidence before contact, fixed fallbacks and agent replanning. “Untested” means the cited experiment did not isolate recovery from manipulation failures. Aerial studies include simulations and component tests. Ground comparisons do not establish flight performance."
+      "zh": "标签可重叠。区分反馈后更新计划、监控器切换策略和离线程序修订。诊断输出可以只是解释。恢复评测包括可重置的跨尝试试验和仿真分支，须另查同回合成功率。地面对照不计为飞行验证。",
+      "en": "Tags may overlap. Separate replanning from policy switching and offline revision. Diagnosis can stop at an explanation. Some evaluations reset the scene or branch simulation. Check same-episode completion separately. Ground comparisons do not establish flight performance."
     },
     "language": {
       "none": {
@@ -2617,8 +3681,8 @@
         "en": "Tracking and replanning"
       },
       "view": {
-        "zh": "抓前补看或核验",
-        "en": "Pre-grasp verification"
+        "zh": "主动补看或核验",
+        "en": "Active verification"
       },
       "agent": {
         "zh": "智能体在线调整",
@@ -2631,6 +3695,18 @@
       "untested": {
         "zh": "操作恢复未检验",
         "en": "Recovery untested"
+      },
+      "diagnose": {
+        "zh": "失败归因与诊断",
+        "en": "Failure diagnosis"
+      },
+      "benchmark": {
+        "zh": "恢复评测",
+        "en": "Recovery evaluation"
+      },
+      "switch": {
+        "zh": "监控器切换策略",
+        "en": "Monitor-triggered switch"
       }
     },
     "executor": {
@@ -2653,6 +3729,10 @@
       "camera": {
         "zh": "仅观测动作",
         "en": "Observation only"
+      },
+      "monitor": {
+        "zh": "诊断或评测模块",
+        "en": "Diagnosis or evaluation"
       }
     },
     "rows": [
@@ -2763,7 +3843,8 @@
         "platform": "ground",
         "zh": "表 12 的地面仿真中，单用 VLA 成功 62/150，智能体仅用感知与控制工具 102/150，两者结合 120/150。五项未见组合分别为 10/50、42/50、40/50。未见组合与未见故障应单独评测。",
         "en": "Ground simulation in Table 12. VLA only, agent with tools only and both together achieved 62/150, 102/150 and 120/150. On five unseen composites the counts were 10/50, 42/50 and 40/50. Unseen failures require a separate test.",
-        "evidenceUrl": "https://arxiv.org/html/2612.19034v1#A2.T12"
+        "evidenceUrl": "https://arxiv.org/html/2612.19034v1#A2.T12",
+        "setting": "simulation"
       },
       {
         "id": "avocado",
@@ -2897,6 +3978,335 @@
         "platform": "air",
         "zh": "语言和图像用于指定放置位置。深度与碰撞检查支持放置，位置预测和实机放置分开评测。",
         "en": "Images and instructions specify the placement location. Depth and collision checks support placement. Prediction and physical placement are evaluated separately."
+      },
+      {
+        "id": "vlas-as-tools",
+        "name": "VLAs-as-Tools",
+        "platform": "ground",
+        "language": [
+          "plan",
+          "action"
+        ],
+        "recovery": [
+          "untested"
+        ],
+        "executor": [
+          "vla"
+        ],
+        "zh": "VLM 用历史和进度选择工具与子指令。长程任务分数未直接测量新故障发生后的恢复率。",
+        "en": "A VLM uses history and progress to select tools and instructions. Long-horizon success does not isolate recovery after novel faults."
+      },
+      {
+        "language": [
+          "plan",
+          "revise"
+        ],
+        "recovery": [
+          "diagnose",
+          "agent"
+        ],
+        "executor": [
+          "skills"
+        ],
+        "zh": "语言模型根据多模态历史解释失败并修订计划。修复动作从失败后的状态开始。",
+        "en": "The language model explains a failure from multimodal history and replans from the post-failure state.",
+        "id": "reflect23",
+        "name": "REFLECT",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "plan",
+          "revise"
+        ],
+        "recovery": [
+          "agent"
+        ],
+        "executor": [
+          "skills"
+        ],
+        "zh": "重点是何时发现约束被破坏并中断重规划，未独立检验潜在物理原因的辨别。",
+        "en": "Constraint violations interrupt execution for replanning. Hidden physical causes were not tested separately.",
+        "id": "doremi24",
+        "name": "DoReMi",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "revise"
+        ],
+        "recovery": [
+          "diagnose"
+        ],
+        "executor": [
+          "monitor"
+        ],
+        "zh": "视觉语言模型输出失败解释，执行纠正依赖接入的规划器或策略。",
+        "en": "The VLM explains failures. A separate planner or policy must execute corrections.",
+        "id": "aha25",
+        "name": "AHA",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "revise",
+          "action"
+        ],
+        "recovery": [
+          "diagnose",
+          "agent"
+        ],
+        "executor": [
+          "vla"
+        ],
+        "zh": "控制通常由 VLA 承担，辅助模型周期性介入。论文未把它定义为长任务技能调度器。",
+        "en": "The VLA controls normal execution. A periodic supervisor intervenes locally without scheduling long-horizon skills.",
+        "id": "failsafe26",
+        "name": "FailSafe",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "revise",
+          "action"
+        ],
+        "recovery": [
+          "diagnose",
+          "agent"
+        ],
+        "executor": [
+          "vla",
+          "skills"
+        ],
+        "zh": "诊断和执行可以分开。两组都从 VLA 开始，纠正阶段分别采用符号跟随策略与点位控制器。",
+        "en": "Both variants start with a VLA. Correction uses either a symbol-following policy or a point controller.",
+        "id": "vifailback26",
+        "name": "ViFailback",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "revise",
+          "action"
+        ],
+        "recovery": [
+          "agent",
+          "diagnose",
+          "rules"
+        ],
+        "executor": [
+          "vla",
+          "skills"
+        ],
+        "zh": "多视角核验失败时刻、类型和恢复起点。之前是否抓住过目标影响重新接近还是重新抓取的选择。",
+        "en": "VLM checks establish failure timing, type and re-entry point. Prior engagement determines whether to re-approach or regrasp.",
+        "id": "ape26",
+        "name": "APE",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "goal",
+          "plan",
+          "revise",
+          "action"
+        ],
+        "recovery": [
+          "agent",
+          "diagnose",
+          "rules"
+        ],
+        "executor": [
+          "vla",
+          "skills"
+        ],
+        "zh": "区分选错物体和动作失误。前者重新绑定目标，后者保留目标并局部纠偏。",
+        "en": "Separate target-binding errors from local failures. Rebind the object for the former and preserve the target for the latter.",
+        "id": "fitmac26",
+        "name": "FIT-MAC",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "revise",
+          "action"
+        ],
+        "recovery": [
+          "diagnose",
+          "switch"
+        ],
+        "executor": [
+          "vla"
+        ],
+        "zh": "区分原地重试与环境复位。当场景已偏离主策略能力范围时调用单独学习的复位技能。",
+        "en": "Separate a retry from a reset. Invoke a learned reset skill when the scene leaves the task policy’s operating range.",
+        "id": "flare26",
+        "name": "FLARE",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "goal",
+          "plan",
+          "revise",
+          "action"
+        ],
+        "recovery": [
+          "agent",
+          "planner"
+        ],
+        "executor": [
+          "vla",
+          "planner"
+        ],
+        "zh": "依据失败分析设计底盘与末端干预。在线规划器可以回看历史图像并重新选择位置。",
+        "en": "Prior failure analysis motivates base and tool interventions. The online planner can retrieve past views and reposition.",
+        "id": "crackmobile26",
+        "name": "Cracking Mobile Manipulation",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "goal",
+          "plan",
+          "revise"
+        ],
+        "recovery": [
+          "rules",
+          "agent"
+        ],
+        "executor": [
+          "skills"
+        ],
+        "zh": "将计划违规与物理执行失败交给同一决策模型。执行动作由技能库完成。",
+        "en": "One model selects recovery for planning violations and physical failures. A skill library performs the actions.",
+        "id": "contextrecovery26",
+        "name": "Context-Aware Failure Recovery",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "action"
+        ],
+        "recovery": [
+          "diagnose",
+          "planner"
+        ],
+        "executor": [
+          "planner",
+          "vla"
+        ],
+        "zh": "识别轨迹、旋转或夹爪偏差。保留已完成步骤，优先修复受影响的物理因素。",
+        "en": "Detect trajectory, orientation and gripper deviations. Repair affected factors while preserving completed steps.",
+        "id": "saver26",
+        "name": "SAVER",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "plan",
+          "revise"
+        ],
+        "recovery": [
+          "agent",
+          "diagnose",
+          "view"
+        ],
+        "executor": [
+          "skills"
+        ],
+        "zh": "由贝叶斯控制器根据失败证据决定是否补看。可用来检验主动取证能否减少反复抓空。",
+        "en": "A Bayesian controller decides when to gather more evidence. This tests whether active verification reduces repeated empty grasps.",
+        "id": "bayesianrua26",
+        "name": "Bayesian-RUA",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "plan",
+          "revise"
+        ],
+        "recovery": [
+          "benchmark"
+        ],
+        "executor": [
+          "monitor"
+        ],
+        "zh": "评测基准。被测智能体可根据历史重新决策，重置后的累计成功率须与单次连续执行的修复率分开报告。",
+        "en": "Evaluation benchmark. Tested agents can revise decisions using history. Report cumulative success after resets separately from repairs in one uninterrupted attempt.",
+        "id": "leaf26",
+        "name": "LEAF",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "goal",
+          "action"
+        ],
+        "recovery": [
+          "rules",
+          "switch"
+        ],
+        "executor": [
+          "vla",
+          "skills"
+        ],
+        "zh": "风险阈值触发轨迹适配。这个对照能检验显式失败归因是否比直接接管更有用。",
+        "en": "A risk threshold triggers trajectory adaptation. This baseline tests whether explicit attribution adds value over direct takeover.",
+        "id": "reflex26",
+        "name": "ReFlex",
+        "platform": "ground"
+      },
+      {
+        "language": [
+          "action"
+        ],
+        "recovery": [
+          "benchmark"
+        ],
+        "executor": [
+          "monitor"
+        ],
+        "zh": "反事实评测框架。被测 VLA 可以继续或由脚本短暂接管。可据此区分报警准确度与干预收益。",
+        "en": "Counterfactual evaluation. A tested VLA can continue or yield temporarily to a script. This separates alarm accuracy from the benefit of intervention.",
+        "id": "rescue26",
+        "name": "RESCUE",
+        "platform": "ground"
+      },
+      {
+        "id": "volo26",
+        "name": "VoLoAgent",
+        "platform": "ground",
+        "language": [
+          "plan",
+          "revise",
+          "action"
+        ],
+        "recovery": [
+          "agent"
+        ],
+        "executor": [
+          "vla",
+          "skills"
+        ],
+        "zh": "动作执行时继续核验，选错物体或放错位置可中断并修复。真机另有无 VLA 的智能体对照。",
+        "en": "The agent monitors ongoing actions and can interrupt and repair wrong-object picks or misplaced drops. A physical ablation removes the VLA."
+      },
+      {
+        "id": "vlacorrector26",
+        "name": "VLA-Corrector",
+        "platform": "ground",
+        "language": [
+          "action"
+        ],
+        "recovery": [
+          "rules"
+        ],
+        "executor": [
+          "vla"
+        ],
+        "zh": "监控器识别异常阶段后附加固定提示。可用来检验只改提示能解决哪些故障。",
+        "en": "The monitor appends a predefined prompt for the affected stage. It provides a control for prompt-only intervention."
       }
     ]
   }

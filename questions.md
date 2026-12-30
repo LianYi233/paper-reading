@@ -110,6 +110,12 @@ Matched tool poses may leave different capacities to react. Franchi frames this 
 
 文献 / Sources · [Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness](https://doi.org/10.1146/annurev-control-041025-020524) · [CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation](https://arxiv.org/abs/2612.14830)
 
+PLAMI 在地面仿真的 15 项消融任务中总体优于仅用完整工具集的智能体，但在其中 5 项未见技能组合上分别成功 40/50、42/50 次。跨技能组合、跨目标和跨机位的泛化需要分开检验。
+
+PLAMI outperformed the full-toolset agent alone overall on 15 simulated tasks, but scored 40/50 versus 42/50 on the five unseen composites. Evaluate transfer across skill combinations, target objects and aerial base poses separately.
+
+文献 / Sources · **新增 / Added** [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](https://arxiv.org/abs/2612.19034v1)
+
 ### 诊断实验 / Diagnostic experiment
 
 先通过仿真真值或独立标注提供同等质量的目标位置，让视觉误认退出比较。在训练对象与未见对象、训练机位与未见机位的交叉条件下，比较视觉伺服与全身控制、末端策略加逆运动学、直接联合动作、加入基座状态的适配策略。学习组采用相同示范和更新预算，按对象而非视频帧划分训练和测试；报告条件成功率及其区间。
@@ -152,6 +158,7 @@ Supply equal-quality target estimates from simulation truth or independent label
 - [CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation](papers.md#paper-comowm26) (2026) · CoMo-WM：基于动量守恒结构的浮动基座操作世界模型
 - [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](papers.md#paper-calm26) (2026) · CALM：多智能体强化学习下的多机协同搬运与机臂联合控制
 - [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](papers.md#paper-swooper26) (2026) · Swooper：四旋翼与机腹夹爪协同的高速空中抓取
+- **新增 / Added** [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](papers.md#paper-plami) (2026) · PLAMI：智能体调用冻结的操作策略并根据执行反馈选择重试或纠正
 
 <a id="question-q2"></a>
 
@@ -235,6 +242,12 @@ On ground platforms, AP-VLM changes views to answer questions, ATAP verifies a f
 
 文献 / Sources · **新增 / Added** [Scene Exploration by Vision-Language Models](https://arxiv.org/abs/2409.17641v2) · **新增 / Added** [Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](https://arxiv.org/abs/2609.23504) · **新增 / Added** [ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](https://proceedings.mlr.press/v270/huang25g.html) · **新增 / Added** [CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](https://arxiv.org/abs/2612.42007)
 
+抓点偏移有两种可区分的来源。三款无人机的下洗实测显示，接近本身可能移动轻质目标。Bayesian-RUA 在地面仿真中人为加入深度偏差，考察多视角校正。用独立的物体位置记录区分真实位移与定位误差，才能判断原抓点何时失效。
+
+An apparent grasp-site shift has at least two possible sources. Downwash measurements on three UAVs show that approach can move loose targets. Bayesian-RUA studies multi-view correction under injected depth bias in ground simulation. Independent target tracking can separate physical displacement from localization error.
+
+文献 / Sources · **新增 / Added** [Towards End-to-End Aerial Robotic Litter Collection](https://arxiv.org/abs/2612.38032v1) · **新增 / Added** [Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents](https://arxiv.org/abs/2612.22791v1)
+
 ### 诊断实验 / Diagnostic experiment
 
 保持抓取控制器和可用观测帧数一致，比较仅近景、远近景固定融合、由机械臂的伸入方向和可见性引导观测三组。改变相似果实的密度、遮挡及未见视角。分别统计选错比例、选对后的三维抓点误差、首次可用观测的时间和最终抓取率。另用真值抓点复测，区分视觉和执行两类误差。
@@ -275,3 +288,5 @@ Hold the grasp controller and frame budget fixed. Compare close views alone, fix
 - **新增 / Added** [Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](papers.md#paper-atap26) (2026) · ATAP：主动换视角验证遮挡下的任务相关抓取部位
 - **新增 / Added** [ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](papers.md#paper-rekep) (2025) · ReKep：从语言与视觉关键点生成分阶段的操作约束
 - **新增 / Added** [CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](papers.md#paper-clarim26) (2026) · CLARiM：空间关系核验失败后重新选目标和视角
+- **新增 / Added** [Towards End-to-End Aerial Robotic Litter Collection](papers.md#paper-litter26) (2026) · 无人机拾取散落垃圾的接近条件与下洗气流实测
+- **新增 / Added** [Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents](papers.md#paper-bayesianrua26) (2026) · Bayesian-RUA：用多视角深度校准和失败证据决定是否复查抓点

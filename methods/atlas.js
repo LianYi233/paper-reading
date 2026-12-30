@@ -10,8 +10,8 @@ const words = {
   groundNote:["含地面对照，详见论文卡。地面验证不能直接外推到飞行操作。","Ground comparisons are marked on paper cards. Transfer to aerial operation requires separate tests."],
   compare:["三维分类","Three-axis view"],compareTitle:["联合机臂动作学习与相关方法","Joint base–arm learning and related approaches"],
   axistraining:["训练信号","Training signal"],axisaction:["动作接口","Action interface"],axisarchitecture:["系统架构","Architecture"],
-  caseTitle:["论文与配置","Study and configuration"],jointOnly:["仅联合机臂动作学习","Joint learning only"],
-  jointCase:["联合学习","Joint learning"],otherCase:["相关配置","Related configuration"],externalCase:["延伸阅读","Further reading"],
+  caseTitle:["论文与配置","Study and configuration"],jointOnly:["仅直接联合输出","Direct joint outputs only"],
+  jointCase:["直接联合输出","Direct joint outputs"],otherCase:["相关配置","Related configuration"],externalCase:["延伸阅读","Further reading"],
   caseDetailsTitle:["配置详情","Configuration details"],caseCount:["配置","Configurations"],anyValue:["全部","All"],inMap:["查看图谱论文卡","Open paper in atlas"],
   toCompare:["按训练信号、动作接口和系统架构对照 →","Compare training, outputs and architecture →"],
   readings:["更多证据与代码","Evidence and code"],backCompare:["↑ 返回分类","↑ Back to table"],
@@ -39,6 +39,9 @@ const words = {
   jointAdded:["已有论文补入联合分支","Existing studies newly linked to joint policies"],
   revision:["原文修订","Revised publication"], fullEvidence:["查看正文证据 ↗","Full-text evidence ↗"],
   extended:["延伸阅读 · 不计入本图篇数","Further reading · outside the paper count"],
+  architectureTitle:["按系统架构浏览","Browse by architecture"],
+  directSubset:["直接联合输出的空中研究","Aerial studies with direct joint outputs"],
+  directNote:["以下只统计同一策略输出飞行和操作目标的空中主配置，每篇计一次。","This subset counts one aerial configuration per study where a single policy predicts flight and manipulation targets."],
   guide:["怎样区分学习方法","Reading the training signal"],
   arm:["机体＋臂关节","Base + arm joints"], gripper:["机体＋夹爪","Base + gripper"],
   chooseOutput:["按策略输出筛选","Filter by policy output"], allOutput:["全部","All"],
@@ -67,7 +70,7 @@ const words = {
   path: ["图中位置", "Map location"], updated: ["更新", "Updated"], match: ["检索结果", "Search results"],
   none: ["没有符合条件的结果。", "No results match these filters."],
   matched: ["匹配", "Matches"], overview: ["全图", "Overview"],
-  summary: ["按方法直接决定的作业变量归类：飞行位置与观察视角、末端操作目标与动作，或需要机体和末端共同满足的动作与约束。每个方法节点只归一类，一篇论文可以支持多个节点。", "Methods are grouped by the decision they make: a flight or viewing command, a tool goal or action, or a decision that explicitly couples the base and tool. Each method belongs to one group. A paper can contribute to several methods."],
+  summary: ["先按飞行与观测、末端操作、机臂协同定位问题。联合机臂学习按系统架构分支，论文卡标明训练信号和实验条件。", "Browse flight and observation, tool use or coordinated manipulation. Joint learning branches by architecture. Paper cards identify training signals and experimental settings."],
   start: ["按方法阅读", "Explore by method"], popular: ["按论文阅读", "Browse publications"],
   chosen: ["当前阅读路径", "Current reading path"], missing: ["此条目未收录在当前的学习方法图谱中。", "This entry is outside the current learning-method atlas."],
   failed: ["图谱暂时无法载入。", "The map could not be loaded."], roots: ["全部方法分支", "All method families"],
@@ -180,6 +183,8 @@ function readRoute() {
   const prefix = path.slice(0,2);
   let id = "";
   try { id = decodeURIComponent(path.slice(2)); } catch { return {page:"missing", state:root}; }
+  if(prefix==="m-" && ["joint-il","rl"].includes(id))
+    return {page:"map",state:{kind:"strategy",id:"joint-policy",familyId:"coordination",methodId:"",training:id==="rl"?"rl":"il"}};
   if(prefix==="m-")id=currentMethod(id);
   if (prefix === "f-" && families.has(id)) return {page:"map",state:{kind:"family",id,familyId:id,methodId:""}};
   if (prefix === "m-" && methods.has(id)) return {page:"map",state:{kind:"method",id,familyId:methods.get(id).family,methodId:id}};
@@ -248,7 +253,7 @@ function getMatches() {
   });
   const selectedPapers = settingPapers.filter(p => matches([
     p.id,p.year,p.title,p.zh,p.authors,p.venue,p.type,p.setting,p.methodZh,p.methodEn,p.evidenceZh,p.evidenceEn,
-    p.policyZh,p.policyEn,p.interfaceZh,p.interfaceEn,
+    p.trainZh,p.trainEn,p.training,p.policyZh,p.policyEn,p.interfaceZh,p.interfaceEn,
     ...(p.transfer?words.ground:words.air),...data.roles.rows.filter(r=>r.id===p.id).flatMap(r=>[
       r.name,r.zh,r.en,...caseAxes.roles.flatMap(k=>r[k].flatMap(v=>[data.roles[k][v].en,data.roles[k][v].zh]))
     ]),
@@ -313,7 +318,7 @@ function pMeta(p) {
 function allPapers(items,via) {
   return listing([...items].sort(collatePapers),p => {
     const row=[itemLink("paper",p,typeof via==="function" ? via(p) : via),pMeta(p)];
-    if(p.policyZh) row.push(element("small","meta policy-info",translated(p,"policy")),
+    if(p.policyZh) row.push(element("small","meta policy-info",label(data.comparison.training[p.training])+" · "+translated(p,"policy")),
       element("small","meta",t("actions")+" · "+translated(p,"interface")));
     return row;
   });
@@ -335,6 +340,11 @@ function breadcrumbs() {
   }
   return nav;
 }
+function readingLinks() {
+  return listing([itemLink("strategy",strategies.get("joint-policy")),
+    itemLink("technique",techniques.get("recovery-evidence")),link("#roles",t("toRoles"),"detail-link"),
+    link("#compare",t("toCompare"),"detail-link"),itemLink("technique",techniques.get("agent-vla"))],a=>[a]);
+}
 function overviewCard(parent) {
   detailHeader(parent,"overview",t("mapTitle"),words.mapTitle[english?0:1]);
   parent.append(element("p","",t("summary")));
@@ -344,8 +354,7 @@ function overviewCard(parent) {
   }
   parent.append(numbers,element("small","muted",t("groundNote")));
   if(addedWorks().length)parent.append(link("#updates",data.updated+"  ·  "+t("updates")+" "+addedWorks().length+"  →","update-note"));
-  addSection(parent,t("comparisons"),listing([link("#roles",t("toRoles"),"detail-link"),link("#compare",t("toCompare"),"detail-link"),itemLink("strategy",strategies.get("joint-policy")),
-    itemLink("technique",techniques.get("agent-vla"))],a=>[a]));
+  addSection(parent,t("comparisons"),readingLinks());
   const directory = listing(data.families, f => [itemLink("family", f)]);
   directory.id = "family-list";
   addSection(parent,t("families"),directory);
@@ -375,42 +384,66 @@ function familyCard(parent,f) {
   if (intra.length) addSection(parent,t("within")+" · "+intra.length,listing(intra,row=>[relationAnchor(row),element("small","meta",t(row.kind))]));
 }
 function jointPapers(parent,s) {
-  const items=s.papers.map(id=>papers.get(id));
-  const picker=element("select","interface-select");
-  picker.id="interface-filter";
-  const caption=element("label","",t("chooseOutput"));
-  caption.htmlFor=picker.id;
+  const items=s.focal.map(id=>papers.get(id));
   const result=element("div","interface-list");
   result.id="joint-studies";
-  picker.setAttribute("aria-controls",result.id);
-  for (const key of ["allOutput","arm","gripper"]) {
-    const count=items.filter(p=>key==="allOutput"||p.actuation===key).length;
-    picker.add(new Option(t(key)+" · "+count,key));
-  }
-  const render=()=>{
-    const selected=items.filter(p=>picker.value==="allOutput"||p.actuation===picker.value);
-    result.replaceChildren(allPapers(selected,p=>s.methods.find(k=>methods.get(k).papers.includes(p.id))));
-  };
-  picker.addEventListener("change",render);
-  render();
+  result.setAttribute("aria-live","polite");
   const block=element("div");
-  block.append(caption,picker,result);
-  addSection(parent,t("sources")+" · "+items.length,block);
+  block.append(element("p","muted",t("directNote")));
+  function filter(id,caption,keys,field) {
+    const select=element("select","interface-select");
+    select.id=id;select.setAttribute("aria-controls",result.id);
+    const title=element("label","",t(caption));title.htmlFor=id;
+    for(const key of keys) {
+      const count=items.filter(p=>key===keys[0]||p[field]===key).length;
+      const name=key==="all"?t("anyValue"):field==="training"?label(data.comparison.training[key]):t(key);
+      select.add(new Option(name+" · "+count,key));
+    }
+    block.append(title,select);
+    return select;
+  }
+  const training=filter("training-filter","axistraining",["all","il","rl"],"training");
+  const output=filter("interface-filter","chooseOutput",["allOutput","arm","gripper"],"actuation");
+  const params=new URLSearchParams(location.hash.split("?")[1]);
+  const initial=current.training||params.get("training");
+  if(["il","rl"].includes(initial)) training.value=initial;
+  if(["arm","gripper"].includes(params.get("output"))) output.value=params.get("output");
+  const render=()=>{
+    const selected=items.filter(p=>(training.value==="all"||p.training===training.value) &&
+      (output.value==="allOutput"||p.actuation===output.value));
+    result.replaceChildren(element("small","meta",t("publications")+" · "+selected.length+" / "+items.length),
+      selected.length?allPapers(selected,p=>s.methods.find(k=>methods.get(k).papers.includes(p.id))):element("p","",t("none")));
+  };
+  const update=()=>{
+    delete current.training;
+    if(training.value==="all")params.delete("training");else params.set("training",training.value);
+    if(output.value==="allOutput")params.delete("output");else params.set("output",output.value);
+    history.replaceState(null,"","#g-joint-policy"+(params.size?"?"+params:""));
+    render();
+  };
+  training.onchange=output.onchange=update;
+  render();
+  block.append(result);
+  addSection(parent,t("directSubset")+" · "+items.length,block);
 }
 function strategyCard(parent,s) {
   detailHeader(parent,"strategy",label(s),otherLabel(s));
   parent.append(element("p","",translated(s,"desc")));
   if(s.id==="task-coordination") parent.append(link("#roles",t("toRoles"),"compare-link"));
-  if(s.id==="joint-policy") parent.append(link("#compare?scope=joint",t("toCompare"),"compare-link"));
   if(s.id!=="joint-policy") {
     addSection(parent,t("inputs"),translated(s,"input"));
     addSection(parent,t("outputs"),translated(s,"output"));
   }
-  addSection(parent,t("methods"),listing(s.methods.map(id=>methods.get(id)),m=>{
+  addSection(parent,s.id==="joint-policy"?t("architectureTitle"):t("methods"),listing(s.methods.map(id=>methods.get(id)),m=>{
     const row=[itemLink("method",m)];
-    if(s.id==="joint-policy") row.push(element("small","meta",m.papers.length+" "+t("publications")+" · "+translated(m,"output")));
+    if(s.id==="joint-policy") {
+      const ground=m.papers.filter(pid=>papers.get(pid).transfer).length;
+      const scope=[m.papers.length>ground && t("air")+" "+(m.papers.length-ground),ground>0 && t("ground")+" "+ground].filter(Boolean);
+      row.push(element("small","meta",scope.join(" · ")+" · "+translated(m,"output")));
+    }
     return row;
   }));
+  if(s.id==="joint-policy") parent.append(link("#compare",t("toCompare"),"compare-link"));
   if(s.relatedTopics) addSection(parent,t("comparisons"),listing(s.relatedTopics,id=>[itemLink("technique",techniques.get(id))]));
   if(s.guideZh) {
     const note=element("details","training-guide");
@@ -458,17 +491,15 @@ function methodCard(parent,m) {
   if(isNew(m))parent.append(updateTag("freshMethod"));
   const example=m.papers.find(pid=>data.roles.rows.some(r=>r.id===pid));
   if(example) parent.append(link("#roles?case="+example,t("toRoles"),"compare-link"));
-  const fresh=m.papers.map(id=>papers.get(id)).filter(isNew);
-  if(fresh.length && fresh.length<m.papers.length) addSection(parent,t("freshPaper"),allPapers(fresh,m.id));
   const strategy=data.strategies.find(s=>s.methods.includes(m.id));
   if(strategy) addSection(parent,t("strategy"),itemLink("strategy",strategy));
   addSection(parent,t("output"),translated(m,"output"));
   addSection(parent,t("how"),translated(m,"how"));
+  addSection(parent,t("read"),translated(m,"read"));
+  const sources=m.papers.map(id=>papers.get(id));
+  addSection(parent,t("sources")+" · "+sources.length,allPapers(sources,m.id));
   const tags=data.shared.filter(x=>x.methods.includes(m.id));
   if(tags.length) addSection(parent,t("shared"),listing(tags,x=>[itemLink("technique",x)]));
-  addSection(parent,t("read"),translated(m,"read"));
-  const sources=m.papers.map(id=>papers.get(id)).filter(p=>fresh.length===m.papers.length || !isNew(p));
-  addSection(parent,t("sources")+" · "+sources.length,allPapers(sources,m.id));
   const related = data.links.filter(row=>row.a===m.id || row.b===m.id);
   if (related.length) addSection(parent,t("related"),listing(related,row=>{
     const next = methods.get(row.a===m.id ? row.b : row.a);
@@ -494,6 +525,7 @@ function paperCard(parent,p) {
     addSection(parent,t("training"),translated(p,"policy"));
     addSection(parent,t("actions"),translated(p,"interface"));
   }
+  if(p.trainZh) addSection(parent,t("training"),translated(p,"train"));
   addSection(parent,t("approach"),translated(p,"method"));
   addSection(parent,t("evidence"),translated(p,"evidence"));
   showReadings(parent,p);
@@ -510,15 +542,23 @@ function groupedMethodLinks(parent, ids) {
 function techniqueCard(parent, row) {
   detailHeader(parent,"sharedEntry",label(row),otherLabel(row));
   parent.append(element("p","",translated(row,"desc")));
-  if(["language-feedback","agent-vla"].includes(row.id)) parent.append(link("#roles",t("toRoles"),"compare-link"));
+  if(["language-feedback","agent-vla","recovery-evidence"].includes(row.id)) parent.append(link("#roles",t("toRoles"),"compare-link"));
   if(row.external) parent.append(link("#compare?case="+row.external[0].id,t("toCompare"),"compare-link"));
   if(row.external) addSection(parent,t("extended"),listing(row.external,r=>{
     const a=link(r.url,r.title+" ↗","detail-link");
     a.target="_blank";a.rel="noopener noreferrer";
     return [a,element("p","muted",label(r))];
   }));
+  if(row.groups) {
+    for(const group of row.groups) {
+      addSection(parent,label(group)+" · "+group.papers.length,listing(group.papers,id=>{
+        const p=papers.get(id), role=data.roles.rows.find(r=>r.id===id);
+        return [link(urlFor("paper",id),role.name,"detail-link"),pMeta(p),element("p","muted",label(role))];
+      }));
+    }
+  }
   groupedMethodLinks(parent,row.methods);
-  addSection(parent,t("sources"),allPapers(row.papers.map(id=>papers.get(id)),null));
+  if(!row.groups) addSection(parent,t("sources"),allPapers(row.papers.map(id=>papers.get(id)),null));
 }
 function drawInspector(resetScroll) {
   const panel=$("detail-content");
@@ -529,17 +569,16 @@ function drawInspector(resetScroll) {
     detailHeader(fragment,"updates",data.updated,t("updateIntro"));
     const subset=filtered.papers;
     const refs=new Set(subset.map(p=>p.id));
-    const freshMethods=data.methods.filter(m=>isNew(m)&&m.papers.some(id=>refs.has(id)));
     const unfiltered=!$("search").value.trim() && !$("setting").value;
+    const freshMethods=data.methods.filter(m=>isNew(m)&&(unfiltered||m.papers.some(id=>refs.has(id))));
     const links=data.links.filter(row=>isNew(row)&&(unfiltered||row.refs.some(id=>refs.has(id))));
     addSection(fragment,t("publications")+" · "+subset.length,subset.length ? listing(subset,p=>[itemLink("paper",p),pMeta(p)]) : t("none"));
     if(unfiltered) {
       for(const [field,key] of [["jointSince","jointAdded"],["revised","revision"]]){
         const rows=data.papers.filter(p=>p[field]===data.updated);
-        if(rows.length)addSection(fragment,t(key),listing(rows,p=>[itemLink("paper",p,"joint-il"),pMeta(p)]));
+        if(rows.length)addSection(fragment,t(key),listing(rows,p=>[itemLink("paper",p),pMeta(p)]));
       }
-      addSection(fragment,t("comparisons"),listing([link("#roles",t("toRoles"),"detail-link"),link("#compare",t("toCompare"),"detail-link"),itemLink("strategy",strategies.get("joint-policy")),
-        itemLink("technique",techniques.get("agent-vla"))],a=>[a]));
+      addSection(fragment,t("comparisons"),readingLinks());
     }
     if(freshMethods.length)addSection(fragment,t("freshMethod")+" · "+freshMethods.length,listing(freshMethods,m=>[itemLink("method",m)]));
     if(links.length)addSection(fragment,t("freshLink")+" · "+links.length,listing(links,r=>[relationAnchor(r)]));
@@ -583,10 +622,10 @@ function caseLabel(row) {
 function rowCaption(row) {
   if(page!=="roles") return t(caseLabel(row));
   const p=papers.get(row.id);
-  return t(row.platform)+" · "+t(p?.setting || row.setting || "externalCase");
+  return t(row.platform)+" · "+t(row.setting || p?.setting || "externalCase");
 }
 function isJointCase(row) {
-  return row.paper===row.id && strategies.get("joint-policy").papers.includes(row.id);
+  return row.paper===row.id && strategies.get("joint-policy").focal.includes(row.id);
 }
 function caseValues(row,key) {
   const source=page==="roles"?data.roles:data.comparison;
@@ -633,8 +672,8 @@ function caseDetails(row) {
     parent.append(itemLink("technique",topic));
     return;
   }
-  if(p.evidenceUrl) {
-    const full=link(p.evidenceUrl,t("fullEvidence"),"full-evidence");
+  if(row.evidenceUrl || p.evidenceUrl) {
+    const full=link(row.evidenceUrl || p.evidenceUrl,t("fullEvidence"),"full-evidence");
     full.target="_blank";full.rel="noopener noreferrer";parent.append(full);
   }
   otherView();
@@ -643,6 +682,7 @@ function caseDetails(row) {
     addSection(parent,t("training"),translated(p,"policy"));
     addSection(parent,t("actions"),translated(p,"interface"));
   }
+  if(p.trainZh) addSection(parent,t("training"),translated(p,"train"));
   addSection(parent,t("approach"),translated(p,"method"));
   addSection(parent,t("evidence"),translated(p,"evidence"));
   showReadings(parent,p);
@@ -858,7 +898,7 @@ document.addEventListener("webkitfullscreenchange",onFull);
 document.addEventListener("keydown",e=>{if(e.key==="Escape" && expandedFallback){setFull(false);onFull();}});
 window.addEventListener("hashchange",()=>draw(true));
 translateShell();
-fetch("field.json?v=20261230b",{cache:"no-cache"}).then(response=>{
+fetch("field.json?v=20261230c",{cache:"no-cache"}).then(response=>{
   if (!response.ok) throw Error("HTTP "+response.status);
   return response.json();
 }).then(value=>{
