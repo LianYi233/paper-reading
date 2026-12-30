@@ -14,7 +14,7 @@ The system is a UAV carrying an articulated arm and gripper. Both branches addre
 
 Hold the external load constant and align the gripper with two successive fixed markers from different base poses or arm directions. On a shared grasp task cross fixed versus task-selected views with sequential fly-then-reach versus coordinated base–arm tracking. Match tasks, low-level flight control, action limits and time budgets. Measure target identification, target-relative tool error, grasp success and base attitude separately. Vary payload in a separate test.
 
-[Whole-Body Integrated Motion Planning for Aerial Manipulators](https://doi.org/10.1109/TRO.2025.3626619) · [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](https://arxiv.org/abs/2504.10334) · [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](https://aerograb.github.io/) · [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](https://arxiv.org/abs/2609.39670v2) · [AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel](https://doi.org/10.1109/IROS58592.2024.10802472) · [Aerial Manipulator With a Laterally Extendable Scissor Mechanism for Both Extension and Automatic Moment Compensation Using a Single Actuator](https://doi.org/10.1007/s12555-024-0483-2) · [UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](https://umi-on-air.github.io/) · [CAPTURER: A Dexterous Aerial Manipulator for Dynamic and Precise Grasping across Diverse Environments](https://arxiv.org/abs/2610.39119) · [Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](https://arxiv.org/abs/2610.00404) · [Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness](https://doi.org/10.1146/annurev-control-041025-020524) · [Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](https://arxiv.org/abs/2605.14805) · [Prior Evolution and Task Alignment for Aerial Grasping](https://arxiv.org/abs/2609.18153) · [Experimental Validation of a Hybrid Geometric Computed Torque Controller for a Quadrotor with an Attached 2-DOF Robot Manipulator](https://arxiv.org/abs/2612.18377) · **新增 / Added** [Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](https://arxiv.org/abs/2612.42826) · **新增 / Added** [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2610.18425v2) · **新增 / Added** [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](https://doi.org/10.1109/LRA.2025.3643298)
+[Whole-Body Integrated Motion Planning for Aerial Manipulators](https://doi.org/10.1109/TRO.2025.3626619) · [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](https://arxiv.org/abs/2504.10334) · [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](https://doi.org/10.1109/IROS61738.2026.11776670) · [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](https://arxiv.org/abs/2609.39670v2) · [AirCrab: A Hybrid Aerial-Ground Manipulator with An Active Wheel](https://doi.org/10.1109/IROS58592.2024.10802472) · [Aerial Manipulator With a Laterally Extendable Scissor Mechanism for Both Extension and Automatic Moment Compensation Using a Single Actuator](https://doi.org/10.1007/s12555-024-0483-2) · [UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](https://umi-on-air.github.io/) · [CAPTURER: A Dexterous Aerial Manipulator for Dynamic and Precise Grasping across Diverse Environments](https://arxiv.org/abs/2610.39119) · [Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](https://arxiv.org/abs/2610.00404) · [Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness](https://doi.org/10.1146/annurev-control-041025-020524) · [Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](https://arxiv.org/abs/2605.14805) · [Prior Evolution and Task Alignment for Aerial Grasping](https://arxiv.org/abs/2609.18153) · [Experimental Validation of a Hybrid Geometric Computed Torque Controller for a Quadrotor with an Attached 2-DOF Robot Manipulator](https://arxiv.org/abs/2612.18377) · [Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](https://arxiv.org/abs/2612.42826) · [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2610.18425v2) · [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](https://doi.org/10.1109/LRA.2025.3643298)
 
 ## 两个子问题 / Two complementary questions
 
@@ -72,7 +72,7 @@ CALM 学习多机协同搬运时每台飞行器与七关节臂的动作，Swoope
 
 CALM trains each aircraft and its seven-joint arm to transport a shared basket. Swooper coordinates gripper closure with fast flight. Basket tracking error in simulation and grasp success in flight address distinct aspects of arm motion and gripper timing.
 
-文献 / Sources · **新增 / Added** [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2610.18425v2) · **新增 / Added** [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](https://doi.org/10.1109/LRA.2025.3643298)
+文献 / Sources · [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2610.18425v2) · [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](https://doi.org/10.1109/LRA.2025.3643298)
 
 未知载荷控制和 FlyAware 为变载对照提供依据。固定目标对准、伸臂和带载提离对应不同的误差来源，可以分开统计。
 
@@ -150,8 +150,8 @@ Supply equal-quality target estimates from simulation truth or independent label
 - [Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning](papers.md#paper-impedance26) (2026) · 基于异策略积分强化学习的空中机械臂接触阻抗控制
 - [Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness](papers.md#paper-readiness26) (2026) · 空中操作中的接触、介质耦合与作业准备能力
 - [CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation](papers.md#paper-comowm26) (2026) · CoMo-WM：基于动量守恒结构的浮动基座操作世界模型
-- **新增 / Added** [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](papers.md#paper-calm26) (2026) · CALM：多智能体强化学习下的多机协同搬运与机臂联合控制
-- **新增 / Added** [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](papers.md#paper-swooper26) (2026) · Swooper：四旋翼与机腹夹爪协同的高速空中抓取
+- [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](papers.md#paper-calm26) (2026) · CALM：多智能体强化学习下的多机协同搬运与机臂联合控制
+- [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](papers.md#paper-swooper26) (2026) · Swooper：四旋翼与机腹夹爪协同的高速空中抓取
 
 <a id="question-q2"></a>
 
@@ -191,7 +191,7 @@ AeroGrab 把语言指代、多视角观测、抓取候选与整机可达性相�
 
 AeroGrab connects referring expressions, multiple views, grasp candidates and whole-body feasibility. Dual-camera visual servoing on an aerial continuum manipulator provides another perception-to-action comparison.
 
-文献 / Sources · [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](https://aerograb.github.io/) · [Strain-Parameterized Coupled Dynamics and Dual-Camera Visual Servoing for Aerial Continuum Manipulators](https://doi.org/10.1109/TMECH.2026.3739180)
+文献 / Sources · [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](https://doi.org/10.1109/IROS61738.2026.11776670) · [Strain-Parameterized Coupled Dynamics and Dual-Camera Visual Servoing for Aerial Continuum Manipulators](https://doi.org/10.1109/TMECH.2026.3739180)
 
 MoRe-UAV 提供运动视角下的语言目标定位基准，SearchWorld 和 CityNav 评估主动搜索或导航。它们可以检验是否找对指定对象或区域；接触前的夹持部位、可见度与实际可达性需要另行标注。
 
@@ -221,7 +221,19 @@ Dive2Sky 从图像点选出发，在飞近过程中持续修正目标位置，�
 
 Dive2Sky updates a target selected in an image throughout the approach and can request another view to verify the outcome. Agent deliberation changes whether the mission meets its deadline. Active viewing comparisons should include both inference and execution time.
 
-文献 / Sources · **新增 / Added** [Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](https://arxiv.org/abs/2612.42826)
+文献 / Sources · [Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](https://arxiv.org/abs/2612.42826)
+
+空中双臂采摘用视觉定位和双臂规划。AERMANI-VLM 则让视觉语言模型根据当前画面选择飞行和取放技能。两项工作的任务与平台不同，不能用成功率之差推断语言的作用。
+
+Avocado harvesting combines visual localization and dual-arm planning. AERMANI-VLM uses a vision-language model to choose flight and manipulation skills. Different tasks and hardware prevent attributing any difference in success to language.
+
+文献 / Sources · [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](https://doi.org/10.1002/adrr.202500003) · **新增 / Added** [AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](https://doi.org/10.1109/IROS61738.2026.11776870)
+
+地面对照中，AP-VLM 为回答问题选视角，ATAP 为抓对指定部位补看，ReKep 从可见关键点生成操作约束。CLARiM 在空间关系核验失败后修正目标选择。应分开评估观察、抓前纠错和接触后恢复。
+
+On ground platforms, AP-VLM changes views to answer questions, ATAP verifies a functional grasp site and ReKep uses visible keypoints to define constraints. CLARiM corrects target selection after a failed relation check. Evaluate observation, pre-grasp correction and post-contact recovery separately.
+
+文献 / Sources · **新增 / Added** [Scene Exploration by Vision-Language Models](https://arxiv.org/abs/2409.17641v2) · **新增 / Added** [Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](https://arxiv.org/abs/2609.23504) · **新增 / Added** [ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](https://proceedings.mlr.press/v270/huang25g.html) · **新增 / Added** [CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](https://arxiv.org/abs/2612.42007)
 
 ### 诊断实验 / Diagnostic experiment
 
@@ -256,4 +268,10 @@ Hold the grasp controller and frame budget fixed. Compare close views alone, fix
 - [Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning](papers.md#paper-softgp26) (2026) · 软体臂空中抓取的高斯过程误差修正与全身规划
 - [Prior Evolution and Task Alignment for Aerial Grasping](papers.md#paper-graspprior26) (2026) · 执行结果引导的空中抓取轨迹先验与任务对齐
 - [Temporal Learning for End-Effector Position Estimation under Aerodynamic Disturbances in Aerial Continuum Manipulation](papers.md#paper-cfcarm26) (2026) · 时序网络估计旋翼气流扰动下的连续臂末端位置
-- **新增 / Added** [Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](papers.md#paper-dive2sky26) (2026) · Dive2Sky：智能体指定目标，机载系统独立完成并核验空中操作
+- [Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](papers.md#paper-dive2sky26) (2026) · Dive2Sky：智能体指定目标，机载系统独立完成并核验空中操作
+- [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](papers.md#paper-avocado) (2026) · 视觉辅助的空中双臂牛油果采摘
+- **新增 / Added** [AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](papers.md#paper-aermanivlm26) (2026) · AERMANI-VLM：视觉语言模型根据观测与执行历史选择飞行和取放技能
+- **新增 / Added** [Scene Exploration by Vision-Language Models](papers.md#paper-apvlm) (2025) · AP-VLM：视觉语言模型引导机械臂改变观察位置和朝向
+- **新增 / Added** [Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](papers.md#paper-atap26) (2026) · ATAP：主动换视角验证遮挡下的任务相关抓取部位
+- **新增 / Added** [ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](papers.md#paper-rekep) (2025) · ReKep：从语言与视觉关键点生成分阶段的操作约束
+- **新增 / Added** [CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](papers.md#paper-clarim26) (2026) · CLARiM：空间关系核验失败后重新选目标和视角

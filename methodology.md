@@ -8,9 +8,9 @@
 
 ## 收录与核对 · Selection and verification
 
-截至 **2026 年 12 月 29 日**，科学问题图谱共收录 85 篇，按所引版本分为期刊 32 篇、会议 31 篇和预印本 22 篇。按目录年份统计，2024 年 7 篇、2025 年 18 篇、2026 年 49 篇，另有 11 篇较早工作。图谱按科学问题选材，数量仅描述收录样本。
+截至 **2026 年 12 月 30 日**，科学问题图谱共收录 90 篇，按所引版本分为期刊 32 篇、会议 33 篇和预印本 25 篇。按目录年份统计，2024 年 7 篇、2025 年 20 篇、2026 年 52 篇，另有 11 篇较早工作。图谱按科学问题选材，数量仅描述收录样本。
 
-As of **29 December 2026**, the research questions atlas includes 85 records, comprising 32 journal articles, 31 conference papers and 22 preprints by cited version. Indexed years include 7 records from 2024, 18 from 2025, 49 from 2026 and 11 earlier studies. These counts describe a question-driven selection.
+As of **30 December 2026**, the research questions atlas includes 90 records, comprising 32 journal articles, 33 conference papers and 25 preprints by cited version. Indexed years include 7 records from 2024, 20 from 2025, 52 from 2026 and 11 earlier studies. These counts describe a question-driven selection.
 
 | 阅读方向 · Focus | 查找的技术与实验条件 · Concepts and evaluation conditions |
 |---|---|
@@ -22,11 +22,31 @@ As of **29 December 2026**, the research questions atlas includes 85 records, co
 
 Searches followed titles, keywords, project pages and citations, checking the task, embodiment, observations and evaluation endpoint in the original source. An archival publication takes precedence when available. A preprint and its later archival version share one record. The index uses the cited publication year. A conference edition may differ from its proceedings year. For example, OpenVLA appeared at CoRL 2024 and in the 2025 PMLR proceedings. Each record has its own verification date.
 
+<a id="dec30"></a>
+
+## 2026-12-30 语言、观测与纠错 · Language, observation and correction
+
+[科学问题图谱新增 5 篇 / Five additions to Research Questions](https://lianyi233.github.io/paper-reading/?new=1) · [分工对照 / Compare system roles](https://lianyi233.github.io/paper-reading/methods/#roles) · [跨视角理解 / Cross-view understanding](questions.md#question-q2)
+
+按原文区分语言何时参与决策、什么信号触发重新观察、哪些动作由控制器完成。执行中更新位置、抓取前修正目标和掉物后恢复有不同的评价终点。地面试验只提供方法与对照设计的参考。
+
+For each study, we checked when language informs a decision, what triggers a new view and which actions the controller executes. Updating a pose, correcting target identity before contact and recovering after a drop have distinct endpoints. Ground studies inform methods and comparison designs.
+
+| 科学问题图谱新收录 / Addition | 核验位置 / Evidence | 适用范围 / Scope |
+| --- | --- | --- |
+| [AERMANI-VLM](papers.md#paper-aermanivlm26) | [§II-D](https://arxiv.org/html/2511.01472v2#S2.SS4) | 视觉语言模型选择预设技能，抓取程序反复定位并对准。 / A VLM selects skills. A grasp routine re-localizes and aligns. |
+| [ReKep](papers.md#paper-rekep) | [附录 / Appendix A.5](https://arxiv.org/html/2409.01652v1#A1.SS5) | 从关键点构造操作约束，要求所需关键点首帧可见。 / Constraints rely on keypoints visible in the first frame. |
+| [AP-VLM](papers.md#paper-apvlm) | [§III](https://arxiv.org/html/2409.17641v2#S3) | 用机械臂换视角回答问题。 / An arm changes view to answer a visual question. |
+| [ATAP](papers.md#paper-atap26) | [表 III / Table III](https://arxiv.org/html/2609.23504v1#S5.T3) | 普通抓取率与抓对功能部位的比例分别统计。 / Object grasp and functional-site grasp are scored separately. |
+| [CLARiM](papers.md#paper-clarim26) | [表 II / Table II](https://arxiv.org/html/2612.42007v1#S4.T2) | 抓取前核验空间关系，失败后修正候选。 / A failed relation check revises candidates before grasping. |
+
+[AeroGrab](papers.md#paper-singh2026aerograb) 更新为 IROS 正式记录及 v2 实时感知消融。[牛油果采摘 / Avocado harvesting](papers.md#paper-avocado) 补记果园固定机体和人工操纵实飞的区别。两篇沿用已有条目。 / AeroGrab now cites the IROS record and v2 ablation on real-time updates. The avocado study distinguishes stationary orchard trials from manually piloted flight. Both retain their original records.
+
 <a id="dec29"></a>
 
 ## 2026-12-29 机臂联合动作与技能调用 · Joint actions and skill invocation
 
-[本次收录的 3 篇 / Three additions](https://lianyi233.github.io/paper-reading/?new=1) · [联合机臂动作学习 / Joint action learning](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy) · [飞行与操作技能编排 / Skill sequencing](https://lianyi233.github.io/paper-reading/methods/#m-skill-call)
+[联合机臂动作学习 / Joint action learning](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy) · [飞行与操作技能编排 / Skill sequencing](https://lianyi233.github.io/paper-reading/methods/#m-skill-call)
 
 本轮核对近期空中操作论文及既有研究的接口对照。检索词包括 aerial manipulation、aerial grasping、whole-body policy、base and arm joint targets 和 VLA skill。先看同一策略是否同时给出机体动作和关节或夹爪指令，再看训练信号及部署时由谁调用策略。多关节臂与固定夹爪分开标明。收录日、首次发表日和修订日分别记录。
 

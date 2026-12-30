@@ -230,8 +230,8 @@ body.has-expanded-map { overflow: hidden; }
 .cases tr:hover .case-button { text-decoration:underline }
 .cases small { display:block; font-size:10px; font-weight:400; color:#5c7673 }
 .cases td span { display:inline-block; margin:2px 5px 2px 0 }
-.case-training { color:#245d56; background:#e2f2ea; padding:2px 7px; border-radius:4px }
-.case-architecture { color:#344f73; background:#edf2f9; padding:2px 7px; border-radius:4px }
+.case-training,.case-language { color:#245d56; background:#e2f2ea; padding:2px 7px; border-radius:4px }
+.case-architecture,.case-executor { color:#344f73; background:#edf2f9; padding:2px 7px; border-radius:4px }
 .no-cases { border-top:1px solid var(--line); padding:24px; text-align:center }
 @media(max-width:900px) {
   .cases th,.cases td { padding:8px }
@@ -251,4 +251,18 @@ body.has-expanded-map { overflow: hidden; }
   .cases td { display:flex; align-items:baseline; flex-wrap:wrap; padding-left:7.5em }
   .cases td::before { content:attr(data-label); width:7.5em; margin-left:-7.5em; color:#516866 }
   .cases td span { max-width:100% }
+}
+
+#compare-panel[data-view=roles] .case-recovery { color:#824f23; background:#fff5e8; padding:2px 7px; border-radius:4px }
+#compare-panel[data-view=roles] .cases td span { margin-right:4px }
+#compare-panel[data-view=roles] .cases td { padding-inline:8px }
+@media(max-width:640px){
+  #compare-panel[data-view=roles] .cases td { padding-inline:9em 0 }
+  #compare-panel[data-view=roles] .cases td::before { width:9em; margin-left:-9em }
+  #compare-panel[data-view=roles] .cases small { max-width:48%; text-align:right }
+}
+
+@media(max-width:520px) {
+  .viewbar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px; padding:3px 8px }
+  .viewbar .tab { width:100%; font-size:12px }
 }

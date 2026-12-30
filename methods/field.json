@@ -1,6 +1,6 @@
 {
   "taxonomyUpdated": "2026-12-30",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "families": [
     {
       "id": "flight",
@@ -63,16 +63,20 @@
     {
       "family": "flight",
       "id": "next-view",
-      "zh": "绕飞搜索与视角选择",
-      "en": "Orbit search and view selection",
+      "zh": "视角选择与主动补看",
+      "en": "Choosing the next view",
       "outputZh": "下一处观察机位或绕飞方向。",
       "outputEn": "The next camera-carrying vehicle position or orbit motion.",
-      "howZh": "AeroGrab 先偏航扫视寻找场景，再围绕场景中心移动，以新的 RGB-D 观测暴露被遮挡的目标。候选抓姿是否可执行由后续筛选模块判断。",
-      "howEn": "AeroGrab scans in yaw to find the scene, then orbits its center to reveal an occluded target in RGB-D observations. A later stage checks candidate grasps for feasibility.",
+      "howZh": "AeroGrab 绕飞补看目标，AERMANI-VLM 可选偏航或横移。地面方法分别用视角核验功能部位、空间关系或问答证据。",
+      "howEn": "AeroGrab orbits the target and AERMANI-VLM can request yaw or translation. Ground comparisons seek visual evidence about affordances, relations or answers.",
       "readZh": "分别检查目标是否入镜，以及后续是否产生可执行抓姿。",
       "readEn": "Measure target visibility separately from the availability of an executable grasp.",
       "papers": [
-        "singh2026aerograb"
+        "singh2026aerograb",
+        "aermanivlm26",
+        "atap26",
+        "clarim26",
+        "apvlm"
       ]
     },
     {
@@ -152,7 +156,10 @@
       "readEn": "Check which part of a description identifies the scene, object or grasp site, and how depth turns an image mask into a spatial target.",
       "papers": [
         "singh2026aerograb",
-        "aermanivlm26"
+        "aermanivlm26",
+        "avocado",
+        "atap26",
+        "clarim26"
       ]
     },
     {
@@ -422,6 +429,41 @@
         "coupled26"
       ],
       "added": "2026-12-23"
+    },
+    {
+      "family": "arm",
+      "id": "task-constraints",
+      "zh": "任务部位与路径约束",
+      "en": "Part and path constraints",
+      "outputZh": "任务指定的功能部位或路径中需满足的关键点关系。",
+      "outputEn": "A task-relevant part or a keypoint relation to maintain along the path.",
+      "howZh": "ATAP 在抓前验证指定部位。ReKep 把语言转成可检查的约束，跟踪关键点并闭环求解轨迹。",
+      "howEn": "ATAP verifies the requested part before grasping. ReKep turns instructions into testable constraints and optimizes motions as keypoints move.",
+      "readZh": "两项均为地面对照。转到空中平台还需检验机体运动、遮挡和旋翼净空。",
+      "readEn": "Both are ground studies. Aerial transfer still requires testing base motion, occlusion and rotor clearance.",
+      "papers": [
+        "rekep",
+        "atap26"
+      ],
+      "added": "2026-12-30"
+    },
+    {
+      "family": "coordination",
+      "id": "failure-recovery",
+      "zh": "失败核验与恢复决策",
+      "en": "Failure checks and recovery",
+      "outputZh": "根据执行反馈决定重试、退回、补看或改换技能。",
+      "outputEn": "A retry, retreat, new observation or skill change based on execution feedback.",
+      "howZh": "传感器和规则可触发已知故障回退。AERMANI-VLM 根据技能状态续选动作。Dive2Sky 在机上报告掉落后由智能体重新寻找目标。",
+      "howEn": "Sensors and rules trigger fallbacks for known faults. AERMANI-VLM selects skills using execution status. In Dive2Sky the agent searches after an onboard loss report.",
+      "readZh": "分开记录谁发现异常、谁修订计划、谁执行。一次恢复演示无法估计未见故障上的成功率。",
+      "readEn": "Identify who detects the fault, who changes the plan and who executes it. A single demonstration cannot estimate recovery on unseen failures.",
+      "papers": [
+        "fault21",
+        "aermanivlm26",
+        "dive2sky26"
+      ],
+      "added": "2026-12-30"
     }
   ],
   "papers": [
@@ -496,25 +538,33 @@
       "url": "https://doi.org/10.1109/IROS61738.2026.11776870",
       "methodZh": "预训练 VLM 读取机载画面、语言指令、执行历史和技能清单，每轮选一个离散技能。分割和深度估计给出抓取或放置位置，再由底层控制器执行。",
       "methodEn": "A pretrained VLM uses onboard imagery, instructions, execution history and a skill list to choose one discrete skill per cycle. Segmentation and depth supply grasp or placement locations to the controllers that execute the skill.",
-      "evidenceZh": "作者在仿真和室内真机上验证多步取放，展示从搜索紫色杯子一直到放上木桌的过程。被评估的是视觉语言模型指导的技能调用，飞行和机械臂的连续动作由预定义技能实现。",
-      "evidenceEn": "Simulation and indoor hardware tests cover multistep pick-and-place, including searching for a purple cup and placing it on a wooden table. The evaluated model selects skills. Their implementations provide continuous flight and manipulation commands.",
+      "evidenceZh": "仿真与真机取放。第 II-E 节把成功、失败或超时及感知摘要送回下一轮提示。模型可重新选技能。表 VII 在各组都保留语言，无法据此判断故障恢复是否需要语言。",
+      "evidenceEn": "Simulation and hardware pick-and-place. Section II-E feeds success, failure or timeout and perceptual cues back to the model for skill selection. All variants in Table VII receive language, so this comparison cannot isolate its role in recovery.",
       "setting": "mixed",
-      "evidenceUrl": "https://arxiv.org/html/2511.01472v1"
+      "evidenceUrl": "https://arxiv.org/html/2511.01472v2#S2.SS5"
     },
     {
       "id": "singh2026aerograb",
       "year": 2026,
       "title": "AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments",
-      "zh": "面向杂乱环境空中抓取的统一框架",
-      "authors": "Shivansh Pratap Singh, Naveen Sudheer Nair, Samaksh Ujjawal, Sarthak Mishra, Soham Patil, Rishabh Dev Yadav, Spandan Roy",
-      "venue": "IEEE/RSJ IROS 2026 (author project)",
+      "zh": "AeroGrab：杂乱环境中的搜索、补看与空中抓取",
+      "authors": "Shivansh Pratap Singh, Naveen Nair, Samaksh Ujjwal, Sarthak Mishra, Soham Patil, Rishabh Dev Yadav, Spandan Roy",
+      "venue": "IEEE/RSJ IROS · 2026",
       "type": "conference",
-      "url": "https://aerograb.github.io/",
-      "methodZh": "语言指令先定位场景与目标，抓取网络根据各视角的目标区域预测六自由度抓姿，再按机械臂可达性和整机碰撞条件筛选。",
-      "methodEn": "A language query identifies the scene and target. A grasp network proposes six-degree-of-freedom grasps from the target region in each view, filtered for arm reach and whole-body collisions.",
-      "evidenceZh": "作者报告了杂乱桌面、经窗口接近目标和货架取物三种实机实验。",
-      "evidenceEn": "Hardware trials covered cluttered tabletops, approaches through windows, and objects on shelves.",
-      "setting": "hardware"
+      "url": "https://doi.org/10.1109/IROS61738.2026.11776670",
+      "methodZh": "LLM 将指令拆成场景和目标短语，SAM3 定位对象。系统绕飞获取视角，抓取网络提出六自由度抓姿，再按机械臂可达性和整机碰撞条件筛选。",
+      "methodEn": "An LLM splits the instruction into scene and object prompts for SAM3. The vehicle orbits for views. A grasp network proposes 6-DoF poses, filtered for arm reach and whole-body collisions.",
+      "evidenceZh": "实机验证包括桌面、窗口和货架场景。表 III 的无碰撞抓取率为 80%，取消实时感知更新后为 46.66%。该对照检验在线更新，未单独移除语言。",
+      "evidenceEn": "Hardware tests cover tabletops, windows and shelves. Table III reports 80% collision-free grasps with the full system and 46.66% without real-time perception updates. This contrasts feedback settings, with no language ablation.",
+      "setting": "hardware",
+      "evidenceUrl": "https://arxiv.org/html/2603.15097v2#S5.T3",
+      "readings": [
+        {
+          "zh": "作者项目页 · 查看抓取与补看流程",
+          "en": "Project page · Grasp and view-selection pipeline",
+          "url": "https://aerograb.github.io/"
+        }
+      ]
     },
     {
       "id": "aeromanipvla",
@@ -1041,7 +1091,7 @@
       "type": "preprint",
       "url": "https://arxiv.org/abs/2612.42826",
       "setting": "simulation",
-      "methodZh": "Skydive 通过面板请求导航、抓取、放置、推或拉。机载系统把点击帧的像素定位到世界坐标，接近时修正估计，枚举机臂构型并沿路径检查旋翼净空。每次请求从悬停开始，执行后回到悬停。抓放核验返回成功、失败或证据不足，后续搜索与重试由智能体决定。文中未报告调用 VLA。",
+      "methodZh": "Skydive 通过面板请求导航、抓取、放置、推或拉。机载系统把点击帧的像素定位到世界坐标，接近时修正估计，枚举机臂构型并沿路径检查旋翼净空。每次请求从悬停开始，执行后回到悬停。抓放核验返回成功、失败或证据不足，掉落后的搜索与重抓由智能体决定。文中未报告调用 VLA。",
       "methodEn": "Skydive requests navigation, picking, placing, pushing or pulling through a panel. Onboard software grounds a pixel from its original frame, refines the estimate on approach, enumerates base–arm poses and checks rotor clearance along the path. Requests run between hovers. Grasp and placement checks return yes, no or unclear. The agent can search or retry. No VLA call is reported.",
       "evidenceZh": "全部为仿真。表 II 选取 AM-Bench 的 4 项任务，各测 10 次。原时限内计入智能体思考时间合计 1/40，扣除后 29/40。放宽到每次 15 分钟并计入思考时间后为 39/40。传感器、分割与计时条件影响比较。",
       "evidenceEn": "Simulation only. Table II tests four AM-Bench tasks ten times each. At the original deadlines the totals were 1/40 including agent deliberation and 29/40 excluding it. With 15 minutes per trial including deliberation, the total was 39/40. Sensing, segmentation and timing differ between systems.",
@@ -1069,6 +1119,118 @@
           "url": "https://github.com/ambench/ambench"
         }
       ]
+    },
+    {
+      "id": "avocado",
+      "year": 2026,
+      "title": "Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation",
+      "zh": "牛油果采摘：视觉定位与双臂协作",
+      "authors": "Zhichao Liu, Jingzong Zhou, Caio Mucchiani, Konstantinos Karydis",
+      "venue": "Advanced Robotics Research 2(1) · online 2025",
+      "type": "journal",
+      "setting": "hardware",
+      "url": "https://doi.org/10.1002/adrr.202500003",
+      "evidenceUrl": "https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adrr.202500003",
+      "methodZh": "分割和深度点云给出果实位姿，以固定偏移估计果梗位置。规划器安排一臂固定果梗，另一臂旋转果实。",
+      "methodEn": "Segmentation and depth give a fruit pose. A fixed offset locates the peduncle. One arm stabilizes it as the other twists the fruit.",
+      "evidenceZh": "第 4.3 节果园试验固定机体，检测后不再更新果实位姿。第 4.4 节整机由人驾驶接近并悬停，操作人造果实。",
+      "evidenceEn": "The aircraft stayed fixed in orchard tests (§4.3), with no fruit pose updates after detection. A pilot flew and hovered for the integrated test on an artificial avocado (§4.4).",
+      "added": "2026-12-30"
+    },
+    {
+      "id": "fault21",
+      "year": 2021,
+      "title": "Improving the Reliability of Pick-and-Place With Aerial Vehicles Through Fault-Tolerant Software and a Custom Magnetic End-Effector",
+      "zh": "空中取放的故障检测与分阶段恢复",
+      "authors": "Gowtham Garimella, Matthew Sheckells, Soowon Kim, Gabriel Baraban, Marin Kobilarov",
+      "venue": "IEEE Robotics and Automation Letters 6(4), 7501–7508",
+      "type": "journal",
+      "setting": "hardware",
+      "url": "https://doi.org/10.1109/LRA.2021.3093864",
+      "methodZh": "系统根据接触力及传感器偏置估计判断操作完成或失败，按所在阶段触发预设的恢复动作。",
+      "methodEn": "The system uses contact-force and sensor-bias estimates to assess completion or failure. A detected fault triggers a predefined fallback for the current phase.",
+      "evidenceZh": "包裹分拣与传感器放置提供了不依赖语言的恢复对照。证据限于系统可识别的故障。",
+      "evidenceEn": "Package sorting and sensor placement illustrate recovery without language for faults the system can recognize.",
+      "added": "2026-12-30",
+      "readings": [
+        {
+          "zh": "作者早期技术稿图 8 · 跟踪丢失后退回重试。此处只对照恢复流程。",
+          "en": "Earlier technical report, Fig. 8 · Backtracking and retry after tracking loss. Cited for the recovery logic only.",
+          "url": "https://asco.lcsr.jhu.edu/wp-content/uploads/2018/10/framework-reliable-aerial-1.pdf#page=6"
+        }
+      ]
+    },
+    {
+      "id": "rekep",
+      "year": 2025,
+      "title": "ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation",
+      "zh": "ReKep：从语言生成关键点与路径约束",
+      "authors": "Wenlong Huang, Chen Wang, Yunzhu Li, Ruohan Zhang, Li Fei-Fei",
+      "venue": "CoRL 2024 · PMLR 270 (2025)",
+      "type": "conference",
+      "setting": "hardware",
+      "url": "https://proceedings.mlr.press/v270/huang25g.html",
+      "evidenceUrl": "https://arxiv.org/html/2409.01652v1#S3.SS3",
+      "methodZh": "视觉模型提议关键点，VLM 从指令与标记图生成分阶段目标和路径约束。求解器持续根据关键点位置重算末端动作，约束失效时可回到前一阶段。",
+      "methodEn": "A VLM takes visual keypoints and an instruction to generate subgoal and path constraints. Tracking and optimization update end-effector motions. The controller can backtrack when a constraint fails.",
+      "evidenceZh": "地面移动单臂与固定双臂。表 2 的预设外扰试验中，自动生成约束完成 8/30，人工约束完成 14/30。计数是整项任务完成次数。",
+      "evidenceEn": "Mobile single arm and fixed dual arms on the ground. In Table 2 under prescribed disturbances, generated constraints completed 8/30 tasks and hand-written constraints 14/30. These are whole-task outcomes.",
+      "added": "2026-12-30",
+      "transfer": true
+    },
+    {
+      "id": "atap26",
+      "year": 2026,
+      "title": "Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes",
+      "zh": "ATAP：主动补看被遮挡的功能部位",
+      "authors": "Jingzhi Cui, Xuefeng Liu, Feng Han, Xinyu Liu, Wei Chen, Jianwei Niu",
+      "venue": "arXiv · 2026-09-20",
+      "type": "preprint",
+      "setting": "mixed",
+      "url": "https://arxiv.org/abs/2609.23504",
+      "evidenceUrl": "https://arxiv.org/html/2609.23504v1#S5.T3",
+      "methodZh": "首帧调用一次 VLM 提取目标与功能类型，后续保留功能词查询。规划器选择能验证遮挡假设的视角，再筛选抓姿。",
+      "methodEn": "A single initial VLM call identifies the object and affordance. An affordance term guides later predictions. A planner chooses views that verify occluded regions before grasp selection.",
+      "evidenceZh": "仿真和地面 FR3。表 III 的完整方法在 20 次杯子试验中有 13 次抓住杯柄，评测的是抓前观察与功能部位抓取。",
+      "evidenceEn": "Simulation and a ground-based FR3. The full method grasped the handle in 13/20 mug trials in Table III. These trials test pre-grasp observation and functional grasping.",
+      "added": "2026-12-30",
+      "transfer": true
+    },
+    {
+      "id": "clarim26",
+      "year": 2026,
+      "title": "CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation",
+      "zh": "CLARiM：依据空间关系核验和修正选物",
+      "authors": "Wenhui Hu, Duoyao Xu, Xinhao Jiang, Chenyue Zhou, Zhijie Yan, Xiyu Wang, Zhiyuan Liu, Qiu Shen, Xiaoxiao Long, Zihao Zhang",
+      "venue": "arXiv · 2026-12-25",
+      "type": "preprint",
+      "setting": "mixed",
+      "url": "https://arxiv.org/abs/2612.42007",
+      "evidenceUrl": "https://arxiv.org/html/2612.42007v1#S4.T2",
+      "methodZh": "智能体解释并核验目标与参照物的关系。核验失败后利用局部场景图与失败记录修正候选，几何规划器重新选择观察视角。",
+      "methodEn": "An agent parses and verifies spatial relations. After a mismatch it revises candidates with a local scene graph and failure history. A geometric planner selects the next view.",
+      "evidenceZh": "地面移动操作。表 II 中完整方法抓取成功 20/27，去掉反馈后 17/27。反馈用于抓前消歧，未单独检验接触故障恢复。",
+      "evidenceEn": "Ground mobile manipulation. Table II reports 20/27 successful grasps with feedback versus 17/27 without. Feedback resolves pre-grasp ambiguity. Recovery from contact faults was not isolated.",
+      "added": "2026-12-30",
+      "transfer": true
+    },
+    {
+      "id": "apvlm",
+      "year": 2025,
+      "title": "Scene Exploration by Vision-Language Models",
+      "zh": "AP-VLM：通过视角选择获取问答证据",
+      "authors": "Venkatesh Sripada, Samuel Carter, Frank Guerin, Amir Ghalamzan",
+      "venue": "arXiv · v2 2025-06-09",
+      "type": "preprint",
+      "setting": "hardware",
+      "url": "https://arxiv.org/abs/2409.17641v2",
+      "evidenceUrl": "https://arxiv.org/html/2409.17641v2#S3.SS1",
+      "methodZh": "VLM 根据问题与图像判断证据是否充分，在虚拟三维网格上选择相机位置与朝向。机械臂带动相机移动。",
+      "methodEn": "The VLM judges whether the current image answers a question and selects a camera position and orientation on a virtual grid. A robot arm moves the camera.",
+      "evidenceZh": "在 UR5 和 Franka Panda 上验证主动视觉问答。未评测抓取或掉落恢复。",
+      "evidenceEn": "Active visual question answering on UR5 and Franka Panda. Grasping and drop recovery were outside the evaluation.",
+      "added": "2026-12-30",
+      "transfer": true
     }
   ],
   "links": [
@@ -1522,9 +1684,82 @@
         "dive2sky26"
       ],
       "added": "2026-12-29"
+    },
+    {
+      "a": "next-view",
+      "b": "task-constraints",
+      "kind": "combined",
+      "refs": [
+        "atap26"
+      ],
+      "zh": "ATAP 以任务所需的功能部位引导抓前补看，实验平台是地面机械臂。",
+      "en": "ATAP uses the requested affordance to guide pre-grasp views on a ground arm.",
+      "added": "2026-12-30"
+    },
+    {
+      "a": "site",
+      "b": "task-constraints",
+      "kind": "comparison",
+      "refs": [
+        "avocado",
+        "rekep"
+      ],
+      "zh": "果实位姿与固定偏移能指定抓点，ReKep 还把运动中需要保持的关系传给优化器。",
+      "en": "Fruit pose and a fixed offset specify a grasp point. ReKep also tells the optimizer which relations must hold throughout motion.",
+      "added": "2026-12-30"
+    },
+    {
+      "a": "skill-call",
+      "b": "failure-recovery",
+      "kind": "combined",
+      "refs": [
+        "dive2sky26",
+        "aermanivlm26"
+      ],
+      "zh": "技能执行结果进入下一轮决策。检查返回的是动作状态、物体证据还是故障原因。",
+      "en": "A skill result feeds the next decision. Check whether it reports motion status, object evidence or a failure cause.",
+      "added": "2026-12-30"
+    },
+    {
+      "a": "task-program",
+      "b": "failure-recovery",
+      "kind": "comparison",
+      "refs": [
+        "flybycode",
+        "dive2sky26"
+      ],
+      "zh": "Fly-by-Code 在仿真中修订程序。Dive2Sky 在同一回合内根据掉落报告改换请求。",
+      "en": "Fly-by-Code revises programs in simulation. Dive2Sky changes requests within an episode after a drop report.",
+      "added": "2026-12-30"
     }
   ],
   "shared": [
+    {
+      "id": "language-feedback",
+      "zh": "语言介入与失败恢复",
+      "en": "Language and failure recovery",
+      "descZh": "先查语言是否参与识别、选视角、改计划或产生动作。再查谁检测到失败、谁决定下一步、哪个模块执行。视角更新可以发生在抓取之前，故障恢复要看任务失败后的证据。",
+      "descEn": "Trace language through grounding, view choice, replanning and action prediction. Check who detects a failure, who chooses a response and who acts. Distinguish pre-grasp observation from recovery after a failure.",
+      "methods": [
+        "next-view",
+        "task-constraints",
+        "skill-call",
+        "failure-recovery",
+        "joint-il"
+      ],
+      "papers": [
+        "fault21",
+        "avocado",
+        "singh2026aerograb",
+        "aermanivlm26",
+        "dive2sky26",
+        "wholebodyvla2026",
+        "rekep",
+        "atap26",
+        "clarim26",
+        "apvlm"
+      ]
+    },
     {
       "id": "agent-vla",
       "zh": "Agent 调用 VLA 与技能编排",
@@ -1535,21 +1770,23 @@
         "wholebodyvla2026",
         "activefly26",
         "dive2sky26",
-        "flybycode"
+        "flybycode",
+        "aermanivlm26"
       ],
       "methods": [
         "skill-call",
         "scene-graph",
         "joint-il",
         "vla-view",
-        "task-program"
+        "task-program",
+        "failure-recovery"
       ],
       "external": [
         {
           "title": "PLAMI · 2026-12-11",
           "url": "https://arxiv.org/html/2612.19034v1#S3.SS2",
-          "zh": "地面操作。run_policy 调用冻结 VLA，check_policy 汇总关键帧。智能体结合夹爪事件决定重试还是纠正。",
-          "en": "Ground manipulation. The agent calls a frozen VLA with run_policy and reviews keyframes with check_policy alongside gripper events to choose a retry or correction.",
+          "zh": "地面操作。智能体调用冻结的 VLA，检查关键帧和夹爪事件后能重试或直接控制。表 12 另比较保留工具但不调用 VLA 的智能体。",
+          "en": "Ground manipulation. The agent invokes a frozen VLA and inspects keyframes and gripper events to retry or intervene. Table 12 also tests the agent with tools but without a VLA.",
           "id": "plami"
         },
         {
@@ -1887,8 +2124,8 @@
     "visualEn": "Determine which observation or approach position provides sufficient target evidence and supports an executable grasp, using multiview target, occlusion and relative spatial information.",
     "skillZh": "判断可复用的末端技能在当前机位还能执行多少，何时需要移机、调整关节或改变动作时序，并用实际执行反馈更新分配。",
     "skillEn": "Determine how much of a reusable tool skill remains executable at the current base state, when base or joint motion and timing must change, and how execution feedback updates that allocation.",
-    "hypothesisZh": "若语言只用于定位物体，识别后把目标位姿交给全身规划器可能已经足够。要检验 VLA 的作用，可以固定场景、控制器和观测预算，改变指定抓取部位，比较多视角历史是否帮助系统决定先换视角还是直接伸臂，并分别统计认错目标和选对后抓取失败。",
-    "hypothesisEn": "If language only locates the object, a target pose and a whole-body planner may suffice. Vary the requested grasp part under matched scenes, controllers and observation budgets. Test whether view history improves the choice to reposition or reach. Separate identity errors from failed grasps on a correct target.",
+    "hypothesisZh": "改变指定部位可以检验系统是否使用任务信息。为判断在线语言推理的贡献，显式规划器也应得到等价的部位和操作约束。比较恢复策略时固定感知、技能、控制器和时间预算，区分抓前补看与抓后故障。",
+    "hypothesisEn": "Changing the requested part tests the use of task information. To isolate online language reasoning, give explicit planners equivalent part and action constraints. Match perception, skills, controllers and time budgets. Separate pre-grasp observations from post-grasp faults.",
     "papers": [
       "singh2026aerograb",
       "flyinghand",
@@ -1909,8 +2146,8 @@
       "en": "Task conditions and stage coordination",
       "descZh": "输出作业点、可行抓姿、技能次序或进入操作阶段的条件。通过明确的任务与可行性约束，把飞行接近、观察、抓取和转移连接起来。",
       "descEn": "Outputs an operation site, feasible grasp, skill sequence or handoff condition. Explicit task and feasibility constraints connect approach, observation, grasping and transfer.",
-      "inputZh": "语言目标、场景观测、机体及机械臂状态。",
-      "inputEn": "Language goals, scene observations, and vehicle and arm state.",
+      "inputZh": "任务要求、场景观测、机体及机械臂状态、执行结果。",
+      "inputEn": "Task requirements, observations, base and arm states, and execution outcomes.",
       "outputZh": "作业状态或技能的选择，以及可执行条件。",
       "outputEn": "A selected operation state or skill and the conditions for execution.",
       "gapZh": "一个阶段的局部成功能否维持下一阶段的视觉与操作条件，需要结合连续任务检验。本文献分组中的阶段选择与连续动作执行可由不同模块完成。",
@@ -1919,7 +2156,8 @@
         "scene-graph",
         "active",
         "skill-call",
-        "task-program"
+        "task-program",
+        "failure-recovery"
       ],
       "papers": [
         "singh2026aerograb",
@@ -1928,7 +2166,8 @@
         "flybycode",
         "prompt2fly26",
         "softgp26",
-        "dive2sky26"
+        "dive2sky26",
+        "fault21"
       ]
     },
     {
@@ -2330,6 +2569,334 @@
         "zh": "地面操作。用策略似然、关键点代价和任务成败构造轨迹偏好，进一步对齐已监督微调的 OpenVLA。",
         "en": "Ground manipulation. Policy likelihood, keypoint costs and task success determine trajectory preferences for alignment after OpenVLA fine-tuning.",
         "ref": "grape"
+      }
+    ]
+  },
+  "roles": {
+    "guide": {
+      "zh": "语言模型可以选技能，传感器负责发现掉落，规划器负责执行重抓。选择论文可查看异常信号、谁决定下一步，以及实验验证了什么。",
+      "en": "A model can select skills, a sensor can detect a drop, and a planner can execute a regrasp. Select a study to inspect signals, decisions and evidence."
+    },
+    "boundary": {
+      "zh": "语言标签可重叠。抓前补看、预设回退、智能体改计划分开记录。标记“未检验”表示所列实验没有单独测试操作故障恢复。空中研究包括仿真与分系统实验，地面对照不计作飞行验证。",
+      "en": "Language roles can overlap. Distinguish gathering evidence before contact, fixed fallbacks and agent replanning. “Untested” means the cited experiment did not isolate recovery from manipulation failures. Aerial studies include simulations and component tests. Ground comparisons do not establish flight performance."
+    },
+    "language": {
+      "none": {
+        "zh": "无语言输入",
+        "en": "No language input"
+      },
+      "goal": {
+        "zh": "目标或任务约束",
+        "en": "Goals or constraints"
+      },
+      "view": {
+        "zh": "选择视角",
+        "en": "View selection"
+      },
+      "plan": {
+        "zh": "编排技能",
+        "en": "Skill planning"
+      },
+      "revise": {
+        "zh": "反馈后再推理",
+        "en": "Reasoning on feedback"
+      },
+      "action": {
+        "zh": "语言指导动作预测",
+        "en": "Language-conditioned policy"
+      }
+    },
+    "recovery": {
+      "rules": {
+        "zh": "规则或状态机",
+        "en": "Rules or state machine"
+      },
+      "planner": {
+        "zh": "跟踪与重规划",
+        "en": "Tracking and replanning"
+      },
+      "view": {
+        "zh": "抓前补看或核验",
+        "en": "Pre-grasp verification"
+      },
+      "agent": {
+        "zh": "智能体在线调整",
+        "en": "Online agent adjustment"
+      },
+      "offline": {
+        "zh": "离线修订程序",
+        "en": "Offline program revision"
+      },
+      "untested": {
+        "zh": "操作恢复未检验",
+        "en": "Recovery untested"
+      }
+    },
+    "executor": {
+      "skills": {
+        "zh": "技能与控制器",
+        "en": "Skills and controllers"
+      },
+      "planner": {
+        "zh": "显式运动规划",
+        "en": "Motion planning"
+      },
+      "vla": {
+        "zh": "局部 VLA",
+        "en": "Local VLA"
+      },
+      "policy": {
+        "zh": "非语言动作策略",
+        "en": "Non-language policy"
+      },
+      "camera": {
+        "zh": "仅观测动作",
+        "en": "Observation only"
+      }
+    },
+    "rows": [
+      {
+        "id": "fault21",
+        "name": "Garimella et al.",
+        "language": [
+          "none"
+        ],
+        "recovery": [
+          "rules"
+        ],
+        "executor": [
+          "skills"
+        ],
+        "platform": "air",
+        "zh": "系统根据接触信号判断取放结果。故障触发预定义回退过程，无需在线语言推理。",
+        "en": "Contact cues inform task status. Faults trigger predefined fallbacks without online language reasoning."
+      },
+      {
+        "id": "dive2sky26",
+        "name": "Dive2Sky",
+        "language": [
+          "plan",
+          "revise"
+        ],
+        "recovery": [
+          "rules",
+          "agent"
+        ],
+        "executor": [
+          "planner",
+          "skills"
+        ],
+        "platform": "air",
+        "zh": "夹爪状态触发报失和悬停。智能体根据画面决定后退、搜索和重抓。只有一次人为掉落演示。",
+        "en": "Gripper state triggers a loss report and hover. The agent chooses to retreat, search and regrasp in one induced-drop trial."
+      },
+      {
+        "id": "aermanivlm26",
+        "name": "AERMANI-VLM",
+        "language": [
+          "goal",
+          "view",
+          "plan",
+          "revise"
+        ],
+        "recovery": [
+          "agent"
+        ],
+        "executor": [
+          "skills"
+        ],
+        "platform": "air",
+        "zh": "每轮把成功、失败、超时和感知摘要交给 VLM 重选技能。实验未单独统计未见故障恢复率。",
+        "en": "A VLM uses success, failure, timeout and perceptual feedback to reselect skills. No recovery rate for unseen fault types is isolated."
+      },
+      {
+        "id": "singh2026aerograb",
+        "name": "AeroGrab",
+        "language": [
+          "goal"
+        ],
+        "recovery": [
+          "view",
+          "planner"
+        ],
+        "executor": [
+          "planner"
+        ],
+        "platform": "air",
+        "zh": "LLM 把指令拆成场景和目标。找不到可执行抓姿时继续绕飞，实时感知更新抓姿和净空。",
+        "en": "Language specifies the scene and object. Orbiting continues if no grasp is feasible. Perception updates pose and clearance."
+      },
+      {
+        "id": "wholebodyvla2026",
+        "name": "Jin et al. · π₀.₅",
+        "language": [
+          "plan",
+          "action"
+        ],
+        "recovery": [
+          "rules"
+        ],
+        "executor": [
+          "vla",
+          "planner"
+        ],
+        "platform": "air",
+        "zh": "LLM 编排任务，状态机依据交接结果调度局部 VLA 和恢复流程。执行器另做动作段偏差检查。",
+        "en": "An LLM plans. A state machine checks handoffs and dispatches local VLA calls and recovery. Execution also checks chunk deviations."
+      },
+      {
+        "id": "plami",
+        "name": "PLAMI · RoboCasa365",
+        "language": [
+          "plan",
+          "revise",
+          "action"
+        ],
+        "recovery": [
+          "agent"
+        ],
+        "executor": [
+          "vla",
+          "skills"
+        ],
+        "platform": "ground",
+        "zh": "表 12 的地面仿真中，单用 VLA 成功 62/150，智能体仅用感知与控制工具 102/150，两者结合 120/150。五项未见组合分别为 10/50、42/50、40/50。未见组合与未见故障应单独评测。",
+        "en": "Ground simulation in Table 12. VLA only, agent with tools only and both together achieved 62/150, 102/150 and 120/150. On five unseen composites the counts were 10/50, 42/50 and 40/50. Unseen failures require a separate test.",
+        "evidenceUrl": "https://arxiv.org/html/2612.19034v1#A2.T12"
+      },
+      {
+        "id": "avocado",
+        "name": "Avocado harvesting",
+        "language": [
+          "none"
+        ],
+        "recovery": [
+          "untested"
+        ],
+        "executor": [
+          "planner"
+        ],
+        "platform": "air",
+        "zh": "检测后按果实位姿和固定偏移安排双臂。整机试验由人驾驶，未给出自主故障恢复对照。",
+        "en": "The arms use fruit pose and a fixed offset. The integrated trial was piloted and did not compare autonomous recovery."
+      },
+      {
+        "id": "rekep",
+        "name": "ReKep",
+        "language": [
+          "goal"
+        ],
+        "recovery": [
+          "rules",
+          "planner"
+        ],
+        "executor": [
+          "planner"
+        ],
+        "platform": "ground",
+        "zh": "VLM 提供关键点约束。执行时由跟踪器发现约束失效，优化程序重新求解或回退阶段。",
+        "en": "A VLM specifies constraints. Tracking reveals violations and optimization supports replanning or backtracking."
+      },
+      {
+        "id": "atap26",
+        "name": "ATAP",
+        "language": [
+          "goal"
+        ],
+        "recovery": [
+          "view"
+        ],
+        "executor": [
+          "planner"
+        ],
+        "platform": "ground",
+        "zh": "首次调用 VLM 指定目标和功能类型。后续视角由规划器选择，验证的是抓前信息获取。",
+        "en": "One VLM call identifies the object and affordance. A planner then selects views to resolve uncertainty before grasping."
+      },
+      {
+        "id": "clarim26",
+        "name": "CLARiM",
+        "language": [
+          "goal",
+          "revise"
+        ],
+        "recovery": [
+          "view",
+          "agent"
+        ],
+        "executor": [
+          "planner"
+        ],
+        "platform": "ground",
+        "zh": "空间关系不符时，智能体根据失败记录改选对象或参照物。验证的是抓前纠错。",
+        "en": "On a spatial mismatch the agent revises candidate or reference objects using failure history. Correction occurs before grasping."
+      },
+      {
+        "id": "apvlm",
+        "name": "AP-VLM",
+        "language": [
+          "view",
+          "revise"
+        ],
+        "recovery": [
+          "untested"
+        ],
+        "executor": [
+          "camera"
+        ],
+        "platform": "ground",
+        "zh": "视觉证据不足时 VLM 选择新的观察位置和朝向。实验终点是回答问题。",
+        "en": "When evidence is insufficient, a VLM selects a new camera position and orientation. The endpoint is a visual answer."
+      },
+      {
+        "id": "flybycode",
+        "name": "Fly-by-Code",
+        "language": [
+          "plan",
+          "revise"
+        ],
+        "recovery": [
+          "offline"
+        ],
+        "executor": [
+          "skills"
+        ],
+        "platform": "air",
+        "zh": "智能体在仿真中复查执行过程并改写程序，部署时的在线故障恢复需要独立验证。",
+        "en": "The agent inspects simulated executions and edits the program. Runtime recovery after deployment needs separate evaluation."
+      },
+      {
+        "id": "partialgrasp26",
+        "name": "Partial Visual Grasping",
+        "language": [
+          "none"
+        ],
+        "recovery": [
+          "untested"
+        ],
+        "executor": [
+          "policy"
+        ],
+        "platform": "air",
+        "zh": "视觉学生根据点云历史与本体观测输出机臂联合动作，原实验关注抓取提离。",
+        "en": "A visual student uses point cloud history and proprioception to command the vehicle and arm. The evaluation focuses on grasp and lift."
+      },
+      {
+        "id": "aermaniplace26",
+        "name": "AERMANI-PLACE",
+        "language": [
+          "goal"
+        ],
+        "recovery": [
+          "untested"
+        ],
+        "executor": [
+          "planner"
+        ],
+        "platform": "air",
+        "zh": "语言和图像用于指定放置位置。深度与碰撞检查支持放置，位置预测和实机放置分开评测。",
+        "en": "Images and instructions specify the placement location. Depth and collision checks support placement. Prediction and physical placement are evaluated separately."
       }
     ]
   }

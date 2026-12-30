@@ -2,11 +2,11 @@
 
 本仓库有两张可独立浏览的中英双语图谱。
 
-> 🟠 **2026-12-29** · [新收录 3 篇 / Three additions](https://lianyi233.github.io/paper-reading/methods/#updates) · [Agent 调用 VLA / Agent orchestration](https://lianyi233.github.io/paper-reading/methods/#s-agent-vla) · [核验记录 / Evidence log](methodology.md#dec29)
+> 🟠 **2026-12-30** · [科学问题图谱新增 5 篇 / Five additions to Research Questions](https://lianyi233.github.io/paper-reading/?new=1) · [语言、决策与恢复 / Language, decisions and recovery](https://lianyi233.github.io/paper-reading/methods/#roles) · [核验记录 / Evidence log](methodology.md#dec30)
 >
-> CALM 和 Swooper 补入联合策略，Dive2Sky 补入技能编排与可行性筛选。Flying Hand 和 AM-Bench 补挂联合动作对照组，Jin 等的全身 VLA 按 12 月 28 日修订稿更新。后三篇沿用既有条目。
+> AERMANI-VLM 展示空中技能选择。四项地面研究分别提供视角选择、操作约束、部位验证和抓前纠错的对照。AeroGrab 与牛油果采摘沿用已有条目，更新实验证据。
 >
-> CALM and Swooper add joint policies. Dive2Sky contributes skill sequencing and feasibility checks. Existing records now cover the direct-action baselines in Flying Hand and AM-Bench and the December 28 revision of Jin et al.
+> AERMANI-VLM demonstrates aerial skill selection. Four ground studies cover view selection, manipulation constraints, functional-site verification and corrections before grasping. Updated evidence for AeroGrab and avocado harvesting remains in the original records.
 
 | 阅读入口 / Atlas | 内容 / Scope |
 | --- | --- |
@@ -15,12 +15,18 @@
 
 [![低空作业机械臂的深度学习、具身智能与 VLA 方法总图](methods/overview.svg)](https://lianyi233.github.io/paper-reading/methods/)
 
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles) · [任务部位与路径约束 / Part and path constraints](https://lianyi233.github.io/paper-reading/methods/#m-task-constraints) · [失败核验与恢复决策 / Failure checks and recovery](https://lianyi233.github.io/paper-reading/methods/#m-failure-recovery)
+
+方法图谱新增 6 篇，其中 2 篇涉及空中作业，4 篇提供地面对照。语言与恢复专题可按语言参与环节、纠错方式与执行模块筛选。两张图的收录范围和新增计数各自独立。
+
+The methods atlas adds two aerial studies and four ground comparisons. Filter by language use, correction strategy and execution. Each atlas tracks its own scope and additions.
+
 **核心问题 · 低空作业机械臂的机臂协同**  
 在飞行与伸臂共同改变目标观测和动作可执行性的条件下，如何根据任务需求与执行反馈，选择并调整机体—机械臂的运动组合，使已学操作技能在新机位、新目标上可靠完成？
 
 **Base–arm coordination in low-altitude aerial manipulation.** When flight and arm motion alter target observations and action feasibility, how can task requirements and execution feedback determine a base–arm motion combination that transfers a learned manipulation skill to new viewpoints and targets?
 
-机臂协同的 10 种具体方法进一步按决策输出划分为三类，分别是作业条件与阶段协调、参考轨迹驱动的全身控制、联合机臂动作学习。每个方法节点归入一类，一套系统可组合多个模块。[科学问题与三类方法 / Scientific question and three coordination mechanisms](https://lianyi233.github.io/paper-reading/methods/#f-coordination)
+机臂协同的 11 种具体方法进一步按决策输出划分为三类，分别是作业条件与阶段协调、参考轨迹驱动的全身控制、联合机臂动作学习。每个方法节点归入一类，一套系统可组合多个模块。[科学问题与三类方法 / Scientific question and three coordination mechanisms](https://lianyi233.github.io/paper-reading/methods/#f-coordination)
 
 **[联合机臂动作学习 / Learning joint base–arm actions](https://lianyi233.github.io/paper-reading/methods/#g-joint-policy) · 2026-12-29**
 
@@ -67,6 +73,6 @@ flowchart LR
 
 ## 文献范围与使用 · Coverage and use
 
-截至 **2026 年 12 月 29 日**，科学问题图谱收录 **85 篇**，其中 74 篇的目录年份在 2024–2026 年。按所引版本统计，期刊 32 篇、会议 31 篇、预印本 22 篇。方法图谱独立选取 36 篇研究，按 24 种方法建立 41 条方法关联。两图有交叉，同一研究可支持多个节点。 / **As of 29 December 2026**, the research questions atlas has **85 records**, including 74 indexed in 2024–2026. The cited versions comprise 32 journal articles, 31 conference papers and 22 preprints. The methods atlas maps 36 publications to 24 methods with 41 links. The two selections overlap. [文献索引 / Paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv) · [图谱数据 / Data](data.json)
+截至 **2026 年 12 月 30 日**，科学问题图谱收录 **90 篇**，其中 79 篇的目录年份在 2024–2026 年。按所引版本统计，期刊 32 篇、会议 33 篇、预印本 25 篇。两图按各自范围收录，同一研究可支持多个节点。 / **As of 30 December 2026**, the research questions atlas has **90 records**, including 79 indexed in 2024–2026. The cited versions comprise 32 journal articles, 33 conference papers and 25 preprints. Each atlas has its own scope. A study can inform several nodes. [文献索引 / Paper index](papers.md) · [证据表 / Evidence CSV](evidence.csv) · [图谱数据 / Data](data.json)
 
 在仓库目录运行 `python3 -m http.server 8000` 可本地预览交互图，也可以直接阅读静态问题与文献页。 / For a local preview, run `python3 -m http.server 8000` in this directory. GitHub also renders the static questions and literature pages. [本地预览 / Local preview](http://localhost:8000/) · [交互形式参考 / Atlas design reference](https://xwangrs.github.io/robot-arm-research-atlas/)

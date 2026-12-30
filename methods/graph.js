@@ -58,6 +58,7 @@
     "method:vla-view":[175,300],"method:payload-flight":[465,100],"method:site":[80,390],
     "method:vla-gripper":[440,440],"method:imitation":[360,560],"method:vlm-placement":[105,510],
     "method:object-flow":[160,605],"method:scene-graph":[650,45],"method:active":[875,65],
+    "method:task-constraints":[95,686],"method:failure-recovery":[1105,65],
     "method:skill-call":[960,160],"method:task-program":[875,250],"method:wholebody-map":[760,610],
     "method:physics":[550,625],"method:joint-il":[1083,290],"method:rl":[1092,515]
   };

@@ -1,6 +1,6 @@
 # 低空作业机械臂方法图谱 / Aerial Manipulation Method Atlas
 
-[交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/methods/) · [仓库首页 / Repository home](../) · [三维对照 / Compare configurations](#compare) · [方法目录 / Browse families](#families) · [共用技术 / Shared techniques](#techniques) · [论文索引 / Paper index](#studies)
+[交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/methods/) · [仓库首页 / Repository home](../) · [三维对照 / Compare configurations](#compare) · [语言与恢复 / Language and recovery](#roles) · [方法目录 / Browse families](#families) · [共用技术 / Shared techniques](#techniques) · [论文索引 / Paper index](#studies)
 
 [![低空作业机械臂学习方法总图 / Learning methods for aerial manipulation](overview.svg)](https://lianyi233.github.io/paper-reading/methods/)
 
@@ -14,33 +14,36 @@ Each method belongs to one family according to the decision it makes. Flight and
 
 The default view uses a freely arranged branching network, compact type and curved connections. Drag nodes to reposition them and drag lines to bend them. The layout is saved in this browser. Fit frames the drawing, Reset layout restores the default, and Export layout as SVG saves your arrangement.
 
-**2026-12-30** · 3 个方法领域 / families · 24 种方法 / methods · 36 条文献 / publications · 41 条方法关联 / method connections
+**2026-12-30** · 3 个方法领域 / families · 26 种方法 / methods · 42 条文献 / publications · 45 条方法关联 / method connections
 
-文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。一篇研究可以在多个环节提供证据，14 篇归入多种方法，共形成 56 条方法与论文的对应关系。
+其中 38 篇研究空中作业，涵盖仿真、分系统和整机实验。另有 4 篇标为“地面对照”，供比较语言理解、纠错和执行方式，不计入飞行验证。
 
-Sources are original publications and author project pages. Years follow the cited records. Each paper card identifies publication type and experimental setting. 14 studies contribute to more than one method, giving 56 method–paper assignments.
+The 38 aerial studies include simulations, subsystem tests and integrated experiments. The 4 studies marked “Ground comparison” illustrate language use, recovery and execution. They do not count as flight validation.
 
-图谱有 23 条同分支方法连线和 18 条跨分支方法连线。“组合使用”表示论文把两种做法用在同一系统或流程中。“方法对照”指出两种做法在输入、输出或求解方式上的区别。每条线都附有说明和论文卡片，可据此核对原文是否做过直接实验比较。
+文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。一篇研究可以在多个环节提供证据，16 篇归入多种方法，共形成 68 条方法与论文的对应关系。
 
-The graph contains 23 within-family and 18 cross-family method links. “Used together” connects approaches combined in a reported system or workflow. “Method comparison” identifies a difference in inputs, outputs or procedure. Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.
+Sources are original publications and author project pages. Years follow the cited records. Each paper card identifies publication type and experimental setting. 16 studies contribute to more than one method, giving 68 method–paper assignments.
+
+图谱有 26 条同分支方法连线和 19 条跨分支方法连线。“组合使用”表示论文把两种做法用在同一系统或流程中。“方法对照”指出两种做法在输入、输出或求解方式上的区别。每条线都附有说明和论文卡片，可据此核对原文是否做过直接实验比较。
+
+The graph contains 26 within-family and 19 cross-family method links. “Used together” connects approaches combined in a reported system or workflow. “Method comparison” identifies a difference in inputs, outputs or procedure. Each connection cites paper cards where readers can check whether the authors ran a head-to-head experiment.
 
 <a id="updates"></a>
 
-## 🟠 2026-12-29 · 本次新增 / New additions
+## 🟠 2026-12-30 · 本次新增 / New additions
 
-[在总图中查看 / Show on map](https://lianyi233.github.io/paper-reading/methods/#updates) · 3 篇论文 / papers · 0 个方法 / methods · 2 条关联 / links
+[在总图中查看 / Show on map](https://lianyi233.github.io/paper-reading/methods/#updates) · 6 篇论文 / papers · 2 个方法 / methods · 4 条关联 / links
 
 橙底为新增方法，橙框为补入文献的已有方法。角标统计每个方法本次新增的论文。橙色连线为新增关联。日期对应收录时间，出版或修订信息见各论文卡片。
 
 Orange fills mark new methods, outlines flag additional evidence, badges count added papers per method and orange lines mark new connections. Dates of publication or revision appear on each paper card.
 
-- [CALM：多机协同运载中的飞行与七关节臂联合控制 / CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](#p-calm26) — [强化学习（RL） / Reinforcement learning (RL)](#m-rl)
-- [Swooper：飞行与机腹夹爪开合的联合学习 / Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](#p-swooper26) — [强化学习（RL） / Reinforcement learning (RL)](#m-rl)
-- [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26) — [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call)
-
-**已有论文补入联合分支 / Newly linked to joint policies** · [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench) · [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand)
-
-**原文修订 / Revised publication** · [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+- [牛油果采摘：视觉定位与双臂协作 / Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#p-avocado) — [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site)
+- [空中取放的故障检测与分阶段恢复 / Improving the Reliability of Pick-and-Place With Aerial Vehicles Through Fault-Tolerant Software and a Custom Magnetic End-Effector](#p-fault21) — [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery)
+- 地面对照 / Ground comparison · [ReKep：从语言生成关键点与路径约束 / ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](#p-rekep) — [任务部位与路径约束 / Part and path constraints](#m-task-constraints)
+- 地面对照 / Ground comparison · [ATAP：主动补看被遮挡的功能部位 / Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#p-atap26) — [视角选择与主动补看 / Choosing the next view](#m-next-view) · [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · [任务部位与路径约束 / Part and path constraints](#m-task-constraints)
+- 地面对照 / Ground comparison · [CLARiM：依据空间关系核验和修正选物 / CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](#p-clarim26) — [视角选择与主动补看 / Choosing the next view](#m-next-view) · [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site)
+- 地面对照 / Ground comparison · [AP-VLM：通过视角选择获取问答证据 / Scene Exploration by Vision-Language Models](#p-apvlm) — [视角选择与主动补看 / Choosing the next view](#m-next-view)
 
 [Agent 调用 VLA 与技能编排 / Agents invoking VLAs and other skills](#s-agent-vla) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-agent-vla)
 
@@ -80,9 +83,9 @@ Determine how much of a reusable tool skill remains executable at the current ba
 
 **拟研究方向 / Candidate direction**
 
-若语言只用于定位物体，识别后把目标位姿交给全身规划器可能已经足够。要检验 VLA 的作用，可以固定场景、控制器和观测预算，改变指定抓取部位，比较多视角历史是否帮助系统决定先换视角还是直接伸臂，并分别统计认错目标和选对后抓取失败。
+改变指定部位可以检验系统是否使用任务信息。为判断在线语言推理的贡献，显式规划器也应得到等价的部位和操作约束。比较恢复策略时固定感知、技能、控制器和时间预算，区分抓前补看与抓后故障。
 
-If language only locates the object, a target pose and a whole-body planner may suffice. Vary the requested grasp part under matched scenes, controllers and observation budgets. Test whether view history improves the choice to reposition or reach. Separate identity errors from failed grasps on a correct target.
+Changing the requested part tests the use of task information. To isolate online language reasoning, give explicit planners equivalent part and action constraints. Match perception, skills, controllers and time budgets. Separate pre-grasp observations from post-grasp faults.
 
 [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb) · [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#p-flyinghand) · [UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#p-umionair) · [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026) · [AIR-VLA+: Decoupling Movement and Manipulation via Cascaded Dual-Action Decoders with Asymmetric MoE for Aerial Robots](#p-airvlaplus) · [Prior Evolution and Task Alignment for Aerial Grasping](#p-graspprior26) · [Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](#p-coupled26) · [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#p-ambench) · [Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
 
@@ -98,9 +101,9 @@ Outputs an operation site, feasible grasp, skill sequence or handoff condition. 
 
 **输入 / Inputs**
 
-语言目标、场景观测、机体及机械臂状态。
+任务要求、场景观测、机体及机械臂状态、执行结果。
 
-Language goals, scene observations, and vehicle and arm state.
+Task requirements, observations, base and arm states, and execution outcomes.
 
 **待研究的问题 / Research questions**
 
@@ -108,7 +111,7 @@ Language goals, scene observations, and vehicle and arm state.
 
 Whether local stage success preserves visual and manipulation conditions for the next stage needs testing across complete tasks. Stage selection and continuous execution may be handled by different modules.
 
-[从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program)
+[从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program) · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery)
 
 <a id="g-ee-allocation"></a>
 
@@ -220,13 +223,44 @@ Compare how policies learn, what they output and who invokes them. Agent rows sh
 | [CAMFlow](https://lianyi233.github.io/paper-reading/methods/#compare?case=camflow)<br>[外部 / External](<https://doi.org/10.1109/IROS61738.2026.11776240>) | 待核实 / Unverified | 末端 + 机臂相对状态 / Tool + relative state | 全身控制分配 / Whole-body allocation | 根据摘要，末端与相对状态共同引导分层全身 MPC。训练细节待核实。<br>The abstract describes a tool target and relative state guiding hierarchical whole-body MPC. Training details need verification. |
 | [GRAPE](https://lianyi233.github.io/paper-reading/methods/#compare?case=grape)<br>[外部 / External](<https://arxiv.org/abs/2411.19309v2>) | 偏好学习 / Preference learning | 地面操作动作 / Ground manipulation | VLA 直接输出动作 / Direct VLA | 地面操作。用策略似然、关键点代价和任务成败构造轨迹偏好，进一步对齐已监督微调的 OpenVLA。<br>Ground manipulation. Policy likelihood, keypoint costs and task success determine trajectory preferences for alignment after OpenVLA fine-tuning. |
 
+<a id="roles"></a>
+
+## 语言与恢复 / Language and recovery
+
+语言模型可以选技能，传感器负责发现掉落，规划器负责执行重抓。选择论文可查看异常信号、谁决定下一步，以及实验验证了什么。
+
+A model can select skills, a sensor can detect a drop, and a planner can execute a regrasp. Select a study to inspect signals, decisions and evidence.
+
+语言标签可重叠。抓前补看、预设回退、智能体改计划分开记录。标记“未检验”表示所列实验没有单独测试操作故障恢复。空中研究包括仿真与分系统实验，地面对照不计作飞行验证。
+
+Language roles can overlap. Distinguish gathering evidence before contact, fixed fallbacks and agent replanning. “Untested” means the cited experiment did not isolate recovery from manipulation failures. Aerial studies include simulations and component tests. Ground comparisons do not establish flight performance.
+
+[交互筛选 / Filter studies](https://lianyi233.github.io/paper-reading/methods/#roles)
+
+| 论文与场景 / Study and setting | 语言用在哪里 / Language use | 谁纠错 / Who corrects errors | 动作执行 / Execution | 判断依据 / Evidence |
+| --- | --- | --- | --- | --- |
+| [Garimella et al.](https://lianyi233.github.io/paper-reading/methods/#roles?case=fault21)<br>空中作业 / Aerial · [真机实验 / Hardware](#p-fault21) | 无语言输入 / No language input | 规则或状态机 / Rules or state machine | 技能与控制器 / Skills and controllers | 系统根据接触信号判断取放结果。故障触发预定义回退过程，无需在线语言推理。<br>Contact cues inform task status. Faults trigger predefined fallbacks without online language reasoning. |
+| [Dive2Sky](https://lianyi233.github.io/paper-reading/methods/#roles?case=dive2sky26)<br>空中作业 / Aerial · [仿真 / Simulation](#p-dive2sky26) | 编排技能 / Skill planning<br>反馈后再推理 / Reasoning on feedback | 规则或状态机 / Rules or state machine<br>智能体在线调整 / Online agent adjustment | 显式运动规划 / Motion planning<br>技能与控制器 / Skills and controllers | 夹爪状态触发报失和悬停。智能体根据画面决定后退、搜索和重抓。只有一次人为掉落演示。<br>Gripper state triggers a loss report and hover. The agent chooses to retreat, search and regrasp in one induced-drop trial. |
+| [AERMANI-VLM](https://lianyi233.github.io/paper-reading/methods/#roles?case=aermanivlm26)<br>空中作业 / Aerial · [仿真与真机 / Simulation and hardware](#p-aermanivlm26) | 目标或任务约束 / Goals or constraints<br>选择视角 / View selection<br>编排技能 / Skill planning<br>反馈后再推理 / Reasoning on feedback | 智能体在线调整 / Online agent adjustment | 技能与控制器 / Skills and controllers | 每轮把成功、失败、超时和感知摘要交给 VLM 重选技能。实验未单独统计未见故障恢复率。<br>A VLM uses success, failure, timeout and perceptual feedback to reselect skills. No recovery rate for unseen fault types is isolated. |
+| [AeroGrab](https://lianyi233.github.io/paper-reading/methods/#roles?case=singh2026aerograb)<br>空中作业 / Aerial · [真机实验 / Hardware](#p-singh2026aerograb) | 目标或任务约束 / Goals or constraints | 抓前补看或核验 / Pre-grasp verification<br>跟踪与重规划 / Tracking and replanning | 显式运动规划 / Motion planning | LLM 把指令拆成场景和目标。找不到可执行抓姿时继续绕飞，实时感知更新抓姿和净空。<br>Language specifies the scene and object. Orbiting continues if no grasp is feasible. Perception updates pose and clearance. |
+| [Jin et al. · π₀.₅](https://lianyi233.github.io/paper-reading/methods/#roles?case=wholebodyvla2026)<br>空中作业 / Aerial · [仿真与真机 / Simulation and hardware](#p-wholebodyvla2026) | 编排技能 / Skill planning<br>语言指导动作预测 / Language-conditioned policy | 规则或状态机 / Rules or state machine | 局部 VLA / Local VLA<br>显式运动规划 / Motion planning | LLM 编排任务，状态机依据交接结果调度局部 VLA 和恢复流程。执行器另做动作段偏差检查。<br>An LLM plans. A state machine checks handoffs and dispatches local VLA calls and recovery. Execution also checks chunk deviations. |
+| [PLAMI · RoboCasa365](https://lianyi233.github.io/paper-reading/methods/#roles?case=plami)<br>地面对照 / Ground comparison · [外部证据 / External evidence](<https://arxiv.org/html/2612.19034v1#A2.T12>) | 编排技能 / Skill planning<br>反馈后再推理 / Reasoning on feedback<br>语言指导动作预测 / Language-conditioned policy | 智能体在线调整 / Online agent adjustment | 局部 VLA / Local VLA<br>技能与控制器 / Skills and controllers | 表 12 的地面仿真中，单用 VLA 成功 62/150，智能体仅用感知与控制工具 102/150，两者结合 120/150。五项未见组合分别为 10/50、42/50、40/50。未见组合与未见故障应单独评测。<br>Ground simulation in Table 12. VLA only, agent with tools only and both together achieved 62/150, 102/150 and 120/150. On five unseen composites the counts were 10/50, 42/50 and 40/50. Unseen failures require a separate test. |
+| [Avocado harvesting](https://lianyi233.github.io/paper-reading/methods/#roles?case=avocado)<br>空中作业 / Aerial · [真机实验 / Hardware](#p-avocado) | 无语言输入 / No language input | 操作恢复未检验 / Recovery untested | 显式运动规划 / Motion planning | 检测后按果实位姿和固定偏移安排双臂。整机试验由人驾驶，未给出自主故障恢复对照。<br>The arms use fruit pose and a fixed offset. The integrated trial was piloted and did not compare autonomous recovery. |
+| [ReKep](https://lianyi233.github.io/paper-reading/methods/#roles?case=rekep)<br>地面对照 / Ground comparison · [真机实验 / Hardware](#p-rekep) | 目标或任务约束 / Goals or constraints | 规则或状态机 / Rules or state machine<br>跟踪与重规划 / Tracking and replanning | 显式运动规划 / Motion planning | VLM 提供关键点约束。执行时由跟踪器发现约束失效，优化程序重新求解或回退阶段。<br>A VLM specifies constraints. Tracking reveals violations and optimization supports replanning or backtracking. |
+| [ATAP](https://lianyi233.github.io/paper-reading/methods/#roles?case=atap26)<br>地面对照 / Ground comparison · [仿真与真机 / Simulation and hardware](#p-atap26) | 目标或任务约束 / Goals or constraints | 抓前补看或核验 / Pre-grasp verification | 显式运动规划 / Motion planning | 首次调用 VLM 指定目标和功能类型。后续视角由规划器选择，验证的是抓前信息获取。<br>One VLM call identifies the object and affordance. A planner then selects views to resolve uncertainty before grasping. |
+| [CLARiM](https://lianyi233.github.io/paper-reading/methods/#roles?case=clarim26)<br>地面对照 / Ground comparison · [仿真与真机 / Simulation and hardware](#p-clarim26) | 目标或任务约束 / Goals or constraints<br>反馈后再推理 / Reasoning on feedback | 抓前补看或核验 / Pre-grasp verification<br>智能体在线调整 / Online agent adjustment | 显式运动规划 / Motion planning | 空间关系不符时，智能体根据失败记录改选对象或参照物。验证的是抓前纠错。<br>On a spatial mismatch the agent revises candidate or reference objects using failure history. Correction occurs before grasping. |
+| [AP-VLM](https://lianyi233.github.io/paper-reading/methods/#roles?case=apvlm)<br>地面对照 / Ground comparison · [真机实验 / Hardware](#p-apvlm) | 选择视角 / View selection<br>反馈后再推理 / Reasoning on feedback | 操作恢复未检验 / Recovery untested | 仅观测动作 / Observation only | 视觉证据不足时 VLM 选择新的观察位置和朝向。实验终点是回答问题。<br>When evidence is insufficient, a VLM selects a new camera position and orientation. The endpoint is a visual answer. |
+| [Fly-by-Code](https://lianyi233.github.io/paper-reading/methods/#roles?case=flybycode)<br>空中作业 / Aerial · [仿真与真机 / Simulation and hardware](#p-flybycode) | 编排技能 / Skill planning<br>反馈后再推理 / Reasoning on feedback | 离线修订程序 / Offline program revision | 技能与控制器 / Skills and controllers | 智能体在仿真中复查执行过程并改写程序，部署时的在线故障恢复需要独立验证。<br>The agent inspects simulated executions and edits the program. Runtime recovery after deployment needs separate evaluation. |
+| [Partial Visual Grasping](https://lianyi233.github.io/paper-reading/methods/#roles?case=partialgrasp26)<br>空中作业 / Aerial · [仿真 / Simulation](#p-partialgrasp26) | 无语言输入 / No language input | 操作恢复未检验 / Recovery untested | 非语言动作策略 / Non-language policy | 视觉学生根据点云历史与本体观测输出机臂联合动作，原实验关注抓取提离。<br>A visual student uses point cloud history and proprioception to command the vehicle and arm. The evaluation focuses on grasp and lift. |
+| [AERMANI-PLACE](https://lianyi233.github.io/paper-reading/methods/#roles?case=aermaniplace26)<br>空中作业 / Aerial · [真机实验 / Hardware](#p-aermaniplace26) | 目标或任务约束 / Goals or constraints | 操作恢复未检验 / Recovery untested | 显式运动规划 / Motion planning | 语言和图像用于指定放置位置。深度与碰撞检查支持放置，位置预测和实机放置分开评测。<br>Images and instructions specify the placement location. Depth and collision checks support placement. Prediction and physical placement are evaluated separately. |
+
 <a id="families"></a>
 
 ## 方法目录 / Browse by family
 
-- [无人机飞行与观测 / UAV flight and observation](#f-flight) · 7 种方法 / methods · 12 篇论文 / papers
-- [机械臂与末端操作 / Arm and end-effector manipulation](#f-arm) · 7 种方法 / methods · 11 篇论文 / papers
-- [机臂协同作业 / Coordinated flight and manipulation](#f-coordination) · 10 种方法 / methods · 22 篇论文 / papers
+- [无人机飞行与观测 / UAV flight and observation](#f-flight) · 7 种方法 / methods · 13 篇空中作业 / aerial studies · 3 篇地面对照 / ground comparisons
+- [机械臂与末端操作 / Arm and end-effector manipulation](#f-arm) · 8 种方法 / methods · 12 篇空中作业 / aerial studies · 3 篇地面对照 / ground comparisons
+- [机臂协同作业 / Coordinated flight and manipulation](#f-coordination) · 11 种方法 / methods · 23 篇空中作业 / aerial studies · 0 篇地面对照 / ground comparisons
 
 ### 对照阅读 / Comparative reading
 
@@ -251,7 +285,7 @@ Determines flight, stopping or viewpoint commands, including gimbal motion for s
 
 - [语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight)
 - [对话消歧与航点更新 / Clarification and waypoint updates](#m-clarify)
-- [绕飞搜索与视角选择 / Orbit search and view selection](#m-next-view)
+- [视角选择与主动补看 / Choosing the next view](#m-next-view)
 - [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view)
 - [抓后飞行高度修正 / Payload-aware altitude guidance](#m-payload-flight)
 - [视觉语言引导抓取对准 / Vision-language alignment](#m-visual-align)
@@ -339,7 +373,7 @@ Check who supplies the answer, how arrival is defined and whether asking resolve
 
 <a id="m-next-view"></a>
 
-### 绕飞搜索与视角选择 / Orbit search and view selection
+### 视角选择与主动补看 / Choosing the next view
 
 **归类依据与直接输出 / Decision output and classification**
 
@@ -347,9 +381,9 @@ Check who supplies the answer, how arrival is defined and whether asking resolve
 
 The next camera-carrying vehicle position or orbit motion.
 
-AeroGrab 先偏航扫视寻找场景，再围绕场景中心移动，以新的 RGB-D 观测暴露被遮挡的目标。候选抓姿是否可执行由后续筛选模块判断。
+AeroGrab 绕飞补看目标，AERMANI-VLM 可选偏航或横移。地面方法分别用视角核验功能部位、空间关系或问答证据。
 
-AeroGrab scans in yaw to find the scene, then orbits its center to reveal an occluded target in RGB-D observations. A later stage checks candidate grasps for feasibility.
+AeroGrab orbits the target and AERMANI-VLM can request yaw or translation. Ground comparisons seek visual evidence about affordances, relations or answers.
 
 **比较时关注 / What to compare**
 
@@ -359,20 +393,26 @@ Measure target visibility separately from the availability of an executable gras
 
 **代表工作 / Representative studies**
 
-- 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [ATAP：主动补看被遮挡的功能部位 / Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#p-atap26)
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [CLARiM：依据空间关系核验和修正选物 / CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](#p-clarim26)
+- 🟠 新增 / Added · 2025 · 地面对照 / Ground comparison · [AP-VLM：通过视角选择获取问答证据 / Scene Exploration by Vision-Language Models](#p-apvlm)
 
 **关联方法 / Related methods**
 
 - [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view) · **方法对照 / Method comparison**. 两者都改变下一帧观测，观察目标分别来自待回答的问题和被遮挡的待抓物体。 Both change the next observation. One seeks evidence for a question and the other seeks a view of an occluded grasp target.
   - 2026 · [ActiveFly-Bench：为回答问题而规划观察视角及机体与云台动作 / ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](#p-activefly26)
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · **组合使用 / Used together**. AeroGrab 绕飞显露目标后，抓取网络从相应图像区域提出候选抓姿。 AeroGrab reveals the target through orbital viewing, then proposes grasps from its image region.
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · **组合使用 / Used together**. 整机筛选若找不到安全抓姿，系统继续绕飞采集新视角。 If full-body feasibility checks find no safe grasp, AeroGrab continues orbiting to collect new views.
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program) · **方法对照 / Method comparison**. Fly-by-Code 在仿真中改变观察视角以诊断已执行的任务；AeroGrab 在真实作业环中寻找能看到目标的视角。 Fly-by-Code changes views in simulated diagnosis after execution. AeroGrab searches for informative target views during physical operation.
   - 2026 · [Fly-by-Code 空中操作的主动查看与物理探测 / Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#p-flybycode)
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- 🟠 新增 / Added · [任务部位与路径约束 / Part and path constraints](#m-task-constraints) · **组合使用 / Used together**. ATAP 以任务所需的功能部位引导抓前补看，实验平台是地面机械臂。 ATAP uses the requested affordance to guide pre-grasp views on a ground arm.
+  - 2026 · 地面对照 / Ground comparison · [ATAP：主动补看被遮挡的功能部位 / Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#p-atap26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-next-view) · [返回目录 / Families](#families)
 
@@ -406,9 +446,9 @@ Check independent gimbal and vehicle control, and whether evaluation measures in
 - [语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · **方法对照 / Method comparison**. 一个以到达或停止为目标，另一个同时调节机体与云台以满足构图。 One policy aims to arrive or stop; the other also adjusts the gimbal to achieve a requested composition.
   - 2026 · [AeroVLA：利用前视与下视图像控制目标接近及停止 / AeroVLA: A Vision-Language-Action Model for UAV Navigation via Minimalist End-to-End Control](#p-aerovlaxu26)
   - 2026 · [UAV-CinePilot：用指令驱动飞行与云台协同完成航拍构图 / UAV-CinePilot: Can Embodied Foundation Models Master Autonomous Aerial Cinematography?](#p-cinepilot26)
-- [绕飞搜索与视角选择 / Orbit search and view selection](#m-next-view) · **方法对照 / Method comparison**. 两者都改变下一帧观测，观察目标分别来自待回答的问题和被遮挡的待抓物体。 Both change the next observation. One seeks evidence for a question and the other seeks a view of an occluded grasp target.
+- [视角选择与主动补看 / Choosing the next view](#m-next-view) · **方法对照 / Method comparison**. 两者都改变下一帧观测，观察目标分别来自待回答的问题和被遮挡的待抓物体。 Both change the next observation. One seeks evidence for a question and the other seeks a view of an occluded grasp target.
   - 2026 · [ActiveFly-Bench：为回答问题而规划观察视角及机体与云台动作 / ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](#p-activefly26)
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-vla-view) · [返回目录 / Families](#families)
 
@@ -481,7 +521,7 @@ Measure image centering, 3D tool alignment and pickup separately. Track onboard 
 
 - [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · **方法对照 / Method comparison**. 比较下视图像居中与三维抓姿候选。目标位于画面中央时，夹爪仍可能缺少合适的接近方向。 Compare centering a target in the image with estimating feasible 3D grasps. Image centering alone leaves the approach direction unresolved.
   - 2026 · [视觉语言模型引导的无人机抓取与目标对准 / Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping](#p-casevlm26)
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-visual-align) · [返回目录 / Families](#families)
 
@@ -542,6 +582,7 @@ Determines a grasp, gripper command, tool motion or placement goal in tool or ob
 - [持物放置轨迹生成 / Held-object placement paths](#m-object-flow)
 - [末端位置残差估计 / Tool position residuals](#m-tip-state)
 - [接触力与阻抗学习 / Learned contact impedance](#m-force-learning)
+- [任务部位与路径约束 / Part and path constraints](#m-task-constraints)
 
 <a id="m-site"></a>
 
@@ -565,26 +606,32 @@ Check which part of a description identifies the scene, object or grasp site, an
 
 **代表工作 / Representative studies**
 
-- 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
+- 🟠 新增 / Added · 2026 · [牛油果采摘：视觉定位与双臂协作 / Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#p-avocado)
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [ATAP：主动补看被遮挡的功能部位 / Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#p-atap26)
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [CLARiM：依据空间关系核验和修正选物 / CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](#p-clarim26)
 
 **关联方法 / Related methods**
 
-- [绕飞搜索与视角选择 / Orbit search and view selection](#m-next-view) · **组合使用 / Used together**. AeroGrab 绕飞显露目标后，抓取网络从相应图像区域提出候选抓姿。 AeroGrab reveals the target through orbital viewing, then proposes grasps from its image region.
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- [视角选择与主动补看 / Choosing the next view](#m-next-view) · **组合使用 / Used together**. AeroGrab 绕飞显露目标后，抓取网络从相应图像区域提出候选抓姿。 AeroGrab reveals the target through orbital viewing, then proposes grasps from its image region.
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · **组合使用 / Used together**. 同一批视觉候选先看夹爪如何抓，再检查飞行器带臂接近时能否无碰到达。 Visual gripper candidates are subsequently checked for reach and whole-platform collision along the approach.
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - [视觉语言放置点定位 / Language-grounded placement goals](#m-vlm-placement) · **方法对照 / Method comparison**. 前者求夹爪接近并抓住对象的候选姿态，后者求满足语言描述的释放位置。 One estimates candidate gripper poses for pickup, the other a release location meeting the language description.
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
   - 2026 · [AERMANI-PLACE：由图像标记生成空中放置点 / AERMANI-PLACE: Language Guided Object Placement with Aerial Manipulators](#p-aermaniplace26)
 - [夹爪开闭预测 / Gripper opening and closing](#m-vla-gripper) · **方法对照 / Method comparison**. 抓取网络估计夹爪应摆到哪里，二值策略判断夹爪此刻应开还是闭。 A grasp network estimates where to place the gripper, while a binary policy decides whether it should open or close now.
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
   - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
 - [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · **组合使用 / Used together**. AERMANI-VLM 用视觉定位结果为抓取和放置技能提供目标参数。 AERMANI-VLM grounds targets visually and supplies their locations to grasp and placement skills.
   - 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
 - [视觉语言引导抓取对准 / Vision-language alignment](#m-visual-align) · **方法对照 / Method comparison**. 比较下视图像居中与三维抓姿候选。目标位于画面中央时，夹爪仍可能缺少合适的接近方向。 Compare centering a target in the image with estimating feasible 3D grasps. Image centering alone leaves the approach direction unresolved.
   - 2026 · [视觉语言模型引导的无人机抓取与目标对准 / Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping](#p-casevlm26)
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- 🟠 新增 / Added · [任务部位与路径约束 / Part and path constraints](#m-task-constraints) · **方法对照 / Method comparison**. 果实位姿与固定偏移能指定抓点，ReKep 还把运动中需要保持的关系传给优化器。 Fruit pose and a fixed offset specify a grasp point. ReKep also tells the optimizer which relations must hold throughout motion.
+  - 2026 · [牛油果采摘：视觉定位与双臂协作 / Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#p-avocado)
+  - 2025 · 地面对照 / Ground comparison · [ReKep：从语言生成关键点与路径约束 / ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](#p-rekep)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-site) · [返回目录 / Families](#families)
 
@@ -615,7 +662,7 @@ Distinguish simulated command predictions, real flight localization and closed-l
 **关联方法 / Related methods**
 
 - [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · **方法对照 / Method comparison**. 抓取网络估计夹爪应摆到哪里，二值策略判断夹爪此刻应开还是闭。 A grasp network estimates where to place the gripper, while a binary policy decides whether it should open or close now.
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
   - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
 - [监督模仿学习（IL） / Supervised imitation (IL)](#m-joint-il) · **方法对照 / Method comparison**. DroneVLA 只预测夹爪开闭。另两项工作都用示范学习联合动作，π, But Make It Fly 同时控制飞行与夹爪，局部全身 VLA 还控制机械臂关节。 DroneVLA only predicts gripper closure. The two imitation policies also command flight. π, But Make It Fly adds flight to gripper control, while the local whole-body VLA also commands arm joints.
   - 2026 · [DroneVLA：从语言和图像预测空中夹爪开闭 / DroneVLA: VLA-Based Aerial Manipulation](#p-dronevla26)
@@ -691,7 +738,7 @@ Compare the predicted geometry, downstream planner and physical release error. A
 **关联方法 / Related methods**
 
 - [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · **方法对照 / Method comparison**. 前者求夹爪接近并抓住对象的候选姿态，后者求满足语言描述的释放位置。 One estimates candidate gripper poses for pickup, the other a release location meeting the language description.
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
   - 2026 · [AERMANI-PLACE：由图像标记生成空中放置点 / AERMANI-PLACE: Language Guided Object Placement with Aerial Manipulators](#p-aermaniplace26)
 - [持物放置轨迹生成 / Held-object placement paths](#m-object-flow) · **组合使用 / Used together**. AeroPlace-Flow 先生成目标构型，再用显式几何求物体到达该构型的运动。 AeroPlace-Flow generates the goal configuration before using explicit geometry to plan object motion toward it.
   - 2026 · [AeroPlace-Flow：由语言描述的放置终态恢复三维物体轨迹 / AeroPlace-Flow: Language-Grounded Object Placement for Aerial Manipulators via Visual Foresight and Object Flow](#p-aeroplaceflow26)
@@ -798,6 +845,41 @@ Specify how the base is stabilized and measure both force error and base respons
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-force-learning) · [返回目录 / Families](#families)
 
+<a id="m-task-constraints"></a>
+
+### 🟠 新增 / Added · 任务部位与路径约束 / Part and path constraints
+
+**归类依据与直接输出 / Decision output and classification**
+
+任务指定的功能部位或路径中需满足的关键点关系。
+
+A task-relevant part or a keypoint relation to maintain along the path.
+
+ATAP 在抓前验证指定部位。ReKep 把语言转成可检查的约束，跟踪关键点并闭环求解轨迹。
+
+ATAP verifies the requested part before grasping. ReKep turns instructions into testable constraints and optimizes motions as keypoints move.
+
+**比较时关注 / What to compare**
+
+两项均为地面对照。转到空中平台还需检验机体运动、遮挡和旋翼净空。
+
+Both are ground studies. Aerial transfer still requires testing base motion, occlusion and rotor clearance.
+
+**代表工作 / Representative studies**
+
+- 🟠 新增 / Added · 2025 · 地面对照 / Ground comparison · [ReKep：从语言生成关键点与路径约束 / ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](#p-rekep)
+- 🟠 新增 / Added · 2026 · 地面对照 / Ground comparison · [ATAP：主动补看被遮挡的功能部位 / Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#p-atap26)
+
+**关联方法 / Related methods**
+
+- 🟠 新增 / Added · [视角选择与主动补看 / Choosing the next view](#m-next-view) · **组合使用 / Used together**. ATAP 以任务所需的功能部位引导抓前补看，实验平台是地面机械臂。 ATAP uses the requested affordance to guide pre-grasp views on a ground arm.
+  - 2026 · 地面对照 / Ground comparison · [ATAP：主动补看被遮挡的功能部位 / Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#p-atap26)
+- 🟠 新增 / Added · [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · **方法对照 / Method comparison**. 果实位姿与固定偏移能指定抓点，ReKep 还把运动中需要保持的关系传给优化器。 Fruit pose and a fixed offset specify a grasp point. ReKep also tells the optimizer which relations must hold throughout motion.
+  - 2026 · [牛油果采摘：视觉定位与双臂协作 / Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#p-avocado)
+  - 2025 · 地面对照 / Ground comparison · [ReKep：从语言生成关键点与路径约束 / ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](#p-rekep)
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-task-constraints) · [返回目录 / Families](#families)
+
 <a id="f-coordination"></a>
 
 ## 机臂协同作业 / Coordinated flight and manipulation
@@ -820,6 +902,7 @@ Determines a joint action, a distribution of motion, a whole-body feasible confi
 - [强化学习（RL） / Reinforcement learning (RL)](#m-rl)
 - [执行反馈引导轨迹择优 / Execution-guided trajectory selection](#m-execution-prior)
 - [耦合残差修正全身跟踪 / Residual-adaptive whole-body MPC](#m-residual-mpc)
+- [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery)
 
 <a id="m-scene-graph"></a>
 
@@ -852,7 +935,7 @@ Check how the map is obtained and distinguish object grounding, feasible arrival
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
 - [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · **方法对照 / Method comparison**. 一个筛选可启动局部技能的交接状态，另一个从视觉候选中筛选可安全飞抵的抓取姿态。 One filters handoff states for initiating a skill. The other filters visual grasps for a safe aerial approach.
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · **组合使用 / Used together**. 场景图解析实体与可交接区域，任务逻辑安排导航、启动局部 VLA 或恢复。 The scene graph grounds an instance and interaction region; mission logic schedules navigation, local VLA execution or recovery.
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
 - [监督模仿学习（IL） / Supervised imitation (IL)](#m-joint-il) · **组合使用 / Used together**. 场景图先确定交接状态，局部 VLA 在该处向机身、关节和夹爪同时发送动作目标。 The scene graph establishes a handoff state; the local VLA there produces vehicle, joint and gripper targets.
@@ -882,22 +965,22 @@ Compare visual grasp scores with the full-system scores and inspect which physic
 
 **代表工作 / Representative studies**
 
-- 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - 2026 · [软体臂空中抓取的高斯过程误差修正与全身规划 / Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning](#p-softgp26)
-- 🟠 新增 / Added · 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
+- 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
 
 **关联方法 / Related methods**
 
-- [绕飞搜索与视角选择 / Orbit search and view selection](#m-next-view) · **组合使用 / Used together**. 整机筛选若找不到安全抓姿，系统继续绕飞采集新视角。 If full-body feasibility checks find no safe grasp, AeroGrab continues orbiting to collect new views.
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- [视角选择与主动补看 / Choosing the next view](#m-next-view) · **组合使用 / Used together**. 整机筛选若找不到安全抓姿，系统继续绕飞采集新视角。 If full-body feasibility checks find no safe grasp, AeroGrab continues orbiting to collect new views.
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · **组合使用 / Used together**. 同一批视觉候选先看夹爪如何抓，再检查飞行器带臂接近时能否无碰到达。 Visual gripper candidates are subsequently checked for reach and whole-platform collision along the approach.
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · **方法对照 / Method comparison**. 一个筛选可启动局部技能的交接状态，另一个从视觉候选中筛选可安全飞抵的抓取姿态。 One filters handoff states for initiating a skill. The other filters visual grasps for a safe aerial approach.
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
 - [末端位置残差估计 / Tool position residuals](#m-tip-state) · **组合使用 / Used together**. 软臂抓取中，约束逆运动学确定可行终态，高斯过程修正末端预测。 Soft-arm grasping combines terminal configuration screening by constrained IK with corrected tip predictions.
   - 2026 · [软体臂空中抓取的高斯过程误差修正与全身规划 / Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning](#p-softgp26)
-- 🟠 新增 / Added · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · **组合使用 / Used together**. Dive2Sky 先让 Agent 指定目标像素与技能。机载系统在动作前检查整机旋翼净空，不符合条件时拒绝请求。 Dive2Sky receives a target pixel and skill from an agent. The onboard system checks rotor clearance before motion and declines infeasible requests.
+- [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · **组合使用 / Used together**. Dive2Sky 先让 Agent 指定目标像素与技能。机载系统在动作前检查整机旋翼净空，不符合条件时拒绝请求。 Dive2Sky receives a target pixel and skill from an agent. The onboard system checks rotor clearance before motion and declines infeasible requests.
   - 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-active) · [返回目录 / Families](#families)
@@ -927,7 +1010,7 @@ Who binds the target? Does the call reach a VLA, motion primitive or planner? Wh
 - 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
 - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
 - 2026 · [Prompt2Fly：语言驱动的行为树与视觉引导空中取放 / Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation](#p-prompt2fly26)
-- 🟠 新增 / Added · 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
+- 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
 
 **关联方法 / Related methods**
 
@@ -940,10 +1023,13 @@ Who binds the target? Does the call reach a VLA, motion primitive or planner? Wh
   - 2026 · [Fly-by-Code 空中操作的主动查看与物理探测 / Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#p-flybycode)
 - [语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · **组合使用 / Used together**. Prompt2Fly 的行为树调用视觉语言导航技能，为磁吸拾取与转运提供飞行引导。 Prompt2Fly invokes visual navigation skills inside a behavior tree for magnetic pickup and delivery.
   - 2026 · [Prompt2Fly：语言驱动的行为树与视觉引导空中取放 / Prompt2Fly: An LLM and Vision-Language Behavior Tree Framework for Autonomous Aerial Transportation](#p-prompt2fly26)
-- 🟠 新增 / Added · [监督模仿学习（IL） / Supervised imitation (IL)](#m-joint-il) · **组合使用 / Used together**. LLM 选定局部技能。确定性状态机检验交接条件后调用 ExecuteVLA，由监督微调的 π₀.₅ 联合预测飞行、关节和夹爪动作。 An LLM selects a local skill. After checking the handoff, a state machine calls ExecuteVLA. The supervised π₀.₅ policy predicts flight, joint and gripper actions.
+- [监督模仿学习（IL） / Supervised imitation (IL)](#m-joint-il) · **组合使用 / Used together**. LLM 选定局部技能。确定性状态机检验交接条件后调用 ExecuteVLA，由监督微调的 π₀.₅ 联合预测飞行、关节和夹爪动作。 An LLM selects a local skill. After checking the handoff, a state machine calls ExecuteVLA. The supervised π₀.₅ policy predicts flight, joint and gripper actions.
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
-- 🟠 新增 / Added · [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · **组合使用 / Used together**. Dive2Sky 先让 Agent 指定目标像素与技能。机载系统在动作前检查整机旋翼净空，不符合条件时拒绝请求。 Dive2Sky receives a target pixel and skill from an agent. The onboard system checks rotor clearance before motion and declines infeasible requests.
+- [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · **组合使用 / Used together**. Dive2Sky 先让 Agent 指定目标像素与技能。机载系统在动作前检查整机旋翼净空，不符合条件时拒绝请求。 Dive2Sky receives a target pixel and skill from an agent. The onboard system checks rotor clearance before motion and declines infeasible requests.
   - 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
+- 🟠 新增 / Added · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · **组合使用 / Used together**. 技能执行结果进入下一轮决策。检查返回的是动作状态、物体证据还是故障原因。 A skill result feeds the next decision. Check whether it reports motion status, object evidence or a failure cause.
+  - 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
+  - 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-skill-call) · [返回目录 / Families](#families)
 
@@ -976,9 +1062,12 @@ Distinguish simulated diagnosis from physical execution of the resulting program
 - [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · **方法对照 / Method comparison**. 一种办法逐步选择既有技能，另一种根据观察与探查结果修改可执行程序。 One approach repeatedly selects an existing skill; the other revises executable programs from observation and probing outcomes.
   - 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
   - 2026 · [Fly-by-Code 空中操作的主动查看与物理探测 / Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#p-flybycode)
-- [绕飞搜索与视角选择 / Orbit search and view selection](#m-next-view) · **方法对照 / Method comparison**. Fly-by-Code 在仿真中改变观察视角以诊断已执行的任务；AeroGrab 在真实作业环中寻找能看到目标的视角。 Fly-by-Code changes views in simulated diagnosis after execution. AeroGrab searches for informative target views during physical operation.
+- [视角选择与主动补看 / Choosing the next view](#m-next-view) · **方法对照 / Method comparison**. Fly-by-Code 在仿真中改变观察视角以诊断已执行的任务；AeroGrab 在真实作业环中寻找能看到目标的视角。 Fly-by-Code changes views in simulated diagnosis after execution. AeroGrab searches for informative target views during physical operation.
   - 2026 · [Fly-by-Code 空中操作的主动查看与物理探测 / Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#p-flybycode)
-  - 2026 · [面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+  - 2026 · [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- 🟠 新增 / Added · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · **方法对照 / Method comparison**. Fly-by-Code 在仿真中修订程序。Dive2Sky 在同一回合内根据掉落报告改换请求。 Fly-by-Code revises programs in simulation. Dive2Sky changes requests within an episode after a drop report.
+  - 2026 · [Fly-by-Code 空中操作的主动查看与物理探测 / Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#p-flybycode)
+  - 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-task-program) · [返回目录 / Families](#families)
 
@@ -1035,7 +1124,7 @@ Direct joint-action baselines include joint-space ACT in Flying Hand and direct 
   - 2026 · [AeroManip-VLA：用强化学习生成示范，训练和评测空中操作的视觉语言动作策略 / AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#p-aeromanipvla)
   - 2026 · [部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#p-partialgrasp26)
   - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-Loop Dynamics Estimator for Aerial Manipulation Under Uncertainty](#p-rlest26)
-- 🟠 新增 / Added · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · **组合使用 / Used together**. LLM 选定局部技能。确定性状态机检验交接条件后调用 ExecuteVLA，由监督微调的 π₀.₅ 联合预测飞行、关节和夹爪动作。 An LLM selects a local skill. After checking the handoff, a state machine calls ExecuteVLA. The supervised π₀.₅ policy predicts flight, joint and gripper actions.
+- [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · **组合使用 / Used together**. LLM 选定局部技能。确定性状态机检验交接条件后调用 ExecuteVLA，由监督微调的 π₀.₅ 联合预测飞行、关节和夹爪动作。 An LLM selects a local skill. After checking the handoff, a state machine calls ExecuteVLA. The supervised π₀.₅ policy predicts flight, joint and gripper actions.
   - 2026 · [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-joint-il) · [返回目录 / Families](#families)
@@ -1156,8 +1245,8 @@ Inspect the reward terms and separate policy gains from low-level compensation. 
 
 - 2026 · [基于强化学习的欠驱动空中机械臂末端全局位姿控制 / Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](#p-q3-deshmukh-2026)
 - 2026 · [以强化学习与内环动力学估计控制不确定条件下的空中操作 / Reinforcement Learning with Inner-Loop Dynamics Estimator for Aerial Manipulation Under Uncertainty](#p-rlest26)
-- 🟠 新增 / Added · 2026 · [CALM：多机协同运载中的飞行与七关节臂联合控制 / CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](#p-calm26)
-- 🟠 新增 / Added · 2026 · [Swooper：飞行与机腹夹爪开合的联合学习 / Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](#p-swooper26)
+- 2026 · [CALM：多机协同运载中的飞行与七关节臂联合控制 / CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](#p-calm26)
+- 2026 · [Swooper：飞行与机腹夹爪开合的联合学习 / Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](#p-swooper26)
 
 **关联方法 / Related methods**
 
@@ -1250,9 +1339,69 @@ Separate steady tracking from payload-release transients on matched references. 
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-residual-mpc) · [返回目录 / Families](#families)
 
+<a id="m-failure-recovery"></a>
+
+### 🟠 新增 / Added · 失败核验与恢复决策 / Failure checks and recovery
+
+**归类依据与直接输出 / Decision output and classification**
+
+根据执行反馈决定重试、退回、补看或改换技能。
+
+A retry, retreat, new observation or skill change based on execution feedback.
+
+传感器和规则可触发已知故障回退。AERMANI-VLM 根据技能状态续选动作。Dive2Sky 在机上报告掉落后由智能体重新寻找目标。
+
+Sensors and rules trigger fallbacks for known faults. AERMANI-VLM selects skills using execution status. In Dive2Sky the agent searches after an onboard loss report.
+
+**比较时关注 / What to compare**
+
+分开记录谁发现异常、谁修订计划、谁执行。一次恢复演示无法估计未见故障上的成功率。
+
+Identify who detects the fault, who changes the plan and who executes it. A single demonstration cannot estimate recovery on unseen failures.
+
+**代表工作 / Representative studies**
+
+- 🟠 新增 / Added · 2021 · [空中取放的故障检测与分阶段恢复 / Improving the Reliability of Pick-and-Place With Aerial Vehicles Through Fault-Tolerant Software and a Custom Magnetic End-Effector](#p-fault21)
+- 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
+- 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
+
+**关联方法 / Related methods**
+
+- 🟠 新增 / Added · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · **组合使用 / Used together**. 技能执行结果进入下一轮决策。检查返回的是动作状态、物体证据还是故障原因。 A skill result feeds the next decision. Check whether it reports motion status, object evidence or a failure cause.
+  - 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
+  - 2026 · [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
+- 🟠 新增 / Added · [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program) · **方法对照 / Method comparison**. Fly-by-Code 在仿真中修订程序。Dive2Sky 在同一回合内根据掉落报告改换请求。 Fly-by-Code revises programs in simulation. Dive2Sky changes requests within an episode after a drop report.
+  - 2026 · [Fly-by-Code 空中操作的主动查看与物理探测 / Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#p-flybycode)
+  - 2026 · [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#m-failure-recovery) · [返回目录 / Families](#families)
+
 <a id="techniques"></a>
 
 ## 共用技术索引 / Shared techniques
+
+<a id="s-language-feedback"></a>
+
+### 语言介入与失败恢复 / Language and failure recovery
+
+先查语言是否参与识别、选视角、改计划或产生动作。再查谁检测到失败、谁决定下一步、哪个模块执行。视角更新可以发生在抓取之前，故障恢复要看任务失败后的证据。
+
+Trace language through grounding, view choice, replanning and action prediction. Check who detects a failure, who chooses a response and who acts. Distinguish pre-grasp observation from recovery after a failure.
+
+[交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-language-feedback)
+
+[视角选择与主动补看 / Choosing the next view](#m-next-view) · [任务部位与路径约束 / Part and path constraints](#m-task-constraints) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [监督模仿学习（IL） / Supervised imitation (IL)](#m-joint-il)
+
+- [空中取放的故障检测与分阶段恢复 / Improving the Reliability of Pick-and-Place With Aerial Vehicles Through Fault-Tolerant Software and a Custom Magnetic End-Effector](#p-fault21)
+- [牛油果采摘：视觉定位与双臂协作 / Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#p-avocado)
+- [AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#p-singh2026aerograb)
+- [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
+- [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
+- [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
+- 地面对照 / Ground comparison · [ReKep：从语言生成关键点与路径约束 / ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](#p-rekep)
+- 地面对照 / Ground comparison · [ATAP：主动补看被遮挡的功能部位 / Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#p-atap26)
+- 地面对照 / Ground comparison · [CLARiM：依据空间关系核验和修正选物 / CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](#p-clarim26)
+- 地面对照 / Ground comparison · [AP-VLM：通过视角选择获取问答证据 / Scene Exploration by Vision-Language Models](#p-apvlm)
 
 <a id="s-agent-vla"></a>
 
@@ -1264,16 +1413,17 @@ Trace the executor. In Jin et al., an LLM plans and a state machine invokes loca
 
 [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#s-agent-vla)
 
-[飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [监督模仿学习（IL） / Supervised imitation (IL)](#m-joint-il) · [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view) · [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program)
+[飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [从飞行接近切换到操作 / Handoff from flight to manipulation](#m-scene-graph) · [监督模仿学习（IL） / Supervised imitation (IL)](#m-joint-il) · [机体与云台主动观测 / Active vehicle and gimbal control](#m-vla-view) · [跨阶段任务程序修订 / Revising multistage task programs](#m-task-program) · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery)
 
 - [从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#p-wholebodyvla2026)
 - [ActiveFly-Bench：为回答问题而规划观察视角及机体与云台动作 / ActiveFly-Bench: Aligning Embodied Question Answering with Vision-Language-Action for Aerial Embodied Perception](#p-activefly26)
 - [Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#p-dive2sky26)
 - [Fly-by-Code 空中操作的主动查看与物理探测 / Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#p-flybycode)
+- [AERMANI-VLM：用结构化提示选择空中取放技能 / AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#p-aermanivlm26)
 
 **延伸阅读 · 不计入本图篇数 / Further reading outside the paper count**
 
-- [PLAMI · 2026-12-11](<https://arxiv.org/html/2612.19034v1#S3.SS2>) · 地面操作。run_policy 调用冻结 VLA，check_policy 汇总关键帧。智能体结合夹爪事件决定重试还是纠正。 Ground manipulation. The agent calls a frozen VLA with run_policy and reviews keyframes with check_policy alongside gripper events to choose a retry or correction.
+- [PLAMI · 2026-12-11](<https://arxiv.org/html/2612.19034v1#S3.SS2>) · 地面操作。智能体调用冻结的 VLA，检查关键帧和夹爪事件后能重试或直接控制。表 12 另比较保留工具但不调用 VLA 的智能体。 Ground manipulation. The agent invokes a frozen VLA and inspects keyframes and gripper events to retry or intervene. Table 12 also tests the agent with tools but without a VLA.
 - [VLAs-as-Tools · v2 2026-10-12](<https://arxiv.org/html/2605.13119v2#S4.SS2.SSS3>) · 地面操作。高层 VLM 选择专门的 VLA 工具、发送子指令并接收执行进度。 Ground manipulation. A VLM selects a specialized VLA tool, passes a subinstruction and receives progress feedback.
 
 <a id="s-joint-interfaces"></a>
@@ -1571,6 +1721,8 @@ In the UNOD navigation protocol, a language model plays the commander who answer
 
 Sarthak Mishra, Ritama Sanyal, Rishabh Dev Yadav, Wei Pan, Spandan Roy · arXiv:2606.14531 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2606.14531>)
 
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=aermaniplace26)
+
 **方法 / Method**
 
 图像编辑模型按语言指令在场景图上标出放置位置。系统用深度将标记转换为三维坐标，在局部检查碰撞后规划下降和释放动作。输出为释放点，末端朝向没有单独预测。
@@ -1591,7 +1743,9 @@ The authors report 87% placement success on a 100-task indoor test set. A quadro
 
 Sarthak Mishra, Rishabh Dev Yadav, Avirup Das, Saksham Gupta, Wei Pan, Spandan Roy · IEEE IROS · 2026 · 会议 / Conference · [原文 / Primary source](<https://doi.org/10.1109/IROS61738.2026.11776870>)
 
-[查看正文证据 / Full-text evidence](<https://arxiv.org/html/2511.01472v1>)
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=aermanivlm26)
+
+[查看正文证据 / Full-text evidence](<https://arxiv.org/html/2511.01472v2#S2.SS5>)
 
 **方法 / Method**
 
@@ -1601,31 +1755,39 @@ A pretrained VLM uses onboard imagery, instructions, execution history and a ski
 
 **实验证据 / Evidence** · 仿真与真机 / Simulation and hardware
 
-作者在仿真和室内真机上验证多步取放，展示从搜索紫色杯子一直到放上木桌的过程。被评估的是视觉语言模型指导的技能调用，飞行和机械臂的连续动作由预定义技能实现。
+仿真与真机取放。第 II-E 节把成功、失败或超时及感知摘要送回下一轮提示。模型可重新选技能。表 VII 在各组都保留语言，无法据此判断故障恢复是否需要语言。
 
-Simulation and indoor hardware tests cover multistep pick-and-place, including searching for a purple cup and placing it on a wooden table. The evaluated model selects skills. Their implementations provide continuous flight and manipulation commands.
+Simulation and hardware pick-and-place. Section II-E feeds success, failure or timeout and perceptual cues back to the model for skill selection. All variants in Table VII receive language, so this comparison cannot isolate its role in recovery.
 
-[目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aermanivlm26)
+[视角选择与主动补看 / Choosing the next view](#m-next-view) · [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-aermanivlm26)
 
 <a id="p-singh2026aerograb"></a>
 
-### 2026 · 面向杂乱环境空中抓取的统一框架 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments
+### 2026 · AeroGrab：杂乱环境中的搜索、补看与空中抓取 / AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments
 
-Shivansh Pratap Singh, Naveen Sudheer Nair, Samaksh Ujjawal, Sarthak Mishra, Soham Patil, Rishabh Dev Yadav, Spandan Roy · IEEE/RSJ IROS 2026 (author project) · 会议 / Conference · [原文 / Primary source](<https://aerograb.github.io/>)
+Shivansh Pratap Singh, Naveen Nair, Samaksh Ujjwal, Sarthak Mishra, Soham Patil, Rishabh Dev Yadav, Spandan Roy · IEEE/RSJ IROS · 2026 · 会议 / Conference · [原文 / Primary source](<https://doi.org/10.1109/IROS61738.2026.11776670>)
+
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=singh2026aerograb)
+
+[查看正文证据 / Full-text evidence](<https://arxiv.org/html/2603.15097v2#S5.T3>)
+
+**证据与相关资源 / Evidence and resources**
+
+- [作者项目页 · 查看抓取与补看流程 / Project page · Grasp and view-selection pipeline](<https://aerograb.github.io/>)
 
 **方法 / Method**
 
-语言指令先定位场景与目标，抓取网络根据各视角的目标区域预测六自由度抓姿，再按机械臂可达性和整机碰撞条件筛选。
+LLM 将指令拆成场景和目标短语，SAM3 定位对象。系统绕飞获取视角，抓取网络提出六自由度抓姿，再按机械臂可达性和整机碰撞条件筛选。
 
-A language query identifies the scene and target. A grasp network proposes six-degree-of-freedom grasps from the target region in each view, filtered for arm reach and whole-body collisions.
+An LLM splits the instruction into scene and object prompts for SAM3. The vehicle orbits for views. A grasp network proposes 6-DoF poses, filtered for arm reach and whole-body collisions.
 
 **实验证据 / Evidence** · 真机实验 / Hardware
 
-作者报告了杂乱桌面、经窗口接近目标和货架取物三种实机实验。
+实机验证包括桌面、窗口和货架场景。表 III 的无碰撞抓取率为 80%，取消实时感知更新后为 46.66%。该对照检验在线更新，未单独移除语言。
 
-Hardware trials covered cluttered tabletops, approaches through windows, and objects on shelves.
+Hardware tests cover tabletops, windows and shelves. Table III reports 80% collision-free grasps with the full system and 46.66% without real-time perception updates. This contrasts feedback settings, with no language ablation.
 
-[绕飞搜索与视角选择 / Orbit search and view selection](#m-next-view) · [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-singh2026aerograb)
+[视角选择与主动补看 / Choosing the next view](#m-next-view) · [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-singh2026aerograb)
 
 <a id="p-aeromanipvla"></a>
 
@@ -1787,7 +1949,7 @@ Table 14 reports 30 simulated slider pushes per configuration with multitask π�
 
 <a id="p-calm26"></a>
 
-### 🟠 新增 / Added · 2026 · CALM：多机协同运载中的飞行与七关节臂联合控制 / CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning
+### 2026 · CALM：多机协同运载中的飞行与七关节臂联合控制 / CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning
 
 Jiaxi Huo, Petre Ricioppo, Fausto Francesco Lizzio · arXiv · 2026-10-13 · v2 10-29 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2610.18425v2>)
 
@@ -1811,6 +1973,30 @@ On held-out simulated paths, mean basket position and orientation errors were 7.
 
 [强化学习（RL） / Reinforcement learning (RL)](#m-rl) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-calm26)
 
+<a id="p-clarim26"></a>
+
+### 🟠 新增 / Added · 地面对照 / Ground comparison · 2026 · CLARiM：依据空间关系核验和修正选物 / CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation
+
+Wenhui Hu, Duoyao Xu, Xinhao Jiang, Chenyue Zhou, Zhijie Yan, Xiyu Wang, Zhiyuan Liu, Qiu Shen, Xiaoxiao Long, Zihao Zhang · arXiv · 2026-12-25 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2612.42007>)
+
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=clarim26)
+
+[查看正文证据 / Full-text evidence](<https://arxiv.org/html/2612.42007v1#S4.T2>)
+
+**方法 / Method**
+
+智能体解释并核验目标与参照物的关系。核验失败后利用局部场景图与失败记录修正候选，几何规划器重新选择观察视角。
+
+An agent parses and verifies spatial relations. After a mismatch it revises candidates with a local scene graph and failure history. A geometric planner selects the next view.
+
+**实验证据 / Evidence** · 仿真与真机 / Simulation and hardware
+
+地面移动操作。表 II 中完整方法抓取成功 20/27，去掉反馈后 17/27。反馈用于抓前消歧，未单独检验接触故障恢复。
+
+Ground mobile manipulation. Table II reports 20/27 successful grasps with feedback versus 17/27 without. Feedback resolves pre-grasp ambiguity. Recovery from contact faults was not isolated.
+
+[视角选择与主动补看 / Choosing the next view](#m-next-view) · [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-clarim26)
+
 <a id="p-impedance26"></a>
 
 ### 2026 · 基于异策略积分强化学习的空中机械臂接触阻抗控制 / Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning
@@ -1833,9 +2019,11 @@ Numerical tests examine planar contact with a stabilized hovering base. Force co
 
 <a id="p-dive2sky26"></a>
 
-### 🟠 新增 / Added · 2026 · Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation
+### 2026 · Dive2Sky：智能体指定像素与技能，机载系统执行并核验 / Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation
 
 Rui Jin, Haoran Zhao, Zekun Yang, Zetong Huang, Lihua Xie · arXiv · 2026-12-26 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2612.42826>)
+
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=dive2sky26)
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2612.42826v1#S7.T2>)
 
@@ -1848,7 +2036,7 @@ Rui Jin, Haoran Zhao, Zekun Yang, Zetong Huang, Lihua Xie · arXiv · 2026-12-26
 
 **方法 / Method**
 
-Skydive 通过面板请求导航、抓取、放置、推或拉。机载系统把点击帧的像素定位到世界坐标，接近时修正估计，枚举机臂构型并沿路径检查旋翼净空。每次请求从悬停开始，执行后回到悬停。抓放核验返回成功、失败或证据不足，后续搜索与重试由智能体决定。文中未报告调用 VLA。
+Skydive 通过面板请求导航、抓取、放置、推或拉。机载系统把点击帧的像素定位到世界坐标，接近时修正估计，枚举机臂构型并沿路径检查旋翼净空。每次请求从悬停开始，执行后回到悬停。抓放核验返回成功、失败或证据不足，掉落后的搜索与重抓由智能体决定。文中未报告调用 VLA。
 
 Skydive requests navigation, picking, placing, pushing or pulling through a panel. Onboard software grounds a pixel from its original frame, refines the estimate on approach, enumerates base–arm poses and checks rotor clearance along the path. Requests run between hovers. Grasp and placement checks return yes, no or unclear. The agent can search or retry. No VLA call is reported.
 
@@ -1858,7 +2046,7 @@ Skydive requests navigation, picking, placing, pushing or pulling through a pane
 
 Simulation only. Table II tests four AM-Bench tasks ten times each. At the original deadlines the totals were 1/40 including agent deliberation and 29/40 excluding it. With 15 minutes per trial including deliberation, the total was 39/40. Sensing, segmentation and timing differ between systems.
 
-[整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-dive2sky26)
+[整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-dive2sky26)
 
 <a id="p-dronevla26"></a>
 
@@ -1886,6 +2074,8 @@ The binary command was correct in ten Unity checks. Physical trials assessed loc
 
 Jaewoo Lee et al. · arXiv:2610.12549 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2610.12549>)
 
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=flybycode)
+
 **方法 / Method**
 
 语言模型生成任务程序，并在仿真中另写观察或探查程序，补充执行证据后修改任务程序。
@@ -1905,6 +2095,8 @@ Paired feedback comparisons span six simulated tasks. Revised programs also exec
 ### 2026 · 从局部全身视觉语言动作策略到跨场景作业点的空中操作 / From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation
 
 Rui Jin, Weixiang Guo, Haotian Jin, Xinhang Xu, Ruiyang Liu, Haoran Zhao, Yi Wang, Weiqi Gai, Kun Cao, Lihua Xie · arXiv · 2026-09-30 · v2 12-28 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2609.39670v2>)
+
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=wholebodyvla2026)
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2609.39670v2#S5.SS1>)
 
@@ -1969,6 +2161,30 @@ Aligned Gaussian splats and meshes of real sites support subtask-labeled flights
 Four digital twins and eight tasks include road and building inspection. Landing ends in a hover above the target. A training-data comparison uses 500 real inspection flights and evaluates all learned policies in simulation.
 
 [语言引导航迹与停止 / Language-guided flight and stopping](#m-vla-flight) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-huge2026)
+
+<a id="p-atap26"></a>
+
+### 🟠 新增 / Added · 地面对照 / Ground comparison · 2026 · ATAP：主动补看被遮挡的功能部位 / Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes
+
+Jingzhi Cui, Xuefeng Liu, Feng Han, Xinyu Liu, Wei Chen, Jianwei Niu · arXiv · 2026-09-20 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2609.23504>)
+
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=atap26)
+
+[查看正文证据 / Full-text evidence](<https://arxiv.org/html/2609.23504v1#S5.T3>)
+
+**方法 / Method**
+
+首帧调用一次 VLM 提取目标与功能类型，后续保留功能词查询。规划器选择能验证遮挡假设的视角，再筛选抓姿。
+
+A single initial VLM call identifies the object and affordance. An affordance term guides later predictions. A planner chooses views that verify occluded regions before grasp selection.
+
+**实验证据 / Evidence** · 仿真与真机 / Simulation and hardware
+
+仿真和地面 FR3。表 III 的完整方法在 20 次杯子试验中有 13 次抓住杯柄，评测的是抓前观察与功能部位抓取。
+
+Simulation and a ground-based FR3. The full method grasped the handle in 13/20 mug trials in Table III. These trials test pre-grasp observation and functional grasping.
+
+[视角选择与主动补看 / Choosing the next view](#m-next-view) · [目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · [任务部位与路径约束 / Part and path constraints](#m-task-constraints) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-atap26)
 
 <a id="p-coupled26"></a>
 
@@ -2078,7 +2294,7 @@ Software-in-the-loop only, with a fully actuated UAV and a continuum arm. Grasps
 
 <a id="p-swooper26"></a>
 
-### 🟠 新增 / Added · 2026 · Swooper：飞行与机腹夹爪开合的联合学习 / Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper
+### 2026 · Swooper：飞行与机腹夹爪开合的联合学习 / Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper
 
 Ziken Huang, Xinze Niu, Bowen Chai, Renbiao Jin, Danping Zou · IEEE RA-L 11(2), 2298–2305 · 2026-02 · 期刊 / Journal · [原文 / Primary source](<https://doi.org/10.1109/LRA.2025.3643298>)
 
@@ -2162,6 +2378,30 @@ Simulation studies span several tasks. Physical insertion and lemon pick-and-pla
 
 [从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [控制反馈引导轨迹 / Whole-body-guided trajectory sampling](#m-physics) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-umionair)
 
+<a id="p-avocado"></a>
+
+### 🟠 新增 / Added · 2026 · 牛油果采摘：视觉定位与双臂协作 / Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation
+
+Zhichao Liu, Jingzong Zhou, Caio Mucchiani, Konstantinos Karydis · Advanced Robotics Research 2(1) · online 2025 · 期刊 / Journal · [原文 / Primary source](<https://doi.org/10.1002/adrr.202500003>)
+
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=avocado)
+
+[查看正文证据 / Full-text evidence](<https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adrr.202500003>)
+
+**方法 / Method**
+
+分割和深度点云给出果实位姿，以固定偏移估计果梗位置。规划器安排一臂固定果梗，另一臂旋转果实。
+
+Segmentation and depth give a fruit pose. A fixed offset locates the peduncle. One arm stabilizes it as the other twists the fruit.
+
+**实验证据 / Evidence** · 真机实验 / Hardware
+
+第 4.3 节果园试验固定机体，检测后不再更新果实位姿。第 4.4 节整机由人驾驶接近并悬停，操作人造果实。
+
+The aircraft stayed fixed in orchard tests (§4.3), with no fruit pose updates after detection. A pilot flew and hovered for the integrated test on an artificial avocado (§4.4).
+
+[目标定位与候选抓姿 / Target grounding and grasp proposals](#m-site) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-avocado)
+
 <a id="p-casevlm26"></a>
 
 ### 2026 · 视觉语言模型引导的无人机抓取与目标对准 / Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping
@@ -2187,6 +2427,8 @@ Simulation and hardware experiments use offboard GPU inference. The authors desc
 ### 2026 · 部分可见条件下全身协同的空中抓取与提离 / Whole-Body Aerial Grasping and Lifting via Partial Visual Observations
 
 Jiaye Jin et al. · arXiv:2610.00404 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2610.00404>)
+
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=partialgrasp26)
 
 **策略与训练信号 / Policy and training signal** · 视觉学生策略 · 行为克隆与 DAgger 教师标注 / Visual student · BC and DAgger with teacher labels
 
@@ -2255,5 +2497,79 @@ The main system maps tool motion to base and joint commands with whole-body MPC.
 In Table V simulated peg insertion, joint-space ACT achieved 9/50 versus 23/50 for tool-space ACT under matched training budgets. Both achieved 50/50 on valve turning. Separate hardware demonstrations used a hexarotor with a four-DoF arm.
 
 [从示范预测末端运动 / Tool motion from demonstrations](#m-imitation) · [监督模仿学习（IL） / Supervised imitation (IL)](#m-joint-il) · [末端运动的机臂分配 / Allocating tool motion to base and arm](#m-wholebody-map) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-flyinghand)
+
+<a id="p-rekep"></a>
+
+### 🟠 新增 / Added · 地面对照 / Ground comparison · 2025 · ReKep：从语言生成关键点与路径约束 / ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation
+
+Wenlong Huang, Chen Wang, Yunzhu Li, Ruohan Zhang, Li Fei-Fei · CoRL 2024 · PMLR 270 (2025) · 会议 / Conference · [原文 / Primary source](<https://proceedings.mlr.press/v270/huang25g.html>)
+
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=rekep)
+
+[查看正文证据 / Full-text evidence](<https://arxiv.org/html/2409.01652v1#S3.SS3>)
+
+**方法 / Method**
+
+视觉模型提议关键点，VLM 从指令与标记图生成分阶段目标和路径约束。求解器持续根据关键点位置重算末端动作，约束失效时可回到前一阶段。
+
+A VLM takes visual keypoints and an instruction to generate subgoal and path constraints. Tracking and optimization update end-effector motions. The controller can backtrack when a constraint fails.
+
+**实验证据 / Evidence** · 真机实验 / Hardware
+
+地面移动单臂与固定双臂。表 2 的预设外扰试验中，自动生成约束完成 8/30，人工约束完成 14/30。计数是整项任务完成次数。
+
+Mobile single arm and fixed dual arms on the ground. In Table 2 under prescribed disturbances, generated constraints completed 8/30 tasks and hand-written constraints 14/30. These are whole-task outcomes.
+
+[任务部位与路径约束 / Part and path constraints](#m-task-constraints) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-rekep)
+
+<a id="p-apvlm"></a>
+
+### 🟠 新增 / Added · 地面对照 / Ground comparison · 2025 · AP-VLM：通过视角选择获取问答证据 / Scene Exploration by Vision-Language Models
+
+Venkatesh Sripada, Samuel Carter, Frank Guerin, Amir Ghalamzan · arXiv · v2 2025-06-09 · 预印本 / Preprint · [原文 / Primary source](<https://arxiv.org/abs/2409.17641v2>)
+
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=apvlm)
+
+[查看正文证据 / Full-text evidence](<https://arxiv.org/html/2409.17641v2#S3.SS1>)
+
+**方法 / Method**
+
+VLM 根据问题与图像判断证据是否充分，在虚拟三维网格上选择相机位置与朝向。机械臂带动相机移动。
+
+The VLM judges whether the current image answers a question and selects a camera position and orientation on a virtual grid. A robot arm moves the camera.
+
+**实验证据 / Evidence** · 真机实验 / Hardware
+
+在 UR5 和 Franka Panda 上验证主动视觉问答。未评测抓取或掉落恢复。
+
+Active visual question answering on UR5 and Franka Panda. Grasping and drop recovery were outside the evaluation.
+
+[视角选择与主动补看 / Choosing the next view](#m-next-view) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-apvlm)
+
+<a id="p-fault21"></a>
+
+### 🟠 新增 / Added · 2021 · 空中取放的故障检测与分阶段恢复 / Improving the Reliability of Pick-and-Place With Aerial Vehicles Through Fault-Tolerant Software and a Custom Magnetic End-Effector
+
+Gowtham Garimella, Matthew Sheckells, Soowon Kim, Gabriel Baraban, Marin Kobilarov · IEEE Robotics and Automation Letters 6(4), 7501–7508 · 期刊 / Journal · [原文 / Primary source](<https://doi.org/10.1109/LRA.2021.3093864>)
+
+[语言与恢复 / Language and recovery](https://lianyi233.github.io/paper-reading/methods/#roles?case=fault21)
+
+**证据与相关资源 / Evidence and resources**
+
+- [作者早期技术稿图 8 · 跟踪丢失后退回重试。此处只对照恢复流程。 / Earlier technical report, Fig. 8 · Backtracking and retry after tracking loss. Cited for the recovery logic only.](<https://asco.lcsr.jhu.edu/wp-content/uploads/2018/10/framework-reliable-aerial-1.pdf#page=6>)
+
+**方法 / Method**
+
+系统根据接触力及传感器偏置估计判断操作完成或失败，按所在阶段触发预设的恢复动作。
+
+The system uses contact-force and sensor-bias estimates to assess completion or failure. A detected fault triggers a predefined fallback for the current phase.
+
+**实验证据 / Evidence** · 真机实验 / Hardware
+
+包裹分拣与传感器放置提供了不依赖语言的恢复对照。证据限于系统可识别的故障。
+
+Package sorting and sensor placement illustrate recovery without language for faults the system can recognize.
+
+[失败核验与恢复决策 / Failure checks and recovery](#m-failure-recovery) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-fault21)
 
 [返回方法目录 / Back to families](#families) · [仓库首页 / Repository home](../)

@@ -29,6 +29,8 @@ RELATION_KINDS = {
     "combined": "组合使用 / Used together",
     "comparison": "方法对照 / Method comparison",
 }
+ROLE_AXES = ("language", "recovery", "executor")
+GROUND = "地面对照 / Ground comparison"
 ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 CJK = re.compile(r"[\u3400-\u9fff]")
 
@@ -82,7 +84,41 @@ def source_key(url):
     return host + path + ("?" + query if query else "")
 
 
-def validate_comparison(data, papers, methods, joint):
+def external_references(data):
+    return indexed({"external": [ref for topic in data["shared"]
+                                 for ref in topic.get("external", [])]}, "external")
+
+
+def validate_roles(data, papers, refs):
+    roles = data.get("roles")
+    require(isinstance(roles, dict), "Missing roles")
+    for item in ("guide", "boundary"):
+        require(isinstance(roles.get(item), dict), f"Missing roles.{item}")
+        text_fields(roles[item], "zh en", f"roles.{item}")
+    for axis in ROLE_AXES:
+        labels = roles.get(axis)
+        require(isinstance(labels, dict) and labels, f"Missing roles.{axis} labels")
+        for key, term in labels.items():
+            require(ID.fullmatch(key) and isinstance(term, dict), f"Invalid roles.{axis} term")
+            text_fields(term, "zh en", f"roles.{axis}.{key}")
+    for rid, row in indexed(roles, "rows").items():
+        require((rid in papers) != (rid in refs), f"roles.{rid}: expected exactly one source")
+        text_fields(row, "name zh en platform", f"roles.{rid}")
+        require(row["platform"] in {"air", "ground"}, f"roles.{rid}: invalid platform")
+        if "evidenceUrl" in row:
+            text_fields(row, "evidenceUrl", f"roles.{rid}")
+            source_key(row["evidenceUrl"])
+        if rid in papers:
+            require((row["platform"] == "ground") == papers[rid].get("transfer", False),
+                    f"roles.{rid}: platform disagrees with paper")
+        for axis in ROLE_AXES:
+            tags = row.get(axis)
+            require(isinstance(tags, list) and tags
+                    and all(isinstance(t, str) and t in roles[axis] for t in tags)
+                    and len(tags) == len(set(tags)), f"roles.{rid}: invalid {axis} tags")
+
+
+def validate_comparison(data, papers, methods, joint, refs):
     comp = data.get("comparison")
     require(isinstance(comp, dict), "Missing comparison")
     text_fields(comp.get("guide", {}), "zh en", "comparison guide")
@@ -92,8 +128,6 @@ def validate_comparison(data, papers, methods, joint):
         for key, term in vocabulary.items():
             require(ID.fullmatch(key) and isinstance(term, dict), f"Invalid {axis} term")
             text_fields(term, "zh en", f"{axis}.{key}")
-    refs = indexed({"external": [ref for topic in data["shared"]
-                                 for ref in topic.get("external", [])]}, "external")
     cases = indexed(comp, "rows")
     for cid, case in cases.items():
         text_fields(case, "name zh en training action", cid)
@@ -137,6 +171,7 @@ def validate(data):
     for pid, p in papers.items():
         text_fields(p, "title zh authors venue url methodZh methodEn evidenceZh evidenceEn", pid)
         require(type(p.get("year")) is int, f"{pid}: expected an integer year")
+        require(isinstance(p.get("transfer", False), bool), f"{pid}: expected a boolean transfer flag")
         require(p.get("setting") in SETTINGS, f"{pid}: unknown experimental setting")
         require(p.get("type") in TYPES, f"{pid}: unknown publication type")
         canonical = source_key(p["url"])
@@ -199,8 +234,11 @@ def validate(data):
     require(sorted(focal) == sorted(joint["papers"]), "Joint policy evidence does not match its branches")
     for pid in focal:
         text_fields(papers[pid], "policyZh policyEn interfaceZh interfaceEn", pid)
+        require(not papers[pid].get("transfer"), f"{pid}: ground study in aerial policy count")
         require(papers[pid].get("actuation") in {"arm", "gripper"}, f"{pid}: invalid joint policy interface")
-    validate_comparison(data, papers, methods, joint)
+    refs = external_references(data)
+    validate_comparison(data, papers, methods, joint, refs)
+    validate_roles(data, papers, refs)
     for pid, p in papers.items():
         if "readings" in p:
             require(isinstance(p["readings"], list) and p["readings"], f"{pid}: invalid readings")
@@ -247,7 +285,8 @@ def label(node):
 
 
 def local(kind, node, title=None):
-    return f"[{title or label(node)}](#{kind}-{node['id']})"
+    mark = f"{GROUND} · " if kind == "p" and node.get("transfer") else ""
+    return f"{mark}[{title or label(node)}](#{kind}-{node['id']})"
 
 
 def web(kind, node):
@@ -260,7 +299,7 @@ def heading(level, anchor, title):
 
 def comparison_table(data, papers):
     comp = data["comparison"]
-    refs = {r["id"]: r for t in data["shared"] for r in t.get("external", [])}
+    refs = external_references(data)
     focal = next(s["papers"] for s in data["strategies"] if s["id"] == "joint-policy")
     out = heading(2, "compare", "训练信号、动作接口与系统架构 / Training signals, actions and architectures")
     out += [comp["guide"]["zh"], "", comp["guide"]["en"], "",
@@ -285,15 +324,44 @@ def comparison_table(data, papers):
     return out + [""]
 
 
+def roles_table(data, papers):
+    roles = data["roles"]
+    refs = external_references(data)
+    out = heading(2, "roles", "语言与恢复 / Language and recovery")
+    out += [roles["guide"]["zh"], "", roles["guide"]["en"], "",
+            roles["boundary"]["zh"], "", roles["boundary"]["en"], "",
+            f"[交互筛选 / Filter studies]({LIVE}#roles)", "",
+            "| 论文与场景 / Study and setting | 语言用在哪里 / Language use | 谁纠错 / Who corrects errors | 动作执行 / Execution | 判断依据 / Evidence |",
+            "| --- | --- | --- | --- | --- |"]
+    for row in roles["rows"]:
+        rid = row["id"]
+        if rid in papers:
+            p = papers[rid]
+            scene = "" if p.get("transfer") else "空中作业 / Aerial · "
+            source = scene + local("p", p, SETTINGS[p["setting"]])
+        else:
+            scene = GROUND if row["platform"] == "ground" else "空中作业 / Aerial"
+            url = row.get("evidenceUrl", refs[rid]["url"])
+            source = f"{scene} · [外部证据 / External evidence](<{url}>)"
+        cells = [f"[{escape(row['name'])}]({LIVE}#roles?case={rid})<br>{source}"]
+        cells.extend("<br>".join(label(roles[axis][tag]) for tag in row[axis]) for axis in ROLE_AXES)
+        cells.append(escape(row["zh"]) + "<br>" + escape(row["en"]))
+        out.append("| " + " | ".join(c.replace("|", r"\|") for c in cells) + " |")
+    return out + [""]
+
+
 def markdown(data, families, methods, papers, by_family, by_paper):
     n_multi = sum(len(ms) > 1 for ms in by_paper.values())
     memberships = sum(map(len, by_paper.values()))
     within = sum(methods[k["a"]]["family"] == methods[k["b"]]["family"] for k in data["links"])
     across = len(data["links"]) - within
+    ground = sum(bool(p.get("transfer")) for p in papers.values())
+    aerial = len(papers) - ground
+    role_ids = {row["id"] for row in data["roles"]["rows"]}
     out = [
         "# 低空作业机械臂方法图谱 / Aerial Manipulation Method Atlas", "",
         f"[交互图谱 / Interactive atlas]({LIVE}) · [仓库首页 / Repository home](../) · "
-        "[三维对照 / Compare configurations](#compare) · "
+        "[三维对照 / Compare configurations](#compare) · [语言与恢复 / Language and recovery](#roles) · "
         "[方法目录 / Browse families](#families) · [共用技术 / Shared techniques](#techniques) · [论文索引 / Paper index](#studies)", "",
         f"[![低空作业机械臂学习方法总图 / Learning methods for aerial manipulation](overview.svg)]({LIVE})", "",
         f"[中文矢量全图]({LIVE}overview.svg) · [Full figure in English]({LIVE}overview-en.svg)", "",
@@ -307,6 +375,9 @@ def markdown(data, families, methods, papers, by_family, by_paper):
         "The default view uses a freely arranged branching network, compact type and curved connections. Drag nodes to reposition them and drag lines to bend them. The layout is saved in this browser. Fit frames the drawing, Reset layout restores the default, and Export layout as SVG saves your arrangement.", "",
         f"**{max(data['updated'], data.get('taxonomyUpdated',''))}** · {len(families)} 个方法领域 / families · {len(methods)} 种方法 / methods · "
         f"{len(papers)} 条文献 / publications · {len(data['links'])} 条方法关联 / method connections", "",
+        f"其中 {aerial} 篇研究空中作业，涵盖仿真、分系统和整机实验。另有 {ground} 篇标为“地面对照”，供比较语言理解、纠错和执行方式，不计入飞行验证。", "",
+        f"The {aerial} aerial studies include simulations, subsystem tests and integrated experiments. "
+        f"The {ground} studies marked “Ground comparison” illustrate language use, recovery and execution. They do not count as flight validation.", "",
         f"文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。"
         f"一篇研究可以在多个环节提供证据，{n_multi} 篇归入多种方法，共形成 {memberships} 条方法与论文的对应关系。", "",
         f"Sources are original publications and author project pages. Years follow the cited records. "
@@ -378,10 +449,13 @@ def markdown(data, families, methods, papers, by_family, by_paper):
                     out.append(f"| {local('m',methods[mid])} | {local('p',p,escape(p['title']))} | {p['policyZh']} / {p['policyEn']} | {p['interfaceZh']} / {p['interfaceEn']} |")
             out.append("")
     out += comparison_table(data, papers)
+    out += roles_table(data, papers)
     out += heading(2, "families", "方法目录 / Browse by family")
     for fid, family in families.items():
         distinct = set(pid for mid in by_family[fid] for pid in methods[mid]["papers"])
-        out.append(f"- {local('f', family)} · {len(by_family[fid])} 种方法 / methods · {len(distinct)} 篇论文 / papers")
+        n_ground = sum(bool(papers[pid].get("transfer")) for pid in distinct)
+        out.append(f"- {local('f', family)} · {len(by_family[fid])} 种方法 / methods · "
+                   f"{len(distinct) - n_ground} 篇空中作业 / aerial studies · {n_ground} 篇地面对照 / ground comparisons")
     out.append("")
     out += ["### 对照阅读 / Comparative reading", "",
             "从感兴趣的方法出发，先看它用什么信息、要求什么条件，再比较两篇工作的实验平台和实际任务。下列路径可以直接跳转到方法节点。", "",
@@ -447,9 +521,12 @@ def markdown(data, families, methods, papers, by_family, by_paper):
             "Each paper appears once below. Method links lead back to the relevant branches. Source links open the publication or author project page.", ""]
     for p in sorted(papers.values(), key=lambda p: (-p["year"], p["title"].casefold())):
         pid = p["id"]
-        out += heading(3, "p-" + pid, f"{tag(p)}{p['year']} · {escape(p['zh'])} / {escape(p['title'])}")
+        mark = f"{GROUND} · " if p.get("transfer") else ""
+        out += heading(3, "p-" + pid, f"{tag(p)}{mark}{p['year']} · {escape(p['zh'])} / {escape(p['title'])}")
         out += [f"{escape(p['authors'])} · {escape(p['venue'])} · {TYPES[p['type']]} · "
                 f"[原文 / Primary source](<{p['url']}>)", ""]
+        if pid in role_ids:
+            out += [f"[语言与恢复 / Language and recovery]({LIVE}#roles?case={pid})", ""]
         if p.get("evidenceUrl"):
             out += [f"[查看正文证据 / Full-text evidence](<{p['evidenceUrl']}>)", ""]
         if p.get("readings"):

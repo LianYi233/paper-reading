@@ -4,11 +4,13 @@
 
 Two complementary questions support base–arm coordination: arm skill generalization and UAV visual understanding. Distinguish articulated hardware, specialized grippers, simulation and transferable ground or navigation evidence.
 
-## 2026-12-29 本次新增 / Added to the atlas (3)
+## 2026-12-30 本次新增 / Added to the atlas (5)
 
-- [Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#paper-dive2sky26) (2026) · Dive2Sky：智能体指定目标，机载系统独立完成并核验空中操作
-- [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](#paper-calm26) (2026) · CALM：多智能体强化学习下的多机协同搬运与机臂联合控制
-- [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](#paper-swooper26) (2026) · Swooper：四旋翼与机腹夹爪协同的高速空中抓取
+- [AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#paper-aermanivlm26) (2026) · AERMANI-VLM：视觉语言模型根据观测与执行历史选择飞行和取放技能
+- [ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](#paper-rekep) (2025) · ReKep：从语言与视觉关键点生成分阶段的操作约束
+- [Scene Exploration by Vision-Language Models](#paper-apvlm) (2025) · AP-VLM：视觉语言模型引导机械臂改变观察位置和朝向
+- [Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#paper-atap26) (2026) · ATAP：主动换视角验证遮挡下的任务相关抓取部位
+- [CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](#paper-clarim26) (2026) · CLARiM：空间关系核验失败后重新选目标和视角
 
 ## 按研究分支查找 / Find papers by branch
 
@@ -29,6 +31,7 @@ Branch membership includes topic assignments and explicit question citations. Th
 | [Aerial Manipulation in the Wild with Onboard Perception, Policy Learning, and Whole-Body Control](#paper-zhanwild) | 2026 | [Q1](questions.md#question-q1) | — |
 | [Aerial Manipulation with Contact-Aware Onboard Perception and Hybrid Control](#paper-contactvio) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
 | [Aerial Manipulation: Contact, Medium Coupling, and the Geometry of Readiness](#paper-readiness26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1) |
+| **新增 / Added** [AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models](#paper-aermanivlm26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments](#paper-singh2026aerograb) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [AeroManip-VLA: Scalable Vision-Language-Action Learning for Aerial Manipulation with RL-Generated Demonstrations](#paper-aeromanipvla) | 2026 | [Q1](questions.md#question-q1) | — |
 | [AeRSoM: An Aerial Rigid-Soft Integrated Manipulator for Contact-Rich Manipulation](#paper-q3-liang-2026) | 2026 | [Q1](questions.md#question-q1) | — |
@@ -36,12 +39,13 @@ Branch membership includes topic assignments and explicit question citations. Th
 | [AIR-VLA: Vision-Language-Action Systems for Aerial Manipulation](#paper-airvla) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1) |
 | [AM-Bench: A Modular Simulation Suite and Benchmark for Aerial Manipulation Policy Learning](#paper-ambench) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Autonomous aerial manipulation at arbitrary pose in SE(3) with robust control and whole-body planning](#paper-se3) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
-| **新增 / Added** [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](#paper-calm26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
+| [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](#paper-calm26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [CAPTURER: A Dexterous Aerial Manipulator for Dynamic and Precise Grasping across Diverse Environments](#paper-capturer26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| **新增 / Added** [CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation](#paper-clarim26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [CoMo-WM: Conservation-Structured Hybrid World Models for Free-Floating Coupled Manipulation](#paper-comowm26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Contact-Aware Incremental Model Predictive Control for an Underactuated Aerial Manipulator](#paper-incmpc) | 2026 | [Q1](questions.md#question-q1) | — |
 | [Contact-model-free optimal impedance control of aerial manipulators via off-policy integral reinforcement learning](#paper-impedance26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
-| **新增 / Added** [Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#paper-dive2sky26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| [Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation](#paper-dive2sky26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Experimental Validation of a Hybrid Geometric Computed Torque Controller for a Quadrotor with an Attached 2-DOF Robot Manipulator](#paper-px4torque26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Fast Aerial Manipulation of a Varying Payload](#paper-q3-simonyan-2026) | 2026 | [Q1](questions.md#question-q1) | — |
 | [Fly-by-Code: Embodied Coding Agents for Aerial Manipulation with Active Visual and Physical Feedback](#paper-flybycode) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
@@ -49,6 +53,7 @@ Branch membership includes topic assignments and explicit question citations. Th
 | [From Local Whole-Body VLA Behaviors to Scene-Scale Aerial Manipulation](#paper-wholebodyvla2026) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1) |
 | [Global End-Effector Pose Control of an Underactuated Aerial Manipulator via Reinforcement Learning](#paper-q3-deshmukh-2026) | 2026 | [Q1](questions.md#question-q1) | — |
 | [HUGE-Bench: A Benchmark for High-Level UAV Vision-Language-Action Tasks](#paper-huge2026) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| **新增 / Added** [Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes](#paper-atap26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Learning Cross-Coupled and Regime-Dependent Dynamics for Aerial Manipulation](#paper-coupled26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [LIBERO-Plus: A Progressive Robustness Benchmark for Visual-Language-Action Models](#paper-liberoplus) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Mapping canopy foliar functional traits in a mixed temperate forest using imaging spectroscopy](#paper-gravel2026) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
@@ -60,10 +65,10 @@ Branch membership includes topic assignments and explicit question citations. Th
 | [SearchWorld: Spatial Value-Grounded Imagination for UAV Object Search via World Models](#paper-searchworld26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning](#paper-softgp26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) |
 | [Strain-Parameterized Coupled Dynamics and Dual-Camera Visual Servoing for Aerial Continuum Manipulators](#paper-amiri2026) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
-| **新增 / Added** [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](#paper-swooper26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
+| [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](#paper-swooper26) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Temporal Learning for End-Effector Position Estimation under Aerodynamic Disturbances in Aerial Continuum Manipulation](#paper-cfcarm26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) |
 | [UMI-on-Air: Embodiment-Aware Guidance for Embodiment-Agnostic Visuomotor Policies](#paper-umionair) | 2026 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
-| [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#paper-avocado) | 2026 | [Q2](questions.md#question-q2) | — |
+| [Vision-Assisted Avocado Harvesting with Aerial Bimanual Manipulation](#paper-avocado) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Vision-Language Guided Aerial Manipulation for Autonomous UAV Grasping](#paper-casevlm26) | 2026 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Visual feature prediction based interaction control of aerial manipulator under transient visual disappearance](#paper-xiucontact26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Whole-Body Aerial Grasping and Lifting via Partial Visual Observations](#paper-partialgrasp26) | 2026 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
@@ -81,7 +86,9 @@ Branch membership includes topic assignments and explicit question citations. Th
 | [Flying Hand: End-Effector-Centric Framework for Versatile Aerial Manipulation Teleoperation and Policy Learning](#paper-flyinghand) | 2025 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [Modular Adaptive Aerial Manipulation Under Unknown Dynamic Coupling Forces](#paper-q3-yadav-2025) | 2025 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
 | [OpenVLA: An Open-Source Vision-Language-Action Model](#paper-openvla) | 2025 | [Q1](questions.md#question-q1) | [Q1](questions.md#question-q1) |
+| **新增 / Added** [ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation](#paper-rekep) | 2025 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Reliable Aerial Manipulation: Combining Visual Tracking with Range Sensing for Robust Grasping](#paper-reliablegrasp25) | 2025 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
+| **新增 / Added** [Scene Exploration by Vision-Language Models](#paper-apvlm) | 2025 | [Q2](questions.md#question-q2) | [Q2](questions.md#question-q2) |
 | [Semi-Autonomous Interaction Framework for Contact-Based Operations with Commercial UAVs IN GNSS-Denied Environments](#paper-pipecontact25) | 2025 | [Q2](questions.md#question-q2) | — |
 | [Semi-autonomous unmanned aerial manipulator teleoperation for push-and-slide inspection using parallel force/vision control](#paper-slidevision25) | 2025 | [Q1](questions.md#question-q1), [Q2](questions.md#question-q2) | — |
 | [Tactile-VLA: Unlocking Vision-Language-Action Model's Physical Knowledge for Tactile Generalization](#paper-tactilevla) | 2025 | [Q1](questions.md#question-q1) | — |
@@ -301,29 +308,53 @@ Review in Advance. The framework motivates comparisons at matched tool poses. It
 
 [原始记录 / Publication record](https://doi.org/10.1146/annurev-control-041025-020524) · [补充来源 / Supporting source](https://www.annualreviews.org/content/journals/10.1146/annurev-control-041025-020524)
 
+<a id="paper-aermanivlm26"></a>
+
+### AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models
+
+**新增 / Added** AERMANI-VLM：视觉语言模型根据观测与执行历史选择飞行和取放技能
+
+Sarthak Mishra, Rishabh Dev Yadav, Avirup Das, Saksham Gupta, Wei Pan, Spandan Roy · 2026 · IEEE/RSJ IROS 2026, 2271–2278
+
+会议 / Conference · 空中操作 / Aerial manipulation · ID `aermanivlm26`
+
+主题 / Topics · 从俯视场景认准指定目标 / Target identity from overhead to close views · 为看清操作部位选择视角 / Selecting a view of the grasp site · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp
+
+视觉语言模型根据任务、当前画面和执行历史，选择偏航、平移、定位或抓放等预设技能。分割与深度用于三维定位，抓取程序负责重新定位、对准和控制夹爪。
+
+A vision-language model uses the goal, current view and execution history to select predefined turns, translations, localization or pick-and-place skills. Segmentation and depth supply 3D targets. The grasp routine handles re-localization, alignment and gripper control.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+论文报告了仿真与室内实飞取放。第 III-D 节将不同方法的输出映射到共同技能库，比较的是高层技能选择。连续机臂动作和未知故障恢复需要另设对照。
+
+The paper reports simulated and indoor flight trials. Section III-D maps outputs to a shared skill library to compare high-level choices. Continuous base–arm actions and recovery from unseen faults require separate tests.
+
+[原始记录 / Publication record](https://doi.org/10.1109/IROS61738.2026.11776870) · [补充来源 / Supporting source](https://arxiv.org/html/2511.01472v2#S2.SS4)
+
 <a id="paper-singh2026aerograb"></a>
 
 ### AeroGrab: A Unified Framework for Aerial Grasping in Cluttered Environments
 
 面向杂乱环境空中抓取的统一框架
 
-Shivansh Pratap Singh, Naveen Sudheer Nair, Samaksh Ujjawal, Sarthak Mishra, Soham Patil, Rishabh Dev Yadav, Spandan Roy · 2026 · IEEE/RSJ IROS 2026 (author project)
+Shivansh Pratap Singh, Naveen Nair, Samaksh Ujjwal, Sarthak Mishra, Soham Patil, Rishabh Dev Yadav, Spandan Roy · 2026 · IEEE/RSJ IROS 2026, 4631–4638
 
 会议 / Conference · 空中操作 / Aerial manipulation · ID `singh2026aerograb`
 
 主题 / Topics · 从俯视场景认准指定目标 / Target identity from overhead to close views · 为看清操作部位选择视角 / Selecting a view of the grasp site · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp
 
-将语言指令拆为场景上下文和目标。系统在目标被遮挡或抓取不可行时继续环绕，利用 RGB-D 多视角观测、逆运动学和全机碰撞检查选择可执行抓取。
+语言模型从指令提取场景与目标。飞行器环绕补看，抓取网络提出候选抓姿，系统通过逆运动学与整机碰撞检查筛选。没有可行抓姿时继续观察。
 
-A language command specifies context and object. The platform searches and orbits, updates RGB-D evidence, and filters grasp candidates using inverse kinematics and whole-body collision tests.
+A language model extracts a scene and target from the instruction. The aircraft orbits to collect views. Inverse kinematics and whole-body collision checks filter poses from a grasp network. Exploration continues if all candidates fail.
 
 **编者界定的适用范围 / Editorial reading boundary**
 
-实验场景为杂乱桌面、窗口和货架，直接评估了视角变化下的目标关联与抓取。果园俯视区域到具体果实的身份保持，以及飞行动作引发的目标状态变化，可另设实验验证。
+表 III 的无碰撞抓取率在完整系统中为 80%，关闭实时感知更新后为 46.66%。该消融检验接近时更新目标位置和净空的作用，未单独改变语言输入或恢复策略。
 
-Experiments cover tabletop clutter, window access and shelves, including association across viewpoint changes. Orchard-overview-to-fruit identity transfer and action-induced target motion require distinct controlled tests.
+Table III reports 80% collision-free grasping with the full system and 46.66% without real-time perception updates. The ablation tests pose and clearance updates during approach. Language input and recovery policy were not separately varied.
 
-[原始记录 / Publication record](https://aerograb.github.io/) · [补充来源 / Supporting source](https://arxiv.org/html/2603.15097v1)
+[原始记录 / Publication record](https://doi.org/10.1109/IROS61738.2026.11776670) · [补充来源 / Supporting source](https://arxiv.org/html/2603.15097v2#S5.T3)
 
 <a id="paper-aeromanipvla"></a>
 
@@ -473,7 +504,7 @@ With identity allocation weights, rotors 2 and 5 approached saturation at 90° h
 
 ### CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning
 
-**新增 / Added** CALM：多智能体强化学习下的多机协同搬运与机臂联合控制
+CALM：多智能体强化学习下的多机协同搬运与机臂联合控制
 
 Jiaxi Huo, Petre Ricioppo, Fausto Francesco Lizzio · 2026 · arXiv:2610.18425 · v1 10-13 → v2 10-29
 
@@ -516,6 +547,30 @@ The Beihang team expresses target observations in a common frame and updates bas
 The experiments link observations and relative range to the division of base and arm motion. Localizing and grasping the test target is distinct from maintaining language-specified identity among similar objects, which needs separate evaluation.
 
 [原始记录 / Publication record](https://arxiv.org/abs/2610.39119)
+
+<a id="paper-clarim26"></a>
+
+### CLARiM: Closed-Loop Active Perception for Relational Grounding in Mobile Manipulation
+
+**新增 / Added** CLARiM：空间关系核验失败后重新选目标和视角
+
+Wenhui Hu, Duoyao Xu, Xinhao Jiang, Chenyue Zhou, Zhijie Yan, Xiyu Wang, Zhiyuan Liu, Qiu Shen, Xiaoxiao Long, Zihao Zhang · 2026 · arXiv:2612.42007 · 12-25
+
+预印本 / Preprint · 可迁移方法 / Transfer method · ID `clarim26`
+
+主题 / Topics · 从俯视场景认准指定目标 / Target identity from overhead to close views · 为看清操作部位选择视角 / Selecting a view of the grasp site
+
+智能体按语言描述选择候选目标与参照物，几何规划器选择可同时观察它们的视角。空间关系核验失败后，智能体结合局部场景图与失败记录修正候选并重新选取观察区域。
+
+An agent selects candidate targets and reference objects from a spatial instruction. Geometry guides joint viewing. When a relation fails verification, the agent uses a local scene graph and failure history to revise candidates and the region to inspect.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+表 II 中，保留空间指代与选视角时，无反馈组抓取成功 17/27，完整系统为 20/27。地面移动操作的反馈用于抓取前纠错，空中掉物后的恢复仍需独立验证。
+
+In Table II, with spatial grounding and view selection enabled, grasps succeeded in 17/27 trials without feedback and 20/27 with the full system. Feedback corrected decisions before grasping on a mobile ground platform. Recovery from a dropped object in flight remains a separate test.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2612.42007) · [补充来源 / Supporting source](https://arxiv.org/html/2612.42007v1#S4.T2)
 
 <a id="paper-comowm26"></a>
 
@@ -593,7 +648,7 @@ Numerical tests examine planar contact with a stabilized hovering base. Force co
 
 ### Dive2Sky: Onboard Closure for Agent-Operated Aerial Manipulation
 
-**新增 / Added** Dive2Sky：智能体指定目标，机载系统独立完成并核验空中操作
+Dive2Sky：智能体指定目标，机载系统独立完成并核验空中操作
 
 Rui Jin, Haoran Zhao, Zekun Yang, Zetong Huang, Lihua Xie · 2026 · arXiv:2612.42826 · 12-26
 
@@ -780,6 +835,30 @@ Eight high-level flight tasks in digital twins of four real sites ground brief i
 Target Landing ends when the UAV reaches the overhead position, descends to the specified altitude and hovers. Adapting landmark grounding to canopy sampling requires separate close-range labels and evaluations for contact points on branches or fruit.
 
 [原始记录 / Publication record](https://doi.org/10.1007/978-3-032-37167-6_21) · [补充来源 / Supporting source](https://arxiv.org/html/2603.19822v4)
+
+<a id="paper-atap26"></a>
+
+### Imagine then Verify: Affordance-Targeted Active Perception for Task-Oriented Grasping in Cluttered Scenes
+
+**新增 / Added** ATAP：主动换视角验证遮挡下的任务相关抓取部位
+
+Jingzhi Cui, Xuefeng Liu, Feng Han, Xinyu Liu, Wei Chen, Jianwei Niu · 2026 · arXiv:2609.23504 · 09-20
+
+预印本 / Preprint · 可迁移方法 / Transfer method · ID `atap26`
+
+主题 / Topics · 为看清操作部位选择视角 / Selecting a view of the grasp site · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp
+
+起始时用 GPT-4o 解析一次目标与功能部位类型。后续利用形状补全提出多个位置假设，规划能区分假设并验证部位的视角，再用实际深度观测核实。
+
+GPT-4o parses the target and affordance type once at the start. Shape completion supports competing location hypotheses. View planning uses depth observations to discriminate between them and verify the site.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+表 III 的地面机械臂杯子试验中，两种方法均抓起 15/20 个杯子，其中抓对杯柄的次数为固定视角基线 4/20、ATAP 13/20。该对照评估部位选择，未隔离语言解析的贡献。
+
+On a ground arm in Table III, both methods grasped the mug in 15/20 trials. The fixed-view baseline caught the handle in 4/20 trials and ATAP in 13/20. This comparison evaluates site selection without isolating the language parser.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2609.23504) · [补充来源 / Supporting source](https://arxiv.org/html/2609.23504v1#S5.T3)
 
 <a id="paper-coupled26"></a>
 
@@ -1049,7 +1128,7 @@ Feature alignment and field-of-view management provide an ego-motion comparator.
 
 ### Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper
 
-**新增 / Added** Swooper：四旋翼与机腹夹爪协同的高速空中抓取
+Swooper：四旋翼与机腹夹爪协同的高速空中抓取
 
 Ziken Huang, Xinze Niu, Bowen Chai, Renbiao Jin, Danping Zou · 2026 · IEEE Robotics and Automation Letters 11(2), 2298–2305 · 02
 
@@ -1129,15 +1208,15 @@ Zhichao Liu, Jingzong Zhou, Caio Mucchiani, Konstantinos Karydis · 2026 · Adva
 
 主题 / Topics · 从俯视场景认准指定目标 / Target identity from overhead to close views · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp
 
-由视觉估计牛油果位姿，以固定偏移推算果梗抓取点，一臂固定果梗、另一臂抓住并旋转果实。作者分别测试子系统和整机。
+YOLOv8 分割果实，深度点云给出位姿。按固定偏移推算果梗抓取点后，MoveIt 规划双臂运动，一臂固定果梗，另一臂夹住并扭下果实。
 
-Vision estimates fruit pose and derives a peduncle grasp point from an offset. One arm fixes the peduncle and the other twists the fruit. Component and integrated trials used different setups.
+YOLOv8 segments the fruit and depth points give its pose. A fixed offset supplies the peduncle grasp site. MoveIt plans both arms so one holds the peduncle while the other grips and twists the fruit off.
 
 **作者报告的边界 / Author-reported boundary**
 
-第4.3节指出检测完成后未持续更新果实位姿，环境风以及可能的机体气流会使估计失效。第4.4节整机试验由人操控无人机接近人工果实，当次未观察到下洗或地效。
+第 4.3 节的果园测试中飞行器固定，检测后不再更新位姿，风可能引起错位。第 4.4 节的整机试验由人操纵飞行器靠近人工果实并悬停。第 3.3 节将主动选择视角列为备选方案。
 
-Section 4.3 reports no pose update after detection and identifies ambient wind and possible UAV airflow as error sources. Section 4.4 reports a manually piloted integrated approach to an artificial avocado, with no observed downwash or ground effect in that trial.
+The aircraft was stationary in the orchard tests (§4.3). Wind can invalidate a pose held fixed after detection. An operator flew to an artificial fruit and hovered in the integrated test (§4.4). The authors discuss viewpoint planning as an alternative (§3.3).
 
 [原始记录 / Publication record](https://doi.org/10.1002/adrr.202500003) · [补充来源 / Supporting source](https://advanced.onlinelibrary.wiley.com/doi/full/10.1002/adrr.202500003)
 
@@ -1549,6 +1628,30 @@ The low-rank experiments evaluate training adaptation. Onboard inference latency
 
 [原始记录 / Publication record](https://proceedings.mlr.press/v270/kim25c.html) · [补充来源 / Supporting source](https://openvla.github.io/)
 
+<a id="paper-rekep"></a>
+
+### ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation
+
+**新增 / Added** ReKep：从语言与视觉关键点生成分阶段的操作约束
+
+Wenlong Huang, Chen Wang, Yunzhu Li, Ruohan Zhang, Li Fei-Fei · 2025 · CoRL 2024 · PMLR 270, 4573–4602 (2025)
+
+会议 / Conference · 可迁移方法 / Transfer method · ID `rekep`
+
+主题 / Topics · 从视觉判断哪里可以伸手 / Visual evidence for a reachable grasp · 跨目标的抓取技能 / Grasp skills across objects
+
+视觉模型提出关键点，视觉语言模型根据指令生成各阶段的目标与路径约束。优化器求解末端位姿序列，跟踪到的关键点可用于闭环重规划。
+
+A vision model proposes keypoints. A vision-language model uses the instruction to produce subgoal and path constraints. Optimization yields a sequence of tool poses and tracked points support closed-loop replanning.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+地面移动单臂与固定双臂实验。附录 A.5 说明所有所需关键点须出现在首帧。飞近后才露出的抓点超出该假设。
+
+Experiments use a ground-based mobile arm and a stationary dual-arm platform. Appendix A.5 requires all keypoints in the first frame. A site revealed only during aerial approach falls outside this assumption.
+
+[原始记录 / Publication record](https://proceedings.mlr.press/v270/huang25g.html) · [补充来源 / Supporting source](https://arxiv.org/html/2409.01652v1#A1.SS5)
+
 <a id="paper-reliablegrasp25"></a>
 
 ### Reliable Aerial Manipulation: Combining Visual Tracking with Range Sensing for Robust Grasping
@@ -1572,6 +1675,30 @@ A target leaves the forward-facing camera as the aircraft moves overhead. The ET
 The experiments support maintaining near-field localization with supplementary ranging. Language-based disambiguation and selection of an approach for an articulated arm require separate tests.
 
 [原始记录 / Publication record](https://doi.org/10.1109/ICRA55743.2025.11128682) · [补充来源 / Supporting source](https://www.research-collection.ethz.ch/entities/publication/0f64ad6f-5ed2-4289-a365-6bb7c48ae182)
+
+<a id="paper-apvlm"></a>
+
+### Scene Exploration by Vision-Language Models
+
+**新增 / Added** AP-VLM：视觉语言模型引导机械臂改变观察位置和朝向
+
+Venkatesh Sripada, Samuel Carter, Frank Guerin, Amir Ghalamzan · 2025 · arXiv:2409.17641 · v1 2024-09-26 → v2 2025-06-09
+
+预印本 / Preprint · 可迁移方法 / Transfer method · ID `apvlm`
+
+主题 / Topics · 为看清操作部位选择视角 / Selecting a view of the grasp site
+
+将三维网格叠加在场景图像上，供视觉语言模型指定下一观察位置和朝向。机械臂改变相机视角，补充回答场景问题所需的视觉信息。
+
+A 3D grid overlaid on the scene lets a vision-language model specify a new viewing position and orientation. The arm moves the camera to obtain evidence for a visual question.
+
+**编者界定的适用范围 / Editorial reading boundary**
+
+Franka Panda 和 UR5 实验检验换视角后的语义问答。抓取可达性、接触成功和空中故障恢复需分别验证。
+
+Franka Panda and UR5 trials test semantic question answering after a viewpoint change. Reachability, successful contact and aerial fault recovery require separate tests.
+
+[原始记录 / Publication record](https://arxiv.org/abs/2409.17641v2) · [补充来源 / Supporting source](https://arxiv.org/html/2409.17641v2#S3)
 
 <a id="paper-pipecontact25"></a>
 
