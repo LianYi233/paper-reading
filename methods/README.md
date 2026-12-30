@@ -1,6 +1,6 @@
 # 低空作业机械臂方法图谱 / Aerial Manipulation Method Atlas
 
-[交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/methods/) · [仓库首页 / Repository home](../) · [方法目录 / Browse families](#families) · [共用技术 / Shared techniques](#techniques) · [论文索引 / Paper index](#studies)
+[交互图谱 / Interactive atlas](https://lianyi233.github.io/paper-reading/methods/) · [仓库首页 / Repository home](../) · [三维对照 / Compare configurations](#compare) · [方法目录 / Browse families](#families) · [共用技术 / Shared techniques](#techniques) · [论文索引 / Paper index](#studies)
 
 [![低空作业机械臂学习方法总图 / Learning methods for aerial manipulation](overview.svg)](https://lianyi233.github.io/paper-reading/methods/)
 
@@ -14,7 +14,7 @@ Each method belongs to one family according to the decision it makes. Flight and
 
 The default view uses a freely arranged branching network, compact type and curved connections. Drag nodes to reposition them and drag lines to bend them. The layout is saved in this browser. Fit frames the drawing, Reset layout restores the default, and Export layout as SVG saves your arrangement.
 
-**2026-12-29** · 3 个方法领域 / families · 24 种方法 / methods · 36 条文献 / publications · 41 条方法关联 / method connections
+**2026-12-30** · 3 个方法领域 / families · 24 种方法 / methods · 36 条文献 / publications · 41 条方法关联 / method connections
 
 文献取自论文原文与作者项目页。年份依所引版本记录，出版类型与实验条件在论文卡片上分别标明。一篇研究可以在多个环节提供证据，14 篇归入多种方法，共形成 56 条方法与论文的对应关系。
 
@@ -164,6 +164,8 @@ BC 用示范拟合动作，SFT 描述在预训练模型上做监督微调，两�
 
 BC fits demonstrated actions. SFT adapts pretrained weights with supervision and can implement BC. A student copying a PPO teacher counts as IL. An imitated policy later optimized for return counts as RL. Diffusion and flow matching describe action generation. Agent orchestration specifies who invokes a policy and when.
 
+[三维对照 / Compare configurations](#compare) · [仅看联合分支 / Joint policies only](https://lianyi233.github.io/paper-reading/methods/#compare?scope=joint)
+
 [Agent 调用 VLA 与技能编排 / Agents invoking VLAs and other skills](#s-agent-vla) · [直接机臂目标与末端参考的对照 / Direct joint commands versus tool references](#s-joint-interfaces) · [动作监督、任务回报与偏好对齐 / Action labels, task returns and preferences](#s-training-signals)
 
 | 归类 / Training | 代表工作 / Study | 策略与训练信号 / Policy and training signal | 动作接口 / Action interface |
@@ -180,6 +182,43 @@ BC fits demonstrated actions. SFT adapts pretrained weights with supervision and
 | [强化学习（RL） / Reinforcement learning (RL)](#m-rl) | [Reinforcement Learning with Inner-Loop Dynamics Estimator for Aerial Manipulation Under Uncertainty](#p-rlest26) | 外环联合策略 · PPO 回报优化 / Outer-loop policy · PPO return optimization | 飞行参考与三个关节的位置目标 / Flight references and three joint position targets |
 | [强化学习（RL） / Reinforcement learning (RL)](#m-rl) | [CALM: Decentralized Control of Cooperative Aerial Manipulation with Multi-Agent Reinforcement Learning](#p-calm26) | 各机共享策略参数，以 MAPPO 优化团队回报 / Parameter-shared policy trained on team returns with MAPPO | 每机 12 维，三向加速度、滚转与俯仰角速度参考、七个臂关节目标 / 12D per aircraft, with three accelerations, roll and pitch rates and seven arm joint targets |
 | [强化学习（RL） / Reinforcement learning (RL)](#m-rl) | [Swooper: Learning High-Speed Aerial Grasping With a Simple Gripper](#p-swooper26) | 两阶段 PPO，先学飞行，再用抓取回报联合微调 / Two-stage PPO for flight followed by joint fine-tuning for grasping | 总推力、三轴机体角速度与夹爪开度（五维，无独立臂关节） / Collective thrust, three body rates and gripper opening (5D, no articulated arm) |
+
+<a id="compare"></a>
+
+## 训练信号、动作接口与系统架构 / Training signals, actions and architectures
+
+看策略从什么反馈中学习、输出什么动作、由谁调用和执行。涉及智能体的配置展示调用接口，具体执行器见详情。每行对应一种配置，架构标签可重叠。联合分支每篇只计一次。
+
+Compare how policies learn, what they output and who invokes them. Agent rows show the call interface. Select a row for the executor. Each row is one configuration, architecture tags can overlap, and each joint study counts once.
+
+[全部配置 / All configurations](https://lianyi233.github.io/paper-reading/methods/#compare) · [联合分支 / Joint policies](https://lianyi233.github.io/paper-reading/methods/#compare?scope=joint)
+
+★ 表示联合分支的主配置。其他配置和外部引文均不增加图谱篇数。
+
+★ marks the primary configuration of each joint policy. Alternate configurations and external references do not add to the paper count.
+
+| 配置 / Configuration | 训练信号 / Training | 动作接口 / Action | 系统架构 / Architecture | 分类依据 / Rationale |
+| --- | --- | --- | --- | --- |
+| [Dive2Sky](https://lianyi233.github.io/paper-reading/methods/#compare?case=dive2sky26)<br>[论文 / Paper](#p-dive2sky26) | 无需专门训练策略 / No task policy training | 技能 + 像素 / Skill + pixel | 智能体调用机载技能 / Agent → onboard skills | 智能体选技能和目标，机载系统用显式规划决定机体与关节怎样动。这里展示智能体的请求接口。<br>The agent requests a skill and a target. Explicit onboard planning determines the base and arm motion. The interface here is the agent request. |
+| ★ [Jin et al. · π₀.₅](https://lianyi233.github.io/paper-reading/methods/#compare?case=wholebodyvla2026)<br>[论文 / Paper](#p-wholebodyvla2026) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | 分层调用局部 VLA / Hierarchical VLA | 高层规划，状态机检查交接后调用局部 VLA。每步同时输出飞行、臂关节与夹爪目标。<br>A state machine checks the handoff before invoking a local VLA. Each step commands flight, arm joints and gripper together. |
+| [PLAMI · UR5](https://lianyi233.github.io/paper-reading/methods/#compare?case=plami)<br>[外部 / External](<https://arxiv.org/html/2612.19034v1#S3.SS2>) | 模仿学习 IL / Imitation · IL | 策略调用 + 指令 / Policy call + instruction | 智能体调用 VLA / Agent → VLA | 地面真机。π₀.₅ 用遥操作示范微调，运行时冻结。这里记录智能体的调用接口，底层策略输出六个关节与夹爪目标。<br>On a physical UR5, π₀.₅ is fine-tuned on demonstrations and frozen at runtime. This row shows the agent call. The policy commands six joints and a gripper. |
+| [VLAs-as-Tools · BC](https://lianyi233.github.io/paper-reading/methods/#compare?case=vlas-as-tools)<br>[外部 / External](<https://arxiv.org/html/2605.13119v2#S4.SS2.SSS3>) | 模仿学习 IL / Imitation · IL | 策略调用 + 指令 / Policy call + instruction | 智能体调用 VLA / Agent → VLA | 地面操作。智能体选择工具并传入子指令。监督适配用动作克隆与进度回归。<br>Ground manipulation. The agent selects a tool and issues a subinstruction. Supervised adaptation uses action cloning and progress regression. |
+| [VLAs-as-Tools · GRPO](https://lianyi233.github.io/paper-reading/methods/#compare?case=vlas-as-tools-rl)<br>[外部 / External](<https://arxiv.org/html/2605.13119v2#S4.SS2.SSS3>) | 回报优化 RL / Return · RL | 策略调用 + 指令 / Policy call + instruction | 智能体调用 VLA / Agent → VLA | 同一研究单独评测了 GRPO 适配，奖励来自单次调用的成败。<br>The same study separately evaluates GRPO adaptation with a binary success reward per invocation. |
+| ★ [AIR-VLA+](https://lianyi233.github.io/paper-reading/methods/#compare?case=airvlaplus)<br>[论文 / Paper](#p-airvlaplus) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | VLA 直接输出动作 / Direct VLA | 级联解码先生成臂动作，再引导飞行动作。流匹配描述动作生成方式。<br>A cascaded decoder predicts arm motion first, then guides flight. Flow matching describes how actions are generated. |
+| ★ [AIR-VLA](https://lianyi233.github.io/paper-reading/methods/#compare?case=airvla)<br>[论文 / Paper](#p-airvla) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | VLA 直接输出动作 / Direct VLA | 选取用遥操作示范训练的联合 VLA 基线。<br>This row covers the joint VLA baseline learned from teleoperation. |
+| ★ [π, But Make It Fly](https://lianyi233.github.io/paper-reading/methods/#compare?case=pifly)<br>[论文 / Paper](#p-pifly) | 模仿学习 IL / Imitation · IL | 机体 + 夹爪 / Base + gripper | VLA 直接输出动作 / Direct VLA<br>VLA + 模型约束 / VLA + model constraints | 机腹装有夹爪，载荷约束引导动作采样。<br>Payload constraints guide action sampling for flight with a belly-mounted gripper. |
+| ★ [AeroManip-VLA](https://lianyi233.github.io/paper-reading/methods/#compare?case=aeromanipvla)<br>[论文 / Paper](#p-aeromanipvla) | 模仿学习 IL / Imitation · IL | 机体 + 夹爪 / Base + gripper | VLA 直接输出动作 / Direct VLA | 选取五维 VLA。PPO 用于训练生成示范的技能。<br>The five-dimensional VLA learns from demonstrations generated by separate PPO skills. |
+| ★ [Partial Visual Grasping](https://lianyi233.github.io/paper-reading/methods/#compare?case=partialgrasp26)<br>[论文 / Paper](#p-partialgrasp26) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | 非语言策略 / Non-language policy | 学生在自己访问的状态上模仿 PPO 教师。DAgger 使用教师动作监督。<br>The student imitates a PPO teacher on states it visits. DAgger supplies teacher actions. |
+| ★ [AM-Bench · π₀.₅ + PID](https://lianyi233.github.io/paper-reading/methods/#compare?case=ambench)<br>[论文 / Paper](#p-ambench) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | VLA 直接输出动作 / Direct VLA | 表 14 直接预测机体与关节目标的配置，PID 跟踪指令。<br>Table 14. PID tracks predicted base and joint targets. |
+| [AM-Bench · π₀.₅ + MPC](https://lianyi233.github.io/paper-reading/methods/#compare?case=ambench-tool)<br>[论文 / Paper](#p-ambench) | 模仿学习 IL / Imitation · IL | 末端目标 / End-effector target | VLA + 模型约束 / VLA + model constraints<br>全身控制分配 / Whole-body allocation | 表 14 的另一种配置。策略预测末端目标，全身 MPC 分配机臂运动。<br>Another configuration in Table 14. Whole-body MPC allocates a tool target predicted by the policy. |
+| ★ [Flying Hand · ACT (joint)](https://lianyi233.github.io/paper-reading/methods/#compare?case=flyinghand)<br>[论文 / Paper](#p-flyinghand) | 模仿学习 IL / Imitation · IL | 机体 + 臂关节 / Base + arm joints | 非语言策略 / Non-language policy | 表 V 的关节空间对照组，直接学习机体和臂关节动作。<br>The joint-space comparator in Table V learns base and arm targets directly. |
+| [Flying Hand · ACT (EE)](https://lianyi233.github.io/paper-reading/methods/#compare?case=flyinghand-tool)<br>[论文 / Paper](#p-flyinghand) | 模仿学习 IL / Imitation · IL | 末端目标 / End-effector target | 非语言策略 / Non-language policy<br>全身控制分配 / Whole-body allocation | 表 V 的末端空间 ACT。由控制器求解机体与各关节的分工。<br>The tool-space ACT in Table V relies on the controller to assign base and joint motion. |
+| ★ [Deshmukh et al.](https://lianyi233.github.io/paper-reading/methods/#compare?case=q3-deshmukh-2026)<br>[论文 / Paper](#p-q3-deshmukh-2026) | 回报优化 RL / Return · RL | 机体 + 臂关节 / Base + arm joints | 非语言策略 / Non-language policy | 末端位姿是跟踪目标，策略输出机体和臂关节指令。<br>The tool pose is the tracking objective. The policy commands the base and joints. |
+| ★ [Singh et al.](https://lianyi233.github.io/paper-reading/methods/#compare?case=rlest26)<br>[论文 / Paper](#p-rlest26) | 回报优化 RL / Return · RL | 机体 + 臂关节 / Base + arm joints | 非语言策略 / Non-language policy | 外环 PPO 联合给出飞行与关节参考，内环补偿动力学误差。<br>Outer-loop PPO commands flight and joints. An inner loop compensates for dynamics errors. |
+| ★ [CALM](https://lianyi233.github.io/paper-reading/methods/#compare?case=calm26)<br>[论文 / Paper](#p-calm26) | 回报优化 RL / Return · RL | 机体 + 臂关节 / Base + arm joints | 非语言策略 / Non-language policy | MAPPO 优化多机协同回报，各机分别输出机体与臂关节参考。<br>MAPPO optimizes team return. Each vehicle commands its own base and arm joints. |
+| ★ [Swooper](https://lianyi233.github.io/paper-reading/methods/#compare?case=swooper26)<br>[论文 / Paper](#p-swooper26) | 回报优化 RL / Return · RL | 机体 + 夹爪 / Base + gripper | 非语言策略 / Non-language policy | PPO 先学飞行再加入抓取回报，策略同时输出推力、角速度与夹爪开度。<br>After flight training, PPO adds grasp rewards. Outputs are thrust, rates and jaw opening. |
+| [CAMFlow](https://lianyi233.github.io/paper-reading/methods/#compare?case=camflow)<br>[外部 / External](<https://doi.org/10.1109/IROS61738.2026.11776240>) | 待核实 / Unverified | 末端 + 机臂相对状态 / Tool + relative state | 全身控制分配 / Whole-body allocation | 根据摘要，末端与相对状态共同引导分层全身 MPC。训练细节待核实。<br>The abstract describes a tool target and relative state guiding hierarchical whole-body MPC. Training details need verification. |
+| [GRAPE](https://lianyi233.github.io/paper-reading/methods/#compare?case=grape)<br>[外部 / External](<https://arxiv.org/abs/2411.19309v2>) | 偏好学习 / Preference learning | 地面操作动作 / Ground manipulation | VLA 直接输出动作 / Direct VLA | 地面操作。用策略似然、关键点代价和任务成败构造轨迹偏好，进一步对齐已监督微调的 OpenVLA。<br>Ground manipulation. Policy likelihood, keypoint costs and task success determine trajectory preferences for alignment after OpenVLA fine-tuning. |
 
 <a id="families"></a>
 
@@ -1235,7 +1274,7 @@ Trace the executor. In Jin et al., an LLM plans and a state machine invokes loca
 **延伸阅读 · 不计入本图篇数 / Further reading outside the paper count**
 
 - [PLAMI · 2026-12-11](<https://arxiv.org/html/2612.19034v1#S3.SS2>) · 地面操作。run_policy 调用冻结 VLA，check_policy 汇总关键帧。智能体结合夹爪事件决定重试还是纠正。 Ground manipulation. The agent calls a frozen VLA with run_policy and reviews keyframes with check_policy alongside gripper events to choose a retry or correction.
-- [VLAs-as-Tools · v2 2026-10-12](<https://arxiv.org/abs/2605.13119v2>) · 地面操作。高层 VLM 选择专门的 VLA 工具、发送子指令并接收执行进度。 Ground manipulation. A VLM selects a specialized VLA tool, passes a subinstruction and receives progress feedback.
+- [VLAs-as-Tools · v2 2026-10-12](<https://arxiv.org/html/2605.13119v2#S4.SS2.SSS3>) · 地面操作。高层 VLM 选择专门的 VLA 工具、发送子指令并接收执行进度。 Ground manipulation. A VLM selects a specialized VLA tool, passes a subinstruction and receives progress feedback.
 
 <a id="s-joint-interfaces"></a>
 
@@ -1800,17 +1839,24 @@ Rui Jin, Haoran Zhao, Zekun Yang, Zetong Huang, Lihua Xie · arXiv · 2026-12-26
 
 [查看正文证据 / Full-text evidence](<https://arxiv.org/html/2612.42826v1#S7.T2>)
 
+**证据与相关资源 / Evidence and resources**
+
+- [表 III · CrossFly 的 36/48 指两处导航目标均在 1 米内。48 次均无旋翼接触。 / Table III · 36/48 reached within 1 m of both CrossFly goals. All 48 runs avoided rotor contact.](<https://arxiv.org/html/2612.42826v1#S7.T3>)
+- [表 IV · 一次跨房间演示共 16 次请求、560 秒。人为掉物后 0.43 秒报失，84 秒重新抓住。未报告重复恢复率。 / Table IV · One 560 s transfer used 16 requests. After an induced drop, loss was reported at 0.43 s and the object was grasped again at 84 s. No recovery rate was estimated.](<https://arxiv.org/html/2612.42826v1#S7.T4>)
+- [作者主页 · 截至 2026-12-30，未查到 Dive2Sky 的公开实现。 / Author page · No public Dive2Sky implementation located as of 2026-12-30.](<https://bbbbigrui.github.io/>)
+- [开源评测平台 · AM-Bench 提供仿真任务与基线，未包含 Dive2Sky 完整系统。 / Open benchmark · AM-Bench provides tasks and baselines. The full Dive2Sky system is separate.](<https://github.com/ambench/ambench>)
+
 **方法 / Method**
 
-Agent 在图像上选点并请求技能。机载系统在视角变化时跟踪所选目标，检查旋翼净空，执行操作并回报结果。两次请求之间保持悬停。接口支持抓、放、推、拉等原语，论文没有把执行器描述为联合 VLA。
+Skydive 通过面板请求导航、抓取、放置、推或拉。机载系统把点击帧的像素定位到世界坐标，接近时修正估计，枚举机臂构型并沿路径检查旋翼净空。每次请求从悬停开始，执行后回到悬停。抓放核验返回成功、失败或证据不足，后续搜索与重试由智能体决定。文中未报告调用 VLA。
 
-An agent requests a skill at an image pixel. The onboard system maintains the selection across views, checks rotor clearance, executes, verifies and returns to hover. Pick, place, push and pull are available primitives. The executor is not identified as a joint VLA.
+Skydive requests navigation, picking, placing, pushing or pulling through a panel. Onboard software grounds a pixel from its original frame, refines the estimate on approach, enumerates base–arm poses and checks rotor clearance along the path. Requests run between hovers. Grasp and placement checks return yes, no or unclear. The agent can search or retry. No VLA call is reported.
 
 **实验证据 / Evidence** · 仿真 / Simulation
 
-表 II 的四项 AM-Bench 无噪声仿真任务，计入决策时间时，原时限合计 1/40，放宽到每回合 15 分钟后为 39/40。比较此类系统需统一时限与感知条件。
+全部为仿真。表 II 选取 AM-Bench 的 4 项任务，各测 10 次。原时限内计入智能体思考时间合计 1/40，扣除后 29/40。放宽到每次 15 分钟并计入思考时间后为 39/40。传感器、分割与计时条件影响比较。
 
-Across four noise-free AM-Bench simulation tasks in Table II, real-time runs including deliberation yielded 1/40 under the original deadlines and 39/40 with 15 minutes per episode. Match timing and sensing when comparing agents.
+Simulation only. Table II tests four AM-Bench tasks ten times each. At the original deadlines the totals were 1/40 including agent deliberation and 29/40 excluding it. With 15 minutes per trial including deliberation, the total was 39/40. Sensing, segmentation and timing differ between systems.
 
 [整机可达的抓姿筛选 / Whole-body grasp feasibility](#m-active) · [飞行与操作技能编排 / Sequencing flight and manipulation](#m-skill-call) · [交互视图 / Interactive view](https://lianyi233.github.io/paper-reading/methods/#p-dive2sky26)
 

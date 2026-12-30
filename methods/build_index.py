@@ -82,6 +82,40 @@ def source_key(url):
     return host + path + ("?" + query if query else "")
 
 
+def validate_comparison(data, papers, methods, joint):
+    comp = data.get("comparison")
+    require(isinstance(comp, dict), "Missing comparison")
+    text_fields(comp.get("guide", {}), "zh en", "comparison guide")
+    for axis in ("training", "action", "architecture"):
+        vocabulary = comp.get(axis)
+        require(isinstance(vocabulary, dict) and vocabulary, f"Missing {axis} labels")
+        for key, term in vocabulary.items():
+            require(ID.fullmatch(key) and isinstance(term, dict), f"Invalid {axis} term")
+            text_fields(term, "zh en", f"{axis}.{key}")
+    refs = indexed({"external": [ref for topic in data["shared"]
+                                 for ref in topic.get("external", [])]}, "external")
+    cases = indexed(comp, "rows")
+    for cid, case in cases.items():
+        text_fields(case, "name zh en training action", cid)
+        require(("paper" in case) != ("ref" in case), f"{cid}: choose either paper or ref")
+        key, catalog = ("paper", papers) if "paper" in case else ("ref", refs)
+        text_fields(case, key, cid)
+        require(case[key] in catalog, f"{cid}: unknown {key}")
+        for axis in ("training", "action"):
+            require(case[axis] in comp[axis], f"{cid}: unknown {axis}")
+        tags = case.get("architecture")
+        require(isinstance(tags, list) and tags and
+                all(isinstance(t, str) and t in comp["architecture"] for t in tags)
+                and len(tags) == len(set(tags)), f"{cid}: invalid architecture tags")
+    for mid in joint["methods"]:
+        training = {"joint-il": "il", "rl": "rl"}[mid]
+        for pid in methods[mid]["papers"]:
+            case = cases.get(pid, {})
+            require(case.get("paper") == pid, f"{pid}: missing primary joint configuration")
+            require(case["training"] == training, f"{pid}: training disagrees with {mid}")
+            require(case["action"] == papers[pid]["actuation"], f"{pid}: action disagrees with actuation")
+
+
 def validate(data):
     require(isinstance(data, dict), "The atlas must be a JSON object.")
     text_fields(data, "updated", "atlas")
@@ -166,7 +200,14 @@ def validate(data):
     for pid in focal:
         text_fields(papers[pid], "policyZh policyEn interfaceZh interfaceEn", pid)
         require(papers[pid].get("actuation") in {"arm", "gripper"}, f"{pid}: invalid joint policy interface")
+    validate_comparison(data, papers, methods, joint)
     for pid, p in papers.items():
+        if "readings" in p:
+            require(isinstance(p["readings"], list) and p["readings"], f"{pid}: invalid readings")
+            for reading in p["readings"]:
+                require(isinstance(reading, dict), f"{pid}: invalid reading")
+                text_fields(reading, "zh en url", pid)
+                source_key(reading["url"])
         if "jointSince" in p:
             require(pid in focal, f"{pid}: new joint policy must be linked to the branch")
     q=data.get("coordinationQuestion", {})
@@ -217,6 +258,33 @@ def heading(level, anchor, title):
     return [f'<a id="{anchor}"></a>', "", f"{'#' * level} {title}", ""]
 
 
+def comparison_table(data, papers):
+    comp = data["comparison"]
+    refs = {r["id"]: r for t in data["shared"] for r in t.get("external", [])}
+    focal = next(s["papers"] for s in data["strategies"] if s["id"] == "joint-policy")
+    out = heading(2, "compare", "训练信号、动作接口与系统架构 / Training signals, actions and architectures")
+    out += [comp["guide"]["zh"], "", comp["guide"]["en"], "",
+            f"[全部配置 / All configurations]({LIVE}#compare) · "
+            f"[联合分支 / Joint policies]({LIVE}#compare?scope=joint)", "",
+            "★ 表示联合分支的主配置。其他配置和外部引文均不增加图谱篇数。", "",
+            "★ marks the primary configuration of each joint policy. Alternate configurations and external references do not add to the paper count.", "",
+            "| 配置 / Configuration | 训练信号 / Training | 动作接口 / Action | 系统架构 / Architecture | 分类依据 / Rationale |",
+            "| --- | --- | --- | --- | --- |"]
+    for case in comp["rows"]:
+        cid = case["id"]
+        if "paper" in case:
+            source = local("p", papers[case["paper"]], "论文 / Paper")
+        else:
+            source = f"[外部 / External](<{refs[case['ref']]['url']}>)"
+        star = "★ " if cid == case.get("paper") and cid in focal else ""
+        cells = [f"{star}[{escape(case['name'])}]({LIVE}#compare?case={cid})<br>{source}",
+                 label(comp["training"][case["training"]]), label(comp["action"][case["action"]]),
+                 "<br>".join(label(comp["architecture"][t]) for t in case["architecture"]),
+                 escape(case["zh"]) + "<br>" + escape(case["en"])]
+        out.append("| " + " | ".join(c.replace("|", r"\|") for c in cells) + " |")
+    return out + [""]
+
+
 def markdown(data, families, methods, papers, by_family, by_paper):
     n_multi = sum(len(ms) > 1 for ms in by_paper.values())
     memberships = sum(map(len, by_paper.values()))
@@ -225,6 +293,7 @@ def markdown(data, families, methods, papers, by_family, by_paper):
     out = [
         "# 低空作业机械臂方法图谱 / Aerial Manipulation Method Atlas", "",
         f"[交互图谱 / Interactive atlas]({LIVE}) · [仓库首页 / Repository home](../) · "
+        "[三维对照 / Compare configurations](#compare) · "
         "[方法目录 / Browse families](#families) · [共用技术 / Shared techniques](#techniques) · [论文索引 / Paper index](#studies)", "",
         f"[![低空作业机械臂学习方法总图 / Learning methods for aerial manipulation](overview.svg)]({LIVE})", "",
         f"[中文矢量全图]({LIVE}overview.svg) · [Full figure in English]({LIVE}overview-en.svg)", "",
@@ -300,6 +369,7 @@ def markdown(data, families, methods, papers, by_family, by_paper):
             out += [f"**机体与臂关节 / Base and arm joints · {n_arm}** · "
                     f"**机体与夹爪 / Base and gripper only · {n_grip}**", "",
                     strategy["guideZh"], "", strategy["guideEn"], "",
+                    f"[三维对照 / Compare configurations](#compare) · [仅看联合分支 / Joint policies only]({LIVE}#compare?scope=joint)", "",
                     " · ".join(local("s", shared[k]) for k in strategy["relatedTopics"]), ""]
             out += ["| 归类 / Training | 代表工作 / Study | 策略与训练信号 / Policy and training signal | 动作接口 / Action interface |", "| --- | --- | --- | --- |"]
             for mid in strategy["methods"]:
@@ -307,6 +377,7 @@ def markdown(data, families, methods, papers, by_family, by_paper):
                     p = papers[pid]
                     out.append(f"| {local('m',methods[mid])} | {local('p',p,escape(p['title']))} | {p['policyZh']} / {p['policyEn']} | {p['interfaceZh']} / {p['interfaceEn']} |")
             out.append("")
+    out += comparison_table(data, papers)
     out += heading(2, "families", "方法目录 / Browse by family")
     for fid, family in families.items():
         distinct = set(pid for mid in by_family[fid] for pid in methods[mid]["papers"])
@@ -381,6 +452,11 @@ def markdown(data, families, methods, papers, by_family, by_paper):
                 f"[原文 / Primary source](<{p['url']}>)", ""]
         if p.get("evidenceUrl"):
             out += [f"[查看正文证据 / Full-text evidence](<{p['evidenceUrl']}>)", ""]
+        if p.get("readings"):
+            out += ["**证据与相关资源 / Evidence and resources**", ""]
+            for reading in p["readings"]:
+                out.append(f"- [{label(reading)}](<{reading['url']}>)")
+            out.append("")
         if "policyZh" in p:
             out += ["**策略与训练信号 / Policy and training signal** · " + p["policyZh"] + " / " + p["policyEn"], "",
                     "**动作接口 / Action interface** · " + p["interfaceZh"] + " / " + p["interfaceEn"], ""]

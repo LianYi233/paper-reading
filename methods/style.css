@@ -203,3 +203,52 @@ body.has-expanded-map { overflow: hidden; }
   .viewbar .tab {padding:4px 6px;font-size:11px}
   #updates {padding:3px 6px}
 }
+
+/* Each comparison row describes one evaluated configuration. */
+.compare-link { display:block; padding:9px 10px; background:var(--accent-soft); border-radius:5px; text-decoration:none; font-weight:600 }
+.compare-link:hover { text-decoration:underline }
+#compare-panel { font-size:13px; overflow-wrap:anywhere }
+.compare-head { padding:18px 20px 12px }
+.compare-head h2 { font-size:18px; color:#234c49; letter-spacing:-.01em }
+.compare-head p { max-width:86em; margin-top:6px; font-size:12px; color:#486464 }
+.compare-head .training-guide { font-size:12px; background:transparent; padding:0; color:var(--accent) }
+.compare-filters { display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:14px; margin:17px 0 12px; color:#375956; font-size:12px; font-weight:600 }
+.compare-filters label { min-width:0 }
+.compare-filters select { display:block; width:100%; min-height:34px; padding:5px 7px; margin-top:5px; font-size:13px; font-weight:400; color:var(--ink); border:1px solid #c1d6d2; background:#f7faf9; border-radius:5px }
+.compare-status { display:flex; align-items:center; flex-wrap:wrap; gap:5px 14px; font-size:12px; color:#4a6664 }
+.compare-status label { margin-right:auto }
+.cases { width:100%; border-collapse:collapse; text-align:left; table-layout:fixed; font-size:12px }
+.cases th,.cases td { padding:9px 12px; border-top:1px solid #e2ebe8 }
+.cases th:first-child { padding-left:20px; width:28% }
+.cases thead th { background:#f2f6f5; font-weight:500; color:#41635e; position:sticky; top:0; z-index:1 }
+.cases thead th:nth-child(2) { width:20% }
+.cases thead th:last-child { width:27% }
+.cases tbody tr { cursor:pointer }
+.cases tbody tr:hover { background:#f6faf8 }
+.cases tr:has([aria-pressed=true]) { background:#edf7f3; box-shadow:inset 3px 0 #2d7169 }
+.case-button { background:transparent; padding:0; border:0; text-align:left; color:#255a56; font-size:13px; font-weight:650; max-width:100%; overflow-wrap:anywhere }
+.cases tr:hover .case-button { text-decoration:underline }
+.cases small { display:block; font-size:10px; font-weight:400; color:#5c7673 }
+.cases td span { display:inline-block; margin:2px 5px 2px 0 }
+.case-training { color:#245d56; background:#e2f2ea; padding:2px 7px; border-radius:4px }
+.case-architecture { color:#344f73; background:#edf2f9; padding:2px 7px; border-radius:4px }
+.no-cases { border-top:1px solid var(--line); padding:24px; text-align:center }
+@media(max-width:900px) {
+  .cases th,.cases td { padding:8px }
+  .compare-head { padding:13px }
+  .compare-filters { gap:8px }
+}
+@media(max-width:640px) {
+  .compare-head h2 { font-size:16px }
+  .compare-filters { grid-template-columns:1fr 1fr }
+  .compare-filters label:last-child { grid-column:1 / -1 }
+  .cases, .cases tbody, .cases th, .cases td { display:block }
+  .cases thead { display:none }
+  .cases tr { display:grid; grid-template-columns:1fr; padding:10px 14px; border-top:1px solid var(--line) }
+  .cases th:first-child,.cases td { padding:0; width:auto; border:0 }
+  .cases th:first-child { display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:4px }
+  .cases small { flex-shrink:0 }
+  .cases td { display:flex; align-items:baseline; flex-wrap:wrap; padding-left:7.5em }
+  .cases td::before { content:attr(data-label); width:7.5em; margin-left:-7.5em; color:#516866 }
+  .cases td span { max-width:100% }
+}

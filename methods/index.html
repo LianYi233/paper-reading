@@ -6,11 +6,11 @@
   <meta name="description" content="An interactive bilingual map of deep learning, embodied intelligence and vision–language–action research for aerial manipulation.">
   <meta name="theme-color" content="#315b59">
   <title>低空作业机械臂方法图谱 · Aerial Manipulation Method Atlas</title>
-  <link rel="stylesheet" href="style.css?v=20261229">
-  <link rel="stylesheet" href="graph.css?v=20261229">
-  <script src="graph.js?v=20261229" defer></script>
-  <script src="figure.js?v=20261229" defer></script>
-  <script src="atlas.js?v=20261229" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261230">
+  <link rel="stylesheet" href="graph.css?v=20261230">
+  <script src="graph.js?v=20261230" defer></script>
+  <script src="figure.js?v=20261230" defer></script>
+  <script src="atlas.js?v=20261230" defer></script>
 </head>
 <body>
   <button type="button" class="skip" id="skip">跳到图谱</button>
@@ -28,6 +28,7 @@
   </header>
   <nav id="views" class="viewbar" aria-label="浏览方式">
     <button id="overview" class="tab" aria-pressed="true" type="button">方法图谱</button>
+    <button id="compare" class="tab" aria-pressed="false" type="button">三维分类</button>
     <button id="updates" class="tab" aria-pressed="false" type="button" hidden>本次新增</button>
     <button id="shared-index" class="tab" aria-pressed="false" type="button">共用技术索引</button>
     <button id="papers" class="tab" aria-pressed="false" type="button">论文索引</button>
@@ -76,6 +77,7 @@
       </div>
       <div class="map-foot"><span id="graph-foot" role="status"></span><button type="button" id="jump-details" class="text-button">查看详情 ↓</button></div>
     </section>
+    <section id="compare-panel" class="panel" tabindex="-1" aria-labelledby="compare-title" hidden></section>
     <aside id="inspector" class="inspector panel" aria-labelledby="inspector-label" tabindex="-1">
       <header class="inspector-head"><h2 id="inspector-label">节点详情</h2><button type="button" id="back-to-map" class="text-button">↑ 返回图谱</button></header>
       <div id="detail-content"><p class="muted" role="status">正在读取图谱… / Loading the atlas…</p></div>

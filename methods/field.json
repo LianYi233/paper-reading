@@ -1,5 +1,5 @@
 {
-  "taxonomyUpdated": "2026-12-29",
+  "taxonomyUpdated": "2026-12-30",
   "updated": "2026-12-29",
   "families": [
     {
@@ -1041,12 +1041,34 @@
       "type": "preprint",
       "url": "https://arxiv.org/abs/2612.42826",
       "setting": "simulation",
-      "methodZh": "Agent 在图像上选点并请求技能。机载系统在视角变化时跟踪所选目标，检查旋翼净空，执行操作并回报结果。两次请求之间保持悬停。接口支持抓、放、推、拉等原语，论文没有把执行器描述为联合 VLA。",
-      "methodEn": "An agent requests a skill at an image pixel. The onboard system maintains the selection across views, checks rotor clearance, executes, verifies and returns to hover. Pick, place, push and pull are available primitives. The executor is not identified as a joint VLA.",
-      "evidenceZh": "表 II 的四项 AM-Bench 无噪声仿真任务，计入决策时间时，原时限合计 1/40，放宽到每回合 15 分钟后为 39/40。比较此类系统需统一时限与感知条件。",
-      "evidenceEn": "Across four noise-free AM-Bench simulation tasks in Table II, real-time runs including deliberation yielded 1/40 under the original deadlines and 39/40 with 15 minutes per episode. Match timing and sensing when comparing agents.",
+      "methodZh": "Skydive 通过面板请求导航、抓取、放置、推或拉。机载系统把点击帧的像素定位到世界坐标，接近时修正估计，枚举机臂构型并沿路径检查旋翼净空。每次请求从悬停开始，执行后回到悬停。抓放核验返回成功、失败或证据不足，后续搜索与重试由智能体决定。文中未报告调用 VLA。",
+      "methodEn": "Skydive requests navigation, picking, placing, pushing or pulling through a panel. Onboard software grounds a pixel from its original frame, refines the estimate on approach, enumerates base–arm poses and checks rotor clearance along the path. Requests run between hovers. Grasp and placement checks return yes, no or unclear. The agent can search or retry. No VLA call is reported.",
+      "evidenceZh": "全部为仿真。表 II 选取 AM-Bench 的 4 项任务，各测 10 次。原时限内计入智能体思考时间合计 1/40，扣除后 29/40。放宽到每次 15 分钟并计入思考时间后为 39/40。传感器、分割与计时条件影响比较。",
+      "evidenceEn": "Simulation only. Table II tests four AM-Bench tasks ten times each. At the original deadlines the totals were 1/40 including agent deliberation and 29/40 excluding it. With 15 minutes per trial including deliberation, the total was 39/40. Sensing, segmentation and timing differ between systems.",
       "added": "2026-12-29",
-      "evidenceUrl": "https://arxiv.org/html/2612.42826v1#S7.T2"
+      "evidenceUrl": "https://arxiv.org/html/2612.42826v1#S7.T2",
+      "readings": [
+        {
+          "zh": "表 III · CrossFly 的 36/48 指两处导航目标均在 1 米内。48 次均无旋翼接触。",
+          "en": "Table III · 36/48 reached within 1 m of both CrossFly goals. All 48 runs avoided rotor contact.",
+          "url": "https://arxiv.org/html/2612.42826v1#S7.T3"
+        },
+        {
+          "zh": "表 IV · 一次跨房间演示共 16 次请求、560 秒。人为掉物后 0.43 秒报失，84 秒重新抓住。未报告重复恢复率。",
+          "en": "Table IV · One 560 s transfer used 16 requests. After an induced drop, loss was reported at 0.43 s and the object was grasped again at 84 s. No recovery rate was estimated.",
+          "url": "https://arxiv.org/html/2612.42826v1#S7.T4"
+        },
+        {
+          "zh": "作者主页 · 截至 2026-12-30，未查到 Dive2Sky 的公开实现。",
+          "en": "Author page · No public Dive2Sky implementation located as of 2026-12-30.",
+          "url": "https://bbbbigrui.github.io/"
+        },
+        {
+          "zh": "开源评测平台 · AM-Bench 提供仿真任务与基线，未包含 Dive2Sky 完整系统。",
+          "en": "Open benchmark · AM-Bench provides tasks and baselines. The full Dive2Sky system is separate.",
+          "url": "https://github.com/ambench/ambench"
+        }
+      ]
     }
   ],
   "links": [
@@ -1527,13 +1549,15 @@
           "title": "PLAMI · 2026-12-11",
           "url": "https://arxiv.org/html/2612.19034v1#S3.SS2",
           "zh": "地面操作。run_policy 调用冻结 VLA，check_policy 汇总关键帧。智能体结合夹爪事件决定重试还是纠正。",
-          "en": "Ground manipulation. The agent calls a frozen VLA with run_policy and reviews keyframes with check_policy alongside gripper events to choose a retry or correction."
+          "en": "Ground manipulation. The agent calls a frozen VLA with run_policy and reviews keyframes with check_policy alongside gripper events to choose a retry or correction.",
+          "id": "plami"
         },
         {
           "title": "VLAs-as-Tools · v2 2026-10-12",
-          "url": "https://arxiv.org/abs/2605.13119v2",
+          "url": "https://arxiv.org/html/2605.13119v2#S4.SS2.SSS3",
           "zh": "地面操作。高层 VLM 选择专门的 VLA 工具、发送子指令并接收执行进度。",
-          "en": "Ground manipulation. A VLM selects a specialized VLA tool, passes a subinstruction and receives progress feedback."
+          "en": "Ground manipulation. A VLM selects a specialized VLA tool, passes a subinstruction and receives progress feedback.",
+          "id": "vlas-as-tools"
         }
       ]
     },
@@ -1557,7 +1581,8 @@
           "title": "CAMFlow · IROS 2026",
           "url": "https://doi.org/10.1109/IROS61738.2026.11776240",
           "zh": "摘要所述的中间做法。策略预测末端位姿和机臂相对状态，分层全身 MPC 求可执行指令。",
-          "en": "The abstract describes an intermediate design. The policy predicts a tool pose and relative base–arm state, then hierarchical whole-body MPC computes feasible commands."
+          "en": "The abstract describes an intermediate design. The policy predicts a tool pose and relative base–arm state, then hierarchical whole-body MPC computes feasible commands.",
+          "id": "camflow"
         }
       ]
     },
@@ -1582,7 +1607,8 @@
           "title": "GRAPE · 2025 v2",
           "url": "https://arxiv.org/abs/2411.19309v2",
           "zh": "地面操作。利用成功与失败轨迹间的偏好对齐 VLA，示例说明学习信号还可以是相对评价。",
-          "en": "Ground manipulation. GRAPE uses preferences from successful and unsuccessful trajectories to align a VLA with relative evaluations."
+          "en": "Ground manipulation. GRAPE uses preferences from successful and unsuccessful trajectories to align a VLA with relative evaluations.",
+          "id": "grape"
         }
       ]
     },
@@ -1973,5 +1999,338 @@
         "training-signals"
       ]
     }
-  ]
+  ],
+  "comparison": {
+    "guide": {
+      "zh": "看策略从什么反馈中学习、输出什么动作、由谁调用和执行。涉及智能体的配置展示调用接口，具体执行器见详情。每行对应一种配置，架构标签可重叠。联合分支每篇只计一次。",
+      "en": "Compare how policies learn, what they output and who invokes them. Agent rows show the call interface. Select a row for the executor. Each row is one configuration, architecture tags can overlap, and each joint study counts once."
+    },
+    "training": {
+      "il": {
+        "zh": "模仿学习 IL",
+        "en": "Imitation · IL"
+      },
+      "rl": {
+        "zh": "回报优化 RL",
+        "en": "Return · RL"
+      },
+      "preference": {
+        "zh": "偏好学习",
+        "en": "Preference learning"
+      },
+      "none": {
+        "zh": "无需专门训练策略",
+        "en": "No task policy training"
+      },
+      "unknown": {
+        "zh": "待核实",
+        "en": "Unverified"
+      }
+    },
+    "action": {
+      "arm": {
+        "zh": "机体 + 臂关节",
+        "en": "Base + arm joints"
+      },
+      "gripper": {
+        "zh": "机体 + 夹爪",
+        "en": "Base + gripper"
+      },
+      "tool": {
+        "zh": "末端目标",
+        "en": "End-effector target"
+      },
+      "relative": {
+        "zh": "末端 + 机臂相对状态",
+        "en": "Tool + relative state"
+      },
+      "pixel": {
+        "zh": "技能 + 像素",
+        "en": "Skill + pixel"
+      },
+      "call": {
+        "zh": "策略调用 + 指令",
+        "en": "Policy call + instruction"
+      },
+      "ground": {
+        "zh": "地面操作动作",
+        "en": "Ground manipulation"
+      }
+    },
+    "architecture": {
+      "direct": {
+        "zh": "VLA 直接输出动作",
+        "en": "Direct VLA"
+      },
+      "hierarchy": {
+        "zh": "分层调用局部 VLA",
+        "en": "Hierarchical VLA"
+      },
+      "agent": {
+        "zh": "智能体调用 VLA",
+        "en": "Agent → VLA"
+      },
+      "skills": {
+        "zh": "智能体调用机载技能",
+        "en": "Agent → onboard skills"
+      },
+      "control": {
+        "zh": "VLA + 模型约束",
+        "en": "VLA + model constraints"
+      },
+      "policy": {
+        "zh": "非语言策略",
+        "en": "Non-language policy"
+      },
+      "mpc": {
+        "zh": "全身控制分配",
+        "en": "Whole-body allocation"
+      }
+    },
+    "rows": [
+      {
+        "id": "dive2sky26",
+        "name": "Dive2Sky",
+        "training": "none",
+        "action": "pixel",
+        "architecture": [
+          "skills"
+        ],
+        "zh": "智能体选技能和目标，机载系统用显式规划决定机体与关节怎样动。这里展示智能体的请求接口。",
+        "en": "The agent requests a skill and a target. Explicit onboard planning determines the base and arm motion. The interface here is the agent request.",
+        "paper": "dive2sky26"
+      },
+      {
+        "id": "wholebodyvla2026",
+        "name": "Jin et al. · π₀.₅",
+        "training": "il",
+        "action": "arm",
+        "architecture": [
+          "hierarchy"
+        ],
+        "zh": "高层规划，状态机检查交接后调用局部 VLA。每步同时输出飞行、臂关节与夹爪目标。",
+        "en": "A state machine checks the handoff before invoking a local VLA. Each step commands flight, arm joints and gripper together.",
+        "paper": "wholebodyvla2026"
+      },
+      {
+        "id": "plami",
+        "name": "PLAMI · UR5",
+        "training": "il",
+        "action": "call",
+        "architecture": [
+          "agent"
+        ],
+        "zh": "地面真机。π₀.₅ 用遥操作示范微调，运行时冻结。这里记录智能体的调用接口，底层策略输出六个关节与夹爪目标。",
+        "en": "On a physical UR5, π₀.₅ is fine-tuned on demonstrations and frozen at runtime. This row shows the agent call. The policy commands six joints and a gripper.",
+        "ref": "plami"
+      },
+      {
+        "id": "vlas-as-tools",
+        "name": "VLAs-as-Tools · BC",
+        "training": "il",
+        "action": "call",
+        "architecture": [
+          "agent"
+        ],
+        "zh": "地面操作。智能体选择工具并传入子指令。监督适配用动作克隆与进度回归。",
+        "en": "Ground manipulation. The agent selects a tool and issues a subinstruction. Supervised adaptation uses action cloning and progress regression.",
+        "ref": "vlas-as-tools"
+      },
+      {
+        "id": "vlas-as-tools-rl",
+        "name": "VLAs-as-Tools · GRPO",
+        "training": "rl",
+        "action": "call",
+        "architecture": [
+          "agent"
+        ],
+        "zh": "同一研究单独评测了 GRPO 适配，奖励来自单次调用的成败。",
+        "en": "The same study separately evaluates GRPO adaptation with a binary success reward per invocation.",
+        "ref": "vlas-as-tools"
+      },
+      {
+        "id": "airvlaplus",
+        "name": "AIR-VLA+",
+        "training": "il",
+        "action": "arm",
+        "architecture": [
+          "direct"
+        ],
+        "zh": "级联解码先生成臂动作，再引导飞行动作。流匹配描述动作生成方式。",
+        "en": "A cascaded decoder predicts arm motion first, then guides flight. Flow matching describes how actions are generated.",
+        "paper": "airvlaplus"
+      },
+      {
+        "id": "airvla",
+        "name": "AIR-VLA",
+        "training": "il",
+        "action": "arm",
+        "architecture": [
+          "direct"
+        ],
+        "zh": "选取用遥操作示范训练的联合 VLA 基线。",
+        "en": "This row covers the joint VLA baseline learned from teleoperation.",
+        "paper": "airvla"
+      },
+      {
+        "id": "pifly",
+        "name": "π, But Make It Fly",
+        "training": "il",
+        "action": "gripper",
+        "architecture": [
+          "direct",
+          "control"
+        ],
+        "zh": "机腹装有夹爪，载荷约束引导动作采样。",
+        "en": "Payload constraints guide action sampling for flight with a belly-mounted gripper.",
+        "paper": "pifly"
+      },
+      {
+        "id": "aeromanipvla",
+        "name": "AeroManip-VLA",
+        "training": "il",
+        "action": "gripper",
+        "architecture": [
+          "direct"
+        ],
+        "zh": "选取五维 VLA。PPO 用于训练生成示范的技能。",
+        "en": "The five-dimensional VLA learns from demonstrations generated by separate PPO skills.",
+        "paper": "aeromanipvla"
+      },
+      {
+        "id": "partialgrasp26",
+        "name": "Partial Visual Grasping",
+        "training": "il",
+        "action": "arm",
+        "architecture": [
+          "policy"
+        ],
+        "zh": "学生在自己访问的状态上模仿 PPO 教师。DAgger 使用教师动作监督。",
+        "en": "The student imitates a PPO teacher on states it visits. DAgger supplies teacher actions.",
+        "paper": "partialgrasp26"
+      },
+      {
+        "id": "ambench",
+        "name": "AM-Bench · π₀.₅ + PID",
+        "training": "il",
+        "action": "arm",
+        "architecture": [
+          "direct"
+        ],
+        "zh": "表 14 直接预测机体与关节目标的配置，PID 跟踪指令。",
+        "en": "Table 14. PID tracks predicted base and joint targets.",
+        "paper": "ambench"
+      },
+      {
+        "id": "ambench-tool",
+        "name": "AM-Bench · π₀.₅ + MPC",
+        "training": "il",
+        "action": "tool",
+        "architecture": [
+          "control",
+          "mpc"
+        ],
+        "zh": "表 14 的另一种配置。策略预测末端目标，全身 MPC 分配机臂运动。",
+        "en": "Another configuration in Table 14. Whole-body MPC allocates a tool target predicted by the policy.",
+        "paper": "ambench"
+      },
+      {
+        "id": "flyinghand",
+        "name": "Flying Hand · ACT (joint)",
+        "training": "il",
+        "action": "arm",
+        "architecture": [
+          "policy"
+        ],
+        "zh": "表 V 的关节空间对照组，直接学习机体和臂关节动作。",
+        "en": "The joint-space comparator in Table V learns base and arm targets directly.",
+        "paper": "flyinghand"
+      },
+      {
+        "id": "flyinghand-tool",
+        "name": "Flying Hand · ACT (EE)",
+        "training": "il",
+        "action": "tool",
+        "architecture": [
+          "policy",
+          "mpc"
+        ],
+        "zh": "表 V 的末端空间 ACT。由控制器求解机体与各关节的分工。",
+        "en": "The tool-space ACT in Table V relies on the controller to assign base and joint motion.",
+        "paper": "flyinghand"
+      },
+      {
+        "id": "q3-deshmukh-2026",
+        "name": "Deshmukh et al.",
+        "training": "rl",
+        "action": "arm",
+        "architecture": [
+          "policy"
+        ],
+        "zh": "末端位姿是跟踪目标，策略输出机体和臂关节指令。",
+        "en": "The tool pose is the tracking objective. The policy commands the base and joints.",
+        "paper": "q3-deshmukh-2026"
+      },
+      {
+        "id": "rlest26",
+        "name": "Singh et al.",
+        "training": "rl",
+        "action": "arm",
+        "architecture": [
+          "policy"
+        ],
+        "zh": "外环 PPO 联合给出飞行与关节参考，内环补偿动力学误差。",
+        "en": "Outer-loop PPO commands flight and joints. An inner loop compensates for dynamics errors.",
+        "paper": "rlest26"
+      },
+      {
+        "id": "calm26",
+        "name": "CALM",
+        "training": "rl",
+        "action": "arm",
+        "architecture": [
+          "policy"
+        ],
+        "zh": "MAPPO 优化多机协同回报，各机分别输出机体与臂关节参考。",
+        "en": "MAPPO optimizes team return. Each vehicle commands its own base and arm joints.",
+        "paper": "calm26"
+      },
+      {
+        "id": "swooper26",
+        "name": "Swooper",
+        "training": "rl",
+        "action": "gripper",
+        "architecture": [
+          "policy"
+        ],
+        "zh": "PPO 先学飞行再加入抓取回报，策略同时输出推力、角速度与夹爪开度。",
+        "en": "After flight training, PPO adds grasp rewards. Outputs are thrust, rates and jaw opening.",
+        "paper": "swooper26"
+      },
+      {
+        "id": "camflow",
+        "name": "CAMFlow",
+        "training": "unknown",
+        "action": "relative",
+        "architecture": [
+          "mpc"
+        ],
+        "zh": "根据摘要，末端与相对状态共同引导分层全身 MPC。训练细节待核实。",
+        "en": "The abstract describes a tool target and relative state guiding hierarchical whole-body MPC. Training details need verification.",
+        "ref": "camflow"
+      },
+      {
+        "id": "grape",
+        "name": "GRAPE",
+        "training": "preference",
+        "action": "ground",
+        "architecture": [
+          "direct"
+        ],
+        "zh": "地面操作。用策略似然、关键点代价和任务成败构造轨迹偏好，进一步对齐已监督微调的 OpenVLA。",
+        "en": "Ground manipulation. Policy likelihood, keypoint costs and task success determine trajectory preferences for alignment after OpenVLA fine-tuning.",
+        "ref": "grape"
+      }
+    ]
+  }
 }
